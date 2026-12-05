@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="sr-Latn-ME">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maket početne stranice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: poslovno, ozbiljno, kao katalog za majstore — jasno prije svega
+   IDEA: tehnički katalog dijelova: crna traka, svijetli papir s crtežima zupčanika, klipova, diskova
+   PICTURE: velika pretraga (broj dijela / VIN) na pozadini tehničkih crteža, ispod filter + mreža marki
+   COLOUR and TYPE: crna #0e0f11, svijetla pozadina #f3f4f6, jedan akcent kobalt #1f4fd8; Archivo + Inter
+   LAYOUT: crna traka → hero s pretragom i 4 brojke → filter 25% lijevo + zastave i marke desno → blokovi kao NoviDelovi → footer */
+:root{color-scheme:light dark;--bg:light-dark(#f3f4f6,#121417);--card:light-dark(#fff,#1b1e23);--ink:light-dark(#16181c,#e8eaee);--mut:light-dark(#5b616b,#9aa1ab);--line:light-dark(#dfe2e7,#2c3038);--acc:#1f4fd8;--acc2:light-dark(#e8eefc,#1c2747);--blk:#0e0f11;--draw:light-dark(#c3c9d2,#2a3039)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:18px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(3vw,16px)}
+.band{padding:clamp(28px,4vw,56px) 0}
+button,select,input{font:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+/* traka */
+.top{background:var(--blk);color:#e9ebef;position:sticky;top:0;z-index:5}
+.top .wrap{display:flex;align-items:center;gap:18px;min-height:60px;flex-wrap:wrap}
+.logo{font:800 22px Archivo,sans-serif;letter-spacing:.5px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:30px;height:30px;border-radius:7px;background:var(--acc);display:grid;place-items:center;font-style:normal;font-size:15px}
+.nav{display:flex;gap:4px;flex-wrap:wrap;margin-right:auto}
+.nav a,.tl a,.tl button{color:#c8ccd3;text-decoration:none;padding:8px 10px;border-radius:6px;font-size:14px;background:none;border:0;cursor:pointer;min-height:40px}
+.nav a:hover,.tl a:hover,.tl button:hover{background:#23262b;color:#fff}
+.tl{display:flex;gap:2px;align-items:center;flex-wrap:wrap}
+.cart{background:var(--acc)!important;color:#fff!important}
+/* hero */
+.hero{position:relative;border-bottom:1px solid var(--line);background-color:var(--bg);background-size:560px 560px}
+.hero .wrap{padding-top:clamp(36px,6vw,80px);padding-bottom:clamp(30px,5vw,56px)}
+.hero h1{font-size:clamp(30px,4.2vw,48px);max-width:760px;margin:0 auto 22px;text-align:center}
+.srch{max-width:860px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;gap:8px;box-shadow:0 10px 30px rgba(10,20,40,.08)}
+.srch input{flex:1;border:0;background:transparent;color:var(--ink);font-size:18px;padding:12px 12px;min-height:52px}
+.srch input:focus{outline:none}.srch:focus-within{outline:3px solid var(--acc)}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:0 26px;min-height:48px;font-weight:600;cursor:pointer}
+.ex{max-width:860px;margin:10px auto 0;display:flex;gap:6px 14px;flex-wrap:wrap;font-size:14px;color:var(--mut)}
+.ex button{background:none;border:0;color:var(--acc);cursor:pointer;padding:2px 0;text-decoration:underline;text-underline-offset:3px}
+.ex .vin{margin-left:auto}
+.msg{max-width:860px;margin:12px auto 0;background:var(--acc2);border-radius:8px;padding:10px 14px;font-size:15px;display:none}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:980px;margin:34px auto 0}
+.st{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:flex;gap:14px;align-items:center}
+.st svg{flex:none;width:36px;height:36px;color:var(--acc)}
+.st b{display:block;font:800 22px Archivo,sans-serif;white-space:nowrap}.st span{font-size:13px;color:var(--mut)}
+.note{font-size:13px;color:var(--mut);text-align:center;margin-top:10px}
+/* filter + marke */
+.pick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:22px;align-items:start}
+.flt{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;position:sticky;top:76px}
+.flt h3{font-size:20px;margin-bottom:12px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:14px}
+.tabs button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;min-height:44px;cursor:pointer;font-size:14px}
+.tabs button[aria-pressed=true]{background:var(--blk);color:#fff;border-color:var(--blk)}
+.lbl{font-size:13px;color:var(--mut);margin:10px 0 6px;display:block}
+.vt{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.vt button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:6px 2px;cursor:pointer;font-size:11px;display:grid;justify-items:center;gap:2px;min-height:52px}
+.vt button[aria-pressed=true]{border-color:var(--acc);background:var(--acc2);color:var(--acc)}
+.vt svg{width:26px;height:20px}
+.flt select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:0 10px;font-size:16px}
+.flt .btn{width:100%;margin-top:14px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tags button,.chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:20px;padding:5px 11px;font-size:13px;cursor:pointer}
+.viber{margin-top:14px;font-size:13px;color:var(--mut);border-top:1px solid var(--line);padding-top:12px}
+.viber b{color:var(--ink);white-space:nowrap}
+.flags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.flags button{display:flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 11px 6px 7px;cursor:pointer;font-size:14px;min-height:40px}
+.flags button[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc);background:var(--acc2)}
+.flags svg{width:26px;height:18px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.15)}
+.brands{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
+.br{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 8px 10px;display:grid;justify-items:center;gap:8px;cursor:pointer;color:var(--ink);text-align:center;font-size:14px;font-weight:500}
+.br:hover,.br[aria-pressed=true]{border-color:var(--acc)}
+.br .em{width:54px;height:54px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font:800 15px Archivo,sans-serif;color:var(--mut);background:var(--bg)}
+.more{margin-top:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;color:var(--mut);font-size:14px}
+.ghost{background:var(--card);border:1px solid var(--ink);color:var(--ink);border-radius:8px;min-height:44px;padding:0 18px;cursor:pointer;font-weight:600}
+/* blokovi */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;gap:12px;align-items:center;text-decoration:none}
+.cat svg{flex:none;width:34px;height:34px;color:var(--acc)}
+.cat small{display:block;color:var(--mut);font-size:13px}
+.prods{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.pr{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;display:grid;gap:6px}
+.pr .ph{height:110px;border-radius:8px;background:var(--bg);display:grid;place-items:center;color:var(--draw)}
+.pr .oem{font-size:13px;color:var(--mut)}.pr .pz{font:800 22px Archivo,sans-serif;white-space:nowrap}
+.ok{font-size:13px;color:#17803d}.ok::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#17803d;margin-right:6px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
+.dark{background:var(--blk);color:#e9ebef;border:0}.dark p{color:#b9bec7}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+.step b{display:block;margin-bottom:4px}.step span{font-size:14px;color:var(--mut)}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;margin-bottom:10px}
+.links{columns:4 180px;gap:20px;font-size:15px}.links a{display:block;padding:4px 0;color:var(--mut)}
+.empty{border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--mut);text-align:center}
+footer{background:var(--blk);color:#c8ccd3;font-size:14px}
+footer .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;padding-top:40px;padding-bottom:40px}
+footer b{color:#fff;display:block;margin-bottom:8px}footer a{display:block;color:#c8ccd3;text-decoration:none;padding:3px 0}
+.legal{border-top:1px solid #23262b;padding:14px 0;color:#8a9099;font-size:13px}
+@media(max-width:900px){.pick{grid-template-columns:1fr}.flt{position:static}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns:1fr}footer .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.srch{flex-direction:column}.btn{width:100%}.ex .vin{margin-left:0}.st{padding:12px}.st b{font-size:18px}.nav{display:none}.brands{grid-template-columns:repeat(3,minmax(0,1fr))}.br .em{width:44px;height:44px}footer .wrap{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){.br,.cat{transition:border-color .15s}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#"><i>D</i>NAZIV SAJTA</a>
+  <nav class="nav" aria-label="Glavni meni"><a href="#kategorije">Kategorije</a><a href="#marke">Marke</a><a href="#servisi">Za servise</a><a href="#kako">Kako poručiti</a><a href="#kontakt">Kontakt</a></nav>
+  <div class="tl"><button type="button" title="Jezik">ME · EN · RU</button><button type="button">EUR €</button><a href="#marke">Moja garaža</a><a href="#">Prijava</a><a class="cart" href="#">Korpa · 0</a></div>
+</div></header>
+
+<section class="hero" id="hero"><div class="wrap">
+  <h1>Auto djelovi iz Srbije, dostava u Crnu Goru za 3–5 dana</h1>
+  <form class="srch" id="srch" role="search">
+    <input id="q" aria-label="Pretraga" placeholder="Broj dijela, OEM broj ili VIN (17 znakova)" autocomplete="off">
+    <button class="btn" type="submit">Pretraži</button>
+  </form>
+  <div class="ex">Primjer:
+    <button type="button" data-q="R2AA-13-H50">R2AA-13-H50</button>
+    <button type="button" data-q="A6510702887">A 651 070 28 87</button>
+    <button type="button" data-q="WVWZZZ1KZAW000000">WVWZZZ1KZAW000000</button>
+    <a class="vin" href="#vin">Gdje je VIN broj?</a></div>
+  <div class="msg" id="msg" role="status"></div>
+  <div class="stats" id="stats"></div>
+  <p class="note">Brojke su primjer za maket, prave dolaze iz baze i od dobavljača.</p>
+</div></section>
+
+<section class="band" id="marke"><div class="wrap pick">
+  <aside class="flt" aria-label="Pronađite pravi dio">
+    <h3>Pronađite pravi dio</h3>
+    <div class="tabs"><button type="button" aria-pressed="true">Auto djelovi</button><button type="button" aria-pressed="false">Karoserija</button></div>
+    <span class="lbl">Tip vozila</span>
+    <div class="vt" id="vt"></div>
+    <label class="lbl" for="mk">Marka</label><select id="mk"></select>
+    <label class="lbl" for="md">Model</label><select id="md" disabled><option>Prvo izaberite marku</option></select>
+    <label class="lbl" for="mt">Motor</label><select id="mt" disabled><option>Prvo izaberite model</option></select>
+    <button class="btn" type="button" id="show">Prikaži djelove</button>
+    <div class="tags" id="tags"></div>
+    <div class="viber">Poručite telefonom ili Viberom: pošaljite fotografiju saobraćajne, mi nalazimo dio. <b>+382 __ ___ ___</b></div>
+  </aside>
+  <div>
+    <h2>Auto djelovi po marki</h2>
+    <div class="flags" id="flags" aria-label="Zemlja proizvođača"></div>
+    <div class="brands" id="brands"></div>
+    <div class="more"><span id="cnt"></span><button class="ghost" type="button" id="all">Prikaži sve marke</button></div>
+  </div>
+</div></section>
+
+<section class="band" id="kategorije" style="padding-top:0"><div class="wrap">
+  <h2>Najprodavanije kategorije</h2>
+  <div class="grid" id="top"></div>
+  <h2 style="margin-top:36px">Kategorije</h2>
+  <div class="grid" id="cats"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Izdvojeni djelovi</h2>
+  <div class="prods" id="prods"></div>
+  <p class="note" style="text-align:left">Cijene su primjer za maket (sa PDV-om, uključena dostava iz Srbije).</p>
+</div></section>
+
+<section class="band" id="vin" style="padding-top:0"><div class="wrap split">
+  <div class="panel dark"><h2>Niste sigurni koji dio vam treba?</h2>
+    <p>Pošaljite VIN broj ili fotografiju saobraćajne dozvole na Viber. Naš operater pronalazi tačan dio po katalogu proizvođača i javlja cijenu i rok, obično isti dan.</p>
+    <p><b style="color:#fff">VIN</b> se nalazi u saobraćajnoj dozvoli (polje E), na donjem uglu vjetrobranskog stakla i na stubu vozačevih vrata.</p>
+    <button class="btn" type="button">Pošalji upit na Viber</button></div>
+  <div class="panel" id="servisi"><h2>Za auto servise i firme</h2>
+    <p>Posebne cijene za servise, plaćanje na fakturu, istorija narudžbi i brza ponovna narudžba. Jedna zajednička dostava sedmično za sve vaše narudžbe.</p>
+    <div class="tags"><span class="chip">Cijene za servise</span><span class="chip">Plaćanje na fakturu</span><span class="chip">Sedmična dostava</span><span class="chip">Lični menadžer</span></div>
+    <button class="ghost" type="button" style="margin-top:16px">Otvori nalog za firmu</button></div>
+</div></section>
+
+<section class="band" id="kako" style="padding-top:0"><div class="wrap">
+  <h2>Kako stiže vaš dio</h2>
+  <div class="steps">
+    <div class="step"><b>Pretraga</b><span>Po broju dijela, VIN-u ili marki, modelu i motoru.</span></div>
+    <div class="step"><b>Narudžba</b><span>Vidite cijenu u eurima i tačan rok prije plaćanja.</span></div>
+    <div class="step"><b>Nabavka u Srbiji</b><span>Dio kupujemo kod provjerenog dobavljača, carinu rješavamo mi.</span></div>
+    <div class="step"><b>Dostava u CG</b><span>Za 3–5 radnih dana do vas ili u servis. Plaćanje pouzećem.</span></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Šta kupci kažu o nama</h2>
+  <div class="empty">Ovdje će biti prave recenzije kupaca nakon prvih narudžbi. U maketu ih ne izmišljamo.</div>
+  <h2 style="margin-top:36px">Najtraženiji auto djelovi</h2>
+  <div class="links" id="links"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Zašto kupovati kod nas</h2>
+  <div class="grid" id="why"></div>
+</div></section>
+
+<footer id="kontakt"><div class="wrap">
+  <div><b>Kupovina</b><a href="#">Kako poručiti</a><a href="#">Isporuka i dostava</a><a href="#">Načini plaćanja</a><a href="#">Reklamacije</a><a href="#">Garancija</a></div>
+  <div><b>Informacije</b><a href="#">O nama</a><a href="#">Uslovi korišćenja</a><a href="#">Politika privatnosti</a><a href="#">Blog i savjeti</a></div>
+  <div><b>Za firme</b><a href="#servisi">Nalog za servise</a><a href="#">Saradnja</a><a href="#">Veleprodaja</a></div>
+  <div><b>Kontakt</b><a href="#">Viber / telefon: +382 __ ___ ___</a><a href="#">Podgorica, adresa skladišta</a><a href="#">Pon–Pet 8–17, Sub 9–14</a></div>
+</div><div class="wrap legal">© NAZIV SAJTA d.o.o., Crna Gora · cijene u eurima sa PDV-om · maket, verzija 1</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* pozadina: tehnički crteži */
+const gear=(cx,cy,r,n)=>{let d='';for(let i=0;i<n*2;i++){const a=i*Math.PI/n,a2=(i+1)*Math.PI/n,R=i%2?r:r*1.16;d+=(i?'L':'M')+(cx+R*Math.cos(a)).toFixed(1)+' '+(cy+R*Math.sin(a)).toFixed(1)+'L'+(cx+R*Math.cos(a2)).toFixed(1)+' '+(cy+R*Math.sin(a2)).toFixed(1)}return `<path d="${d}Z"/><circle cx="${cx}" cy="${cy}" r="${r*.35}"/><circle cx="${cx}" cy="${cy}" r="${r*.12}"/>`};
+const disc=(cx,cy,r)=>{let h='';for(let i=0;i<5;i++){const a=i*1.2566;h+=`<circle cx="${(cx+r*.42*Math.cos(a)).toFixed(1)}" cy="${(cy+r*.42*Math.sin(a)).toFixed(1)}" r="${r*.07}"/>`}return `<circle cx="${cx}" cy="${cy}" r="${r}"/><circle cx="${cx}" cy="${cy}" r="${r*.62}"/><circle cx="${cx}" cy="${cy}" r="${r*.2}"/>${h}`};
+const piston=(x,y)=>`<rect x="${x}" y="${y}" width="90" height="70" rx="6"/><line x1="${x}" y1="${y+14}" x2="${x+90}" y2="${y+14}"/><line x1="${x}" y1="${y+24}" x2="${x+90}" y2="${y+24}"/><circle cx="${x+45}" cy="${y+48}" r="9"/><path d="M${x+36} ${y+56}L${x+30} ${y+150}h30L${x+54} ${y+56}"/><circle cx="${x+45}" cy="${y+158}" r="20"/>`;
+const spring=(x,y)=>{let p=`M${x} ${y}`;for(let i=1;i<=10;i++)p+=`L${x+(i%2?28:-28)} ${y+i*12}`;return `<path d="${p}"/>`};
+const bg=`<svg xmlns="http://www.w3.org/2000/svg" width="560" height="560" fill="none" stroke="COLOR" stroke-width="1.6">${gear(110,120,62,14)}${gear(198,196,34,10)}${disc(420,150,84)}${piston(60,300)}${spring(330,330)}${gear(470,440,44,12)}<path d="M230 470h120M230 480h120M240 460v30M340 460v30"/></svg>`;
+const setBg=()=>{const c=getComputedStyle(document.documentElement).getPropertyValue('--draw').trim()||'#c3c9d2';$('#hero').style.backgroundImage=`url("data:image/svg+xml,${encodeURIComponent(bg.replace('COLOR',c))}")`};
+setBg();new MutationObserver(setBg).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',setBg);
+
+/* ikone */
+const ic={box:'<path d="M4 9l8-5 8 5v7l-8 5-8-5z"/><path d="M4 9l8 5 8-5M12 14v7"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-4 3.4-6 6.5-6s5.7 2 6.5 6"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14c3 0 5 2 5.5 5"/>',truck:'<path d="M2 6h11v10H2zM13 10h4l4 3v3h-8"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5L16 10"/>',disc:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.6"/>',filter:'<path d="M4 4h16l-6 8v6l-4 2v-8z"/>',engine:'<path d="M3 10h3l2-3h7l2 3h3v7h-3l-2 2H8l-2-2H3z"/><path d="M10 7V4h4v3"/>',gearbox:'<circle cx="7" cy="7" r="3"/><circle cx="17" cy="7" r="3"/><circle cx="12" cy="17" r="3"/><path d="M7 10v4h10v-4M12 10v4"/>',spring:'<path d="M8 3h8M8 21h8M8 6l8 3-8 3 8 3-8 3"/>',bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',temp:'<path d="M12 3v11"/><circle cx="12" cy="17" r="3.5"/><path d="M15 6h3M15 10h3"/>',pipe:'<path d="M2 14h9a4 4 0 0 0 4-4V6h7M2 18h9a8 8 0 0 0 8-8"/>',car:'<path d="M3 15l2-6h14l2 6v3H3z"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/>',light:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 11c.6.5 1 1.3 1 2h5c0-.7.4-1.5 1-2A6 6 0 0 0 12 3z"/>',drop:'<path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/>',wiper:'<path d="M3 20L19 6"/><path d="M12 20a9 9 0 0 1 9-9"/>',hook:'<path d="M5 12h8a3 3 0 1 1-3 3"/><path d="M5 9v6"/>',bat:'<rect x="3" y="7" width="18" height="12" rx="2"/><path d="M7 4v3M17 4v3M7 13h4M15 11v4M13 13h4"/>',wrench:'<path d="M14 4a5 5 0 0 0-4.5 7L3 17.5 6.5 21l6.5-6.5A5 5 0 0 0 20 10l-3 1-2-2 1-3z"/>'};
+const svg=(k,extra='')=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ${extra}>${ic[k]}</svg>`;
+
+$('#stats').innerHTML=[['box','2.000.000+','djelova u pretrazi'],['users','1.200+','zadovoljnih kupaca'],['truck','3–5 dana','dostava iz Srbije'],['shield','12 mjeseci','garancija na djelove']].map(([i,b,s])=>`<div class="st">${svg(i)}<div><b>${b}</b><span>${s}</span></div></div>`).join('');
+
+/* tip vozila */
+const vt=[['Auto','<path d="M2 14l2-5h16l2 5v3H2z"/><circle cx="6.5" cy="17" r="1.8"/><circle cx="17.5" cy="17" r="1.8"/>'],['Kombi','<path d="M2 6h13l5 5v6H2z"/><path d="M15 6v5h5"/><circle cx="6" cy="17" r="1.8"/><circle cx="16" cy="17" r="1.8"/>'],['Kamion','<path d="M1 5h13v11H1zM14 9h5l4 4v3h-9"/><circle cx="5" cy="17" r="1.8"/><circle cx="18" cy="17" r="1.8"/>'],['Motor','<circle cx="5" cy="15" r="3.5"/><circle cx="19" cy="15" r="3.5"/><path d="M5 15l5-6h4l5 6M13 9l-2-3h-3"/>'],['Traktor','<circle cx="6" cy="15" r="4"/><circle cx="19" cy="17" r="2.5"/><path d="M6 11V5h6l2 6h6v5"/>']];
+$('#vt').innerHTML=vt.map(([n,p],i)=>`<button type="button" aria-pressed="${!i}"><svg viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.6">${p}</svg>${n}</button>`).join('');
+$('#vt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;for(const x of $('#vt').children)x.setAttribute('aria-pressed',x===b)});
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;for(const x of b.parentNode.children)x.setAttribute('aria-pressed',x===b)});
+
+/* zemlje i marke: top 20 = najčešće na Balkanu */
+const C={de:['Njemačka','<rect width="30" height="7" fill="#000"/><rect y="7" width="30" height="7" fill="#d00"/><rect y="14" width="30" height="6" fill="#fc0"/>'],fr:['Francuska','<rect width="10" height="20" fill="#0055a4"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#ef4135"/>'],it:['Italija','<rect width="10" height="20" fill="#009246"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#ce2b37"/>'],es:['Španija','<rect width="30" height="20" fill="#c60b1e"/><rect y="5" width="30" height="10" fill="#ffc400"/>'],cz:['Češka','<rect width="30" height="10" fill="#fff"/><rect y="10" width="30" height="10" fill="#d7141a"/><path d="M0 0l15 10L0 20z" fill="#11457e"/>'],ro:['Rumunija','<rect width="10" height="20" fill="#002b7f"/><rect x="10" width="10" height="20" fill="#fcd116"/><rect x="20" width="10" height="20" fill="#ce1126"/>'],se:['Švedska','<rect width="30" height="20" fill="#006aa7"/><rect x="9" width="4" height="20" fill="#fecc00"/><rect y="8" width="30" height="4" fill="#fecc00"/>'],gb:['V. Britanija','<rect width="30" height="20" fill="#012169"/><path d="M0 0l30 20M30 0L0 20" stroke="#fff" stroke-width="4"/><path d="M0 0l30 20M30 0L0 20" stroke="#c8102e" stroke-width="1.5"/><path d="M15 0v20M0 10h30" stroke="#fff" stroke-width="6"/><path d="M15 0v20M0 10h30" stroke="#c8102e" stroke-width="3.5"/>'],jp:['Japan','<rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="6" fill="#bc002d"/>'],kr:['Koreja','<rect width="30" height="20" fill="#fff"/><path d="M9 10a6 6 0 0 1 12 0z" fill="#cd2e3a"/><path d="M9 10a6 6 0 0 0 12 0z" fill="#0047a0"/>'],us:['SAD','<rect width="30" height="20" fill="#fff"/><path d="M0 1.5h30M0 4.6h30M0 7.7h30M0 10.8h30M0 13.9h30M0 17h30" stroke="#b22234" stroke-width="1.6"/><rect width="13" height="10.8" fill="#3c3b6e"/>'],cn:['Kina','<rect width="30" height="20" fill="#de2910"/><path d="M6 3l1.2 3.6H11l-3 2.2 1.1 3.6L6 10.2 2.9 12.4 4 8.8 1 6.6h3.8z" fill="#ffde00"/>'],rs:['Srbija / Rusija','<rect width="30" height="7" fill="#c6363c"/><rect y="7" width="30" height="7" fill="#0c4076"/><rect y="14" width="30" height="6" fill="#fff"/>']};
+const B=[['Volkswagen','de',1],['Opel','de',1],['Audi','de',1],['BMW','de',1],['Mercedes-Benz','de',1],['Škoda','cz',1],['Renault','fr',1],['Peugeot','fr',1],['Citroën','fr',1],['Fiat','it',1],['Alfa Romeo','it',1],['Ford','us',1],['Toyota','jp',1],['Nissan','jp',1],['Mazda','jp',1],['Hyundai','kr',1],['Kia','kr',1],['Dacia','ro',1],['Seat','es',1],['Volvo','se',1],
+['Porsche','de'],['Smart','de'],['DS','fr'],['Lancia','it'],['Iveco','it'],['Cupra','es'],['Saab','se'],['Land Rover','gb'],['Jaguar','gb'],['Mini','gb'],['Honda','jp'],['Suzuki','jp'],['Mitsubishi','jp'],['Subaru','jp'],['Lexus','jp'],['Infiniti','jp'],['Isuzu','jp'],['SsangYong','kr'],['Daewoo','kr'],['Chevrolet','us'],['Jeep','us'],['Chrysler','us'],['Dodge','us'],['Tesla','us'],['MG','cn'],['BYD','cn'],['Chery','cn'],['Lada','rs'],['Zastava','rs']];
+const mono=n=>n.replace(/[^A-Za-zÀ-ž ]/g,' ').split(/\s+/).filter(Boolean).map(w=>w[0]).join('').slice(0,2).toUpperCase()||n.slice(0,2);
+let land='',all=false,sel='';
+$('#flags').innerHTML=`<button type="button" data-c="" aria-pressed="true">Sve zemlje</button>`+Object.entries(C).map(([k,[n,f]])=>`<button type="button" data-c="${k}" aria-pressed="false"><svg viewBox="0 0 30 20" aria-hidden="true">${f}</svg>${n}</button>`).join('');
+const drawBrands=()=>{const list=B.filter(b=>land?b[1]===land:(all||b[2]));$('#brands').innerHTML=list.map(([n])=>`<button type="button" class="br" data-b="${esc(n)}" aria-pressed="${n===sel}"><span class="em">${esc(mono(n))}</span>${esc(n)}</button>`).join('');
+  $('#cnt').textContent=land?`${list.length} marki iz zemlje: ${C[land][0]}`:all?`Sve marke: ${B.length}`:`20 najtraženijih marki na Balkanu od ${B.length}`;
+  $('#all').hidden=!!land;$('#all').textContent=all?'Prikaži samo najtraženije':'Prikaži sve marke'};
+$('#flags').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;land=b.dataset.c;for(const x of $('#flags').children)x.setAttribute('aria-pressed',x===b);drawBrands()});
+$('#all').addEventListener('click',()=>{all=!all;drawBrands()});
+
+/* marka → model → motor (primjer podataka) */
+const M={'Volkswagen':{'Golf VI':['1.6 TDI 77 kW','2.0 TDI 103 kW','1.4 TSI 90 kW'],'Passat B7':['1.6 TDI 77 kW','2.0 TDI 103 kW']},'BMW':{'3 E90':['320d N47 130 kW','318i N46 105 kW']},'Mercedes-Benz':{'C W204':['C220 CDI OM651 125 kW','C200 CDI OM651 100 kW']},'Mazda':{'6 GH':['2.2 MZR-CD R2AA 120 kW','2.0 MZR 108 kW']},'Renault':{'Mégane III':['1.5 dCi 81 kW','1.6 16V 81 kW']}};
+$('#mk').innerHTML='<option value="">Izaberite marku</option>'+B.map(([n])=>`<option>${esc(n)}</option>`).join('');
+const opt=(arr,ph)=>`<option value="">${ph}</option>`+arr.map(x=>`<option>${esc(x)}</option>`).join('');
+const setMk=v=>{sel=v;$('#mk').value=v;const m=M[v]||(v?{'Model A (primjer)':['Motor 1'],'Model B (primjer)':['Motor 1']}:null);$('#md').disabled=!m;$('#md').innerHTML=m?opt(Object.keys(m),'Izaberite model'):'<option>Prvo izaberite marku</option>';$('#mt').disabled=true;$('#mt').innerHTML='<option>Prvo izaberite model</option>';drawBrands()};
+$('#mk').addEventListener('change',e=>setMk(e.target.value));
+$('#md').addEventListener('change',e=>{const m=M[sel]||{'Model A (primjer)':['Motor 1'],'Model B (primjer)':['Motor 1']};const l=m[e.target.value];$('#mt').disabled=!l;$('#mt').innerHTML=l?opt(l,'Izaberite motor'):'<option>Prvo izaberite model</option>'});
+$('#brands').addEventListener('click',e=>{const b=e.target.closest('.br');if(!b)return;setMk(b.dataset.b);$('#mk').scrollIntoView({block:'center',behavior:'smooth'});$('#md').focus({preventScroll:true})});
+$('#show').addEventListener('click',()=>{const t=[$('#mk').value,$('#md').disabled?'':$('#md').value,$('#mt').disabled?'':$('#mt').value].filter(Boolean).join(' · ');say(t?`Maket: ovdje se otvara katalog djelova za ${t}.`:'Izaberite marku, model i motor.');});
+$('#tags').innerHTML=['Kočioni disk','Set kvačila','Filter za ulje','Akumulator','Brizgaljka','Zamajac'].map(t=>`<button type="button">${t}</button>`).join('');
+$('#tags').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('#q').value=b.textContent;$('#srch').requestSubmit()}});
+
+/* pretraga */
+function say(t){const m=$('#msg');m.textContent=t;m.style.display='block';m.scrollIntoView({block:'nearest',behavior:'smooth'})}
+$('#srch').addEventListener('submit',e=>{e.preventDefault();const v=$('#q').value.trim();const c=v.replace(/[\s.\-]/g,'').toUpperCase();
+  if(!v)return say('Upišite broj dijela, OEM broj ili VIN.');
+  if(/^[A-HJ-NPR-Z0-9]{17}$/.test(c))return say(`VIN ${c} prepoznat. Maket: ovdje se otvara šema vozila po katalogu proizvođača.`);
+  say(`Maket: rezultati za „${v}“: original i zamjenski djelovi, cijena u € i rok dostave kod svakog dobavljača.`)});
+document.querySelector('.ex').addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(b){$('#q').value=b.dataset.q;$('#srch').requestSubmit()}});
+
+/* blokovi kao NoviDelovi */
+$('#top').innerHTML=[['filter','Mali servis','filter ulja, vazduha, goriva'],['wrench','Veliki servis','set zupčastog kaiša, pumpa'],['light','LED / Xenon sijalice',''],['hook','Auto kuka','uređaj za vuču'],['bat','Akumulatori',''],['drop','Ulja i maziva','motorna hemija']].map(([i,n,s])=>`<a class="cat" href="#">${svg(i)}<div>${n}<small>${s}</small></div></a>`).join('');
+$('#cats').innerHTML=[['disc','Kočioni sistem'],['filter','Filteri'],['engine','Motor'],['gearbox','Kvačilo i mjenjač'],['spring','Vješanje i amortizeri'],['bolt','Elektrika i paljenje'],['temp','Hlađenje motora'],['pipe','Izduvni sistem'],['car','Karoserija'],['light','Osvjetljenje'],['drop','Ulja i tečnosti'],['wiper','Brisači']].map(([i,n])=>`<a class="cat" href="#">${svg(i)}<div>${n}</div></a>`).join('');
+$('#prods').innerHTML=[['Brizgaljka Denso','Mazda 6 2.2 MZR-CD','R2AA-13-H50','399 €'],['Brizgaljka Delphi','Mercedes C220 CDI OM651','A 651 070 28 87','349 €'],['Dvomaseni zamajac LuK','Renault Mégane III 1.5 dCi','415 0573 09','479 €'],['Pumpa visokog pritiska Bosch','Citroën C4 Picasso 1.6 HDi','0 445 010 102','499 €']].map(([n,c,o,p])=>`<div class="pr"><div class="ph">${svg('engine','width="56" height="56"')}</div><b>${n}</b><span class="oem">${c}<br>OEM ${o}</span><span class="ok">Na stanju u Srbiji · stiže za 3–5 dana</span><span class="pz">${p}</span><button class="btn" type="button">U korpu</button></div>`).join('');
+$('#links').innerHTML=['Filter ulja','Filter za vazduh','Motorno ulje','Kočione pločice','Kočioni diskovi','Amortizeri','Set zupčastog kaiša','Komplet kvačila','Akumulatori','Metlice brisača','Brizgaljke','Dvomaseni zamajac','Lanac razvoda','EGR ventil','Turbina','Svjećice za grijanje'].map(t=>`<a href="#">${t}</a>`).join('');
+$('#why').innerHTML=[['box','2 miliona+ djelova','sa cijenom u eurima i rokom kod svakog dijela'],['truck','Brza dostava','iz Srbije u sve gradove Crne Gore za 3–5 dana'],['shield','Sigurna kupovina','plaćate pouzećem, kad dio stigne'],['users','Stručna pomoć','operater pronalazi dio po VIN-u'],['wrench','Original i zamjenski','provjereni proizvođači, garancija'],['car','Za servise','posebne cijene i plaćanje na fakturu']].map(([i,n,s])=>`<div class="cat">${svg(i)}<div>${n}<small>${s}</small></div></div>`).join('');
+drawBrands();
+}
+</script>
+</body>
+</html>
