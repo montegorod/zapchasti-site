@@ -31,6 +31,7 @@ button,select,input{font:inherit}
 .nav a,.tl a,.tl button{color:#c8ccd3;text-decoration:none;padding:8px 10px;border-radius:6px;font-size:14px;background:none;border:0;cursor:pointer;min-height:40px}
 .nav a:hover,.tl a:hover,.tl button:hover{background:#23262b;color:#fff}
 .tl{display:flex;gap:2px;align-items:center;flex-wrap:wrap}
+.lang{display:flex;border:1px solid #33373e;border-radius:7px;overflow:hidden;margin-right:4px}.lang button{border-radius:0!important;min-width:40px;font-weight:600}.lang button[aria-pressed=true]{background:#fff!important;color:#0e0f11!important}
 .cart{background:var(--acc)!important;color:#fff!important}
 /* hero */
 .hero{position:relative;border-bottom:1px solid var(--line);background-color:var(--bg);background-size:560px 560px}
@@ -109,7 +110,7 @@ footer b{color:#fff;display:block;margin-bottom:8px}footer a{display:block;color
 <header class="top"><div class="wrap">
   <a class="logo" href="#"><i>D</i>NAZIV SAJTA</a>
   <nav class="nav" aria-label="Glavni meni"><a href="#kategorije">Kategorije</a><a href="#marke">Marke</a><a href="#servisi">Za servise</a><a href="#kako">Kako poručiti</a><a href="#kontakt">Kontakt</a></nav>
-  <div class="tl"><button type="button" title="Jezik">ME · EN · RU</button><button type="button">EUR €</button><a href="#marke">Moja garaža</a><a href="#">Prijava</a><a class="cart" href="#">Korpa · 0</a></div>
+  <div class="tl"><span class="lang" id="lang"><button type="button" data-l="me">ME</button><button type="button" data-l="en">EN</button><button type="button" data-l="ru">RU</button></span><button type="button">EUR €</button><a href="#marke">Moja garaža</a><a href="#">Prijava</a><a class="cart" href="#">Korpa · 0</a></div>
 </div></header>
 
 <section class="hero" id="hero"><div class="wrap">
@@ -206,6 +207,64 @@ footer b{color:#fff;display:block;margin-bottom:8px}footer a{display:block;color
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* jezici: ME original, EN i RU prevod (ključ = tekst na crnogorskom) */
+const D={
+'Kategorije':['Categories','Категории'],'Marke':['Car makes','Марки'],'Za servise':['For garages','Для автосервисов'],'Kako poručiti':['How to order','Как заказать'],'Kontakt':['Contact','Контакты'],
+'Moja garaža':['My garage','Мой гараж'],'Prijava':['Sign in','Войти'],'Korpa · 0':['Cart · 0','Корзина · 0'],
+'Auto djelovi iz Srbije, dostava u Crnu Goru za 3–5 dana':['Car parts from Serbia, delivered to Montenegro in 3–5 days','Автозапчасти из Сербии с доставкой в Черногорию за 3–5 дней'],
+'Broj dijela, OEM broj ili VIN (17 znakova)':['Part number, OEM number or VIN (17 characters)','Номер детали, OEM-номер или VIN (17 символов)'],
+'Pretraži':['Search','Найти'],'Primjer:':['Try:','Например:'],'Gdje je VIN broj?':['Where do I find my VIN?','Где найти VIN?'],
+'djelova u pretrazi':['parts to search','деталей в поиске'],'zadovoljnih kupaca':['happy customers','довольных клиентов'],'3–5 dana':['3–5 days','3–5 дней'],'dostava iz Srbije':['delivery from Serbia','доставка из Сербии'],'12 mjeseci':['12 months','12 месяцев'],'garancija na djelove':['warranty on parts','гарантия на детали'],
+'Brojke su primjer za maket, prave dolaze iz baze i od dobavljača.':['These numbers are placeholders. Real ones will come from our database and suppliers.','Цифры для примера, настоящие придут из базы и от поставщиков.'],
+'Pronađite pravi dio':['Find the right part','Подберите деталь'],'Auto djelovi':['Car parts','Запчасти'],'Karoserija':['Body parts','Кузов'],'Tip vozila':['Vehicle type','Тип машины'],
+'Auto':['Car','Легковая'],'Kombi':['Van','Фургон'],'Kamion':['Truck','Грузовик'],'Motocikl':['Motorbike','Мотоцикл'],'Traktor':['Tractor','Трактор'],
+'Marka':['Make','Марка'],'Model':['Model','Модель'],'Motor':['Engine','Двигатель'],
+'Izaberite marku':['Choose a make','Выберите марку'],'Prvo izaberite marku':['Choose a make first','Сначала выберите марку'],'Izaberite model':['Choose a model','Выберите модель'],'Prvo izaberite model':['Choose a model first','Сначала выберите модель'],'Izaberite motor':['Choose an engine','Выберите двигатель'],
+'Prikaži djelove':['Show parts','Показать детали'],
+'Kočioni disk':['Brake disc','Тормозной диск'],'Set kvačila':['Clutch kit','Комплект сцепления'],'Filter za ulje':['Oil filter','Масляный фильтр'],'Akumulator':['Battery','Аккумулятор'],'Brizgaljka':['Injector','Форсунка'],'Zamajac':['Flywheel','Маховик'],
+'Poručite telefonom ili Viberom: pošaljite fotografiju saobraćajne, mi nalazimo dio.':['Order by phone or Viber: send us a photo of your registration document and we\'ll find the part.','Закажите по телефону или в Viber: пришлите фото техпаспорта, а деталь найдём мы.'],
+'Auto djelovi po marki':['Parts by car make','Запчасти по марке'],'Sve zemlje':['All countries','Все страны'],
+'Njemačka':['Germany','Германия'],'Francuska':['France','Франция'],'Italija':['Italy','Италия'],'Španija':['Spain','Испания'],'Češka':['Czech Republic','Чехия'],'Rumunija':['Romania','Румыния'],'Švedska':['Sweden','Швеция'],'V. Britanija':['UK','Великобритания'],'Japan':['Japan','Япония'],'Koreja':['Korea','Корея'],'SAD':['USA','США'],'Kina':['China','Китай'],'Srbija / Rusija':['Serbia / Russia','Сербия / Россия'],
+'Prikaži sve marke':['Show all makes','Показать все марки'],'Prikaži samo najtraženije':['Show top makes only','Только популярные'],
+'Najprodavanije kategorije':['Best-selling categories','Популярные категории'],'Mali servis':['Basic service','Малое ТО'],'filter ulja, vazduha, goriva':['oil, air and fuel filters','фильтры масла, воздуха, топлива'],'Veliki servis':['Major service','Большое ТО'],'set zupčastog kaiša, pumpa':['timing belt kit, water pump','комплект ГРМ, помпа'],'LED / Xenon sijalice':['LED and xenon bulbs','LED и ксеноновые лампы'],'Auto kuka':['Tow bars','Фаркопы'],'uređaj za vuču':['towing equipment','тягово-сцепное устройство'],'Akumulatori':['Batteries','Аккумуляторы'],'Ulja i maziva':['Oils and lubricants','Масла и смазки'],'motorna hemija':['car care fluids','автохимия'],
+'Kočioni sistem':['Brakes','Тормозная система'],'Filteri':['Filters','Фильтры'],'Kvačilo i mjenjač':['Clutch and gearbox','Сцепление и КПП'],'Vješanje i amortizeri':['Suspension and shocks','Подвеска и амортизаторы'],'Elektrika i paljenje':['Electrics and ignition','Электрика и зажигание'],'Hlađenje motora':['Engine cooling','Охлаждение двигателя'],'Izduvni sistem':['Exhaust','Выхлопная система'],'Osvjetljenje':['Lighting','Освещение'],'Ulja i tečnosti':['Oils and fluids','Масла и жидкости'],'Brisači':['Wipers','Дворники'],
+'Izdvojeni djelovi':['Featured parts','Избранные детали'],'Na stanju u Srbiji · stiže za 3–5 dana':['In stock in Serbia · arrives in 3–5 days','Есть в Сербии · привезём за 3–5 дней'],'U korpu':['Add to cart','В корзину'],
+'Brizgaljka Denso':['Denso injector','Форсунка Denso'],'Brizgaljka Delphi':['Delphi injector','Форсунка Delphi'],'Dvomaseni zamajac LuK':['LuK dual-mass flywheel','Двухмассовый маховик LuK'],'Pumpa visokog pritiska Bosch':['Bosch high-pressure fuel pump','ТНВД Bosch'],
+'Cijene su primjer za maket (sa PDV-om, uključena dostava iz Srbije).':['Prices are placeholders (VAT and delivery from Serbia included).','Цены для примера (с НДС и доставкой из Сербии).'],
+'Niste sigurni koji dio vam treba?':['Not sure which part you need?','Не знаете, какая деталь нужна?'],
+'Pošaljite VIN broj ili fotografiju saobraćajne dozvole na Viber. Naš operater pronalazi tačan dio po katalogu proizvođača i javlja cijenu i rok, obično isti dan.':['Send us your VIN or a photo of your registration document on Viber. We\'ll look up the exact part in the maker\'s catalogue and get back to you with the price and delivery time, usually the same day.','Пришлите VIN или фото техпаспорта в Viber. Оператор найдёт точную деталь по каталогу производителя и сообщит цену и срок, обычно в тот же день.'],
+'VIN':['VIN','VIN'],'se nalazi u saobraćajnoj dozvoli (polje E), na donjem uglu vjetrobranskog stakla i na stubu vozačevih vrata.':['is in your registration document (field E), at the bottom corner of the windscreen and on the driver\'s door frame.','указан в техпаспорте (поле E), в нижнем углу лобового стекла и на стойке водительской двери.'],
+'Pošalji upit na Viber':['Message us on Viber','Написать в Viber'],
+'Za auto servise i firme':['For garages and businesses','Для автосервисов и компаний'],
+'Posebne cijene za servise, plaćanje na fakturu, istorija narudžbi i brza ponovna narudžba. Jedna zajednička dostava sedmično za sve vaše narudžbe.':['Trade prices for garages, pay by invoice, see your order history and reorder in one click. One combined delivery a week for all your orders.','Специальные цены для сервисов, оплата по счёту, история заказов и быстрый повтор заказа. Одна общая доставка в неделю для всех ваших заказов.'],
+'Cijene za servise':['Trade prices','Цены для сервисов'],'Plaćanje na fakturu':['Pay by invoice','Оплата по счёту'],'Sedmična dostava':['Weekly delivery','Доставка раз в неделю'],'Lični menadžer':['Your own account manager','Личный менеджер'],'Otvori nalog za firmu':['Open a business account','Открыть аккаунт для компании'],
+'Kako stiže vaš dio':['How your part gets to you','Как к вам едет деталь'],'Pretraga':['Search','Поиск'],'Po broju dijela, VIN-u ili marki, modelu i motoru.':['By part number, VIN, or make, model and engine.','По номеру детали, VIN или марке, модели и двигателю.'],
+'Narudžba':['Order','Заказ'],'Vidite cijenu u eurima i tačan rok prije plaćanja.':['You see the price in euros and the exact delivery time before you pay.','Вы видите цену в евро и точный срок до оплаты.'],
+'Nabavka u Srbiji':['We buy it in Serbia','Закупка в Сербии'],'Dio kupujemo kod provjerenog dobavljača, carinu rješavamo mi.':['We buy the part from a trusted supplier and handle customs for you.','Покупаем деталь у проверенного поставщика, таможню берём на себя.'],
+'Dostava u CG':['Delivery in Montenegro','Доставка по Черногории'],'Za 3–5 radnih dana do vas ili u servis. Plaćanje pouzećem.':['To you or your garage in 3–5 working days. Pay when it arrives.','За 3–5 рабочих дней к вам или в сервис. Оплата при получении.'],
+'Šta kupci kažu o nama':['What our customers say','Отзывы клиентов'],'Ovdje će biti prave recenzije kupaca nakon prvih narudžbi. U maketu ih ne izmišljamo.':['Real customer reviews will go here after the first orders. We don\'t make them up for the mockup.','Здесь будут настоящие отзывы после первых заказов. В макете мы их не выдумываем.'],
+'Najtraženiji auto djelovi':['Most searched parts','Самые популярные запчасти'],
+'Filter ulja':['Oil filter','Масляный фильтр'],'Filter za vazduh':['Air filter','Воздушный фильтр'],'Motorno ulje':['Engine oil','Моторное масло'],'Kočione pločice':['Brake pads','Тормозные колодки'],'Kočioni diskovi':['Brake discs','Тормозные диски'],'Amortizeri':['Shock absorbers','Амортизаторы'],'Set zupčastog kaiša':['Timing belt kit','Комплект ремня ГРМ'],'Komplet kvačila':['Clutch kit','Комплект сцепления'],'Metlice brisača':['Wiper blades','Щётки стеклоочистителя'],'Brizgaljke':['Injectors','Форсунки'],'Dvomaseni zamajac':['Dual-mass flywheel','Двухмассовый маховик'],'Lanac razvoda':['Timing chain','Цепь ГРМ'],'EGR ventil':['EGR valve','Клапан EGR'],'Turbina':['Turbocharger','Турбина'],'Svjećice za grijanje':['Glow plugs','Свечи накаливания'],
+'Zašto kupovati kod nas':['Why buy from us','Почему мы'],'2 miliona+ djelova':['2 million+ parts','Более 2 млн деталей'],'sa cijenom u eurima i rokom kod svakog dijela':['each with a price in euros and a delivery time','у каждой цена в евро и срок'],'Brza dostava':['Fast delivery','Быстрая доставка'],'iz Srbije u sve gradove Crne Gore za 3–5 dana':['from Serbia to anywhere in Montenegro in 3–5 days','из Сербии в любой город Черногории за 3–5 дней'],'Sigurna kupovina':['Safe to buy','Без риска'],'plaćate pouzećem, kad dio stigne':['you pay when the part arrives','оплата при получении'],'Stručna pomoć':['Expert help','Помощь специалиста'],'operater pronalazi dio po VIN-u':['we find the part from your VIN','оператор подберёт деталь по VIN'],'Original i zamjenski':['Genuine and aftermarket','Оригинал и аналоги'],'provjereni proizvođači, garancija':['trusted brands, with a warranty','проверенные бренды, гарантия'],'posebne cijene i plaćanje na fakturu':['trade prices and pay by invoice','спеццены и оплата по счёту'],
+'Kupovina':['Shopping','Покупка'],'Isporuka i dostava':['Delivery','Доставка'],'Načini plaćanja':['Payment options','Способы оплаты'],'Reklamacije':['Returns and complaints','Возврат и претензии'],'Garancija':['Warranty','Гарантия'],'Informacije':['Information','Информация'],'O nama':['About us','О нас'],'Uslovi korišćenja':['Terms of use','Условия использования'],'Politika privatnosti':['Privacy policy','Политика конфиденциальности'],'Blog i savjeti':['Blog and tips','Блог и советы'],'Za firme':['For businesses','Для компаний'],'Nalog za servise':['Garage account','Аккаунт для сервисов'],'Saradnja':['Partnerships','Сотрудничество'],'Veleprodaja':['Wholesale','Опт'],
+'Viber / telefon: +382 __ ___ ___':['Viber / phone: +382 __ ___ ___','Viber / телефон: +382 __ ___ ___'],'Podgorica, adresa skladišta':['Podgorica, warehouse address','Подгорица, адрес склада'],'Pon–Pet 8–17, Sub 9–14':['Mon–Fri 8–17, Sat 9–14','Пн–Пт 8–17, Сб 9–14'],
+'© NAZIV SAJTA d.o.o., Crna Gora · cijene u eurima sa PDV-om · maket, verzija 1':['© SITE NAME d.o.o., Montenegro · prices in euros incl. VAT · mockup, version 1','© НАЗВАНИЕ САЙТА d.o.o., Черногория · цены в евро с НДС · макет, версия 1'],
+'NAZIV SAJTA':['SITE NAME','НАЗВАНИЕ САЙТА'],'Upišite broj dijela, OEM broj ili VIN.':['Enter a part number, OEM number or VIN.','Введите номер детали, OEM-номер или VIN.'],'Izaberite marku, model i motor.':['Choose a make, model and engine.','Выберите марку, модель и двигатель.'],
+'Glavni meni':['Main menu','Главное меню'],'Zemlja proizvođača':['Country of origin','Страна производителя']};
+const X={cntLand:{me:(n,c)=>`${n} marki iz zemlje: ${c}`,en:(n,c)=>`${n} makes from ${c}`,ru:(n,c)=>`Марок из страны «${c}»: ${n}`},
+cntAll:{me:n=>`Sve marke: ${n}`,en:n=>`All makes: ${n}`,ru:n=>`Все марки: ${n}`},
+cntTop:{me:n=>`20 najtraženijih marki na Balkanu od ${n}`,en:n=>`Top 20 makes in the Balkans, out of ${n}`,ru:n=>`20 самых популярных марок на Балканах из ${n}`},
+cat:{me:t=>`Maket: ovdje se otvara katalog djelova za ${t}.`,en:t=>`Mockup: the parts catalogue for ${t} opens here.`,ru:t=>`Макет: здесь откроется каталог деталей для ${t}.`},
+vin:{me:c=>`VIN ${c} prepoznat. Maket: ovdje se otvara šema vozila po katalogu proizvođača.`,en:c=>`VIN ${c} recognised. Mockup: the car's parts diagrams from the maker's catalogue open here.`,ru:c=>`VIN ${c} распознан. Макет: здесь откроются схемы машины по каталогу производителя.`},
+res:{me:v=>`Maket: rezultati za „${v}“: original i zamjenski djelovi, cijena u € i rok dostave kod svakog dobavljača.`,en:v=>`Mockup: results for “${v}”: genuine and aftermarket parts, each with a price in € and a delivery time.`,ru:v=>`Макет: результаты по «${v}»: оригинал и аналоги, у каждого поставщика цена в € и срок.`}};
+let L='me';try{L=localStorage.getItem('lang')||'me'}catch(e){}
+const T=k=>L==='me'||!D[k]?k:D[k][L==='en'?0:1];
+const orig=new WeakMap();
+function tr(root){if(!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(!orig.has(n))orig.set(n,n.nodeValue);const o=orig.get(n),k=o.trim();if(!k)continue;if(D[k]||L==='me')n.nodeValue=o.replace(k,T(k))}
+  for(const el of root.querySelectorAll('[placeholder],[aria-label]'))for(const a of ['placeholder','aria-label']){if(!el.hasAttribute(a))continue;const ka='data-o-'+a;if(!el.hasAttribute(ka))el.setAttribute(ka,el.getAttribute(a));el.setAttribute(a,T(el.getAttribute(ka)))}}
+function I18N(){document.documentElement.lang=L==='me'?'sr-Latn-ME':L;for(const b of document.querySelectorAll('#lang button'))b.setAttribute('aria-pressed',b.dataset.l===L);tr(document.body);drawBrands();const m=$('#msg');if(m.style.display==='block')m.style.display='none'}
+$('#lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;L=b.dataset.l;try{localStorage.setItem('lang',L)}catch(x){}I18N()});
+
 
 /* pozadina: tehnički crteži */
 const gear=(cx,cy,r,n)=>{let d='';for(let i=0;i<n*2;i++){const a=i*Math.PI/n,a2=(i+1)*Math.PI/n,R=i%2?r:r*1.16;d+=(i?'L':'M')+(cx+R*Math.cos(a)).toFixed(1)+' '+(cy+R*Math.sin(a)).toFixed(1)+'L'+(cx+R*Math.cos(a2)).toFixed(1)+' '+(cy+R*Math.sin(a2)).toFixed(1)}return `<path d="${d}Z"/><circle cx="${cx}" cy="${cy}" r="${r*.35}"/><circle cx="${cx}" cy="${cy}" r="${r*.12}"/>`};
@@ -224,7 +283,7 @@ const svg=(k,extra='')=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentCol
 $('#stats').innerHTML=[['box','2.000.000+','djelova u pretrazi'],['users','1.200+','zadovoljnih kupaca'],['truck','3–5 dana','dostava iz Srbije'],['shield','12 mjeseci','garancija na djelove']].map(([i,b,s])=>`<div class="st">${svg(i)}<div><b>${b}</b><span>${s}</span></div></div>`).join('');
 
 /* tip vozila */
-const vt=[['Auto','<path d="M2 14l2-5h16l2 5v3H2z"/><circle cx="6.5" cy="17" r="1.8"/><circle cx="17.5" cy="17" r="1.8"/>'],['Kombi','<path d="M2 6h13l5 5v6H2z"/><path d="M15 6v5h5"/><circle cx="6" cy="17" r="1.8"/><circle cx="16" cy="17" r="1.8"/>'],['Kamion','<path d="M1 5h13v11H1zM14 9h5l4 4v3h-9"/><circle cx="5" cy="17" r="1.8"/><circle cx="18" cy="17" r="1.8"/>'],['Motor','<circle cx="5" cy="15" r="3.5"/><circle cx="19" cy="15" r="3.5"/><path d="M5 15l5-6h4l5 6M13 9l-2-3h-3"/>'],['Traktor','<circle cx="6" cy="15" r="4"/><circle cx="19" cy="17" r="2.5"/><path d="M6 11V5h6l2 6h6v5"/>']];
+const vt=[['Auto','<path d="M2 14l2-5h16l2 5v3H2z"/><circle cx="6.5" cy="17" r="1.8"/><circle cx="17.5" cy="17" r="1.8"/>'],['Kombi','<path d="M2 6h13l5 5v6H2z"/><path d="M15 6v5h5"/><circle cx="6" cy="17" r="1.8"/><circle cx="16" cy="17" r="1.8"/>'],['Kamion','<path d="M1 5h13v11H1zM14 9h5l4 4v3h-9"/><circle cx="5" cy="17" r="1.8"/><circle cx="18" cy="17" r="1.8"/>'],['Motocikl','<circle cx="5" cy="15" r="3.5"/><circle cx="19" cy="15" r="3.5"/><path d="M5 15l5-6h4l5 6M13 9l-2-3h-3"/>'],['Traktor','<circle cx="6" cy="15" r="4"/><circle cx="19" cy="17" r="2.5"/><path d="M6 11V5h6l2 6h6v5"/>']];
 $('#vt').innerHTML=vt.map(([n,p],i)=>`<button type="button" aria-pressed="${!i}"><svg viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.6">${p}</svg>${n}</button>`).join('');
 $('#vt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;for(const x of $('#vt').children)x.setAttribute('aria-pressed',x===b)});
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;for(const x of b.parentNode.children)x.setAttribute('aria-pressed',x===b)});
@@ -237,8 +296,8 @@ const mono=n=>n.replace(/[^A-Za-zÀ-ž ]/g,' ').split(/\s+/).filter(Boolean).map
 let land='',all=false,sel='';
 $('#flags').innerHTML=`<button type="button" data-c="" aria-pressed="true">Sve zemlje</button>`+Object.entries(C).map(([k,[n,f]])=>`<button type="button" data-c="${k}" aria-pressed="false"><svg viewBox="0 0 30 20" aria-hidden="true">${f}</svg>${n}</button>`).join('');
 const drawBrands=()=>{const list=B.filter(b=>land?b[1]===land:(all||b[2]));$('#brands').innerHTML=list.map(([n])=>`<button type="button" class="br" data-b="${esc(n)}" aria-pressed="${n===sel}"><span class="em">${esc(mono(n))}</span>${esc(n)}</button>`).join('');
-  $('#cnt').textContent=land?`${list.length} marki iz zemlje: ${C[land][0]}`:all?`Sve marke: ${B.length}`:`20 najtraženijih marki na Balkanu od ${B.length}`;
-  $('#all').hidden=!!land;$('#all').textContent=all?'Prikaži samo najtraženije':'Prikaži sve marke'};
+  $('#cnt').textContent=land?X.cntLand[L](list.length,T(C[land][0])):all?X.cntAll[L](B.length):X.cntTop[L](B.length);
+  $('#all').hidden=!!land;$('#all').textContent=T(all?'Prikaži samo najtraženije':'Prikaži sve marke');tr($('#brands'));tr($('#flags'))};
 $('#flags').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;land=b.dataset.c;for(const x of $('#flags').children)x.setAttribute('aria-pressed',x===b);drawBrands()});
 $('#all').addEventListener('click',()=>{all=!all;drawBrands()});
 
@@ -246,20 +305,20 @@ $('#all').addEventListener('click',()=>{all=!all;drawBrands()});
 const M={'Volkswagen':{'Golf VI':['1.6 TDI 77 kW','2.0 TDI 103 kW','1.4 TSI 90 kW'],'Passat B7':['1.6 TDI 77 kW','2.0 TDI 103 kW']},'BMW':{'3 E90':['320d N47 130 kW','318i N46 105 kW']},'Mercedes-Benz':{'C W204':['C220 CDI OM651 125 kW','C200 CDI OM651 100 kW']},'Mazda':{'6 GH':['2.2 MZR-CD R2AA 120 kW','2.0 MZR 108 kW']},'Renault':{'Mégane III':['1.5 dCi 81 kW','1.6 16V 81 kW']}};
 $('#mk').innerHTML='<option value="">Izaberite marku</option>'+B.map(([n])=>`<option>${esc(n)}</option>`).join('');
 const opt=(arr,ph)=>`<option value="">${ph}</option>`+arr.map(x=>`<option>${esc(x)}</option>`).join('');
-const setMk=v=>{sel=v;$('#mk').value=v;const m=M[v]||(v?{'Model A (primjer)':['Motor 1'],'Model B (primjer)':['Motor 1']}:null);$('#md').disabled=!m;$('#md').innerHTML=m?opt(Object.keys(m),'Izaberite model'):'<option>Prvo izaberite marku</option>';$('#mt').disabled=true;$('#mt').innerHTML='<option>Prvo izaberite model</option>';drawBrands()};
+const setMk=v=>{sel=v;$('#mk').value=v;const m=M[v]||(v?{'Model A (primjer)':['Motor 1'],'Model B (primjer)':['Motor 1']}:null);$('#md').disabled=!m;$('#md').innerHTML=m?opt(Object.keys(m),'Izaberite model'):'<option>Prvo izaberite marku</option>';$('#mt').disabled=true;$('#mt').innerHTML='<option>Prvo izaberite model</option>';tr($('.flt'));drawBrands()};
 $('#mk').addEventListener('change',e=>setMk(e.target.value));
-$('#md').addEventListener('change',e=>{const m=M[sel]||{'Model A (primjer)':['Motor 1'],'Model B (primjer)':['Motor 1']};const l=m[e.target.value];$('#mt').disabled=!l;$('#mt').innerHTML=l?opt(l,'Izaberite motor'):'<option>Prvo izaberite model</option>'});
+$('#md').addEventListener('change',e=>{const m=M[sel]||{'Model A (primjer)':['Motor 1'],'Model B (primjer)':['Motor 1']};const l=m[e.target.value];$('#mt').disabled=!l;$('#mt').innerHTML=l?opt(l,'Izaberite motor'):'<option>Prvo izaberite model</option>';tr($('.flt'))});
 $('#brands').addEventListener('click',e=>{const b=e.target.closest('.br');if(!b)return;setMk(b.dataset.b);$('#mk').scrollIntoView({block:'center',behavior:'smooth'});$('#md').focus({preventScroll:true})});
-$('#show').addEventListener('click',()=>{const t=[$('#mk').value,$('#md').disabled?'':$('#md').value,$('#mt').disabled?'':$('#mt').value].filter(Boolean).join(' · ');say(t?`Maket: ovdje se otvara katalog djelova za ${t}.`:'Izaberite marku, model i motor.');});
+$('#show').addEventListener('click',()=>{const t=[$('#mk').value,$('#md').disabled?'':$('#md').value,$('#mt').disabled?'':$('#mt').value].filter(Boolean).join(' · ');say(t?X.cat[L](t):T('Izaberite marku, model i motor.'));});
 $('#tags').innerHTML=['Kočioni disk','Set kvačila','Filter za ulje','Akumulator','Brizgaljka','Zamajac'].map(t=>`<button type="button">${t}</button>`).join('');
 $('#tags').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('#q').value=b.textContent;$('#srch').requestSubmit()}});
 
 /* pretraga */
 function say(t){const m=$('#msg');m.textContent=t;m.style.display='block';m.scrollIntoView({block:'nearest',behavior:'smooth'})}
 $('#srch').addEventListener('submit',e=>{e.preventDefault();const v=$('#q').value.trim();const c=v.replace(/[\s.\-]/g,'').toUpperCase();
-  if(!v)return say('Upišite broj dijela, OEM broj ili VIN.');
-  if(/^[A-HJ-NPR-Z0-9]{17}$/.test(c))return say(`VIN ${c} prepoznat. Maket: ovdje se otvara šema vozila po katalogu proizvođača.`);
-  say(`Maket: rezultati za „${v}“: original i zamjenski djelovi, cijena u € i rok dostave kod svakog dobavljača.`)});
+  if(!v)return say(T('Upišite broj dijela, OEM broj ili VIN.'));
+  if(/^[A-HJ-NPR-Z0-9]{17}$/.test(c))return say(X.vin[L](c));
+  say(X.res[L](v))});
 document.querySelector('.ex').addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(b){$('#q').value=b.dataset.q;$('#srch').requestSubmit()}});
 
 /* blokovi kao NoviDelovi */
@@ -269,6 +328,7 @@ $('#prods').innerHTML=[['Brizgaljka Denso','Mazda 6 2.2 MZR-CD','R2AA-13-H50','3
 $('#links').innerHTML=['Filter ulja','Filter za vazduh','Motorno ulje','Kočione pločice','Kočioni diskovi','Amortizeri','Set zupčastog kaiša','Komplet kvačila','Akumulatori','Metlice brisača','Brizgaljke','Dvomaseni zamajac','Lanac razvoda','EGR ventil','Turbina','Svjećice za grijanje'].map(t=>`<a href="#">${t}</a>`).join('');
 $('#why').innerHTML=[['box','2 miliona+ djelova','sa cijenom u eurima i rokom kod svakog dijela'],['truck','Brza dostava','iz Srbije u sve gradove Crne Gore za 3–5 dana'],['shield','Sigurna kupovina','plaćate pouzećem, kad dio stigne'],['users','Stručna pomoć','operater pronalazi dio po VIN-u'],['wrench','Original i zamjenski','provjereni proizvođači, garancija'],['car','Za servise','posebne cijene i plaćanje na fakturu']].map(([i,n,s])=>`<div class="cat">${svg(i)}<div>${n}<small>${s}</small></div></div>`).join('');
 drawBrands();
+I18N();
 }
 </script>
 </body>
