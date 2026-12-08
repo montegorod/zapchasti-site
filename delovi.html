@@ -14,6 +14,10 @@
     <h3>Vrsta dijela</h3>
     <label class="ck"><input type="checkbox" data-f="or" checked>Original</label>
     <label class="ck"><input type="checkbox" data-f="zm" checked>Zamjenski</label>
+    <h3>Odakle</h3>
+    <label class="ck"><input type="checkbox" data-s="rs" checked>Iz Srbije</label>
+    <label class="ck"><input type="checkbox" data-s="eu" checked>Iz EU</label>
+    <label class="ck"><input type="checkbox" data-s="me" checked>U Crnoj Gori</label>
     <h3>Proizvođač</h3>
     <div id="fbr"></div>
     <h3>Dostupnost</h3>
@@ -35,7 +39,7 @@
 <script src="common.js"></script>
 <script>
 {
-const {$,esc,norm,P,price,eur,cart,T,F}=Z;
+const {$,esc,norm,P,price,eur,cart,T,F}=Z;const tot=p=>price(p).total;
 const q=new URLSearchParams(location.search);
 const qs=(q.get('q')||'').trim(),kat=q.get('kat')||'',mk=q.get('mk')||'',md=q.get('md')||'',mt=q.get('mt')||'';
 const c=norm(qs),isVin=/^[A-HJ-NPR-Z0-9]{17}$/.test(c);
@@ -57,11 +61,11 @@ if(qs&&!isVin){mode='q';const ql=qs.toLowerCase();
 else{mode='car';base=P.filter(p=>(!mk||p.mk===mk)&&(!katN||p.kat===katN));}
 
 const D2={
-'Filteri':['Filters','Фильтры'],'Vrsta dijela':['Part type','Тип детали'],'Proizvođač':['Brand','Производитель'],'Dostupnost':['Availability','Наличие'],'Samo na stanju':['In stock only','Только в наличии'],'Stiže za najviše 5 dana':['Arrives within 5 days','Привезём не дольше 5 дней'],'Redoslijed':['Sort by','Сортировка'],'Preporučeno':['Recommended','Рекомендуем'],'Najniža cijena':['Lowest price','Сначала дешевле'],'Najkraći rok':['Fastest delivery','Сначала быстрее'],
+'Filteri':['Filters','Фильтры'],'Odakle':['Where from','Откуда'],'Cijena uključuje dostavu, carinjenje i PDV. Kod prodavnica u Crnoj Gori kupujete direktno od njih, po njihovoj cijeni.':['Prices include delivery, customs and VAT. For shops in Montenegro, you buy straight from them at their price.','В цене доставка, таможня и НДС. В магазинах Черногории вы покупаете напрямую у них, по их цене.'],'Vrsta dijela':['Part type','Тип детали'],'Proizvođač':['Brand','Производитель'],'Dostupnost':['Availability','Наличие'],'Samo na stanju':['In stock only','Только в наличии'],'Stiže za najviše 5 dana':['Arrives within 5 days','Привезём не дольше 5 дней'],'Redoslijed':['Sort by','Сортировка'],'Preporučeno':['Recommended','Рекомендуем'],'Najniža cijena':['Lowest price','Сначала дешевле'],'Najkraći rok':['Fastest delivery','Сначала быстрее'],
 'Niste sigurni da dio odgovara? Pošaljite VIN na Viber, provjerimo prije kupovine.':['Not sure it fits? Send us your VIN on Viber and we\'ll check before you buy.','Не уверены, что подойдёт? Пришлите VIN в Viber, проверим до покупки.'],
 'Traženi broj':['The number you searched for','Искомый номер'],'Zamjene za ovaj broj':['Alternatives for this number','Аналоги для этого номера'],'Djelovi':['Parts','Детали'],
 'Rezultati pretrage':['Search results','Результаты поиска'],'Djelovi za vaše vozilo':['Parts for your car','Детали для вашей машины'],'Svi djelovi':['All parts','Все детали'],
-'Cijena uključuje dostavu iz Srbije, carinjenje i PDV. Plaćate u eurima.':['Prices include delivery from Serbia, customs and VAT. You pay in euros.','В цене уже доставка из Сербии, таможня и НДС. Оплата в евро.'],
+
 'U bazi maketa nema ovog broja.':['This number isn\'t in the mockup database.','Этого номера нет в базе макета.'],
 'Na pravom sajtu robot provjerava cijenu i stanje kod dobavljača u trenutku pretrage. Ako dio ne pronađe, upit ide operateru, a on javlja cijenu i rok, obično isti dan.':['On the real site, a robot checks the supplier\'s price and stock the moment you search. If it can\'t find the part, your request goes to one of our team, who gets back to you with a price and delivery time, usually the same day.','На настоящем сайте робот проверяет цену и наличие у поставщика в момент поиска. Если детали нет, запрос уходит оператору, и он сообщает цену и срок, обычно в тот же день.'],
 'Probajte:':['Try:','Попробуйте:'],
@@ -70,20 +74,15 @@ const D2={
 'Nijedan dio ne odgovara filterima.':['No parts match these filters.','Под эти фильтры ничего нет.'],'Poništi filtere':['Clear filters','Сбросить фильтры'],'Promijeni vozilo':['Change car','Сменить машину'],'Kategorija':['Category','Категория']};
 const X2={vin:{me:(v,m)=>`VIN ${v}`+(m?` · ${m}`:''),en:(v,m)=>`VIN ${v}`+(m?` · ${m}`:''),ru:(v,m)=>`VIN ${v}`+(m?` · ${m}`:'')}};
 
-function row(p){const pr=price(p);return `<div class="row"><a class="ph" href="deo.html?id=${p.id}" aria-label="${esc(p.name)}">${Z.icDraw}</a><div>
-<h3><span class="badge ${p.or?'b-or':'b-zm'}">${p.or?'Original':'Zamjenski'}</span><a href="deo.html?id=${p.id}">${esc(p.name)}</a></h3>
-<div class="meta"><span><b>${esc(p.brand)}</b> ${esc(p.art)}</span><span>${esc(p.car)}</span><span>${esc(p.sup)}</span></div>
-<span class="${p.stock?'ok':'wait'}">${p.stock?F('stock',p.stock,p.days):F('order',p.days)}</span></div>
-<div class="buy"><span class="pz">${eur(pr.total)}</span><button class="btn" type="button" data-add="${p.id}">U korpu</button></div></div>`}
-
+const row=p=>Z.offerRow(p);
 function filtered(){const ok=k=>document.querySelector(`[data-f=${k}]`).checked;
-  let l=base.filter(p=>(p.or?ok('or'):ok('zm'))&&(!brandSel.size||brandSel.has(p.brand))&&(!$('#fst').checked||p.stock>0)&&(!$('#fd5').checked||p.days<=5));
-  const s=$('#srt').value;l=[...l].sort(s==='pa'?(a,b)=>a.base-b.base:s==='dy'?(a,b)=>a.days-b.days:(a,b)=>(b.or-a.or)||(b.stock>0)-(a.stock>0)||a.base-b.base);return l}
+  let l=base.filter(p=>(p.or?ok('or'):ok('zm'))&&(!brandSel.size||brandSel.has(p.brand))&&document.querySelector(`[data-s=${p.src}]`).checked&&(!$('#fst').checked||p.stock>0)&&(!$('#fd5').checked||p.days<=5));
+  const s=$('#srt').value;l=[...l].sort(s==='pa'?(a,b)=>tot(a)-tot(b):s==='dy'?(a,b)=>a.days-b.days:(a,b)=>(b.or-a.or)||(b.stock>0)-(a.stock>0)||tot(a)-tot(b));return l}
 
 function render(){
   $('#crumbs').innerHTML=`<a href="index.html">Početna</a> › ${mode==='car'?`<span>Djelovi za vaše vozilo</span>`:`<span>Rezultati pretrage</span>`}`;
   $('#h').textContent=mode==='q'?`„${qs}“`:mode==='vin'?X2.vin[Z.L](c,vinMk):(mk?[mk,md,mt].filter(Boolean).join(' '):katN?T(katN):T('Svi djelovi'));
-  $('#lead').textContent='Cijena uključuje dostavu iz Srbije, carinjenje i PDV. Plaćate u eurima.';
+  $('#lead').textContent='Cijena uključuje dostavu, carinjenje i PDV. Kod prodavnica u Crnoj Gori kupujete direktno od njih, po njihovoj cijeni.';
   $('#car').innerHTML=mode==='vin'?`<div class="panel dark" style="margin-bottom:18px"><p style="margin-top:0">Po VIN-u operater pronalazi tačne brojeve dijelova u katalogu proizvođača i šalje vam ponudu. Ispod su primjeri djelova za ovu marku.</p><button class="btn" type="button" id="vinbtn">Pošalji VIN operateru</button></div>`
     :mode==='car'&&mk?`<span class="carchip">${esc([mk,md,mt].filter(Boolean).join(' · '))} <a href="index.html#marke" style="font-weight:400">Promijeni vozilo</a></span>`:'';
   $('#cats').innerHTML=mode==='car'?`<div class="cats2">${KATS.map(([n,s])=>{const u=new URLSearchParams({mk,md,mt,kat:n});for(const k of [...u.keys()])if(!u.get(k))u.delete(k);return `<a href="delovi.html?${u}" aria-current="${n===katN}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${s}</svg>${n}</a>`}).join('')}</div>`:'';
@@ -100,7 +99,7 @@ const redraw=()=>{render();Z.tr($('main'));Z.tr($('#crumbs'))};
 document.addEventListener('change',e=>{if(e.target.dataset.b!==undefined){e.target.checked?brandSel.add(e.target.dataset.b):brandSel.delete(e.target.dataset.b)}if(e.target.closest('.side'))redraw()});
 document.addEventListener('click',e=>{const a=e.target.closest('[data-add]');
   if(a){cart.add(a.dataset.add);const m=$('#msg');m.innerHTML=`${esc(F('added',cart.count()))} · <a href="korpa.html">${esc(T('Korpa'))}</a>`;m.style.display='block'}
-  if(e.target.id==='reset'){for(const i of document.querySelectorAll('.side input'))i.checked=!!i.dataset.f;brandSel.clear();$('#srt').value='rec';redraw()}
+  if(e.target.id==='reset'){for(const i of document.querySelectorAll('.side input'))i.checked=!!(i.dataset.f||i.dataset.s);brandSel.clear();$('#srt').value='rec';redraw()}
   if(e.target.id==='vinbtn'){const m=$('#msg');m.textContent=T('Upit poslat (maket).');m.style.display='block'}});
 Object.assign(D2,{'Korpa':['Cart','Корзина']});
 Z.init(D2,render);

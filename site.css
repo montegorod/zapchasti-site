@@ -165,3 +165,7 @@ details.box summary{cursor:pointer;font-weight:600}
 @media(max-width:600px){.row{grid-template-columns:64px minmax(0,1fr)}.row .ph{width:64px;height:64px}.buy{grid-column:1/-1;grid-template-columns:1fr auto;align-items:center;justify-items:stretch;text-align:left}.buy .btn{grid-column:2;grid-row:1/3}.fm{grid-template-columns:1fr}.line{grid-template-columns:minmax(0,1fr) auto}}
 
 .thm{font-size:17px!important;min-width:40px}
+.b-rs{background:light-dark(#fdecec,#3a1f22);color:light-dark(#a3242c,#f3b1b5)}.b-eu{background:light-dark(#e6ecfb,#1c2747);color:light-dark(#1d3f9e,#9fb6f5)}.b-me{background:light-dark(#fff3d6,#3a2f10);color:light-dark(#7a5200,#f3dc9b)}
+.row-me{border-style:dashed}
+.shop{display:grid;place-items:center;text-decoration:none;min-height:42px}
+.free{font-size:12px;color:#17803d;font-weight:600}

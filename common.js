@@ -22,13 +22,23 @@ const P=[
  {id:'of-vw-1',g:'of-vw',name:'Filter ulja',brand:'Mann-Filter',art:'HU 7008 z',oem:['03L115562'],car:'Volkswagen Golf VI 1.6 TDI / 2.0 TDI',mk:'Volkswagen',kat:'Filteri',or:0,base:7,stock:40,days:3,sup:'Dobavljač 1 · Beograd'},
  {id:'of-vw-2',g:'of-vw',name:'Filter ulja',brand:'Mahle',art:'MA-OX388D',oem:['03L115562'],car:'Volkswagen Golf VI 1.6 TDI / 2.0 TDI',mk:'Volkswagen',kat:'Filteri',or:0,base:6.5,stock:25,days:3,sup:'Dobavljač 2 · Novi Sad'},
  {id:'sa-bm-1',g:'sa-bm',name:'Amortizer, prednji',brand:'Sachs',art:'SA-317577',oem:['31316786016'],car:'BMW 3 (E90) 320d',mk:'BMW',kat:'Vješanje i amortizeri',or:0,base:58,stock:4,days:4,sup:'Dobavljač 1 · Beograd'},
- {id:'sa-bm-2',g:'sa-bm',name:'Amortizer, prednji',brand:'Bilstein',art:'BI-22-145284',oem:['31316786016'],car:'BMW 3 (E90) 320d',mk:'BMW',kat:'Vješanje i amortizeri',or:0,base:74,stock:0,days:7,sup:'Dobavljač 3 · Niš'}
+ {id:'sa-bm-2',g:'sa-bm',name:'Amortizer, prednji',brand:'Bilstein',art:'BI-22-145284',oem:['31316786016'],car:'BMW 3 (E90) 320d',mk:'BMW',kat:'Vješanje i amortizeri',or:0,base:74,stock:0,days:7,sup:'Dobavljač 3 · Niš'},
+// EU: base = cijena bez PDV-a EU (izvoz), ship = dostava do CG. CG: retail = cijena prodavnice sa PDV-om, kupac kupuje direktno kod njih.
+ {id:'inj-mz-3',g:'inj-mz',src:'eu',name:'Brizgaljka',brand:'Denso (original Mazda)',art:'R2AA-13-H50',oem:['R2AA-13-H50'],car:'Mazda 6 (GH) 2.2 MZR-CD',mk:'Mazda',kat:'Motor',or:1,base:298,ship:25,stock:3,days:8,sup:'Partner u Njemačkoj (EU)'},
+ {id:'inj-mz-4',g:'inj-mz',src:'me',name:'Brizgaljka',brand:'Denso',art:'R2AA-13-H50',oem:['R2AA-13-H50'],car:'Mazda 6 (GH) 2.2 MZR-CD',mk:'Mazda',kat:'Motor',or:1,retail:455,stock:1,days:0,sup:'Prodavnica u Podgorici',url:'#'},
+ {id:'inj-mb-3',g:'inj-mb',src:'eu',name:'Brizgaljka',brand:'Mercedes-Benz (original)',art:'A 651 070 28 87',oem:['A6510702887'],car:'Mercedes-Benz C (W204) C220 CDI OM651',mk:'Mercedes-Benz',kat:'Motor',or:1,base:312,ship:22,stock:5,days:8,sup:'Partner u Njemačkoj (EU)'},
+ {id:'dmf-rn-3',g:'dmf-rn',src:'me',name:'Dvomaseni zamajac',brand:'LuK',art:'415 0573 09',oem:['415057309'],car:'Renault Mégane III 1.5 dCi',mk:'Renault',kat:'Kvačilo i mjenjač',or:1,retail:560,stock:1,days:0,sup:'Prodavnica u Nikšiću',url:'#'},
+ {id:'hpp-ct-3',g:'hpp-ct',src:'eu',name:'Pumpa visokog pritiska',brand:'Bosch (original PSA)',art:'0 445 010 102',oem:['0445010102'],car:'Citroën C4 Picasso 1.6 HDi',mk:'Citroën',kat:'Motor',or:1,base:395,ship:22,stock:2,days:9,sup:'Partner u Italiji (EU)'},
+ {id:'bp-vw-3',g:'bp-vw',src:'me',name:'Kočione pločice, prednje',brand:'TRW',art:'TRW-GDB1550',oem:['1K0698151'],car:'Volkswagen Golf VI',mk:'Volkswagen',kat:'Kočioni sistem',or:0,retail:39,stock:6,days:0,sup:'Prodavnica u Podgorici',url:'#'},
+ {id:'of-vw-3',g:'of-vw',src:'me',name:'Filter ulja',brand:'Mann-Filter',art:'HU 7008 z',oem:['03L115562'],car:'Volkswagen Golf VI 1.6 TDI / 2.0 TDI',mk:'Volkswagen',kat:'Filteri',or:0,retail:9,stock:10,days:0,sup:'Prodavnica u Podgorici',url:'#'},
+ {id:'sa-bm-3',g:'sa-bm',src:'eu',name:'Amortizer, prednji',brand:'BMW (original)',art:'31 31 6 786 016',oem:['31316786016'],car:'BMW 3 (E90) 320d',mk:'BMW',kat:'Vješanje i amortizeri',or:1,base:96,ship:20,stock:4,days:7,sup:'Partner u Danskoj (EU)'}
 ];
+for(const p of P)p.src=p.src||'rs';
 const byId=id=>P.find(p=>p.id===id);
 
 /* --- cijena za kupca (formula primjer): dio + dostava iz Srbije + PDV 21% CG + naša usluga --- */
 const r2=x=>Math.round(x*100)/100;
-function price(p){const part=p.base,ship=Math.max(6,part*.07),vat=(part+ship)*.21,total=Math.round(part+ship+vat+Math.max(4,part*.12));
+function price(p){if(p.src==='me')return {me:1,total:p.retail};const part=p.base,ship=p.ship??Math.max(6,part*.07),vat=(part+ship)*.21,total=Math.round(part+ship+vat+Math.max(4,part*.12));
   return {part:r2(part),ship:r2(ship),vat:r2(vat),svc:r2(total-r2(part)-r2(ship)-r2(vat)),total}}
 const eur=x=>(Math.round(x*100)/100).toLocaleString('de-DE',{minimumFractionDigits:x%1?2:0,maximumFractionDigits:2})+' €';
 
@@ -55,11 +65,23 @@ const X={
  cart:{me:n=>`Korpa · ${n}`,en:n=>`Cart · ${n}`,ru:n=>`Корзина · ${n}`},
  stock:{me:(n,d)=>`Na stanju u Srbiji: ${n} kom · stiže za ${d} dana`,en:(n,d)=>`${n} in stock in Serbia · arrives in ${d} days`,ru:(n,d)=>`В Сербии: ${n} шт · привезём за ${d} дн.`},
  order:{me:d=>`Po narudžbi · stiže za ${d} dana`,en:d=>`Made to order · arrives in ${d} days`,ru:d=>`Под заказ · привезём за ${d} дн.`},
+ eu:{me:d=>`Na stanju u EU · stiže za ${d} dana`,en:d=>`In stock in the EU · arrives in ${d} days`,ru:d=>`Есть в ЕС · привезём за ${d} дн.`},
+ me:{me:n=>`Na stanju u prodavnici: ${n} kom · možete preuzeti danas`,en:n=>`${n} in stock at the shop · you can pick it up today`,ru:n=>`В магазине: ${n} шт · можно забрать сегодня`},
  found:{me:n=>`Pronađeno ponuda: ${n}`,en:n=>`${n} offers found`,ru:n=>`Найдено предложений: ${n}`},
  added:{me:n=>`Dodato u korpu. U korpi: ${n}`,en:n=>`Added. Items in your cart: ${n}`,ru:n=>`Добавлено. В корзине: ${n}`}};
 const F=(k,...a)=>X[k][L](...a);
 
 const icDraw='<svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h3l2-3h7l2 3h3v7h-3l-2 2H8l-2-2H3z"/><path d="M10 7V4h4v3"/></svg>';
+
+const SRC={rs:['','Iz Srbije','b-rs'],eu:['','Iz EU','b-eu'],me:['','U Crnoj Gori','b-me']};
+const srcBadge=p=>`<span class="badge ${SRC[p.src][2]}">${SRC[p.src][1]}</span>`;
+const avail=p=>p.src==='me'?`<span class="ok">${F('me',p.stock)}</span>`:p.src==='eu'?`<span class="ok">${F('eu',p.days)}</span>`:`<span class="${p.stock?'ok':'wait'}">${p.stock?F('stock',p.stock,p.days):F('order',p.days)}</span>`;
+const shopBtn=p=>`<a class="ghost shop" href="${esc(p.url||'#')}" target="_blank" rel="noopener">Kupite u prodavnici ↗</a><span class="free">Bez naše provizije</span>`;
+function offerRow(p,detailsOnly){const pr=price(p);return `<div class="row${p.src==='me'?' row-me':''}"><a class="ph" href="deo.html?id=${p.id}" aria-label="${esc(p.name)}">${icDraw}</a><div>
+<h3><span class="badge ${p.or?'b-or':'b-zm'}">${p.or?'Original':'Zamjenski'}</span>${srcBadge(p)}<a href="deo.html?id=${p.id}">${esc(p.name)}</a></h3>
+<div class="meta"><span><b>${esc(p.brand)}</b> ${esc(p.art)}</span><span>${esc(p.car)}</span><span>${esc(p.sup)}</span></div>
+${avail(p)}</div>
+<div class="buy"><span class="pz">${eur(pr.total)}</span>${p.src==='me'?shopBtn(p):detailsOnly?`<a class="ghost" style="display:grid;place-items:center;text-decoration:none" href="deo.html?id=${p.id}">Detalji</a>`:`<button class="btn" type="button" data-add="${p.id}">U korpu</button>`}</div></div>`}
 
 const HDR=`<header class="top"><div class="wrap">
  <a class="logo" href="index.html"><i>D</i>NAZIV SAJTA</a>
@@ -97,7 +119,7 @@ Object.assign(D,{
 'Kočioni diskovi, prednji (par)':['Front brake discs (pair)','Тормозные диски передние (пара)'],'Kočione pločice, prednje':['Front brake pads','Тормозные колодки передние'],'Filter ulja':['Oil filter','Масляный фильтр'],'Amortizer, prednji':['Front shock absorber','Амортизатор передний'],
 'Motor':['Engine','Двигатель'],'Kvačilo i mjenjač':['Clutch and gearbox','Сцепление и КПП'],'Kočioni sistem':['Brakes','Тормозная система'],'Filteri':['Filters','Фильтры'],'Vješanje i amortizeri':['Suspension and shocks','Подвеска и амортизаторы'],
 'Dobavljač 1 · Beograd':['Supplier 1 · Belgrade','Поставщик 1 · Белград'],'Dobavljač 2 · Novi Sad':['Supplier 2 · Novi Sad','Поставщик 2 · Нови-Сад'],'Dobavljač 3 · Niš':['Supplier 3 · Niš','Поставщик 3 · Ниш'],
-'Dio (plaćamo dobavljaču u Srbiji)':['The part (paid to the supplier in Serbia)','Деталь (оплата поставщику в Сербии)'],'Dostava iz Srbije':['Delivery from Serbia','Доставка из Сербии'],'PDV 21% (Crna Gora)':['VAT 21% (Montenegro)','НДС 21% (Черногория)'],'Naša usluga':['Our fee','Наша услуга'],'Ukupno':['Total','Итого'],
+'Dio (plaćamo dobavljaču)':['The part (paid to the supplier)','Деталь (оплата поставщику)'],'Dostava do Crne Gore':['Delivery to Montenegro','Доставка до Черногории'],'Iz Srbije':['From Serbia','Из Сербии'],'Iz EU':['From the EU','Из ЕС'],'U Crnoj Gori':['In Montenegro','В Черногории'],'Kupite u prodavnici ↗':['Buy at the shop ↗','Купить в магазине ↗'],'Bez naše provizije':['We don\'t take a cut','Без нашей наценки'],'Partner u Njemačkoj (EU)':['Partner in Germany (EU)','Партнёр в Германии (ЕС)'],'Partner u Italiji (EU)':['Partner in Italy (EU)','Партнёр в Италии (ЕС)'],'Partner u Danskoj (EU)':['Partner in Denmark (EU)','Партнёр в Дании (ЕС)'],'Prodavnica u Podgorici':['A shop in Podgorica','Магазин в Подгорице'],'Prodavnica u Nikšiću':['A shop in Nikšić','Магазин в Никшиче'],'PDV 21% (Crna Gora)':['VAT 21% (Montenegro)','НДС 21% (Черногория)'],'Naša usluga':['Our fee','Наша услуга'],'Ukupno':['Total','Итого'],
 'Pošalji upit na Viber':['Message us on Viber','Написать в Viber']});
-return {bindTheme,themeUi,$,esc,norm,P,byId,price,eur,cart,T,F,D,tr,init,icDraw,get L(){return L},setL(x){L=x},ui};
+return {offerRow,avail,srcBadge,shopBtn,bindTheme,themeUi,$,esc,norm,P,byId,price,eur,cart,T,F,D,tr,init,icDraw,get L(){return L},setL(x){L=x},ui};
 })();
