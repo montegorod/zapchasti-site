@@ -15,7 +15,7 @@
 {
 const {$,esc,byId,price,eur,cart,T,pkey}=Z;
 const S={who:'fiz',dl:'kur',pay:'kar',done:''}; /* plaćanje samo preko platnog servisa (PaySpot, test): dio ide prodavcu, ostatak nama */
-const DL={kur:4,pod:0,srv:4};
+const DL={kur:4,pod:0,bud:0,srv:4};
 const CITIES=['Podgorica','Nikšić','Bar','Budva','Herceg Novi','Kotor','Tivat','Ulcinj','Cetinje','Bijelo Polje','Pljevlja','Berane','Danilovgrad','Rožaje'];
 const D2={
 'Korpa':['Cart','Корзина'],'Vaša korpa je prazna.':['Your cart is empty.','Корзина пуста.'],'Nazad na pretragu':['Back to search','Вернуться к поиску'],'Ukloni':['Remove','Удалить'],
@@ -59,8 +59,8 @@ function render(){
       <label><span>E-pošta</span><input id="em" type="email" autocomplete="email"></label><label><span>VIN vozila (preporučeno)</span><input id="vin" maxlength="17" style="text-transform:uppercase"><small>Provjerimo da dio odgovara prije kupovine.</small></label>
     </div>
     <h2 class="sec">Dostava</h2>
-    <div class="opts">${opt('dl','kur','Kurirom na adresu','Sve gradove Crne Gore, 1–2 dana nakon što dio stigne u Crnu Goru.',0,eur(DL.kur))}${opt('dl','pod','Preuzimanje u Podgorici','Besplatno, na našem skladištu.',0,'0 €')}${opt('dl','srv','U vaš auto servis','Dostavljamo direktno majstoru.',0,eur(DL.srv))}</div>
-    <div class="fm" style="margin-top:12px">${S.dl==='pod'?'':`<label><span>Grad <i>*</i></span><select id="ct" required><option value=""></option>${CITIES.map(c=>`<option>${c}</option>`).join('')}</select></label><label><span>${S.dl==='srv'?'Naziv servisa i adresa':'Adresa'} <i>*</i></span><input id="ad" required></label>`}
+    <div class="opts">${opt('dl','kur','Kurirom na adresu','Sve gradove Crne Gore, 1–2 dana nakon što dio stigne u Crnu Goru.',0,eur(DL.kur))}${opt('dl','pod','Preuzimanje u Podgorici','Besplatno, na našem skladištu.',0,'0 €')}${opt('dl','bud','Preuzimanje u Budvi','Besplatno, u našem punktu.',0,'0 €')}${opt('dl','srv','U vaš auto servis','Dostavljamo direktno majstoru.',0,eur(DL.srv))}</div>
+    <div class="fm" style="margin-top:12px">${S.dl==='pod'||S.dl==='bud'?'':`<label><span>Grad <i>*</i></span><select id="ct" required><option value=""></option>${CITIES.map(c=>`<option>${c}</option>`).join('')}</select></label><label><span>${S.dl==='srv'?'Naziv servisa i adresa':'Adresa'} <i>*</i></span><input id="ad" required></label>`}
       <label class="w"><span>Napomena</span><textarea id="nt"></textarea></label></div>
     <h2 class="sec">Plaćanje</h2>
     <div class="opts">${opt('pay','kar','Karticom, na stranici platnog servisa','Jedno plaćanje. Platni servis ga dijeli: iznos za dio ide direktno prodavcu, a dostava, carina i naša usluga nama.')}</div>
@@ -87,7 +87,7 @@ document.addEventListener('submit',e=>{if(e.target.id!=='fo')return;e.preventDef
   for(const i of req)i.setAttribute('aria-invalid',!i.value.trim());
   if(bad.length||!$('#ag').checked){const m=$('#msg');m.textContent=T('Popunite obavezna polja.');m.style.display='block';(bad[0]||$('#ag')).focus();return}
   /* dalje isti modal kao na stranici dijela: saglasnost, nalog kod prodavca, plaćanje preko platnog servisa */
-  Z.order(cart.get(),{opener:e.submitter,prefill:{nm:val('nm'),ph:val('ph'),em:val('em'),vin:val('vin'),dl:S.dl==='pod'?'pod':'kur',ct:val('ct'),ad:val('ad')},
+  Z.order(cart.get(),{opener:e.submitter,prefill:{nm:val('nm'),ph:val('ph'),em:val('em'),vin:val('vin'),dl:S.dl==='srv'?'kur':S.dl,ct:val('ct'),ad:val('ad')},
     onDone:nr=>{S.done=nr;cart.set([]);redraw();scrollTo(0,0);const h=$('#root h1');if(h){h.tabIndex=-1;h.focus()}}})});
 Z.init(D2,render);
 }

@@ -180,7 +180,8 @@ Object.assign(D,{
    s NJEGOVIM podacima i naručimo na njegovo ime, s dostavom našem logističaru. Plaćanje ide na stranici platnog
    servisa (PaySpot, test), koji dijeli uplatu: dio prodavcu (platilac = kupac), ostatak nama. Novac za dio ne ide preko nas.
    Z.order([{id,q}],{opener,prefill,onDone}) otvara modal. */
-const OST=['Pregled','Saglasnost','Podaci','Narudžba kod prodavca','Plaćanje','Gotovo'];
+const OST=['Provjera','Saglasnost','Podaci','Potvrda','Plaćanje','Potvrđujemo','Gotovo'];
+const DLN={pod:'Preuzimanje u Podgorici',bud:'Preuzimanje u Budvi',kur:'Kurirom na adresu'};
 const DLK=4;
 const sName=p=>String(p.sup).split(' · ')[0];
 const rnd=n=>String(Math.floor(Math.random()*9*10**(n-1))+10**(n-1));
@@ -199,42 +200,60 @@ function oItem(l){const p=l.p,x=l.pr,q=l.q;return `<div class="om-it">
  <p class="om-li">${FX('omEta',p.days)}</p><p class="om-li om-ret">${ORET[p.src]||ORET.rs}</p></div>`}
 const fld=(id,lab,v,extra='',hint='')=>`<label for="om-${id}"><span>${lab}</span><input id="om-${id}" value="${esc(v||'')}" aria-describedby="om-${id}-e" ${extra}>${hint?`<small>${hint}</small>`:''}<small class="om-fe" id="om-${id}-e"></small></label>`;
 function oBody(st){const s=oSums(),d=O.d,many=O.items.length>1;
-  if(st===0)return `${O.items.map(oItem).join('')}<p class="note2">Na sljedećem koraku vidite tačan naziv prodavca.</p>`;
+  if(st===0)return `<ol class="om-ck" style="margin-bottom:14px"><li class="${O.chk?'is-ok':'is-run'}"><span>${O.chk?'Cijena i dostupnost su upravo potvrđeni kod prodavca.':'Još jednom provjeravamo cijenu i dostupnost kod prodavca…'}</span></li></ol><p class="sr" role="status">${O.chk?T('Cijena i dostupnost su upravo potvrđeni kod prodavca.'):''}</p>${O.items.map(oItem).join('')}<p class="note2">Na sljedećem koraku vidite tačan naziv prodavca.</p>`;
   if(st===1)return `<div class="om-box"><small>Tačan naziv prodavca</small>${O.sel.map(x=>`<div class="om-real"><b>${esc(x.name)}</b> <span>(pravi naziv prodavca — maket)</span></div>`).join('')}
    <p class="om-li">Kupoprodajni ugovor za dio sklapate direktno s prodavcem. Mi naručujemo u vaše ime i organizujemo dostavu.</p></div>
    <label class="om-cb"><input type="checkbox" id="om-a1" ${O.a1?'checked':''} aria-describedby="om-err"><span><span>Saglasan/na sam da se moji lični podaci (ime, telefon, e-pošta) proslijede prodavcu, logističaru i platnom servisu radi ove narudžbe.</span> <a href="#" data-noop>Politika privatnosti</a></span></label>
-   <label class="om-cb"><input type="checkbox" id="om-a2" ${O.a2?'checked':''} aria-describedby="om-err"><span><span>${many?'Ovlašćujem NAZIV SAJTA da u moje ime otvori nalog kod prodavca sa mojim podacima i naruči ove djelove sa dostavom našem logističaru.':'Ovlašćujem NAZIV SAJTA da u moje ime otvori nalog kod prodavca sa mojim podacima i naruči ovaj dio sa dostavom našem logističaru.'}</span> <span>${O.sel.length>1?'Prodavci su':'Prodavac je'}</span> ${O.sel.map(x=>`<b>${esc(x.name)}</b>`).join(', ')}<span>, ne NAZIV SAJTA.</span></span></label>
+   <label class="om-cb"><input type="checkbox" id="om-a2" ${O.a2?'checked':''} aria-describedby="om-err"><span><span>${many?'Ovlašćujem NAZIV SAJTA da u moje ime i sa mojim podacima naruči ove djelove kod prodavca, sa dostavom našem logističaru.':'Ovlašćujem NAZIV SAJTA da u moje ime i sa mojim podacima naruči ovaj dio kod prodavca, sa dostavom našem logističaru.'}</span> <span>${O.sel.length>1?'Prodavci su':'Prodavac je'}</span> ${O.sel.map(x=>`<b>${esc(x.name)}</b>`).join(', ')}<span>, ne NAZIV SAJTA.</span></span></label>
    <p class="om-info"><span aria-hidden="true">ⓘ</span> <span>Naš ugovor o usluzi pokriva samo naručivanje, dostavu i carinjenje.</span></p><p class="om-err" id="om-err" role="alert"></p>`;
   if(st===2)return `<div class="fm">${fld('nm','Ime i prezime',d.nm,'autocomplete="name" required')}${fld('ph','Telefon',d.ph,'type="tel" autocomplete="tel" placeholder="+382" required')}
    ${fld('em','E-pošta',d.em,'type="email" autocomplete="email" required')}${fld('vin','VIN (nije obavezno, za provjeru)',d.vin,'maxlength="17" style="text-transform:uppercase" autocomplete="off"','Provjerimo da dio odgovara vašem autu prije narudžbe.')}</div>
    <h3 class="grp" style="margin-top:18px">Dostava</h3>
    <div class="opts" role="radiogroup" aria-label="Dostava">
     <label class="opt"><input type="radio" name="om-dl" value="pod" ${d.dl==='pod'?'checked':''}><span><b>Preuzimanje u Podgorici</b><span> · 0 €</span><small>Besplatno, na našem skladištu.</small></span></label>
+    <label class="opt"><input type="radio" name="om-dl" value="bud" ${d.dl==='bud'?'checked':''}><span><b>Preuzimanje u Budvi</b><span> · 0 €</span><small>Besplatno, u našem punktu.</small></span></label>
     <label class="opt"><input type="radio" name="om-dl" value="kur" ${d.dl==='kur'?'checked':''}><span><b>Kurirom na adresu</b><span> · ${eur(DLK)}</span><small>Bilo gdje u Crnoj Gori.</small></span></label></div>
    ${d.dl==='kur'?`<div class="fm" style="margin-top:12px"><label for="om-ct"><span>Grad</span><select id="om-ct" required aria-describedby="om-ct-e"><option value=""></option>${CITY.map(c=>`<option${c===d.ct?' selected':''}>${c}</option>`).join('')}</select><small class="om-fe" id="om-ct-e"></small></label>${fld('ad','Adresa',d.ad,'autocomplete="street-address" required')}</div>`:''}
    <p class="note2">Prodavac šalje dio našem logističaru, a mi ga dostavljamo vama u Crnoj Gori.</p>`;
-  if(st===3)return `<ol class="om-ck" id="om-ck">
-    <li><span>Otvaramo nalog kod prodavca na vaše ime…</span><small>${esc(d.nm)} · ${esc(d.em)}</small></li>
-    <li><span>Šaljemo narudžbu…</span></li>
-    <li><span>Prodavac je izdao predračun br.</span> <b>${O.sel.map(x=>x.pd).join(', ')}</b></li></ol>
-   <p class="om-info">Maket: u stvarnosti ovo radimo mi po vašem ovlašćenju; kasnije automatski preko API-ja prodavca.</p><p class="sr" role="status" id="om-st"></p>`;
+  if(st===3)return `<table class="brk om-sum">
+    <tr><td>Prodavac</td><td>${O.sel.map(x=>`<b>${esc(x.name)}</b>`).join(', ')}</td></tr>
+    <tr><td>Djelovi</td><td>${O.items.map(l=>`${esc(l.p.brand)} ${esc(l.p.art)}${l.q>1?' × '+l.q:''}`).join('<br>')}</td></tr>
+    <tr><td>Kupac</td><td>${esc(d.nm)}<br>${esc(d.ph)}<br>${esc(d.em)}</td></tr>
+    <tr><td>Dostava</td><td><span>${DLN[d.dl]}</span>${d.dl==='kur'?`<br>${esc(d.ct)}, ${esc(d.ad)}`:''}</td></tr>
+    <tr class="tot"><td>Ukupno</td><td>${eur(s.total)}</td></tr></table>
+   <h3 class="grp" style="margin-top:18px">Šta se dešava kad kliknete „Naruči i plati“</h3>
+   <ol class="om-next"><li>Platni servis samo rezerviše iznos na vašoj kartici. Novac se još ne skida.</li>
+    <li>Mi naručujemo dio kod prodavca na vaše ime i dobijamo njegov predračun.</li>
+    <li>Platni servis plaća predračun prodavcu, ostatak nama, i tek tada skida novac s kartice.</li>
+    <li>Ako prodavac ne potvrdi narudžbu, rezervacija se poništava i novac ostaje vama.</li></ol>`;
+  if(st===5)return `<p class="om-info"><span aria-hidden="true">ⓘ</span> <span>Vaša narudžba se potvrđuje. Obično traje nekoliko minuta. Možete zatvoriti prozor: javićemo vam e-poštom.</span></p>
+   <ol class="om-ck" id="om-ck" style="margin-top:14px">
+    <li><span>Iznos je rezervisan na kartici</span><small>${eur(s.total)}</small></li>
+    <li><span>Naručujemo kod prodavca na vaše ime</span><small>${O.sel.map(x=>esc(x.name)).join(', ')}</small></li>
+    <li><span>Prodavac je izdao predračun br.</span><small>${O.sel.map(x=>x.pd).join(', ')}</small></li>
+    <li><span>Platni servis plaća predračun prodavcu</span><small>${eur(s.part)}</small></li>
+    <li><span>Ostatak ide NAZIV SAJTA</span><small>${eur(s.us)}</small></li>
+    <li><span>Novac je skinut s kartice, šaljemo vam potvrdu</span><small>${esc(d.em)}</small></li></ol>
+   <p class="om-info" style="margin-top:14px">Maket: u stvarnosti ovo radi naš robot na sajtu prodavca: naruči kao gost i preuzme predračun, bez ručnog rada.</p><p class="sr" role="status" id="om-st"></p>`;
   if(st===4)return `<div class="psp" role="group" aria-label="Stranica platnog servisa (maket)">
    <div class="psp-bar">${icLock}<b>PaySpot — test</b><span>stranica platnog servisa</span></div>
-   <div class="psp-b"><table class="brk">${O.sel.map(x=>`<tr><td><span>Prodavcu</span> <b>${esc(x.name)}</b> <span>za predračun br.</span> ${x.pd}</td><td>${eur(x.part)}</td></tr>`).join('')}
+   <div class="psp-b"><table class="brk">${O.sel.map(x=>`<tr><td><span>Prodavcu</span> <b>${esc(x.name)}</b> <span>po predračunu (izdaje se nakon rezervacije)</span></td><td>${eur(x.part)}</td></tr>`).join('')}
     <tr><td><span>NAZIV SAJTA za dostavu, carinu i uslugu</span></td><td>${eur(s.us)}</td></tr><tr class="tot"><td>Ukupno</td><td>${eur(s.total)}</td></tr></table>
     <p class="psp-n">Platni servis dijeli uplatu: iznos za dio ide direktno prodavcu, ne preko NAZIV SAJTA.</p>
     <div class="psp-card"><label class="w"><span>Broj kartice</span><input disabled placeholder="4111 1111 1111 1111"></label><label><span>Važi do</span><input disabled placeholder="MM/GG"></label><label><span>CVC</span><input disabled placeholder="123"></label></div>
+    <p class="psp-n">Iznos se sada samo rezerviše na kartici. Naplaćuje se tek kad prodavac izda predračun.</p>
     <p class="psp-n">Maket: polja kartice su samo slika, ništa se ne unosi.</p>
-    <label class="om-cb"><input type="checkbox" id="om-a3" aria-describedby="om-err"><span>Prihvatam uslove platnog servisa i nalog za plaćanje</span></label><p class="om-err" id="om-err" role="alert"></p>
-    <button class="btn psp-pay" type="button" id="om-pay"><span>Plati</span> <span>${eur(s.total)}</span></button></div></div>`;
-  return `<div class="om-ok"><div class="om-okic" aria-hidden="true">✓</div><h3>Narudžba je plaćena (maket)</h3><p><span>Broj narudžbe:</span> <b>${O.nr}</b></p></div>
-   <h3 class="grp">Šta dalje</h3><ol class="om-next"><li>Prodavac šalje dio našem logističaru.</li><li>${FX('omNext',oDays(),d.dl==='kur')}</li><li><span>Poruke prodavca (potvrda i račun) stižu na vašu e-poštu:</span> <b>${esc(d.em)}</b></li></ol>
+    <label class="om-cb"><input type="checkbox" id="om-a3" aria-describedby="om-err"><span>Prihvatam uslove platnog servisa i rezervaciju iznosa</span></label><p class="om-err" id="om-err" role="alert"></p>
+    <button class="btn psp-pay" type="button" id="om-pay"><span>Rezerviši</span> <span>${eur(s.total)}</span></button></div></div>`;
+  return `<div class="om-ok"><div class="om-okic" aria-hidden="true">✓</div><h3>Narudžba je potvrđena i plaćena (maket)</h3><p><span>Broj narudžbe:</span> <b>${O.nr}</b></p></div>
+   <h3 class="grp">Šta dalje</h3><ol class="om-next"><li>Prodavac šalje dio našem logističaru.</li><li>${FX('omNext',oDays(),d.dl)}</li><li><span>Poruke prodavca (potvrda i račun) stižu na vašu e-poštu:</span> <b>${esc(d.em)}</b></li></ol>
    <p class="note2"><b>Povrat: prema uslovima prodavca.</b></p>`}
 function oFoot(st){const s=oSums(),tot=`<span class="om-tot"><small>Ukupno</small><b>${eur(s.total)}</b></span>`;
-  if(st===0)return `${tot}<button class="ghost" type="button" data-oclose>Odustani</button><button class="btn" type="button" data-onext>Dalje</button>`;
+  if(st===0)return `${tot}<button class="ghost" type="button" data-oclose>Odustani</button><button class="btn" type="button" data-onext ${O.chk?'':'disabled'}>Dalje</button>`;
   if(st<3)return `${tot}<button class="ghost" type="button" data-oback>Nazad</button><button class="btn" type="button" data-onext>Dalje</button>`;
-  if(st===3)return `${tot}<button class="btn" type="button" data-onext ${O.simDone?'':'disabled'}>Na plaćanje</button>`;
+  if(st===3)return `${tot}<button class="ghost" type="button" data-oback>Nazad</button><button class="btn" type="button" data-onext>Naruči i plati</button>`;
   if(st===4)return tot;
+  if(st===5)return `${tot}<button class="btn" type="button" data-onext ${O.simDone?'':'disabled'}>Dalje</button>`;
   return `<button class="btn" type="button" data-oclose>Zatvori</button>`}
 function oRender(){const st=O.st,el=O.el;
   el.querySelector('#om-t').textContent=OST[st];
@@ -244,11 +263,12 @@ function oRender(){const st=O.st,el=O.el;
   el.querySelector('#om-b').innerHTML=oBody(st);el.querySelector('#om-f').innerHTML=oFoot(st);
   el.querySelector('#om-b').scrollTop=0;
   tr(el);trX(el);
-  if(st===3&&!O.simDone)oSim();else if(st===3)el.querySelectorAll('#om-ck li').forEach(li=>li.className='is-ok');
+  if(st===0&&!O.chk)O.tm.push(setTimeout(()=>{if(!O)return;O.chk=1;if(O.st===0)oRender()},1300));
+  if(st===5&&!O.simDone)oSim();else if(st===5)el.querySelectorAll('#om-ck li').forEach(li=>li.className='is-ok');
   (st===2?el.querySelector('#om-nm'):el.querySelector('#om-t')).focus()}
 function oSim(){const li=[...O.el.querySelectorAll('#om-ck li')];li.forEach(x=>x.className='is-wait');let i=0;
-  const go=()=>{if(i>0)li[i-1].className='is-ok';if(i===li.length){O.simDone=1;const b=O.el.querySelector('[data-onext]');b.disabled=false;O.el.querySelector('#om-st').textContent=T('Prodavac je izdao predračun. Možete platiti.');b.focus();return}
-    li[i].className='is-run';i++;O.tm.push(setTimeout(go,1100))};go()}
+  const go=()=>{if(i>0)li[i-1].className='is-ok';if(i===li.length){O.simDone=1;const b=O.el.querySelector('[data-onext]');b.disabled=false;O.el.querySelector('#om-st').textContent=T('Narudžba je potvrđena i plaćena.');b.focus();return}
+    li[i].className='is-run';i++;O.tm.push(setTimeout(go,900))};go()}
 function oSave(){const v=id=>{const e=O.el.querySelector('#om-'+id);return e?e.value.trim():undefined};for(const k of ['nm','ph','em','vin','ct','ad']){const x=v(k);if(x!==undefined)O.d[k]=x}
   const a1=O.el.querySelector('#om-a1'),a2=O.el.querySelector('#om-a2');if(a1){O.a1=a1.checked;O.a2=a2.checked}}
 function oErr(id,msg){const i=O.el.querySelector('#om-'+id),e=O.el.querySelector('#om-'+id+'-e');i.setAttribute('aria-invalid',!!msg);e.textContent=msg?T(msg):'';return msg?i:null}
@@ -263,7 +283,7 @@ function oValid(){oSave();const d=O.d,st=O.st;
 function oGo(st){O.st=st;oRender()}
 function oClose(){if(!O)return;const o=O;O=null;o.tm.forEach(clearTimeout);document.removeEventListener('keydown',oKey,true);o.el.remove();
   for(const e of o.inert)e.inert=false;document.documentElement.style.overflow=o.ov;
-  if(o.st===5&&o.onDone)o.onDone(o.nr);else if(o.opener&&o.opener.isConnected)o.opener.focus()}
+  if(o.st===6&&o.onDone)o.onDone(o.nr);else if(o.opener&&o.opener.isConnected)o.opener.focus()}
 function oKey(e){if(!O)return;if(e.key==='Escape'){e.preventDefault();e.stopPropagation();oClose();return}
   if(e.key==='Tab'){const f=oFoc();if(!f.length)return;const a=f[0],z=f[f.length-1];
     if(e.shiftKey&&(document.activeElement===a||!O.el.contains(document.activeElement))){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}}
@@ -272,8 +292,8 @@ function order(list,opt={}){if(O)oClose();
   const items=list.map(l=>({p:byId(l.id),q:l.q||1})).filter(l=>l.p&&l.p.src!=='me').map(l=>({...l,pr:price(l.p)}));if(!items.length)return;
   const sel=new Map();for(const l of items){const n=sName(l.p);if(!sel.has(n))sel.set(n,{name:n,part:0,pd:'PD-'+rnd(6)});sel.get(n).part=r2(sel.get(n).part+l.pr.part*l.q)}
   const pre=opt.prefill||{};
-  O={items,sel:[...sel.values()],st:0,tm:[],opener:opt.opener||document.activeElement,onDone:opt.onDone,a1:false,a2:false,simDone:0,
-    d:{nm:pre.nm||'',ph:pre.ph||'',em:pre.em||'',vin:pre.vin||'',dl:pre.dl==='kur'?'kur':'pod',ct:pre.ct||'',ad:pre.ad||''},
+  O={items,sel:[...sel.values()],st:0,tm:[],opener:opt.opener||document.activeElement,onDone:opt.onDone,a1:false,a2:false,simDone:0,chk:0,
+    d:{nm:pre.nm||'',ph:pre.ph||'',em:pre.em||'',vin:pre.vin||'',dl:['kur','bud'].includes(pre.dl)?pre.dl:'pod',ct:pre.ct||'',ad:pre.ad||''},
     nr:'ZD-'+new Date().toISOString().slice(2,10).replace(/-/g,'')+'-'+rnd(3),ov:document.documentElement.style.overflow};
   document.body.insertAdjacentHTML('beforeend',`<div class="om" id="om"><div class="om-bg" data-oclose></div>
   <div class="om-d" role="dialog" aria-modal="true" aria-labelledby="om-t" aria-describedby="om-mock">
@@ -291,17 +311,43 @@ function order(list,opt={}){if(O)oClose();
     if(t.closest('[data-oback]')){oSave();oGo(O.st-1);return}
     if(t.closest('[data-onext]')){if(oValid())oGo(O.st+1);return}
     if(t.closest('#om-pay')){const a=O.el.querySelector('#om-a3');if(!a.checked){O.el.querySelector('#om-err').textContent=T('Označite saglasnost za plaćanje.');a.focus();return}
-      const b=t.closest('#om-pay');b.disabled=true;b.textContent=T('Obrađujemo plaćanje…');O.tm.push(setTimeout(()=>oGo(5),900))}});
+      const b=t.closest('#om-pay');b.disabled=true;b.textContent=T('Rezervišemo iznos…');O.tm.push(setTimeout(()=>oGo(5),900))}});
   O.el.addEventListener('change',e=>{if(e.target.name==='om-dl'){oSave();O.d.dl=e.target.value;const y=O.el.querySelector('#om-b').scrollTop;oRender();O.el.querySelector('#om-b').scrollTop=y;O.el.querySelector(`input[name=om-dl][value=${O.d.dl}]`).focus()}
     if(e.target.type==='checkbox'){const er=O.el.querySelector('#om-err');if(er)er.textContent=''}});
   oRender()}
 Object.assign(X,{
  omStep:{me:(a,b)=>`Korak ${a} od ${b}`,en:(a,b)=>`Step ${a} of ${b}`,ru:(a,b)=>`Шаг ${a} из ${b}`},
  omEta:{me:d=>`Rok: oko ${d} dana do Crne Gore, zatim 1–2 dana do vas.`,en:d=>`Timing: about ${d} days to reach Montenegro, then 1–2 days to you.`,ru:d=>`Срок: около ${d} дн. до Черногории, затем 1–2 дня до вас.`},
- omNext:{me:(d,k)=>k?`Mi dio carinimo i kurir vam ga donosi na adresu, ukupno za oko ${d} dana.`:`Mi dio carinimo i on vas čeka na našem skladištu u Podgorici, ukupno za oko ${d} dana.`,
-  en:(d,k)=>k?`We clear it through customs and a courier brings it to your door, in about ${d} days in total.`:`We clear it through customs and it waits for you at our warehouse in Podgorica, in about ${d} days in total.`,
-  ru:(d,k)=>k?`Мы растаможиваем деталь, и курьер привозит её на ваш адрес, всего примерно за ${d} дн.`:`Мы растаможиваем деталь, и она ждёт вас на нашем складе в Подгорице, всего примерно за ${d} дн.`}});
+ omNext:{me:(d,k)=>k==='kur'?`Mi dio carinimo i kurir vam ga donosi na adresu, ukupno za oko ${d} dana.`:`Mi dio carinimo i on vas čeka ${k==='bud'?'u našem punktu u Budvi':'na našem skladištu u Podgorici'}, ukupno za oko ${d} dana.`,
+  en:(d,k)=>k==='kur'?`We clear it through customs and a courier brings it to your door, in about ${d} days in total.`:`We clear it through customs and it waits for you ${k==='bud'?'at our pickup point in Budva':'at our warehouse in Podgorica'}, in about ${d} days in total.`,
+  ru:(d,k)=>k==='kur'?`Мы растаможиваем деталь, и курьер привозит её на ваш адрес, всего примерно за ${d} дн.`:`Мы растаможиваем деталь, и она ждёт вас ${k==='bud'?'в нашем пункте выдачи в Будве':'на нашем складе в Подгорице'}, всего примерно за ${d} дн.`}});
 Object.assign(D,{
+'Provjera':['Check','Проверка'],'Potvrda':['Confirm','Подтверждение'],'Potvrđujemo':['Confirming','Подтверждаем'],
+'Još jednom provjeravamo cijenu i dostupnost kod prodavca…':['Checking the price and stock with the seller one more time…','Ещё раз проверяем цену и наличие у продавца…'],
+'Cijena i dostupnost su upravo potvrđeni kod prodavca.':['The seller has just confirmed the price and that the part is in stock.','Продавец только что подтвердил цену и наличие.'],
+'Ovlašćujem NAZIV SAJTA da u moje ime i sa mojim podacima naruči ovaj dio kod prodavca, sa dostavom našem logističaru.':['I give SITE NAME permission to order this part from the seller in my name, using my details, and have it sent to its delivery partner.','Поручаю НАЗВАНИЕ САЙТА от моего имени и с моими данными заказать эту деталь у продавца с доставкой его логисту.'],
+'Ovlašćujem NAZIV SAJTA da u moje ime i sa mojim podacima naruči ove djelove kod prodavca, sa dostavom našem logističaru.':['I give SITE NAME permission to order these parts from the sellers in my name, using my details, and have them sent to its delivery partner.','Поручаю НАЗВАНИЕ САЙТА от моего имени и с моими данными заказать эти детали у продавцов с доставкой его логисту.'],
+'Preuzimanje u Budvi':['Pick up in Budva','Самовывоз в Будве'],'Besplatno, u našem punktu.':['Free, from our pickup point.','Бесплатно, в нашем пункте выдачи.'],
+'Prodavac':['Seller','Продавец'],'Djelovi':['Parts','Детали'],'Kupac':['Buyer','Покупатель'],
+'Šta se dešava kad kliknete „Naruči i plati“':['What happens when you click “Order and pay”','Что будет, когда вы нажмёте «Заказать и оплатить»'],
+'Platni servis samo rezerviše iznos na vašoj kartici. Novac se još ne skida.':['The payment service only puts a hold on the amount on your card. No money is taken yet.','Платёжный сервис только замораживает сумму на карте. Деньги пока не списываются.'],
+'Mi naručujemo dio kod prodavca na vaše ime i dobijamo njegov predračun.':['We order the part from the seller in your name and get their invoice.','Мы заказываем деталь у продавца на ваше имя и получаем его счёт.'],
+'Platni servis plaća predračun prodavcu, ostatak nama, i tek tada skida novac s kartice.':['The payment service pays the seller’s invoice, pays us the rest, and only then takes the money from your card.','Платёжный сервис оплачивает счёт продавца, остаток переводит нам и только тогда списывает деньги с карты.'],
+'Ako prodavac ne potvrdi narudžbu, rezervacija se poništava i novac ostaje vama.':['If the seller doesn’t confirm the order, the hold is released and you keep your money.','Если продавец не подтвердит заказ, заморозка снимается и деньги остаются у вас.'],
+'Naruči i plati':['Order and pay','Заказать и оплатить'],
+'Vaša narudžba se potvrđuje. Obično traje nekoliko minuta. Možete zatvoriti prozor: javićemo vam e-poštom.':['We’re confirming your order. This usually takes a few minutes. You can close this window, and we’ll email you.','Ваш заказ подтверждается. Обычно это занимает несколько минут. Окно можно закрыть: мы напишем вам на почту.'],
+'Iznos je rezervisan na kartici':['The amount is on hold on your card','Сумма заморожена на карте'],
+'Naručujemo kod prodavca na vaše ime':['Ordering from the seller in your name','Заказываем у продавца на ваше имя'],
+'Platni servis plaća predračun prodavcu':['The payment service pays the seller’s invoice','Платёжный сервис оплачивает счёт продавца'],
+'Ostatak ide NAZIV SAJTA':['The rest goes to SITE NAME','Остаток уходит НАЗВАНИЕ САЙТА'],
+'Novac je skinut s kartice, šaljemo vam potvrdu':['The money is taken from your card, and we’re sending you a confirmation','Деньги списаны с карты, отправляем вам подтверждение'],
+'Maket: u stvarnosti ovo radi naš robot na sajtu prodavca: naruči kao gost i preuzme predračun, bez ručnog rada.':['Mockup: in real life our robot does this on the seller’s website. It orders as a guest and downloads the invoice, with no manual work.','Макет: в реальности это делает наш робот на сайте продавца: заказывает как гость и скачивает счёт, без ручной работы.'],
+'po predračunu (izdaje se nakon rezervacije)':['by invoice (issued after the hold)','по счёту (выставляется после заморозки)'],
+'Iznos se sada samo rezerviše na kartici. Naplaćuje se tek kad prodavac izda predračun.':['Right now the amount is only put on hold. You’re charged once the seller issues the invoice.','Сейчас сумма только замораживается. Списание будет, когда продавец выставит счёт.'],
+'Prihvatam uslove platnog servisa i rezervaciju iznosa':['I accept the payment service terms and the hold on my card','Принимаю условия платёжного сервиса и заморозку суммы'],
+'Rezerviši':['Put on hold','Заморозить'],'Rezervišemo iznos…':['Putting the amount on hold…','Замораживаем сумму…'],
+'Narudžba je potvrđena i plaćena (maket)':['Your order is confirmed and paid (mockup)','Заказ подтверждён и оплачен (макет)'],
+'Narudžba je potvrđena i plaćena.':['Your order is confirmed and paid.','Заказ подтверждён и оплачен.'],
 'Pregled':['Review','Проверка'],'Saglasnost':['Consent','Согласие'],'Podaci':['Your details','Ваши данные'],'Narudžba kod prodavca':['Ordering from the seller','Заказ у продавца'],'Plaćanje':['Payment','Оплата'],'Gotovo':['Done','Готово'],
 'Koraci narudžbe':['Order steps','Шаги заказа'],'Maket — ništa se ne šalje i ne naplaćuje':['Mockup: nothing is sent and no money is taken','Макет: ничего не отправляется и не списывается'],
 'Prodavac:':['Seller:','Продавец:'],'Na sljedećem koraku vidite tačan naziv prodavca.':['You will see the full name of the seller on the next step.','На следующем шаге вы увидите точное название продавца.'],
