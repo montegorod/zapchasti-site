@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Maket: kartica dijela</title>
+<title>Maket: ponude za dio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
@@ -13,69 +13,81 @@
 <script src="common.js"></script>
 <script>
 {
-const {$,esc,P,byId,price,eur,cart,T,F}=Z;
-const p=byId(new URLSearchParams(location.search).get('id'))||P[0];
-let qty=1;
+const {$,esc,P,byId,price,eur,cart,T,FX,pkey}=Z;
+const q=new URLSearchParams(location.search),oid=q.get('id');
+/* ?k=<ključ proizvoda>; stari linkovi ?id=<ponuda> vode na proizvod te ponude */
+let pr=Z.product(q.get('k')||'')||(byId(oid)&&Z.product(pkey(byId(oid))))||Z.product(pkey(P[0]));
+const RET={
+ me:'Kupujete direktno u prodavnici. Povrat i reklamacije rješavate s prodavnicom, po zakonu Crne Gore: za kupovinu preko interneta imate 14 dana od prijema da vratite dio bez navođenja razloga; u samoj prodavnici povrat važi za neispravan dio, a zamjena po dogovoru s prodavnicom.',
+ rs:'Mi smo agregator: dio kupujete preko nas od dobavljača u Srbiji, a povrat i reklamacije idu po uslovima tog dobavljača. Rok za povrat bez navođenja razloga je 14 dana od prijema. Dostava traje nekoliko dana, a vraćanje u Srbiju je sporo i plaća ga kupac, zato pažljivo provjerite broj dijela prije plaćanja.',
+ eu:'Uslovi povrata zavise od prodavca i zemlje. Prije narudžbe vidite uslove tog prodavca. Vraćanje iz Crne Gore u EU je sporo i skupo, zato pažljivo provjerite broj dijela prije plaćanja. Mi smo agregator i ne odgovaramo za povrat.'};
 const D2={
-'Šta ulazi u cijenu':['What the price includes','Из чего складывается цена'],'Količina':['Quantity','Количество'],
-'Odgovara li mom autu? Provjera po VIN-u':['Will it fit my car? Check by VIN','Подойдёт ли на мою машину? Проверка по VIN'],
-'Pošaljite VIN, operater provjerava po katalogu proizvođača prije nego što kupimo dio. Tako izbjegavamo pogrešne djelove i povrate.':['Send us your VIN and we\'ll check it against the maker\'s catalogue before we buy the part. That way you don\'t end up with the wrong part.','Пришлите VIN, оператор сверит деталь по каталогу производителя до покупки. Так не будет ошибок и возвратов.'],
-'Karakteristike':['Details','Характеристики'],'Proizvođač dijela':['Brand','Производитель'],'Broj dijela':['Part number','Номер детали'],'Vrsta':['Type','Тип'],'Kategorija':['Category','Категория'],'Odgovara za':['Fits','Подходит для'],'Dobavljač':['Supplier','Поставщик'],'Rok':['Delivery time','Срок'],
-'OEM brojevi':['OEM numbers','OEM-номера'],'Druge ponude za isti dio':['Other offers for the same part','Другие предложения на эту деталь'],
-'Dostava, povrat i garancija':['Delivery, returns and warranty','Доставка, возврат и гарантия'],
-'Dio kupujemo kod dobavljača u Srbiji ili EU kad potvrdite narudžbu. Dostavljamo u sve gradove Crne Gore ili ga preuzimate u Podgorici.':['We buy the part from the supplier in Serbia or the EU once you confirm your order. We deliver anywhere in Montenegro, or you can pick it up in Podgorica.','Мы покупаем деталь у поставщика в Сербии или ЕС после подтверждения заказа. Доставляем в любой город Черногории или выдаём в Подгорице.'],'Ovo je ponuda prodavnice u Crnoj Gori. Kupujete direktno kod njih, po njihovoj cijeni. Mi samo pokazujemo gdje dio ima i ne uzimamo proviziju.':['This offer is from a shop in Montenegro. You buy straight from them, at their price. We just show you where the part is, and we take nothing for it.','Это предложение магазина в Черногории. Вы покупаете прямо у них, по их цене. Мы только показываем, где есть деталь, и ничего на этом не берём.'],
-'Ako ste fizičko lice i kupujete preko sajta, imate 14 dana da vratite dio bez navođenja razloga. Dio mora biti neugrađen i u originalnom pakovanju. Troškove vraćanja plaća kupac.':['If you\'re buying online as a private customer, you can send the part back within 14 days without giving a reason. It has to be unused and in its original box. You pay the cost of sending it back.','Если вы покупаете на сайте как частное лицо, можно вернуть деталь в течение 14 дней без объяснения причин. Деталь не должна быть установлена и должна быть в заводской упаковке. Обратную доставку оплачивает покупатель.'],
-'Garancija proizvođača: najmanje 2 godine za fizička lica.':['Manufacturer\'s warranty: at least 2 years for private customers.','Гарантия производителя: не меньше 2 лет для частных лиц.'],
-'Cijena je primjer: dio bez PDV-a zemlje odakle dolazi, dostava do Crne Gore, PDV 21% u Crnoj Gori i naša usluga 12% (najmanje 4 €).':['This price is an example: the part without the VAT of the country it comes from, delivery to Montenegro, 21% Montenegrin VAT and our fee of 12% (at least €4).','Цена для примера: деталь без НДС страны, откуда она едет, доставка до Черногории, НДС Черногории 21% и наша услуга 12% (минимум 4 €).'],
-'Korpa':['Cart','Корзина'],'Idi u korpu':['Go to cart','Перейти в корзину']};
+'Ponude':['Offers','Предложения'],'Najpovoljnije':['Lowest price','Дешевле всех'],'Najbrže':['Fastest','Быстрее всех'],
+'Sve ponude za ovaj dio, od najniže cijene.':['Every offer for this part, cheapest first.','Все предложения на эту деталь, от самой низкой цены.'],
+'Cijene su konačne: dostava, carina i PDV su uračunati.':['Prices are final: shipping, import duty and VAT are already included.','Цены окончательные: доставка, таможня и НДС уже включены.'],
+'Konačna cijena':['Final price','Итоговая цена'],'Naruči':['Order','Заказать'],'Cijena prodavnice':['Shop price','Цена магазина'],'besplatno':['free','бесплатно'],
+'Povrat i garancija':['Returns and warranty','Возврат и гарантия'],'Nacrt teksta — provjerava pravnik':['Draft wording, still being checked by a lawyer','Черновик текста, проверяет юрист'],
+'Karakteristike':['Details','Характеристики'],'Proizvođač dijela':['Made by','Производитель'],'Broj dijela':['Part number','Номер детали'],'Vrsta':['Type','Тип'],'Kategorija':['Category','Категория'],'Odgovara za':['Fits','Подходит для'],'OEM brojevi':['Car maker part numbers (OEM)','OEM-номера'],
+'Druge varijante ovog dijela':['Other options for this part','Другие варианты этой детали'],
+'Odgovara li mom autu?':['Will it fit my car?','Подойдёт ли на мою машину?'],
+'Provjerite broj dijela u katalogu vašeg auta po VIN-u. Ako niste sigurni, pišite nam u četu. Za izbor dijela odgovara kupac.':['Check the part number in the catalogue for your exact car using your VIN. Not sure? Message us in the chat. The final choice of part is yours.','Проверьте номер детали в каталоге вашей машины по VIN. Не уверены, напишите нам в чат. За выбор детали отвечает покупатель.'],
+'Katalog po VIN-u':['Look up by VIN','Каталог по VIN'],'Pišite nam u četu':['Message us in the chat','Напишите нам в чат'],
+'Cijena je primjer: dio bez PDV-a zemlje odakle dolazi, dostava do Crne Gore, PDV 21% i carina u Crnoj Gori i naša usluga 12% (najmanje 4 €).':['These prices are examples. Each one is made up of the part (without the VAT of the country it comes from), shipping to Montenegro, Montenegro VAT (21%) and import duty, and our 12% fee (at least €4).','Цены для примера: деталь без НДС страны отправки, доставка до Черногории, НДС 21% и таможня в Черногории и наша услуга 12% (минимум 4 €).'],
+'Za ponude iz Crne Gore kupujete direktno u prodavnici, po njihovoj cijeni.':['For offers from shops in Montenegro, you buy straight from the shop at its own price.','Предложения из Черногории покупаются прямо в магазине, по его цене.'],
+'Pogledaj ponude ↓':['See offers ↓','К предложениям ↓'],
+[RET.me]:['You buy straight from the shop, so returns and faulty parts are handled by the shop under Montenegrin law. If you bought online, you have 14 days from delivery to send the part back without giving a reason. If you bought in the shop itself, you can return a faulty part, and any exchange is up to the shop.','Вы покупаете напрямую в магазине. Возврат и претензии решаете с магазином по закону Черногории: при покупке через интернет есть 14 дней с получения, чтобы вернуть деталь без объяснения причин; при покупке в самом магазине возвращают неисправную деталь, а обмен по договорённости с магазином.'],
+[RET.rs]:['We are a marketplace: you buy the part through us from a supplier in Serbia, and returns and faulty parts are handled under that supplier\u2019s terms. You have 14 days from delivery to send it back without giving a reason. Delivery takes a few days, and sending a part back to Serbia is slow and paid by you, so please double-check the part number before you pay.','Мы агрегатор: вы покупаете деталь через нас у поставщика в Сербии, а возврат и претензии идут по условиям этого поставщика. Вернуть без объяснения причин можно в течение 14 дней с получения. Доставка занимает несколько дней, а обратная отправка в Сербию медленная и за счёт покупателя, поэтому внимательно проверьте номер детали до оплаты.'],
+[RET.eu]:['Return rules depend on the seller and the country. You will see this seller\u2019s terms before you order. Sending a part back from Montenegro to the EU is slow and expensive, so please double-check the part number before you pay. We are a marketplace and are not responsible for returns.','Условия возврата зависят от продавца и страны. Перед заказом вы увидите условия этого продавца. Отправка обратно из Черногории в ЕС медленная и дорогая, поэтому внимательно проверьте номер детали до оплаты. Мы агрегатор и за возврат не отвечаем.']};
+
+function offer(p,i,o){const x=price(p),cheap=o.length>1&&i===0,fastD=Math.min(...o.map(y=>y.days)),fast=o.length>1&&o.findIndex(y=>y.days===fastD)===i;
+  const rows=p.src==='me'
+   ?`<tr><td>Cijena prodavnice</td><td>${eur(x.total)}</td></tr><tr><td>Naša usluga</td><td class="fr">besplatno</td></tr><tr class="tot"><td>Ukupno</td><td>${eur(x.total)}</td></tr>`
+   :`<tr><td>Dio (plaćamo dobavljaču)</td><td>${eur(x.part)}</td></tr><tr><td>Dostava do Crne Gore</td><td>${eur(x.ship)}</td></tr><tr><td>PDV 21% i carina (Crna Gora)</td><td>${eur(x.vat)}</td></tr><tr><td>Naša usluga</td><td>${eur(x.svc)}</td></tr><tr class="tot"><td>Ukupno</td><td>${eur(x.total)}</td></tr>`;
+  return `<article class="of${cheap?' of-best':''}${p.id===oid?' of-hl':''}${p.src==='me'?' row-me':''}" id="o-${p.id}">
+  <div class="ofh"><b class="ofn">${FX('offerN',i+1)}</b>${cheap?'<span class="badge b-best">Najpovoljnije</span>':''}${fast?'<span class="badge b-fast">Najbrže</span>':''}${Z.srcBadge(p)}<span class="ofs">${esc(p.sup)}</span></div>
+  <div class="ofb"><div><div class="meta" style="margin-bottom:4px"><span><b>${esc(p.brand)}</b> ${esc(p.art)}</span></div>${Z.avail(p)}
+    <table class="brk">${rows}</table></div>
+    <div class="ofp"><span class="pz">${eur(x.total)}</span><small>Konačna cijena</small>${p.src==='me'?Z.shopBtn(p):`<button class="btn" type="button" data-order="${p.id}">Naruči</button>`}</div></div>
+  <details class="ret"><summary>Povrat i garancija</summary><p>${RET[p.src]}</p><p class="draft">Nacrt teksta — provjerava pravnik</p></details>
+</article>`}
+
 function render(){
-  const pr=price(p),alt=P.filter(x=>x.g===p.g&&x.id!==p.id);
-  $('#crumbs').innerHTML=`<a href="index.html">Početna</a> › <a href="delovi.html?kat=${encodeURIComponent(p.kat)}">${esc(p.kat)}</a> › <span>${esc(p.name)}</span>`;
-  $('#root').innerHTML=`<div class="prod">
-  <div><div class="gal">${Z.icDraw.replace(/48/g,'140')}</div></div>
+  const op=[...document.querySelectorAll('details.ret')].map(d=>d.open);
+  const o=pr.offers,one=pr.min===pr.max,rng=one?eur(pr.min):FX('range',eur(pr.min),eur(pr.max)),p=pr.p;
+  const sib=Z.products(P.filter(x=>x.g===pr.g)).filter(x=>x.k!==pr.k).sort((a,b)=>b.or-a.or||a.min-b.min);
+  $('#crumbs').innerHTML=`<a href="index.html">Početna</a> › <a href="delovi.html?kat=${encodeURIComponent(pr.kat)}">${esc(pr.kat)}</a> › <span>${esc(pr.name)}</span>`;
+  $('#root').innerHTML=`<div class="dhead">
+  <div class="gal">${Z.icDraw.replace(/48/g,'140')}</div>
   <div>
-    <span class="badge ${p.or?'b-or':'b-zm'}">${p.or?'Original':'Zamjenski'}</span>${Z.srcBadge(p)}
-    <h1 style="margin:8px 0 4px">${esc(p.name)}</h1>
-    <p class="meta" style="margin:0 0 12px"><span><b>${esc(p.brand)}</b> ${esc(p.art)}</span><span>${esc(p.car)}</span></p>
-${p.src==='me'?`    <div class="box">
-      <div class="big">${eur(pr.total)}</div>
-      ${Z.avail(p)}
-      <div style="display:flex;gap:12px;align-items:center;margin:14px 0;flex-wrap:wrap">${Z.shopBtn(p)}</div>
-      <p class="meta" style="margin:0">Ovo je ponuda prodavnice u Crnoj Gori. Kupujete direktno kod njih, po njihovoj cijeni. Mi samo pokazujemo gdje dio ima i ne uzimamo proviziju.</p>
-    </div>
-`:`    <div class="box">
-      <div class="big">${eur(pr.total*qty)}</div>
-      ${Z.avail(p)}
-      <div style="display:flex;gap:10px;align-items:center;margin:14px 0;flex-wrap:wrap">
-        <span class="qty" aria-label="Količina"><button type="button" data-d="-1" aria-label="−">−</button><input id="qn" value="${qty}" inputmode="numeric" aria-label="Količina"><button type="button" data-d="1" aria-label="+">+</button></span>
-        <button class="btn" type="button" id="add">U korpu</button>
-      </div>
-      <div class="msg" id="msg" role="status" style="margin:0 0 10px"></div>
-      <details><summary>Šta ulazi u cijenu</summary>
-        <table class="brk"><tr><td>Dio (plaćamo dobavljaču)</td><td>${eur(pr.part*qty)}</td></tr><tr><td>Dostava do Crne Gore</td><td>${eur(pr.ship*qty)}</td></tr><tr><td>PDV 21% (Crna Gora)</td><td>${eur(pr.vat*qty)}</td></tr><tr><td>Naša usluga</td><td>${eur(pr.svc*qty)}</td></tr><tr class="tot"><td>Ukupno</td><td>${eur(pr.total*qty)}</td></tr></table>
-        <p class="meta">Cijena je primjer: dio bez PDV-a zemlje odakle dolazi, dostava do Crne Gore, PDV 21% u Crnoj Gori i naša usluga 12% (najmanje 4 €).</p></details>
-    </div>
-`}
-    <div class="panel dark" style="margin-top:14px"><b>Odgovara li mom autu? Provjera po VIN-u</b><p>Pošaljite VIN, operater provjerava po katalogu proizvođača prije nego što kupimo dio. Tako izbjegavamo pogrešne djelove i povrate.</p><button class="btn" type="button">Pošalji upit na Viber</button></div>
+    <span class="badge ${pr.or?'b-or':'b-zm'}">${pr.or?'Original':'Zamjenski'}</span>
+    <h1 style="margin:8px 0 4px">${esc(pr.name)}</h1>
+    <p class="meta" style="margin:0 0 12px"><span><b>${esc(pr.brands.join(', '))}</b> ${pr.arts.map(esc).join(' · ')}</span><span>${esc(pr.car)}</span></p>
+    <h2 class="grp" style="margin-top:14px">Karakteristike</h2>
+    <table class="spec">
+      <tr><th>Proizvođač dijela</th><td>${esc(pr.brands.join(', '))}</td></tr><tr><th>Broj dijela</th><td>${pr.arts.map(esc).join('<br>')}</td></tr>
+      <tr><th>Vrsta</th><td>${pr.or?'Original':'Zamjenski'}</td></tr><tr><th>Kategorija</th><td>${esc(pr.kat)}</td></tr>
+      <tr><th>Odgovara za</th><td>${esc(pr.car)}</td></tr>
+      <tr><th>OEM brojevi</th><td>${pr.oem.map(esc).join('<br>')}</td></tr></table>
   </div></div>
-  <div class="split sec">
-    <div><h2>Karakteristike</h2><table class="spec">
-      <tr><th>Proizvođač dijela</th><td>${esc(p.brand)}</td></tr><tr><th>Broj dijela</th><td>${esc(p.art)}</td></tr>
-      <tr><th>Vrsta</th><td>${p.or?'Original':'Zamjenski'}</td></tr><tr><th>Kategorija</th><td>${esc(p.kat)}</td></tr>
-      <tr><th>Odgovara za</th><td>${esc(p.car)}</td></tr><tr><th>Dobavljač</th><td>${esc(p.sup)}</td></tr>
-      <tr><th>OEM brojevi</th><td>${p.oem.map(esc).join('<br>')}</td></tr></table></div>
-    <div><h2>Dostava, povrat i garancija</h2>
-      <p>Dio kupujemo kod dobavljača u Srbiji ili EU kad potvrdite narudžbu. Dostavljamo u sve gradove Crne Gore ili ga preuzimate u Podgorici.</p>
-      <p>Ako ste fizičko lice i kupujete preko sajta, imate 14 dana da vratite dio bez navođenja razloga. Dio mora biti neugrađen i u originalnom pakovanju. Troškove vraćanja plaća kupac.</p>
-      <p>Garancija proizvođača: najmanje 2 godine za fizička lica.</p></div>
-  </div>
-  ${alt.length?`<div class="sec"><h2>Druge ponude za isti dio</h2>${alt.map(a=>Z.offerRow(a,true)).join('')}</div>`:''}`;
+  <div class="dgrid sec">
+  <aside class="dside">
+    <div class="box dsum"><small>Konačna cijena</small><div class="big">${rng}</div>
+      <div class="pcf">${FX('offers',o.length)}<span aria-hidden="true">·</span>${FX('fast',pr.fast)}</div>${Z.chips(pr)}
+      <p class="note2">Cijene su konačne: dostava, carina i PDV su uračunati.</p>
+      <a class="ghost go" href="#ponude">Pogledaj ponude ↓</a></div>
+    ${sib.length?`<div class="box"><h3 class="grp" style="margin:0 0 8px">Druge varijante ovog dijela</h3>${sib.map(s=>`<a class="sib" href="deo.html?k=${encodeURIComponent(s.k)}"><span><span class="badge ${s.or?'b-or':'b-zm'}">${s.or?'Original':'Zamjenski'}</span><b>${esc(s.brands.join(', '))}</b></span><span>${FX('from',eur(s.min))}</span></a>`).join('')}</div>`:''}
+    <div class="panel dark"><b>Odgovara li mom autu?</b><p>Provjerite broj dijela u katalogu vašeg auta po VIN-u. Ako niste sigurni, pišite nam u četu. Za izbor dijela odgovara kupac.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" style="display:inline-grid;place-items:center;text-decoration:none" href="vin.html">Katalog po VIN-u</a><button class="ghost inv" type="button" data-chat>Pišite nam u četu</button></div></div>
+  </aside>
+  <section id="ponude"><h2>Ponude</h2><p class="lead">Sve ponude za ovaj dio, od najniže cijene.</p>
+    ${o.map(offer).join('')}
+    <p class="meta" style="display:block">Cijena je primjer: dio bez PDV-a zemlje odakle dolazi, dostava do Crne Gore, PDV 21% i carina u Crnoj Gori i naša usluga 12% (najmanje 4 €).</p>
+    <p class="meta" style="display:block">Za ponude iz Crne Gore kupujete direktno u prodavnici, po njihovoj cijeni.</p>
+  </section></div>`;
+  document.querySelectorAll('details.ret').forEach((d,i)=>d.open=!!op[i]);
+  document.title=T(pr.name)+' · '+pr.brands.join(', ');
 }
-const redraw=()=>{const o=document.querySelector('details')?.open;render();if(o)document.querySelector('details').open=true;Z.tr($('#root'));Z.tr($('#crumbs'))};
-document.addEventListener('click',e=>{const d=e.target.closest('[data-d]');if(d){qty=Math.max(1,Math.min(99,qty+ +d.dataset.d));redraw()}
-  if(e.target.id==='add'){cart.add(p.id,qty);const m=$('#msg');m.innerHTML=`${esc(F('added',cart.count()))} · <a href="korpa.html">${esc(T('Idi u korpu'))}</a>`;m.style.display='block'}});
-document.addEventListener('change',e=>{if(e.target.id==='qn'){qty=Math.max(1,Math.min(99,parseInt(e.target.value)||1));redraw()}});
-document.title=p.name+' '+p.art;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-order]');if(b){cart.add(b.dataset.order);location.href='korpa.html'}});
 Z.init(D2,render);
 }
 </script>

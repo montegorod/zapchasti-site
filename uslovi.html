@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="sr-Latn-ME">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maket: uslovi kupovine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+.us{max-width:880px}
+.us .draft{background:light-dark(#fff4d6,#3a2f10);color:light-dark(#5a4300,#f3dc9b);border:1px solid light-dark(#f0d48a,#5a4a1c);border-radius:10px;padding:10px 14px;font-size:14px;font-weight:600;margin:0 0 18px}
+.us .toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.us .toc a{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:7px 14px;font-size:14px;text-decoration:none;font-weight:600}
+.us .toc a:hover{border-color:var(--acc);color:var(--acc)}
+.us section.box{margin-bottom:16px;scroll-margin-top:130px}
+.us section.box>h2{font-size:24px;margin-bottom:12px}
+.us h3{font-size:17px;margin:16px 0 6px}
+.us p,.us li{margin:0 0 8px;color:var(--ink)}
+.us ul{margin:0 0 8px;padding-left:20px}
+.us .src{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:10px;background:var(--bg)}
+.us .src .badge{font-size:13px;margin-bottom:6px}
+.us .src ul{margin:6px 0 0}
+.us .key{border-left:4px solid var(--acc);background:var(--acc2);border-radius:0 8px 8px 0;padding:10px 14px;margin:0 0 12px}
+.us .mut{color:var(--mut);font-size:14px}
+</style>
+</head>
+<body>
+<main class="pg"><div class="wrap us">
+  <h1>Uslovi kupovine</h1>
+  <p class="draft">Nacrt teksta — provjerava pravnik prije objave.</p>
+  <nav class="toc" aria-label="Sadržaj">
+    <a href="#dostava">Dostava</a><a href="#placanje">Plaćanje</a><a href="#povrat">Povrat i reklamacije</a><a href="#pomoc">Pomoć pri izboru</a>
+  </nav>
+
+  <section class="box" id="dostava">
+    <h2>Dostava</h2>
+    <div class="src"><span class="badge b-rs">Iz Srbije</span><p>3–5 radnih dana do Crne Gore.</p></div>
+    <div class="src"><span class="badge b-eu">Iz EU</span><p>Obično 7–10 dana.</p></div>
+    <div class="src"><span class="badge b-me">U Crnoj Gori</span><p>Preuzimanje u prodavnici ili njihova dostava.</p></div>
+    <h3>Dostava po Crnoj Gori</h3>
+    <ul>
+      <li>Kurirom na vašu adresu.</li>
+      <li>Preuzimanje u Podgorici.</li>
+      <li>Direktno u vaš auto servis.</li>
+    </ul>
+    <p class="key">Konačnu cijenu vidite uvijek prije plaćanja: u nju su uračunati dostava, carina i PDV.</p>
+  </section>
+
+  <section class="box" id="placanje">
+    <h2>Plaćanje</h2>
+    <h3>Karticom online, jednim plaćanjem</h3>
+    <p>Plaćate jednom, a iznos se dijeli: dio za sam dio ide dobavljaču, ostatak nama. Plaćanje ide preko platnog partnera.</p>
+    <h3>Za firme i servise</h3>
+    <p>Plaćanje na fakturu.</p>
+    <div class="src"><span class="badge b-me">U Crnoj Gori</span><p>Kod prodavnica u Crnoj Gori plaćate direktno njima.</p></div>
+  </section>
+
+  <section class="box" id="povrat">
+    <h2>Povrat i reklamacije</h2>
+    <p class="key">Mi smo agregator: pokazujemo gdje dio ima i po kojoj cijeni. Povrat i reklamacije rješavaju se s prodavcem koji je prodao dio.</p>
+    <div class="src"><span class="badge b-me">U Crnoj Gori</span>
+      <ul>
+        <li>Online kupovina: 14 dana od prijema bez navođenja razloga, po zakonu Crne Gore.</li>
+        <li>Kupovina u prodavnici: povrat za neispravan dio, zamjena po dogovoru.</li>
+      </ul></div>
+    <div class="src"><span class="badge b-rs">Iz Srbije</span>
+      <ul>
+        <li>14 dana od prijema.</li>
+        <li>Dostava traje nekoliko dana, vraćanje u Srbiju je sporo i plaća ga kupac.</li>
+        <li>Pažljivo provjerite broj dijela prije plaćanja.</li>
+        <li>Važe uslovi dobavljača.</li>
+      </ul></div>
+    <div class="src"><span class="badge b-eu">Iz EU</span>
+      <ul>
+        <li>Zavisi od prodavca i zemlje.</li>
+        <li>Uslove prodavca vidite prije narudžbe.</li>
+        <li>Vraćanje u EU je sporo i skupo.</li>
+      </ul></div>
+    <h3>Garancija</h3>
+    <p>Garancija proizvođača, najmanje 2 godine za fizička lica. Ostvaruje se preko prodavca.</p>
+  </section>
+
+  <section class="box" id="pomoc">
+    <h2>Pomoć pri izboru</h2>
+    <p>Ne radimo telefonom. Pišite nam u četu na sajtu.</p>
+    <p>Pomažemo da nađete broj dijela, ali za izbor odgovara kupac: ako dio ne odgovara, ne snosimo odgovornost.</p>
+    <p class="mut">Savjet: upišite VIN u pretragu, otvara se katalog vašeg auta i tačni brojevi dijelova.</p>
+  </section>
+</div></main>
+<script src="common.js"></script>
+<script>
+{
+const D2={
+"Uslovi kupovine":["Buying terms","Условия покупки"],
+"Nacrt teksta — provjerava pravnik prije objave.":["Draft text. A lawyer will check it before it goes live.","Черновик текста: перед публикацией его проверит юрист."],
+"Sadržaj":["Contents","Содержание"],
+"Dostava":["Delivery","Доставка"],"Plaćanje":["Payment","Оплата"],"Povrat i reklamacije":["Returns and complaints","Возврат и претензии"],"Pomoć pri izboru":["Help choosing a part","Помощь с выбором"],
+"Iz Srbije":["From Serbia","Из Сербии"],"Iz EU":["From the EU","Из ЕС"],"U Crnoj Gori":["In Montenegro","В Черногории"],
+"3–5 radnih dana do Crne Gore.":["3–5 working days to Montenegro.","3–5 рабочих дней до Черногории."],
+"Obično 7–10 dana.":["Usually 7–10 days.","Обычно 7–10 дней."],
+"Preuzimanje u prodavnici ili njihova dostava.":["Pick it up at the shop, or the shop delivers it to you.","Забрать в магазине или заказать их доставку."],
+"Dostava po Crnoj Gori":["Delivery within Montenegro","Доставка по Черногории"],
+"Kurirom na vašu adresu.":["By courier to your address.","Курьером на ваш адрес."],
+"Preuzimanje u Podgorici.":["Pick it up in Podgorica.","Самовывоз в Подгорице."],
+"Direktno u vaš auto servis.":["Straight to your garage.","Прямо в ваш автосервис."],
+"Konačnu cijenu vidite uvijek prije plaćanja: u nju su uračunati dostava, carina i PDV.":["You always see the full price before you pay. Delivery, customs and VAT are already included.","Итоговую цену вы всегда видите до оплаты: в неё уже входят доставка, таможня и НДС."],
+"Karticom online, jednim plaćanjem":["By card online, in one payment","Картой онлайн, одним платежом"],
+"Plaćate jednom, a iznos se dijeli: dio za sam dio ide dobavljaču, ostatak nama. Plaćanje ide preko platnog partnera.":["You pay once and the money is split: the cost of the part goes to the supplier and the rest comes to us. The payment is handled by our payment partner.","Вы платите один раз, а сумма делится: стоимость детали уходит поставщику, остальное нам. Платёж проходит через платёжного партнёра."],
+"Za firme i servise":["For businesses and garages","Для компаний и автосервисов"],
+"Plaćanje na fakturu.":["Pay by invoice.","Оплата по счёту."],
+"Kod prodavnica u Crnoj Gori plaćate direktno njima.":["With shops in Montenegro, you pay the shop directly.","В магазинах Черногории вы платите напрямую им."],
+"Mi smo agregator: pokazujemo gdje dio ima i po kojoj cijeni. Povrat i reklamacije rješavaju se s prodavcem koji je prodao dio.":["We are a comparison site: we show you where a part is available and what it costs. Returns and complaints are handled by the seller who sold you the part.","Мы агрегатор: показываем, где есть деталь и по какой цене. Возвраты и претензии решаются с продавцом, который продал деталь."],
+"Online kupovina: 14 dana od prijema bez navođenja razloga, po zakonu Crne Gore.":["Bought online: you have 14 days from delivery to send it back, no reason needed. That is Montenegrin law.","Покупка онлайн: 14 дней с момента получения без объяснения причин, по закону Черногории."],
+"Kupovina u prodavnici: povrat za neispravan dio, zamjena po dogovoru.":["Bought in the shop: you can return a faulty part. Swapping it for another one is up to the shop.","Покупка в магазине: возврат, если деталь неисправна, обмен по договорённости."],
+"14 dana od prijema.":["14 days from delivery.","14 дней с момента получения."],
+"Dostava traje nekoliko dana, vraćanje u Srbiju je sporo i plaća ga kupac.":["Shipping takes a few days. Sending a part back to Serbia is slow, and you pay for it.","Доставка занимает несколько дней, возврат в Сербию долгий и оплачивается покупателем."],
+"Pažljivo provjerite broj dijela prije plaćanja.":["Double-check the part number before you pay.","Внимательно проверьте номер детали до оплаты."],
+"Važe uslovi dobavljača.":["The supplier's own terms apply.","Действуют условия поставщика."],
+"Zavisi od prodavca i zemlje.":["It depends on the seller and the country.","Зависит от продавца и страны."],
+"Uslove prodavca vidite prije narudžbe.":["You can see the seller's terms before you order.","Условия продавца видны до заказа."],
+"Vraćanje u EU je sporo i skupo.":["Sending a part back to the EU is slow and expensive.","Возврат в ЕС долгий и дорогой."],
+"Garancija":["Warranty","Гарантия"],
+"Garancija proizvođača, najmanje 2 godine za fizička lica. Ostvaruje se preko prodavca.":["The manufacturer's warranty, at least 2 years for private buyers. You claim it through the seller.","Гарантия производителя, не меньше 2 лет для частных лиц. Обращаться через продавца."],
+"Ne radimo telefonom. Pišite nam u četu na sajtu.":["We don't take phone calls. Send us a message in the chat on this site.","Мы не работаем по телефону. Пишите нам в чат на сайте."],
+"Pomažemo da nađete broj dijela, ali za izbor odgovara kupac: ako dio ne odgovara, ne snosimo odgovornost.":["We'll help you find the part number, but the final choice is yours. If the part doesn't fit, we can't be held responsible.","Мы поможем найти номер детали, но за выбор отвечает покупатель: если деталь не подойдёт, мы ответственности не несём."],
+"Savjet: upišite VIN u pretragu, otvara se katalog vašeg auta i tačni brojevi dijelova.":["Tip: type your VIN into the search box. It opens the parts catalogue for your exact car, with the right part numbers.","Совет: введите VIN в поиск, откроется каталог вашей машины с точными номерами деталей."],
+"Početna":["Home","Главная"]};
+function render(){const c=Z.$('#crumbs');if(c)c.innerHTML='<a href="index.html">Početna</a> › <span>Uslovi kupovine</span>'}
+Z.init(D2,render);
+if(location.hash){const t=document.querySelector(location.hash);if(t)t.scrollIntoView()}
+}
+</script>
+</body>
+</html>

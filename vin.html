@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="sr-Latn-ME">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maket: katalog po VIN-u</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+.vf{display:flex;gap:8px;max-width:640px;margin:0 0 8px}
+.vf input{flex:1;min-height:48px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);padding:0 14px;font-size:18px;letter-spacing:1px;text-transform:uppercase;font-family:ui-monospace,Consolas,monospace}
+.verr{color:light-dark(#a3242c,#f3b1b5);font-size:14px;min-height:20px;margin:0 0 14px}
+.vnote{border-left:4px solid var(--acc);background:var(--acc2);border-radius:0 8px 8px 0;padding:10px 14px;margin:0 0 18px;font-size:15px}
+.carc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.6fr) minmax(0,1.1fr) minmax(0,1.6fr);gap:0;padding:0;overflow:hidden;margin-bottom:20px}
+.carc div{padding:14px 16px;border-right:1px solid var(--line)}.carc div:last-child{border-right:0}
+.carc small{display:block;color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+.carc b{font:700 17px Archivo,Inter,sans-serif;word-break:break-all}.carc .vn{font:600 15px ui-monospace,Consolas,monospace}
+.grps{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-bottom:18px}
+.grps button{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 12px;display:flex;gap:10px;align-items:center;font-size:15px;font-weight:600;color:var(--ink);cursor:pointer;text-align:left}
+.grps button:hover{border-color:var(--acc)}
+.grps button[aria-pressed=true]{border-color:var(--acc);background:var(--acc2);color:var(--acc)}
+.grps svg{flex:none;width:28px;height:28px;color:var(--acc)}
+.cat3{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+.dia{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.dia svg{width:100%;height:auto;display:block;color:var(--mut)}.dia svg g{opacity:.6}
+.dia .pin circle{fill:var(--acc)}.dia .pin text{fill:#fff;font:700 13px Inter,sans-serif}
+.dia .pin:hover circle,.dia .pin.on circle{fill:#d98200}
+.dia figcaption{font-size:13px;color:var(--mut);margin-top:6px}
+.plist{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.plist a{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line);text-decoration:none}
+.plist a:last-child{border-bottom:0}
+.plist a:hover,.plist a.on{background:var(--acc2)}
+.plist .n{width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700}
+.plist .num{font-family:ui-monospace,Consolas,monospace;font-weight:600;color:var(--acc)}
+.plist .go{font-size:13px;color:var(--mut);white-space:nowrap}
+@media(max-width:900px){.carc{grid-template-columns:repeat(2,minmax(0,1fr))}.carc div{border-bottom:1px solid var(--line)}.cat3{grid-template-columns:1fr}}
+@media(max-width:600px){.vf{flex-direction:column}}
+</style>
+</head>
+<body>
+<main class="pg"><div class="wrap">
+  <h1>Katalog po VIN-u</h1>
+  <p class="lead">Upišite VIN, otvara se katalog vašeg auta.</p>
+  <form class="vf" id="vf" role="search">
+    <input id="vin" aria-label="VIN broj (17 znakova)" placeholder="VIN broj (17 znakova)" maxlength="25" autocomplete="off" spellcheck="false">
+    <button class="btn" type="submit">Otvori katalog</button>
+  </form>
+  <p class="verr" id="verr" role="alert"></p>
+  <p class="vnote">Maket: ovdje će biti katalog proizvođača (plaćeni katalog, npr. Parts-Catalogs). Nađete dio na šemi, kliknete broj i odmah vidite ponude.</p>
+  <div id="car"></div>
+  <div id="cat"></div>
+</div></main>
+<script src="common.js"></script>
+<script>
+{
+const {$,esc,T}=Z;
+const RX=/^[A-HJ-NPR-Z0-9]{17}$/;
+const clean=s=>String(s||'').replace(/[\s.\-]/g,'').toUpperCase();
+const WMI={WVW:'Volkswagen',WV1:'Volkswagen',WV2:'Volkswagen',WAU:'Audi',WBA:'BMW',WBS:'BMW',WDD:'Mercedes-Benz',WDB:'Mercedes-Benz',VF1:'Renault',VF3:'Peugeot',VF7:'Citroën',TMB:'Škoda',VSS:'Seat',ZFA:'Fiat',W0L:'Opel',JMZ:'Mazda',JM1:'Mazda',JTD:'Toyota',SB1:'Toyota',KNA:'Kia',KMH:'Hyundai',UU1:'Dacia',WF0:'Ford',YV1:'Volvo'};
+/* primjer modela i motora po marki (maket, pravi podatak daje katalog) */
+const EX={'Volkswagen':['Golf VI','1.6 TDI 77 kW'],'Audi':['A4 (B8)','2.0 TDI 105 kW'],'BMW':['3 (E90) 320d','2.0 d N47 130 kW'],'Mercedes-Benz':['C (W204) C220 CDI','2.1 CDI OM651 125 kW'],'Renault':['Mégane III','1.5 dCi 81 kW'],'Peugeot':['308','1.6 HDi 82 kW'],'Citroën':['C4 Picasso','1.6 HDi 80 kW'],'Škoda':['Octavia II','1.9 TDI 77 kW'],'Seat':['Leon II','1.9 TDI 77 kW'],'Fiat':['Punto Evo','1.3 Multijet 55 kW'],'Opel':['Astra J','1.7 CDTI 92 kW'],'Mazda':['6 (GH)','2.2 MZR-CD 120 kW'],'Toyota':['Corolla','1.4 D-4D 66 kW'],'Kia':['Ceed','1.6 CRDi 85 kW'],'Hyundai':['i30','1.6 CRDi 85 kW'],'Dacia':['Logan','1.5 dCi 63 kW'],'Ford':['Focus II','1.6 TDCi 80 kW'],'Volvo':['V70 III','2.4 D5 136 kW']};
+/* godina iz 10. znaka: ciklus od 30 godina, uzimamo najnoviju koja nije u budućnosti */
+const YC='ABCDEFGHJKLMNPRSTVWXY123456789';
+function year(v){const i=YC.indexOf(v[9]);if(i<0)return '';const now=new Date().getFullYear()+1;return 2010+i<=now?2010+i:1980+i}
+const ic={engine:'<path d="M3 10h3l2-3h7l2 3h3v7h-3l-2 2H8l-2-2H3z"/><path d="M10 7V4h4v3"/>',disc:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.6"/>',filter:'<path d="M4 4h16l-6 8v6l-4 2v-8z"/>',gearbox:'<circle cx="7" cy="7" r="3"/><circle cx="17" cy="7" r="3"/><circle cx="12" cy="17" r="3"/><path d="M7 10v4h10v-4M12 10v4"/>',spring:'<path d="M8 3h8M8 21h8M8 6l8 3-8 3 8 3-8 3"/>'};
+/* grupe i primjer djelova (brojevi postoje u podacima sajta) */
+const G=[
+ ['Motor','engine',[['R2AA-13-H50','Brizgaljka'],['A6510702887','Brizgaljka'],['0445010102','Pumpa visokog pritiska']]],
+ ['Kočnice','disc',[['1K0615301AA','Kočioni diskovi'],['1K0698151','Kočione pločice']]],
+ ['Filteri','filter',[['03L115562','Filter ulja']]],
+ ['Kvačilo i mjenjač','gearbox',[['415057309','Dvomaseni zamajac']]],
+ ['Vješanje','spring',[['31316786016','Amortizer']]]];
+/* šematski crtež po grupi (placeholder) */
+const ART={
+ engine:'<rect x="70" y="80" width="260" height="140" rx="10"/><rect x="100" y="50" width="200" height="34" rx="6"/><path d="M130 50V30M170 50V30M210 50V30M250 50V30"/><circle cx="110" cy="250" r="22"/><path d="M110 228V220M330 150h40v40h-40"/>',
+ disc:'<circle cx="170" cy="150" r="100"/><circle cx="170" cy="150" r="60"/><circle cx="170" cy="150" r="16"/><path d="M262 100h40v100h-40z"/><path d="M302 120h20v60h-20"/>',
+ filter:'<rect x="140" y="50" width="120" height="200" rx="18"/><path d="M140 90h120M140 210h120M160 90v120M180 90v120M200 90v120M220 90v120M240 90v120"/>',
+ gearbox:'<circle cx="150" cy="150" r="95"/><circle cx="150" cy="150" r="60"/><circle cx="150" cy="150" r="14"/><rect x="250" y="100" width="100" height="100" rx="8"/><path d="M245 150h10"/>',
+ spring:'<rect x="185" y="30" width="30" height="120" rx="4"/><rect x="192" y="150" width="16" height="110"/><path d="M160 70l80 15-80 15 80 15-80 15 80 15-80 15 80 15"/><circle cx="200" cy="270" r="12"/>'};
+const PINS=[[330,60],[100,200],[300,250]];
+let vin='',grp=-1;
+
+function carCard(){
+  if(!vin)return '';
+  const mk=WMI[vin.slice(0,3)],ex=EX[mk]||['—','—'];
+  return `<div class="box carc"><div><small>Marka</small><b>${esc(mk||'Nepoznata marka')}</b></div><div><small>Model (primjer)</small><b>${esc(ex[0])}</b></div><div><small>Godina</small><b>${year(vin)||'—'}</b></div><div><small>Motor (primjer)</small><b>${esc(ex[1])}</b></div><div><small>Šasija</small><b class="vn">${esc(vin)}</b></div></div>`}
+
+function catalog(){
+  if(!vin)return '';
+  let h=`<h2>Grupe djelova</h2><div class="grps">${G.map(([n,i],k)=>`<button type="button" data-g="${k}" aria-pressed="${k===grp}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${ic[i]}</svg>${n}</button>`).join('')}</div>`;
+  if(grp<0)return h+`<div class="empty">Izaberite grupu djelova: otvara se šema i spisak brojeva.</div>`;
+  const [n,i,parts]=G[grp];
+  const pins=parts.map((p,k)=>`<a class="pin" data-k="${k}" href="delovi.html?q=${encodeURIComponent(p[0])}"><circle cx="${PINS[k][0]}" cy="${PINS[k][1]}" r="14"/><text x="${PINS[k][0]}" y="${PINS[k][1]+5}" text-anchor="middle">${k+1}</text></a>`).join('');
+  h+=`<div class="cat3"><figure class="dia" style="margin:0"><svg viewBox="0 0 400 300" role="img" aria-label="Šema (maket)"><g fill="none" stroke="currentColor" stroke-width="2.5">${ART[i]}</g>${pins}</svg><figcaption>Šema (maket): <span>${esc(n)}</span></figcaption></figure>
+  <div><div class="plist">${parts.map((p,k)=>`<a data-k="${k}" href="delovi.html?q=${encodeURIComponent(p[0])}"><span class="n">${k+1}</span><span><span class="num">${esc(p[0])}</span><br>${esc(p[1])}</span><span class="go">Ponude →</span></a>`).join('')}</div>
+  <p class="meta" style="margin-top:10px">Kliknite broj dijela: vidite original i zamjenske djelove sa konačnim cijenama.</p></div></div>`;
+  return h}
+
+function render(){
+  const c=$('#crumbs');if(c)c.innerHTML='<a href="index.html">Početna</a> › <span>Katalog po VIN-u</span>';
+  $('#car').innerHTML=carCard();$('#cat').innerHTML=catalog()}
+const redraw=()=>{render();Z.tr($('main'));Z.tr($('#crumbs'))};
+function setVin(raw,push){const v=clean(raw);const e=$('#verr');
+  if(!RX.test(v)){e.textContent=v.length!==17?'VIN ima tačno 17 znakova (slova i brojevi, bez I, O i Q).':'VIN ne smije sadržati slova I, O i Q.';vin='';grp=-1;redraw();return}
+  e.textContent='';if(v!==vin)grp=-1;vin=v;$('#vin').value=v;
+  if(push){const u=new URL(location.href);u.searchParams.set('vin',v);history.replaceState(null,'',u)}
+  redraw()}
+$('#vf').addEventListener('submit',e=>{e.preventDefault();setVin($('#vin').value,true)});
+$('#cat').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;grp=+b.dataset.g;redraw();const d=$('.cat3');if(d)d.scrollIntoView({block:'nearest',behavior:'smooth'})});
+const hl=(k,on)=>{for(const el of document.querySelectorAll(`#cat [data-k="${k}"]`))el.classList.toggle('on',on)};
+$('#cat').addEventListener('mouseover',e=>{const a=e.target.closest('[data-k]');if(a)hl(a.dataset.k,true)});
+$('#cat').addEventListener('mouseout',e=>{const a=e.target.closest('[data-k]');if(a)hl(a.dataset.k,false)});
+
+const D2={
+'Katalog po VIN-u':['Find parts by VIN','Каталог по VIN'],'Početna':['Home','Главная'],
+'Upišite VIN, otvara se katalog vašeg auta.':['Type in your VIN and the parts catalogue for your car opens.','Введите VIN, и откроется каталог вашей машины.'],
+'VIN broj (17 znakova)':['VIN (17 characters)','VIN (17 символов)'],'Otvori katalog':['Open the catalogue','Открыть каталог'],
+'Maket: ovdje će biti katalog proizvođača (plaćeni katalog, npr. Parts-Catalogs). Nađete dio na šemi, kliknete broj i odmah vidite ponude.':['Mockup: the real carmaker catalogue goes here (a paid service such as Parts-Catalogs). You find the part on the diagram, click its number and see the offers straight away.','Макет: здесь будет каталог производителя (платный, например Parts-Catalogs). Находите деталь на схеме, нажимаете номер и сразу видите предложения.'],
+'VIN ima tačno 17 znakova (slova i brojevi, bez I, O i Q).':['A VIN is exactly 17 characters: letters and numbers, but never I, O or Q.','В VIN ровно 17 символов: буквы и цифры, без I, O и Q.'],
+'VIN ne smije sadržati slova I, O i Q.':['A VIN never has the letters I, O or Q in it.','В VIN не бывает букв I, O и Q.'],
+'Marka':['Make','Марка'],'Model (primjer)':['Model (example)','Модель (пример)'],'Godina':['Year','Год'],'Motor (primjer)':['Engine (example)','Двигатель (пример)'],'Šasija':['VIN','Номер кузова (VIN)'],'Nepoznata marka':['Unknown make','Марка не определена'],
+'Grupe djelova':['Part groups','Группы деталей'],'Motor':['Engine','Двигатель'],'Kočnice':['Brakes','Тормоза'],'Filteri':['Filters','Фильтры'],'Kvačilo i mjenjač':['Clutch and gearbox','Сцепление и КПП'],'Vješanje':['Suspension','Подвеска'],
+'Izaberite grupu djelova: otvara se šema i spisak brojeva.':['Pick a group to see the diagram and the list of part numbers.','Выберите группу: откроется схема и список номеров.'],
+'Šema (maket):':['Diagram (mockup):','Схема (макет):'],'Šema (maket)':['Diagram (mockup)','Схема (макет)'],
+'Brizgaljka':['Fuel injector','Форсунка'],'Pumpa visokog pritiska':['High-pressure fuel pump','ТНВД'],'Kočioni diskovi':['Brake discs','Тормозные диски'],'Kočione pločice':['Brake pads','Тормозные колодки'],'Filter ulja':['Oil filter','Масляный фильтр'],'Dvomaseni zamajac':['Dual-mass flywheel','Двухмассовый маховик'],'Amortizer':['Shock absorber','Амортизатор'],
+'Ponude →':['See offers →','Предложения →'],
+'Kliknite broj dijela: vidite original i zamjenske djelove sa konačnim cijenama.':['Click a part number to see genuine and aftermarket parts, with the full price for each.','Нажмите номер детали: увидите оригинал и аналоги с итоговыми ценами.']};
+Z.init(D2,render);
+const q=new URLSearchParams(location.search).get('vin');
+if(q){$('#vin').value=q;setVin(q,false)}else $('#vin').focus();
+}
+</script>
+</body>
+</html>

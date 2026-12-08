@@ -13,27 +13,27 @@
 <script src="common.js"></script>
 <script>
 {
-const {$,esc,byId,price,eur,cart,T}=Z;
+const {$,esc,byId,price,eur,cart,T,pkey}=Z;
 const S={who:'fiz',dl:'kur',pay:'kar',done:''};
 const DL={kur:4,pod:0,srv:4};
 const CITIES=['Podgorica','Nikšić','Bar','Budva','Herceg Novi','Kotor','Tivat','Ulcinj','Cetinje','Bijelo Polje','Pljevlja','Berane','Danilovgrad','Rožaje'];
 const D2={
 'Korpa':['Cart','Корзина'],'Vaša korpa je prazna.':['Your cart is empty.','Корзина пуста.'],'Nazad na pretragu':['Back to search','Вернуться к поиску'],'Ukloni':['Remove','Удалить'],
 'Kupac':['Who\'s buying','Покупатель'],'Fizičko lice':['Private customer','Частное лицо'],'Firma ili servis':['Business or garage','Компания или сервис'],'Pravna lica imaju posebne cijene i plaćanje na fakturu.':['Businesses get trade prices and can pay by invoice.','Для компаний спеццены и оплата по счёту.'],
-'Ime i prezime':['Full name','Имя и фамилия'],'Telefon (Viber)':['Phone (Viber)','Телефон (Viber)'],'E-pošta':['Email','Эл. почта'],'Naziv firme':['Company name','Название компании'],'PIB':['Tax number (PIB)','ИНН (PIB)'],
+'Ime i prezime':['Full name','Имя и фамилия'],'Telefon':['Phone','Телефон'],'E-pošta':['Email','Эл. почта'],'Naziv firme':['Company name','Название компании'],'PIB':['Tax number (PIB)','ИНН (PIB)'],
 'VIN vozila (preporučeno)':['Your car\'s VIN (recommended)','VIN машины (желательно)'],'Provjerimo da dio odgovara prije kupovine.':['We\'ll check the part fits before we buy it.','Проверим, что деталь подходит, до покупки.'],
-'Dostava':['Delivery','Доставка'],'Kurirom na adresu':['Courier to your door','Курьером на адрес'],'Preuzimanje u Podgorici':['Pick up in Podgorica','Самовывоз в Подгорице'],'Besplatno, na našem skladištu.':['Free, from our warehouse.','Бесплатно, с нашего склада.'],'U vaš auto servis':['Straight to your garage','Сразу в ваш автосервис'],'Dostavljamo direktno majstoru.':['We deliver straight to your mechanic.','Привезём прямо мастеру.'],'Sve gradove Crne Gore, 1–2 dana nakon stizanja iz Srbije.':['Anywhere in Montenegro, 1–2 days after it arrives from Serbia.','В любой город Черногории, 1–2 дня после прихода из Сербии.'],
+'Dostava':['Delivery','Доставка'],'Kurirom na adresu':['Courier to your door','Курьером на адрес'],'Preuzimanje u Podgorici':['Pick up in Podgorica','Самовывоз в Подгорице'],'Besplatno, na našem skladištu.':['Free, from our warehouse.','Бесплатно, с нашего склада.'],'U vaš auto servis':['Straight to your garage','Сразу в ваш автосервис'],'Dostavljamo direktno majstoru.':['We deliver straight to your mechanic.','Привезём прямо мастеру.'],'Sve gradove Crne Gore, 1–2 dana nakon što dio stigne u Crnu Goru.':['Anywhere in Montenegro, 1–2 days after the part reaches Montenegro.','В любой город Черногории, 1–2 дня после того, как деталь придёт в Черногорию.'],
 'Grad':['Town','Город'],'Adresa':['Address','Адрес'],'Naziv servisa i adresa':['Garage name and address','Название и адрес сервиса'],'Napomena':['Notes','Комментарий'],
-'Plaćanje':['Payment','Оплата'],'Karticom online':['Card, online','Картой онлайн'],'Jedno plaćanje. Iznos za dio ide direktno dobavljaču u Srbiji, ostatak nama.':['One payment. The cost of the part goes straight to the supplier in Serbia, and the rest comes to us.','Один платёж. Стоимость детали уходит прямо поставщику в Сербии, остальное нам.'],
+'Plaćanje':['Payment','Оплата'],'Karticom online':['Card, online','Картой онлайн'],'Jedno plaćanje. Iznos za dio ide direktno dobavljaču, ostatak nama.':['You pay once. The cost of the part goes straight to the supplier, and the rest comes to us.','Один платёж. Стоимость детали уходит прямо поставщику, остальное нам.'],
 'Pouzećem':['Pay on delivery','При получении'],'Plaćate kuriru ili na skladištu kad dio stigne. Za djelove po narudžbi tražimo avans.':['You pay the courier, or at our warehouse, when the part arrives. For made-to-order parts we ask for a deposit.','Платите курьеру или на складе, когда деталь приедет. За детали под заказ берём предоплату.'],
 'Na fakturu':['By invoice','По счёту'],'Samo za firme i servise sa ugovorom.':['Only for businesses and garages with an account.','Только для компаний и сервисов с договором.'],
 'Pregled narudžbe':['Order summary','Ваш заказ'],'Dostava po Crnoj Gori':['Delivery in Montenegro','Доставка по Черногории'],'Za plaćanje':['To pay','К оплате'],
 'Prihvatam uslove korišćenja i pravila povrata.':['I accept the terms of use and the returns policy.','Принимаю условия использования и правила возврата.'],
-'Fizička lica mogu vratiti dio u roku od 14 dana bez navođenja razloga, ako je neugrađen i u originalnom pakovanju. Troškove vraćanja plaća kupac.':['Private customers can send a part back within 14 days without giving a reason, as long as it\'s unused and in its original box. You pay the cost of sending it back.','Частные лица могут вернуть деталь в течение 14 дней без объяснения причин, если она не установлена и в заводской упаковке. Обратную доставку оплачивает покупатель.'],
+'Povrat i reklamacije idu po uslovima dobavljača: 14 dana od prijema za povrat bez navođenja razloga, dio mora biti neugrađen. Vraćanje je sporo i plaća ga kupac, zato provjerite broj dijela prije plaćanja.':['Returns and faulty parts are handled under the supplier’s terms: you have 14 days from delivery to send a part back without giving a reason, as long as it has not been fitted. Sending it back is slow and paid by you, so please double-check the part number before you pay.','Возврат и претензии по условиям поставщика: 14 дней с получения на возврат без объяснения причин, деталь не должна быть установлена. Обратная отправка медленная и за счёт покупателя, поэтому проверьте номер детали до оплаты.'],'Uslovi povrata':['Return terms','Условия возврата'],
 'Potvrdi narudžbu':['Place order','Оформить заказ'],'Popunite obavezna polja.':['Please fill in the required fields.','Заполните обязательные поля.'],
 'Maket: plaćanje karticom čeka izbor platnog partnera (PaySpot / Monri / NLB). Ništa se ne šalje i ne naplaćuje.':['Mockup: card payments are waiting on our choice of payment partner (PaySpot / Monri / NLB). Nothing is sent or charged.','Макет: оплата картой ждёт выбора платёжного партнёра (PaySpot / Monri / NLB). Ничего не отправляется и не списывается.'],
 'Hvala, narudžba je primljena':['Thanks, we\'ve got your order','Спасибо, заказ принят'],
-'Operater vas zove ili piše na Viber u roku od sat vremena radnim danima da potvrdi dio, cijenu i rok. Tek tada kupujemo dio u Srbiji.':['We\'ll call you or message you on Viber within an hour on working days to confirm the part, the price and the delivery time. Only then do we buy the part in Serbia.','Оператор позвонит или напишет в Viber в течение часа в рабочее время, чтобы подтвердить деталь, цену и срок. Только после этого покупаем деталь в Сербии.'],
+'Javljamo vam se telefonom ili porukom u roku od sat vremena radnim danima da potvrdimo dio, cijenu i rok. Tek tada kupujemo dio kod dobavljača.':['On working days we will call or text you within an hour to confirm the part, the price and when it will arrive. Only then do we buy the part from the supplier.','В рабочее время мы позвоним или напишем вам в течение часа, чтобы подтвердить деталь, цену и срок. Только после этого покупаем деталь у поставщика.'],
 'Broj narudžbe (maket):':['Order number (mockup):','Номер заказа (макет):'],'Na početnu':['Back to home','На главную'],'kom':['pcs','шт']};
 const lines=()=>cart.get().map(l=>({...l,p:byId(l.id),pr:price(byId(l.id))}));
 function sums(){const ls=lines(),s={part:0,ship:0,vat:0,svc:0,total:0};for(const l of ls)for(const k in s)s[k]+=l.pr[k]*l.q;s.dl=ls.length?DL[S.dl]:0;s.all=s.total+s.dl;return s}
@@ -43,13 +43,13 @@ const keep={};
 function render(){
   for(const i of document.querySelectorAll('#root input[id],#root select[id],#root textarea[id]'))if(i.type!=='checkbox')keep[i.id]=i.value;else keep[i.id]=i.checked;
   $('#crumbs').innerHTML=`<a href="index.html">Početna</a> › <span>Korpa</span>`;
-  if(S.done){$('#root').innerHTML=`<div class="done"><h1>Hvala, narudžba je primljena</h1><p>Operater vas zove ili piše na Viber u roku od sat vremena radnim danima da potvrdi dio, cijenu i rok. Tek tada kupujemo dio u Srbiji.</p><p><span>Broj narudžbe (maket):</span> <b>${S.done}</b></p><a class="btn" style="display:inline-grid;place-items:center;text-decoration:none" href="index.html">Na početnu</a></div>`;return}
+  if(S.done){$('#root').innerHTML=`<div class="done"><h1>Hvala, narudžba je primljena</h1><p>Javljamo vam se telefonom ili porukom u roku od sat vremena radnim danima da potvrdimo dio, cijenu i rok. Tek tada kupujemo dio kod dobavljača.</p><p><span>Broj narudžbe (maket):</span> <b>${S.done}</b></p><a class="btn" style="display:inline-grid;place-items:center;text-decoration:none" href="index.html">Na početnu</a></div>`;return}
   const ls=lines();
   if(!ls.length){$('#root').innerHTML=`<h1>Korpa</h1><div class="empty" style="margin-top:14px"><p>Vaša korpa je prazna.</p><a class="btn" style="display:inline-grid;place-items:center;text-decoration:none" href="delovi.html?q=R2AA-13-H50">Nazad na pretragu</a></div>`;return}
   const s=sums(),firm=S.who==='firm';if(!firm&&S.pay==='fak')S.pay='kar';
   $('#root').innerHTML=`<h1>Korpa</h1><div class="cartg" style="margin-top:14px">
   <div>
-    <div class="box">${ls.map(l=>`<div class="line"><div><a href="deo.html?id=${l.id}"><b>${esc(l.p.name)}</b></a><div class="meta"><span>${esc(l.p.brand)} ${esc(l.p.art)}</span><span>${esc(l.p.car)}</span></div></div>
+    <div class="box">${ls.map(l=>`<div class="line"><div><a href="deo.html?k=${encodeURIComponent(pkey(l.p))}"><b>${esc(l.p.name)}</b></a><div style="margin:2px 0"><span class="badge ${l.p.or?'b-or':'b-zm'}">${l.p.or?'Original':'Zamjenski'}</span>${Z.srcBadge(l.p)}</div><div class="meta"><span>${esc(l.p.brand)} ${esc(l.p.art)}</span><span>${esc(l.p.car)}</span><span>${esc(l.p.sup)}</span></div></div>
       <span class="qty"><button type="button" data-q="${l.id}" data-d="-1" aria-label="−">−</button><input value="${l.q}" readonly aria-label="Količina"><button type="button" data-q="${l.id}" data-d="1" aria-label="+">+</button></span>
       <b style="white-space:nowrap">${eur(l.pr.total*l.q)}</b><button class="x" type="button" data-rm="${l.id}">Ukloni</button></div>`).join('')}</div>
     <form id="fo" novalidate>
@@ -57,23 +57,23 @@ function render(){
     <div class="opts" style="grid-template-columns:1fr 1fr">${opt('who','fiz','Fizičko lice','')}${opt('who','firm','Firma ili servis','Pravna lica imaju posebne cijene i plaćanje na fakturu.')}</div>
     <div class="fm" style="margin-top:12px">
       ${firm?`<label><span>Naziv firme <i>*</i></span><input id="fn" required></label><label><span>PIB <i>*</i></span><input id="pib" required inputmode="numeric"></label>`:''}
-      <label><span>Ime i prezime <i>*</i></span><input id="nm" required autocomplete="name"></label><label><span>Telefon (Viber) <i>*</i></span><input id="ph" required type="tel" autocomplete="tel" placeholder="+382"></label>
+      <label><span>Ime i prezime <i>*</i></span><input id="nm" required autocomplete="name"></label><label><span>Telefon <i>*</i></span><input id="ph" required type="tel" autocomplete="tel" placeholder="+382"></label>
       <label><span>E-pošta</span><input id="em" type="email" autocomplete="email"></label><label><span>VIN vozila (preporučeno)</span><input id="vin" maxlength="17" style="text-transform:uppercase"><small>Provjerimo da dio odgovara prije kupovine.</small></label>
     </div>
     <h2 class="sec">Dostava</h2>
-    <div class="opts">${opt('dl','kur','Kurirom na adresu','Sve gradove Crne Gore, 1–2 dana nakon stizanja iz Srbije.',0,eur(DL.kur))}${opt('dl','pod','Preuzimanje u Podgorici','Besplatno, na našem skladištu.',0,'0 €')}${opt('dl','srv','U vaš auto servis','Dostavljamo direktno majstoru.',0,eur(DL.srv))}</div>
+    <div class="opts">${opt('dl','kur','Kurirom na adresu','Sve gradove Crne Gore, 1–2 dana nakon što dio stigne u Crnu Goru.',0,eur(DL.kur))}${opt('dl','pod','Preuzimanje u Podgorici','Besplatno, na našem skladištu.',0,'0 €')}${opt('dl','srv','U vaš auto servis','Dostavljamo direktno majstoru.',0,eur(DL.srv))}</div>
     <div class="fm" style="margin-top:12px">${S.dl==='pod'?'':`<label><span>Grad <i>*</i></span><select id="ct" required><option value=""></option>${CITIES.map(c=>`<option>${c}</option>`).join('')}</select></label><label><span>${S.dl==='srv'?'Naziv servisa i adresa':'Adresa'} <i>*</i></span><input id="ad" required></label>`}
       <label class="w"><span>Napomena</span><textarea id="nt"></textarea></label></div>
     <h2 class="sec">Plaćanje</h2>
-    <div class="opts">${opt('pay','kar','Karticom online','Jedno plaćanje. Iznos za dio ide direktno dobavljaču u Srbiji, ostatak nama.')}${opt('pay','pou','Pouzećem','Plaćate kuriru ili na skladištu kad dio stigne. Za djelove po narudžbi tražimo avans.')}${opt('pay','fak','Na fakturu','Samo za firme i servise sa ugovorom.',!firm)}</div>
+    <div class="opts">${opt('pay','kar','Karticom online','Jedno plaćanje. Iznos za dio ide direktno dobavljaču, ostatak nama.')}${opt('pay','pou','Pouzećem','Plaćate kuriru ili na skladištu kad dio stigne. Za djelove po narudžbi tražimo avans.')}${opt('pay','fak','Na fakturu','Samo za firme i servise sa ugovorom.',!firm)}</div>
     <p class="note" style="text-align:left">Maket: plaćanje karticom čeka izbor platnog partnera (PaySpot / Monri / NLB). Ništa se ne šalje i ne naplaćuje.</p>
     </form>
   </div>
   <aside class="box side">
     <h3>Pregled narudžbe</h3>
-    <table class="brk"><tr><td>Dio (plaćamo dobavljaču)</td><td>${eur(s.part)}</td></tr><tr><td>Dostava do Crne Gore</td><td>${eur(s.ship)}</td></tr><tr><td>PDV 21% (Crna Gora)</td><td>${eur(s.vat)}</td></tr><tr><td>Naša usluga</td><td>${eur(s.svc)}</td></tr><tr><td>Dostava po Crnoj Gori</td><td>${eur(s.dl)}</td></tr><tr class="tot"><td>Za plaćanje</td><td>${eur(s.all)}</td></tr></table>
+    <table class="brk"><tr><td>Dio (plaćamo dobavljaču)</td><td>${eur(s.part)}</td></tr><tr><td>Dostava do Crne Gore</td><td>${eur(s.ship)}</td></tr><tr><td>PDV 21% i carina (Crna Gora)</td><td>${eur(s.vat)}</td></tr><tr><td>Naša usluga</td><td>${eur(s.svc)}</td></tr><tr><td>Dostava po Crnoj Gori</td><td>${eur(s.dl)}</td></tr><tr class="tot"><td>Za plaćanje</td><td>${eur(s.all)}</td></tr></table>
     <label class="ck" style="align-items:flex-start;font-size:14px"><input type="checkbox" id="ag" form="fo" style="margin-top:2px"><span>Prihvatam uslove korišćenja i pravila povrata.</span></label>
-    <p class="meta" style="font-size:12px;margin:4px 0">Fizička lica mogu vratiti dio u roku od 14 dana bez navođenja razloga, ako je neugrađen i u originalnom pakovanju. Troškove vraćanja plaća kupac.</p>
+    <p class="meta" style="font-size:12px;margin:4px 0">Povrat i reklamacije idu po uslovima dobavljača: 14 dana od prijema za povrat bez navođenja razloga, dio mora biti neugrađen. Vraćanje je sporo i plaća ga kupac, zato provjerite broj dijela prije plaćanja.</p><a class="meta" style="font-size:12px" href="uslovi.html#povrat">Uslovi povrata</a>
     <button class="btn" type="submit" form="fo">Potvrdi narudžbu</button>
     <div class="msg" id="msg" role="alert" style="margin:8px 0 0"></div>
   </aside></div>`;
