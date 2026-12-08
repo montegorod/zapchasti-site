@@ -47,7 +47,7 @@ function offer(p,i,o){const x=price(p),cheap=o.length>1&&i===0,fastD=Math.min(..
   <div class="ofh"><b class="ofn">${FX('offerN',i+1)}</b>${cheap?'<span class="badge b-best">Najpovoljnije</span>':''}${fast?'<span class="badge b-fast">Najbrže</span>':''}${Z.srcBadge(p)}<span class="ofs">${esc(p.sup)}</span></div>
   <div class="ofb"><div><div class="meta" style="margin-bottom:4px"><span><b>${esc(p.brand)}</b> ${esc(p.art)}</span></div>${Z.avail(p)}
     <table class="brk">${rows}</table></div>
-    <div class="ofp"><span class="pz">${eur(x.total)}</span><small>Konačna cijena</small>${p.src==='me'?Z.shopBtn(p):`<button class="btn" type="button" data-order="${p.id}">Naruči</button>`}</div></div>
+    <div class="ofp"><span class="pz">${eur(x.total)}</span><small>Konačna cijena</small>${p.src==='me'?Z.shopBtn(p):`<button class="btn" type="button" data-order="${p.id}" aria-haspopup="dialog">Naruči</button><button class="ghost ofc" type="button" data-add="${p.id}">U korpu</button>`}</div></div>
   <details class="ret"><summary>Povrat i garancija</summary><p>${RET[p.src]}</p><p class="draft">Nacrt teksta — provjerava pravnik</p></details>
 </article>`}
 
@@ -87,7 +87,9 @@ function render(){
   document.querySelectorAll('details.ret').forEach((d,i)=>d.open=!!op[i]);
   document.title=T(pr.name)+' · '+pr.brands.join(', ');
 }
-document.addEventListener('click',e=>{const b=e.target.closest('[data-order]');if(b){cart.add(b.dataset.order);location.href='korpa.html'}});
+/* Naruči: modal s narudžbom na ime kupca kod prodavca (Z.order u common.js); U korpu: ostaje za više djelova odjednom */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-order]');if(b){Z.order([{id:b.dataset.order,q:1}],{opener:b});return}
+  const a=e.target.closest('[data-add]');if(a){cart.add(a.dataset.add);a.textContent=T('Dodato u korpu ✓')}});
 Z.init(D2,render);
 }
 </script>
