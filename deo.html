@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="sr-Latn-ME">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maket: kartica dijela</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<main class="pg"><div class="wrap" id="root"></div></main>
+<script src="common.js"></script>
+<script>
+{
+const {$,esc,P,byId,price,eur,cart,T,F}=Z;
+const p=byId(new URLSearchParams(location.search).get('id'))||P[0];
+let qty=1;
+const D2={
+'Šta ulazi u cijenu':['What the price includes','Из чего складывается цена'],'Količina':['Quantity','Количество'],
+'Odgovara li mom autu? Provjera po VIN-u':['Will it fit my car? Check by VIN','Подойдёт ли на мою машину? Проверка по VIN'],
+'Pošaljite VIN, operater provjerava po katalogu proizvođača prije nego što kupimo dio. Tako izbjegavamo pogrešne djelove i povrate.':['Send us your VIN and we\'ll check it against the maker\'s catalogue before we buy the part. That way you don\'t end up with the wrong part.','Пришлите VIN, оператор сверит деталь по каталогу производителя до покупки. Так не будет ошибок и возвратов.'],
+'Karakteristike':['Details','Характеристики'],'Proizvođač dijela':['Brand','Производитель'],'Broj dijela':['Part number','Номер детали'],'Vrsta':['Type','Тип'],'Kategorija':['Category','Категория'],'Odgovara za':['Fits','Подходит для'],'Dobavljač':['Supplier','Поставщик'],'Rok':['Delivery time','Срок'],
+'OEM brojevi':['OEM numbers','OEM-номера'],'Druge ponude za isti dio':['Other offers for the same part','Другие предложения на эту деталь'],
+'Dostava, povrat i garancija':['Delivery, returns and warranty','Доставка, возврат и гарантия'],
+'Dio kupujemo kod dobavljača u Srbiji kad potvrdite narudžbu. Dostavljamo u sve gradove Crne Gore ili ga preuzimate u Podgorici.':['We buy the part from the supplier in Serbia once you confirm your order. We deliver anywhere in Montenegro, or you can pick it up in Podgorica.','Мы покупаем деталь у поставщика в Сербии после подтверждения заказа. Доставляем в любой город Черногории или выдаём в Подгорице.'],
+'Ako ste fizičko lice i kupujete preko sajta, imate 14 dana da vratite dio bez navođenja razloga. Dio mora biti neugrađen i u originalnom pakovanju. Troškove vraćanja plaća kupac.':['If you\'re buying online as a private customer, you can send the part back within 14 days without giving a reason. It has to be unused and in its original box. You pay the cost of sending it back.','Если вы покупаете на сайте как частное лицо, можно вернуть деталь в течение 14 дней без объяснения причин. Деталь не должна быть установлена и должна быть в заводской упаковке. Обратную доставку оплачивает покупатель.'],
+'Garancija proizvođača: najmanje 2 godine za fizička lica.':['Manufacturer\'s warranty: at least 2 years for private customers.','Гарантия производителя: не меньше 2 лет для частных лиц.'],
+'Cijena je primjer: dio bez srpskog PDV-a, dostava 7% (najmanje 6 €), PDV 21% u Crnoj Gori i naša usluga 12% (najmanje 4 €).':['This price is an example: the part without Serbian VAT, delivery at 7% (at least €6), 21% Montenegrin VAT and our fee of 12% (at least €4).','Цена для примера: деталь без сербского НДС, доставка 7% (минимум 6 €), НДС Черногории 21% и наша услуга 12% (минимум 4 €).'],
+'Korpa':['Cart','Корзина'],'Idi u korpu':['Go to cart','Перейти в корзину']};
+function render(){
+  const pr=price(p),alt=P.filter(x=>x.g===p.g&&x.id!==p.id);
+  $('#crumbs').innerHTML=`<a href="index.html">Početna</a> › <a href="delovi.html?kat=${encodeURIComponent(p.kat)}">${esc(p.kat)}</a> › <span>${esc(p.name)}</span>`;
+  $('#root').innerHTML=`<div class="prod">
+  <div><div class="gal">${Z.icDraw.replace(/48/g,'140')}</div></div>
+  <div>
+    <span class="badge ${p.or?'b-or':'b-zm'}">${p.or?'Original':'Zamjenski'}</span>
+    <h1 style="margin:8px 0 4px">${esc(p.name)}</h1>
+    <p class="meta" style="margin:0 0 12px"><span><b>${esc(p.brand)}</b> ${esc(p.art)}</span><span>${esc(p.car)}</span></p>
+    <div class="box">
+      <div class="big">${eur(pr.total*qty)}</div>
+      <span class="${p.stock?'ok':'wait'}">${p.stock?F('stock',p.stock,p.days):F('order',p.days)}</span>
+      <div style="display:flex;gap:10px;align-items:center;margin:14px 0;flex-wrap:wrap">
+        <span class="qty" aria-label="Količina"><button type="button" data-d="-1" aria-label="−">−</button><input id="qn" value="${qty}" inputmode="numeric" aria-label="Količina"><button type="button" data-d="1" aria-label="+">+</button></span>
+        <button class="btn" type="button" id="add">U korpu</button>
+      </div>
+      <div class="msg" id="msg" role="status" style="margin:0 0 10px"></div>
+      <details><summary>Šta ulazi u cijenu</summary>
+        <table class="brk"><tr><td>Dio (plaćamo dobavljaču u Srbiji)</td><td>${eur(pr.part*qty)}</td></tr><tr><td>Dostava iz Srbije</td><td>${eur(pr.ship*qty)}</td></tr><tr><td>PDV 21% (Crna Gora)</td><td>${eur(pr.vat*qty)}</td></tr><tr><td>Naša usluga</td><td>${eur(pr.svc*qty)}</td></tr><tr class="tot"><td>Ukupno</td><td>${eur(pr.total*qty)}</td></tr></table>
+        <p class="meta">Cijena je primjer: dio bez srpskog PDV-a, dostava 7% (najmanje 6 €), PDV 21% u Crnoj Gori i naša usluga 12% (najmanje 4 €).</p></details>
+    </div>
+    <div class="panel dark" style="margin-top:14px"><b>Odgovara li mom autu? Provjera po VIN-u</b><p>Pošaljite VIN, operater provjerava po katalogu proizvođača prije nego što kupimo dio. Tako izbjegavamo pogrešne djelove i povrate.</p><button class="btn" type="button">Pošalji upit na Viber</button></div>
+  </div></div>
+  <div class="split sec">
+    <div><h2>Karakteristike</h2><table class="spec">
+      <tr><th>Proizvođač dijela</th><td>${esc(p.brand)}</td></tr><tr><th>Broj dijela</th><td>${esc(p.art)}</td></tr>
+      <tr><th>Vrsta</th><td>${p.or?'Original':'Zamjenski'}</td></tr><tr><th>Kategorija</th><td>${esc(p.kat)}</td></tr>
+      <tr><th>Odgovara za</th><td>${esc(p.car)}</td></tr><tr><th>Dobavljač</th><td>${esc(p.sup)}</td></tr>
+      <tr><th>OEM brojevi</th><td>${p.oem.map(esc).join('<br>')}</td></tr></table></div>
+    <div><h2>Dostava, povrat i garancija</h2>
+      <p>Dio kupujemo kod dobavljača u Srbiji kad potvrdite narudžbu. Dostavljamo u sve gradove Crne Gore ili ga preuzimate u Podgorici.</p>
+      <p>Ako ste fizičko lice i kupujete preko sajta, imate 14 dana da vratite dio bez navođenja razloga. Dio mora biti neugrađen i u originalnom pakovanju. Troškove vraćanja plaća kupac.</p>
+      <p>Garancija proizvođača: najmanje 2 godine za fizička lica.</p></div>
+  </div>
+  ${alt.length?`<div class="sec"><h2>Druge ponude za isti dio</h2>${alt.map(a=>`<div class="row"><a class="ph" href="deo.html?id=${a.id}">${Z.icDraw}</a><div><h3><span class="badge ${a.or?'b-or':'b-zm'}">${a.or?'Original':'Zamjenski'}</span><a href="deo.html?id=${a.id}">${esc(a.name)}</a></h3><div class="meta"><span><b>${esc(a.brand)}</b> ${esc(a.art)}</span><span>${esc(a.sup)}</span></div><span class="${a.stock?'ok':'wait'}">${a.stock?F('stock',a.stock,a.days):F('order',a.days)}</span></div><div class="buy"><span class="pz">${eur(price(a).total)}</span><a class="ghost" style="display:grid;place-items:center;text-decoration:none" href="deo.html?id=${a.id}">Detalji</a></div></div>`).join('')}</div>`:''}`;
+}
+const redraw=()=>{const o=document.querySelector('details')?.open;render();if(o)document.querySelector('details').open=true;Z.tr($('#root'));Z.tr($('#crumbs'))};
+document.addEventListener('click',e=>{const d=e.target.closest('[data-d]');if(d){qty=Math.max(1,Math.min(99,qty+ +d.dataset.d));redraw()}
+  if(e.target.id==='add'){cart.add(p.id,qty);const m=$('#msg');m.innerHTML=`${esc(F('added',cart.count()))} · <a href="korpa.html">${esc(T('Idi u korpu'))}</a>`;m.style.display='block'}});
+document.addEventListener('change',e=>{if(e.target.id==='qn'){qty=Math.max(1,Math.min(99,parseInt(e.target.value)||1));redraw()}});
+document.title=p.name+' '+p.art;
+Z.init(D2,render);
+}
+</script>
+</body>
+</html>
