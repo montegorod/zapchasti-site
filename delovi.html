@@ -39,7 +39,7 @@
 <script src="common.js"></script>
 <script>
 {
-const {$,esc,norm,P,eur,T,FX}=Z;
+const {$,esc,norm,P,eur,T,FX,price,pkey}=Z;
 const q=new URLSearchParams(location.search);
 const qs=(q.get('q')||'').trim(),kat=q.get('kat')||'',mk=q.get('mk')||'',md=q.get('md')||'',mt=q.get('mt')||'';
 const c=norm(qs);
@@ -63,7 +63,10 @@ const isHit=pr=>mode==='q'&&pr.offers.some(o=>norm(o.art)===c||(o.or&&o.oem.some
 const D2={
 'Odakle':['Where it comes from','Откуда'],'Vrsta dijela':['Type of part','Тип детали'],'Proizvođač':['Brand','Производитель'],'Dostupnost':['Availability','Наличие'],'Samo na stanju':['In stock only','Только в наличии'],'Stiže za najviše 5 dana':['Arrives within 5 days','Привезём не дольше 5 дней'],'Redoslijed':['Sort by','Сортировка'],'Preporučeno':['Recommended','Рекомендуем'],'Najniža cijena':['Lowest price','Сначала дешевле'],'Najkraći rok':['Fastest delivery','Сначала быстрее'],'Filteri':['Filters','Фильтры'],
 'Ne znate broj dijela? Upišite VIN — otvara se katalog vašeg auta.':['Don\u2019t know the part number? Enter your VIN and we\u2019ll open the parts catalogue for your exact car.','Не знаете номер детали? Введите VIN, и откроется каталог именно вашей машины.'],
-'Prvo izaberite: original ili zamjenski dio određene marke. Cijene su konačne: dostava, carina i PDV su uračunati.':['First choose between the original part and a part from another brand. Prices are final: shipping, import duty and VAT are already included.','Сначала выберите: оригинал или аналог конкретной марки. Цены окончательные: доставка, таможня и НДС уже включены.'],
+'Original ima jednu karticu sa svim ponudama. Zamjenske djelove možete naručiti odmah iz liste ispod. Cijene su konačne: dostava, carina i PDV su uračunati.':['The genuine part has one card with all its offers. Parts from other brands are listed below, and you can order them right from the list. Prices are final: shipping, import duty and VAT are already included.','У оригинала одна карточка со всеми предложениями. Аналоги собраны в список ниже, заказать можно прямо из него. Цены окончательные: доставка, таможня и НДС уже включены.'],
+'Zamjenski djelovi — sve ponude':['Parts from other brands: every offer','Аналоги: все предложения'],
+'Sve ponude drugih proizvođača i dobavljača u jednoj listi. Obično su jeftinije od originala, a kvalitet zavisi od marke.':['Every offer from other brands and suppliers in one list. They usually cost less than the genuine part, and the quality depends on the brand.','Все предложения других производителей и поставщиков одним списком. Обычно дешевле оригинала, качество зависит от марки.'],
+'Najpovoljnije':['Lowest price','Дешевле всех'],'Najbrže':['Fastest','Быстрее всех'],'Naruči':['Order','Заказать'],'Iz čega je cijena':['What makes up the price','Из чего цена'],'Cijena prodavnice':['Shop price','Цена магазина'],'besplatno':['free','бесплатно'],
 'Zamjenski djelovi':['Parts from other brands','Аналоги'],
 'Dio iste marke koju ugrađuje proizvođač auta.':['Made by the same company that supplies the car maker.','Деталь той же марки, что ставит завод.'],
 'Isti dio drugih proizvođača. Obično je jeftiniji, a kvalitet zavisi od marke.':['The same part made by other companies. It usually costs less, and the quality depends on the brand.','Та же деталь других производителей. Обычно дешевле, качество зависит от марки.'],
@@ -86,18 +89,35 @@ function card(pr){const u=`deo.html?k=${encodeURIComponent(pr.k)}`,one=pr.min===
   <div class="pcp"><span class="pz">${pz}</span><small>Konačna cijena</small><a class="btn" href="${u}">Pogledaj ponude →</a></div>
 </article>`}
 
+/* zamjenski: jedna lista svih ponuda svih marki i dobavljača */
+function aoRow(p,cheap,fast){const x=price(p),me=p.src==='me',u=`deo.html?k=${encodeURIComponent(pkey(p))}`;
+  const rows=me
+   ?`<tr><td>Cijena prodavnice</td><td>${eur(x.total)}</td></tr><tr><td>Naša usluga</td><td class="fr">besplatno</td></tr>`
+   :`<tr><td>Dio (plaćate direktno prodavcu)</td><td>${eur(x.part)}</td></tr><tr><td>Dostava do Crne Gore</td><td>${eur(x.ship)}</td></tr><tr><td>PDV 21% i carina (Crna Gora)</td><td>${eur(x.vat)}</td></tr><tr><td>Naša usluga</td><td>${eur(x.svc)}</td></tr>`;
+  return `<article class="ao${cheap?' ao-best':''}${me?' row-me':''}">
+  <div class="aoi"><div class="aoh">${cheap?'<span class="badge b-best">Najpovoljnije</span>':''}${fast?'<span class="badge b-fast">Najbrže</span>':''}${Z.srcBadge(p)}<span class="aos">${esc(p.sup)}</span></div>
+    <h3><b>${esc(Z.bname(p.brand))}</b> <span class="aoa">${esc(p.art)}</span></h3>
+    <div class="meta"><span>${esc(p.name)}</span></div>
+    ${Z.avail(p)}
+    <details class="aob"><summary>Iz čega je cijena</summary><table class="brk">${rows}<tr class="tot"><td>Ukupno</td><td>${eur(x.total)}</td></tr></table></details></div>
+  <div class="aop"><span class="pz">${eur(x.total)}</span><small>Konačna cijena</small>${me?Z.shopBtn(p):`<button class="btn" type="button" data-order="${p.id}" aria-haspopup="dialog">Naruči</button><a class="aod" href="${u}">Detalji</a>`}</div>
+</article>`}
+function aoList(prods){const s=$('#srt').value,tot=p=>price(p).total;
+  const o=prods.filter(p=>!p.or).flatMap(p=>p.offers);if(!o.length)return '';
+  const l=[...o].sort(s==='dy'?(a,b)=>a.days-b.days||tot(a)-tot(b):(a,b)=>tot(a)-tot(b)||a.days-b.days);
+  const byP=[...o].sort((a,b)=>tot(a)-tot(b)||a.days-b.days)[0],byD=[...o].sort((a,b)=>a.days-b.days||tot(a)-tot(b))[0],two=o.length>1;
+  return `<div class="aol">${l.map(p=>aoRow(p,two&&p===byP,two&&p===byD)).join('')}</div>`}
+
 function filtered(){const ok=k=>document.querySelector(`[data-f=${k}]`).checked;
   return base.filter(p=>(p.or?ok('or'):ok('zm'))&&(!brandSel.size||brandSel.has(Z.bname(p.brand)))&&document.querySelector(`[data-s=${p.src}]`).checked&&(!$('#fst').checked||p.stock>0)&&(!$('#fd5').checked||p.days<=5))}
-function sortP(l){const s=$('#srt').value;
-  return [...l].sort(s==='pa'?(a,b)=>a.min-b.min:s==='dy'?(a,b)=>a.fast-b.fast||a.min-b.min:(a,b)=>(b.stock-a.stock)||(b.offers.length-a.offers.length)||a.min-b.min)}
-function blocks(prods,many){const o=prods.filter(p=>p.or),z=sortP(prods.filter(p=>!p.or)),H=many?'h3':'h2';
+function blocks(prods,many){const o=prods.filter(p=>p.or),z=prods.filter(p=>!p.or),H=many?'h3':'h2';
   return (o.length?`<section class="blk"><${H} class="grp">Original</${H}><p class="bsub">Dio iste marke koju ugrađuje proizvođač auta.</p>${o.map(card).join('')}</section>`:'')
-   +(z.length?`<section class="blk"><${H} class="grp">Zamjenski djelovi</${H}><p class="bsub">Isti dio drugih proizvođača. Obično je jeftiniji, a kvalitet zavisi od marke.</p><div class="pcs">${z.map(card).join('')}</div></section>`:'')}
+   +(z.length?`<section class="blk"><${H} class="grp">Zamjenski djelovi — sve ponude</${H}><p class="bsub">Sve ponude drugih proizvođača i dobavljača u jednoj listi. Obično su jeftinije od originala, a kvalitet zavisi od marke.</p>${aoList(z)}</section>`:'')}
 
 function render(){
   $('#crumbs').innerHTML=`<a href="index.html">Početna</a> › ${mode==='car'?`<span>Djelovi za vaše vozilo</span>`:`<span>Rezultati pretrage</span>`}`;
   $('#h').textContent=mode==='q'?`„${qs}“`:mode==='vin'?`VIN ${c}`:(mk?[mk,md,mt].filter(Boolean).join(' '):katN?T(katN):T('Svi djelovi'));
-  $('#lead').textContent='Prvo izaberite: original ili zamjenski dio određene marke. Cijene su konačne: dostava, carina i PDV su uračunati.';
+  $('#lead').textContent='Original ima jednu karticu sa svim ponudama. Zamjenske djelove možete naručiti odmah iz liste ispod. Cijene su konačne: dostava, carina i PDV su uračunati.';
   $('#car').innerHTML=mode==='car'&&mk?`<span class="carchip">${esc([mk,md,mt].filter(Boolean).join(' · '))} <a href="index.html#marke" style="font-weight:400">Promijeni vozilo</a></span>`:'';
   $('#cats').innerHTML=mode==='car'?`<div class="cats2">${KATS.map(([n,s])=>{const u=new URLSearchParams({mk,md,mt,kat:n});for(const k of [...u.keys()])if(!u.get(k))u.delete(k);return `<a href="delovi.html?${u}" aria-current="${n===katN}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${s}</svg>${n}</a>`}).join('')}</div>`:'';
   const brands=[...new Set(base.map(p=>Z.bname(p.brand)))].sort();
@@ -116,6 +136,8 @@ function render(){
 const redraw=()=>{render();Z.tr($('main'));Z.trX($('main'));Z.tr($('#crumbs'))};
 document.addEventListener('change',e=>{if(e.target.dataset.b!==undefined){e.target.checked?brandSel.add(e.target.dataset.b):brandSel.delete(e.target.dataset.b)}if(e.target.closest('.side'))redraw()});
 document.addEventListener('click',e=>{
+  /* Naruči iz liste zamjenskih: isti modal kao na deo.html */
+  const b=e.target.closest('[data-order]');if(b){Z.order([{id:b.dataset.order,q:1}],{opener:b});return}
   if(e.target.id==='reset'){for(const i of document.querySelectorAll('.side input'))i.checked=!!(i.dataset.f||i.dataset.s);brandSel.clear();$('#srt').value='rec';redraw()}});
 Z.init(D2,render);
 const si=document.querySelector('.sub input');if(si)si.value=qs;

@@ -292,3 +292,18 @@ footer .wrap.legal{display:block;padding-top:14px;padding-bottom:14px}
 @media(max-width:600px){.om{padding:0;place-items:end stretch}.om-d{max-height:100dvh;border-radius:16px 16px 0 0}.om-h,.om-pg,.om-b,.om-f{padding-left:16px;padding-right:16px}.om-mock{margin:0 16px}
  .om-pg li span{display:none}.om-pg li.is-cur span{display:none}.om-f{flex-wrap:wrap}.om-f .btn,.om-f .ghost{flex:1}.om-tot{flex:1 1 100%}.om-b .fm{grid-template-columns:1fr}}
 .om-b .fm label{align-content:start}.om-cb b{white-space:nowrap}
+/* zamjenski na stranici pretrage: jedna lista svih ponuda */
+.aol{display:grid;gap:10px}
+.ao{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:start}
+.ao-best{border:1.5px solid var(--acc);box-shadow:0 8px 24px rgba(31,79,216,.10)}
+.aoh{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}.aoh .badge{margin:0}
+.aos{font-size:14px;color:var(--mut);margin-left:2px}
+.ao h3{font-size:17px;margin:0 0 2px}.aoa{font-weight:500;color:var(--mut)}
+.ao .meta{margin-bottom:4px}
+.aob{margin-top:6px;font-size:14px}.aob summary{cursor:pointer;color:var(--acc);width:max-content}
+.aob .brk{max-width:420px;font-size:14px}.aob .brk td{padding:5px 0}.aob .brk td.fr{color:#17803d;font-weight:600}.aob .brk tr.tot td{font-size:15px}
+.aop{display:grid;justify-items:stretch;gap:4px;text-align:right;min-width:170px}
+.aop .pz{font:800 24px Archivo,sans-serif;white-space:nowrap}.aop small{color:var(--mut);font-size:12px;margin-bottom:4px}
+.aop .btn{min-height:44px;padding:0 18px}.aop .shop{padding:6px 12px}.aop .free{text-align:center}
+.aod{font-size:14px;text-align:center}
+@media(max-width:600px){.ao{grid-template-columns:minmax(0,1fr)}.aop{text-align:left;border-top:1px solid var(--line);padding-top:10px}}
