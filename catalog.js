@@ -44,7 +44,21 @@ window.ZC = (() => {
     modelOptions: (l, label) => { const g = new Map(); for (const m of l) { const f = m.name.split(/[\s(]/)[0] || m.name; if (!g.has(f)) g.set(f, []); g.get(f).push(m); }
       const e = x => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
       return [...g].map(([f, ms]) => `<optgroup label="${e(f)}">${ms.map(m => `<option value="${e(m.id)}">${e(label(m))}</option>`).join('')}</optgroup>`).join(''); },
-    vehicles: m => get('/vehicles?model=' + m).then(j => list(j).map(o => ({ id: String(idOf(o, 'vehicle') || idOf(o, 'type') || idOf(o, 'car')), name: String(pick(o, /typeEngineName|engineName|typeName|description|name/i)), kw: pick(o, /kw/i), hp: pick(o, /hp|ps/i), fuel: pick(o, /fuel/i), from: pick(o, /constructionIntervalStart|yearFrom|from/i), to: pick(o, /constructionIntervalEnd|yearTo|to$/i) })).filter((o, i, a) => o.id && a.findIndex(y => y.id === o.id) === i).sort((a, b) => a.name.localeCompare(b.name, 'en', { numeric: true }))),
+    /* motori: /engines daje snagu, godine, gorivo, karoseriju i kod motora; isti vehicleId sa više kodova spajamo */
+    vehicles: m => get('/engines?model=' + m).then(j => { const by = new Map();
+      for (const o of list(j)) { const id = String(o.vehicleId || ''); if (!id) continue; const code = o.engineCodes ? String(o.engineCodes) : '';
+        if (by.has(id)) { const x = by.get(id); if (code && !x.codes.includes(code)) x.codes.push(code); continue; }
+        by.set(id, { id, name: String(o.typeEngineName || ''), kw: o.powerKw ? Math.round(+o.powerKw) : '', hp: o.powerPs ? Math.round(+o.powerPs) : '', fuel: o.fuelType || '', body: o.bodyType || '',
+          from: o.constructionIntervalStart || '', to: o.constructionIntervalEnd || '', codes: code ? [code] : [] }); }
+      return [...by.values()].sort((a, b) => a.name.localeCompare(b.name, 'en', { numeric: true }) || (+a.kw || 0) - (+b.kw || 0) || String(a.from).localeCompare(String(b.from))); }),
+    /* tekst motora: 2.0 TDI · 110 kW / 150 KS · Dizel · CRLB · 2013–2017 */
+    engineLabel: x => [x.name, x.kw && `${x.kw} kW / ${x.hp} KS`, x.fuel, x.codes.join(', '), x.from && (String(x.from).slice(0, 4) + '–' + (x.to ? String(x.to).slice(0, 4) : ''))].filter(Boolean).join(' · '),
+    /* slika modela: direktan link kataloga, bez upita (ne troši limit) */
+    img: modelId => `https://fsn1.your-objectstorage.com/tecdoc2025/models/${modelId}.jpg`,
+    family: m => (m.name.split(/[\s(]/)[0] || m.name),
+    /* pločice generacija sa slikama */
+    genTiles: (l, sel) => { const e = x => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+      return `<div class="gens">${l.map(m => `<button type="button" class="gen" data-model="${e(m.id)}" aria-pressed="${m.id === sel}"><img loading="lazy" alt="" src="${e(api.img(m.id))}" onerror="this.style.visibility='hidden'"><b>${e(m.name)}</b><small>${m.from ? String(m.from).slice(0, 4) + '–' + (m.to ? String(m.to).slice(0, 4) : '') : ''}</small></button>`).join('')}</div>`; },
     categories: v => get('/categories?vehicle=' + v).then(tree),
     articles: (v, c) => get(`/articles?vehicle=${v}&cat=${c}`).then(j => list(j).map(o => ({ id: String(idOf(o, 'article')), no: String(pick(o, /^articleNo$|articleNumber/i)), brand: String(pick(o, /supplierName|brandName|brand/i)), name: String(pick(o, /articleProductName|productName|genericArticle|name/i)) })).filter(o => o.no)),
     oem: ids => get('/oem?ids=' + ids.join(',')).then(j => list(j).flatMap(o => (Array.isArray(o.oemNo) ? o.oemNo : [o]).map(x => ({ id: String(idOf(o, 'article')), oem: String(pick(x, /oemDisplayNo|oemNo|oeNumber/i)), brand: String(pick(x, /oemBrand|brand/i)) }))).filter(o => o.oem)),

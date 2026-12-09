@@ -332,3 +332,10 @@ footer .wrap.legal{display:block;padding-top:14px;padding-bottom:14px}
 .alist2{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
 .alist2 a{border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--card);text-decoration:none;color:var(--ink);font-size:14px}
 .alist2 .num{font-family:ui-monospace,Consolas,monospace;color:var(--acc)}
+/* generacije modela sa slikama */
+.gens{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:8px 0 12px}
+.flt .gens{grid-template-columns:repeat(2,minmax(0,1fr))}
+.gen{display:flex;flex-direction:column;gap:2px;align-items:stretch;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px;cursor:pointer;color:var(--ink)}
+.gen img{width:100%;aspect-ratio:16/10;object-fit:contain;background:#fff;border-radius:6px}
+.gen b{font-size:12px;line-height:1.25}.gen small{font-size:11px;color:var(--mut)}
+.gen:hover{border-color:var(--acc)}.gen[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc2)}
