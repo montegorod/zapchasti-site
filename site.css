@@ -307,3 +307,24 @@ footer .wrap.legal{display:block;padding-top:14px;padding-bottom:14px}
 .aop .btn{min-height:44px;padding:0 18px}.aop .shop{padding:6px 12px}.aop .free{text-align:center}
 .aod{font-size:14px;text-align:center}
 @media(max-width:600px){.ao{grid-template-columns:minmax(0,1fr)}.aop{text-align:left;border-top:1px solid var(--line);padding-top:10px}}
+
+/* 09.12: ponude vode na sajt prodavca + plaćanje naše usluge + svi dobavljači */
+.go-sup{display:grid;place-items:center;text-decoration:none;text-align:center}
+.paysvc{min-height:38px;font-size:13px;padding:0 12px}
+.aop,.ofp{display:flex;flex-direction:column;gap:6px}
+.allsup{margin-top:28px}
+.spg{border:1px solid var(--line,#ddd);border-radius:10px;margin:10px 0;padding:10px 14px;background:var(--card)}
+.spg summary{cursor:pointer;font-size:16px}
+.spl{list-style:none;margin:8px 0 0;padding:0}
+.sp{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line,#eee);flex-wrap:wrap}
+.spn{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.spc,.spk{font-size:12px;padding:1px 7px;border-radius:999px;background:light-dark(#eef1f5,#2a2f37)}
+.spa{display:flex;gap:6px;flex-wrap:wrap}
+.spa .btn,.spa .ghost{min-height:36px;padding:0 12px;font-size:13px;display:inline-grid;place-items:center;text-decoration:none}
+.paydlg{border:0;border-radius:14px;padding:0;width:min(520px,94vw);background:var(--card);color:var(--ink)}
+.paydlg::backdrop{background:rgba(0,0,0,.45)}
+.payf{padding:20px;display:grid;gap:10px}
+.payf h2{margin:0}
+.payf label{display:grid;gap:4px;font-size:13px}
+.payf input,.payf select{min-height:42px;border:1px solid var(--line,#ccc);border-radius:8px;padding:0 10px;font-size:15px;background:var(--card);color:var(--ink)}
+.payb{display:flex;gap:8px;flex-wrap:wrap}

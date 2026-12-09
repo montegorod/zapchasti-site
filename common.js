@@ -48,6 +48,20 @@ const P=[
 for(const p of P)p.src=p.src||'rs';
 const byId=id=>P.find(p=>p.id===id);
 
+/* --- pravi dobavljači (suppliers.js): ponuda vodi kupca na sajt prodavca, tamo kupuje sam --- */
+const SUP=(window.SUPPLIERS||[]);
+const supById=id=>SUP.find(s=>s.id===id);
+/* primjer ponuda → pravi prodavac (cijene u maketu su i dalje primjer) */
+const SUPMAP={'Dobavljač 1 · Beograd':'rs-01','Dobavljač 2 · Novi Sad':'rs-02','Dobavljač 3 · Niš':'rs-06','Partner u Njemačkoj (EU)':'eu004','Partner u Poljskoj (EU)':'eu001','Partner u Italiji (EU)':'eu005','Partner u Danskoj (EU)':'eu008','Prodavnica u Podgorici':'me-01','Prodavnica u Nikšiću':'me-01'};
+for(const p of P){p.shop=SUPMAP[p.sup];const s=supById(p.shop);if(s)p.sup=s.name}
+/* link pretrage kod prodavca: {N} broj, {n} malim slovima, {B64} i {N_BASE64} za sajtove koji traže base64 */
+function supLink(s,n){if(!s)return '#';if(!s.tpl||!n)return s.site;const b=x=>btoa(unescape(encodeURIComponent(x)));
+  return s.tpl.split('{N}').join(encodeURIComponent(n)).split('{n}').join(encodeURIComponent(n.toLowerCase()))
+   .split('{B64}').join(encodeURIComponent(b('{ "text": "'+n+'" }'))).split('{N_BASE64}').join(encodeURIComponent(b(n)))}
+/* uvijek OEM broj: kod prodavca se otvaraju i original i svi zamjenski */
+const offerNo=p=>p.oem[0];
+const offerLink=p=>supLink(supById(p.shop),offerNo(p));
+
 /* --- cijena za kupca (formula primjer): dio + dostava do CG + PDV 21% i carina u CG + naša usluga --- */
 const r2=x=>Math.round(x*100)/100;
 function price(p){if(p.src==='me')return {me:1,total:p.retail};const part=p.base,ship=p.ship??Math.max(6,part*.07),vat=(part+ship)*.21,total=Math.round(part+ship+vat+Math.max(4,part*.12));
@@ -109,20 +123,57 @@ const SRC={rs:['','Iz Srbije','b-rs'],eu:['','Iz EU','b-eu'],me:['','U Crnoj Gor
 const srcBadge=p=>`<span class="badge ${SRC[p.src][2]}">${SRC[p.src][1]}</span>`;
 const chips=pr=>`<span class="chips">${['rs','eu','me'].filter(s=>pr.cnt[s]).map(s=>`<span class="badge ${SRC[s][2]}"><span>${SRC[s][1]}</span> · ${pr.cnt[s]}</span>`).join('')}</span>`;
 const avail=p=>p.src==='me'?`<span class="ok">${F('me',p.stock)}</span>`:p.src==='eu'?`<span class="ok">${F('eu',p.days)}</span>`:`<span class="${p.stock?'ok':'wait'}">${p.stock?F('stock',p.stock,p.days):F('order',p.days)}</span>`;
-const shopBtn=p=>`<a class="ghost shop" href="${esc(p.url||'#')}" target="_blank" rel="noopener">Kupite u prodavnici ↗</a><span class="free">Bez naše provizije</span>`;
+const shopBtn=p=>`<a class="ghost shop" href="${esc(offerLink(p))}" target="_blank" rel="noopener">Kupite u prodavnici ↗</a><span class="free">Bez naše provizije</span>`;
+/* Srbija i EU: kupac naručuje i plaća dio na sajtu prodavca; dostavu i carinu do CG plaća nama posebno */
+const goBtn=p=>p.src==='me'?shopBtn(p):`<a class="btn go-sup" href="${esc(offerLink(p))}" target="_blank" rel="noopener">Naruči kod prodavca ↗</a><button class="ghost paysvc" type="button" data-pay="${esc(p.id)}">Platite dostavu i carinu</button>`;
+
+/* --- svi dobavljači za traženi broj: grupe CG / sami šalju u CG / preko nas --- */
+const KIND={o:'Original',n:'Novi',u:'Polovni',k:'Karoserija'};
+const SGRP=[['me','U Crnoj Gori','Kupujete direktno u prodavnici. Naša usluga nije potrebna.',s=>s.me==='local'],
+ ['dir','Sami šalju u Crnu Goru','Naručujete kod prodavca sa dostavom na vašu adresu. Carinu možemo riješiti mi.',s=>s.me==='yes'],
+ ['via','Dostava preko nas','Prodavac ne šalje u Crnu Goru. Naručite kod njega, a dostavu i carinu platite nama.',s=>s.me!=='local'&&s.me!=='yes']];
+function allSup(n){const row=(s,g)=>{const has=!!s.tpl;return `<li class="sp"><span class="spn"><b>${esc(s.name)}</b><span class="spc">${esc(s.country)}</span>${[...(s.kind||'')].map(k=>`<span class="spk">${KIND[k]}</span>`).join('')}</span>
+  <span class="spa"><a class="${has?'btn':'ghost'} sp-go" href="${esc(supLink(s,n))}" target="_blank" rel="noopener">${has?'Traži ovaj broj ↗':'Otvori sajt ↗'}</a>${g==='via'?`<button class="ghost paysvc" type="button" data-pay-sup="${esc(s.id)}">Platite dostavu</button>`:''}</span></li>`};
+  return `<section class="blk allsup" id="svi"><h2 class="grp">Potražite ovaj broj kod svih dobavljača</h2>
+  <p class="bsub">Klik vodi na sajt prodavca, pretraga po broju se otvara odmah. Dio naručujete i plaćate kod prodavca. Ako vam treba pomoć, <a href="#" data-chat>pišite nam u četu</a>.</p>
+  ${SGRP.map(([g,t,h,f])=>{const l=SUP.filter(f).sort((a,b)=>(b.tpl?1:0)-(a.tpl?1:0)||b.ok-a.ok||a.name.localeCompare(b.name));return l.length?`<details class="spg"${g==='me'?' open':''}><summary><b>${t}</b> · ${l.length}</summary><p class="meta">${h}</p><ul class="spl">${l.map(s=>row(s,g)).join('')}</ul></details>`:''}).join('')}</section>`}
+
+/* --- plaćanje naše usluge: dostava do CG, carina i PDV CG, naša provizija (tarife su primjer) --- */
+const TAR={rs:{S:12,M:20,L:35,XL:70},eu:{S:25,M:40,L:70,XL:140}};
+function payCalc(zone,part,size){const ship=TAR[zone][size],vat=(part+ship)*.21,svc=Math.max(4,part*.12);return {ship:r2(ship),vat:r2(vat),svc:r2(svc),total:r2(ship+vat+svc)}}
+function pay(opt={}){let d=document.getElementById('paydlg');if(d)d.remove();
+  const p=opt.id?byId(opt.id):null,s0=supById(opt.sup||(p&&p.shop)),list=SUP.filter(s=>s.me!=='local');
+  document.body.insertAdjacentHTML('beforeend',`<dialog class="paydlg" id="paydlg" aria-labelledby="payh"><form method="dialog" class="payf">
+  <h2 id="payh">Platite dostavu i carinu</h2>
+  <p class="meta" style="display:block">Dio ste naručili i platili kod prodavca. Ovdje plaćate nama: dostavu do Crne Gore, carinu i PDV 21% i našu uslugu.</p>
+  <label>Prodavac<select id="pay-s">${list.map(s=>`<option value="${esc(s.id)}"${s0&&s.id===s0.id?' selected':''}>${esc(s.name)} · ${esc(s.country)}</option>`).join('')}</select></label>
+  <label>Broj narudžbe kod prodavca<input id="pay-o" autocomplete="off" placeholder="npr. ND-100144"></label>
+  <label>Cijena dijela kod prodavca, €<input id="pay-p" type="number" min="0" step="0.01" value="${p?price(p).part:100}"></label>
+  <label>Veličina paketa<select id="pay-z"><option value="S">S: do 2 kg (filter, senzor, pločice)</option><option value="M" selected>M: do 10 kg (pumpa, brizgaljke, set zupčastog kaiša)</option><option value="L">L: do 30 kg (pumpa visokog pritiska, turbina, anlaser)</option><option value="XL">XL: preko 30 kg (mjenjač, motor, zamajac)</option></select></label>
+  <label>Ime i telefon<input id="pay-c" autocomplete="name" placeholder="Marko, +382 6x xxx xxx"></label>
+  <table class="brk" id="pay-t"></table>
+  <p class="meta" style="display:block">Tarife su primjer. Adresu za dostavu kod prodavca šaljemo vam u četu nakon plaćanja.</p>
+  <div class="payb"><button class="btn" type="button" id="pay-go">Platite karticom</button><button class="ghost" value="x">Zatvori</button></div>
+  <p class="chatok" id="pay-ok" role="status" hidden>Plaćanje primljeno (maket). Javićemo se u četu.</p></form></dialog>`);
+  d=document.getElementById('paydlg');
+  let fromOffer=p&&p.src!=='me'?price(p):null;/* otvoreno iz ponude: isti iznosi kao u ponudi, dok kupac ne promijeni polja */
+  const calc=e=>{if(e)fromOffer=null;const s=supById(d.querySelector('#pay-s').value)||{},zone=(s.country==='RS'||s.country==='BA')?'rs':'eu',x=fromOffer?{ship:fromOffer.ship,vat:fromOffer.vat,svc:fromOffer.svc,total:r2(fromOffer.ship+fromOffer.vat+fromOffer.svc)}:payCalc(zone,+d.querySelector('#pay-p').value||0,d.querySelector('#pay-z').value);
+    d.querySelector('#pay-t').innerHTML=`<tr><td>Dostava do Crne Gore</td><td>${eur(x.ship)}</td></tr><tr><td>PDV 21% i carina (Crna Gora)</td><td>${eur(x.vat)}</td></tr><tr><td>Naša usluga</td><td>${eur(x.svc)}</td></tr><tr class="tot"><td>Plaćate nama</td><td>${eur(x.total)}</td></tr>`;tr(d)};
+  d.addEventListener('input',calc);d.querySelector('#pay-go').addEventListener('click',()=>{d.querySelector('#pay-ok').hidden=false;tr(d)});
+  d.addEventListener('close',()=>d.remove());calc();tr(d);d.showModal()}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-pay],[data-pay-sup]');if(!a)return;e.preventDefault();pay({id:a.dataset.pay||'',sup:a.dataset.paySup||''})});
 function offerRow(p,detailsOnly){const pr=price(p),u=`deo.html?k=${encodeURIComponent(pkey(p))}`;return `<div class="row${p.src==='me'?' row-me':''}"><a class="ph" href="${u}" aria-label="${esc(p.name)}">${icDraw}</a><div>
 <h3><span class="badge ${p.or?'b-or':'b-zm'}">${p.or?'Original':'Zamjenski'}</span>${srcBadge(p)}<a href="${u}">${esc(p.name)}</a></h3>
 <div class="meta"><span><b>${esc(p.brand)}</b> ${esc(p.art)}</span><span>${esc(p.car)}</span><span>${esc(p.sup)}</span></div>
 ${avail(p)}</div>
-<div class="buy"><span class="pz">${eur(pr.total)}</span>${p.src==='me'?shopBtn(p):detailsOnly?`<a class="ghost" style="display:grid;place-items:center;text-decoration:none" href="${u}">Detalji</a>`:`<button class="btn" type="button" data-add="${p.id}">U korpu</button>`}</div></div>`}
+<div class="buy"><span class="pz">${eur(pr.total)}</span>${p.src==='me'?shopBtn(p):detailsOnly?`<a class="ghost" style="display:grid;place-items:center;text-decoration:none" href="${u}">Detalji</a>`:goBtn(p)}</div></div>`}
 
 const HDR=`<header class="top"><div class="wrap">
  <a class="logo" href="index.html"><i>D</i>NAZIV SAJTA</a>
  <nav class="nav" aria-label="Glavni meni"><a href="index.html#kategorije">Kategorije</a><a href="index.html#marke">Marke</a><a href="index.html#servisi">Za servise</a><a href="#kontakt">Kontakt</a></nav>
- <div class="tl"><span class="lang" id="lang"><button type="button" data-l="me">ME</button><button type="button" data-l="en">EN</button><button type="button" data-l="ru">RU</button></span><button type="button" class="thm" id="theme"></button><button type="button">EUR €</button><a href="index.html#marke">Moja garaža</a><a href="#">Prijava</a><a class="cart" id="cartlink" href="korpa.html">Korpa · 0</a></div>
+ <div class="tl"><span class="lang" id="lang"><button type="button" data-l="me">ME</button><button type="button" data-l="en">EN</button><button type="button" data-l="ru">RU</button></span><button type="button" class="thm" id="theme"></button><button type="button">EUR €</button><a href="index.html#marke">Moja garaža</a><a href="#">Prijava</a><a class="cart" id="paylink" href="#" data-pay="">Platite našu uslugu</a></div>
 </div></header>
 <div class="mock">Maket: brojevi dijelova, dobavljači i cijene su primjer, ne pravi podaci.</div>
-<div class="mock" style="background:#f26b1d;color:#fff;font-weight:600"><a href="aggregator/" style="color:#fff">🔗 Novo (09.12): agregator sa linkovima na sve dobavljače → otvori</a></div>
 <div class="sub"><div class="wrap"><form action="delovi.html" role="search" id="hsearch"><input name="q" aria-label="Pretraga" placeholder="Broj dijela, OEM broj ili VIN (17 znakova)" autocomplete="off"><button class="btn" type="submit">Pretraži</button></form><span class="crumbs" id="crumbs"></span></div></div>`;
 const FTR=`<footer id="kontakt"><div class="wrap">
  <div><b>Kupovina</b><a href="uslovi.html#dostava">Isporuka i dostava</a><a href="uslovi.html#placanje">Načini plaćanja</a><a href="uslovi.html#povrat">Povrat i reklamacije</a><a href="uslovi.html#povrat">Garancija</a></div>
@@ -161,7 +212,6 @@ Object.assign(D,{
 'Kategorije':['Categories','Категории'],'Marke':['Car makes','Марки'],'Za servise':['For garages','Для автосервисов'],'Kontakt':['Contact','Контакты'],
 'Moja garaža':['My garage','Мой гараж'],'Prijava':['Sign in','Войти'],'NAZIV SAJTA':['SITE NAME','НАЗВАНИЕ САЙТА'],'Glavni meni':['Main menu','Главное меню'],'Pretraga':['Search','Поиск'],
 'Broj dijela, OEM broj ili VIN (17 znakova)':['Part number, OEM number or VIN (17 characters)','Номер детали, OEM-номер или VIN (17 символов)'],'Pretraži':['Search','Найти'],
-'🔗 Novo (09.12): agregator sa linkovima na sve dobavljače → otvori':['🔗 New (09.12): aggregator with links to all suppliers → open','🔗 Новое (09.12): агрегатор со ссылками на всех поставщиков → открыть'],
 'Maket: brojevi dijelova, dobavljači i cijene su primjer, ne pravi podaci.':['Mockup: part numbers, suppliers and prices are examples, not real data.','Макет: номера деталей, поставщики и цены для примера, не настоящие.'],
 'Kupovina':['Shopping','Покупка'],'Isporuka i dostava':['Delivery','Доставка'],'Načini plaćanja':['Ways to pay','Способы оплаты'],'Povrat i reklamacije':['Returns and faulty parts','Возврат и претензии'],'Garancija':['Warranty','Гарантия'],'Informacije':['Information','Информация'],'O nama':['About us','О нас'],'Uslovi korišćenja':['Terms of use','Условия использования'],'Politika privatnosti':['Privacy policy','Политика конфиденциальности'],'Blog i savjeti':['Blog and tips','Блог и советы'],'Za firme':['For businesses','Для компаний'],'Nalog za servise':['Garage account','Аккаунт для сервисов'],'Saradnja':['Work with us','Сотрудничество'],'Veleprodaja':['Wholesale','Опт'],
 'Pišite nam u četu':['Message us in the chat','Напишите нам в чат'],'Podgorica, adresa skladišta':['Podgorica, warehouse address','Подгорица, адрес склада'],'Pon–Pet 8–17, Sub 9–14':['Mon–Fri 8–17, Sat 9–14','Пн–Пт 8–17, Сб 9–14'],
@@ -387,5 +437,27 @@ Object.assign(D,{
 'Prodavac šalje dio našem logističaru.':['The seller sends the part to our delivery partner.','Продавец отправляет деталь нашему логисту.'],
 'Poruke prodavca (potvrda i račun) stižu na vašu e-poštu:':['Emails from the seller (order confirmation and receipt) will go to:','Письма продавца (подтверждение и чек) придут на вашу почту:'],
 'Povrat: prema uslovima prodavca.':["Returns: under the seller's terms.",'Возврат: по условиям продавца.'],'Dodato u korpu ✓':['Added to cart ✓','В корзине ✓']});
-return {order,offerRow,avail,srcBadge,chips,shopBtn,bindTheme,themeUi,$,esc,norm,isVin,P,byId,price,eur,pkey,bname,products,product,cart,T,F,FX,trX,D,tr,init,chat,chatOpen,openChat:()=>chatOpen(true),icDraw,get L(){return L},setL(x){L=x;trChat()},ui};
+Object.assign(D,{
+'Naruči kod prodavca ↗':['Order from the seller ↗','Заказать у продавца ↗'],'Platite dostavu i carinu':['Pay for shipping and customs','Оплатить доставку и растаможку'],
+'Platite našu uslugu':['Pay for our service','Оплатить нашу услугу'],'Platite dostavu':['Pay for shipping','Оплатить доставку'],
+'Potražite ovaj broj kod svih dobavljača':['Search for this number at every supplier','Найти этот номер у всех поставщиков'],
+'Klik vodi na sajt prodavca, pretraga po broju se otvara odmah. Dio naručujete i plaćate kod prodavca. Ako vam treba pomoć,':['Each link opens the seller\u2019s website with a search for this number. You order and pay for the part there. If you need a hand,','Ссылка открывает сайт продавца сразу с поиском по номеру. Деталь заказываете и оплачиваете там. Если нужна помощь,'],
+'pišite nam u četu':['message us in the chat','напишите нам в чат'],
+'U Crnoj Gori':['In Montenegro','В Черногории'],'Sami šalju u Crnu Goru':['Ship to Montenegro themselves','Сами возят в Черногорию'],'Dostava preko nas':['Delivery through us','Доставка через нас'],
+'Kupujete direktno u prodavnici. Naša usluga nije potrebna.':['You buy straight from the shop. You don\u2019t need our service.','Покупаете прямо в магазине. Наша услуга не нужна.'],
+'Naručujete kod prodavca sa dostavom na vašu adresu. Carinu možemo riješiti mi.':['Order from the seller with delivery to your address. We can take care of customs for you.','Заказываете у продавца с доставкой на свой адрес. Растаможку можем взять на себя.'],
+'Prodavac ne šalje u Crnu Goru. Naručite kod njega, a dostavu i carinu platite nama.':['This seller doesn\u2019t ship to Montenegro. Order from them, then pay us for shipping and customs.','Продавец в Черногорию не возит. Заказываете у него, а доставку и растаможку оплачиваете нам.'],
+'Traži ovaj broj ↗':['Search this number ↗','Искать этот номер ↗'],'Otvori sajt ↗':['Open website ↗','Открыть сайт ↗'],
+'Original':['Genuine','Оригинал'],'Novi':['New','Новые'],'Polovni':['Used','Б/у'],'Karoserija':['Body parts','Кузов'],
+'Dio ste naručili i platili kod prodavca. Ovdje plaćate nama: dostavu do Crne Gore, carinu i PDV 21% i našu uslugu.':['You\u2019ve ordered and paid for the part with the seller. Here you pay us for shipping to Montenegro, customs and 21% VAT, and our service.','Деталь вы уже заказали и оплатили у продавца. Здесь вы платите нам: доставка до Черногории, таможня и НДС 21%, наша услуга.'],
+'Prodavac':['Seller','Продавец'],'Broj narudžbe kod prodavca':['Order number from the seller','Номер заказа у продавца'],'Cijena dijela kod prodavca, €':['Price of the part at the seller, €','Цена детали у продавца, €'],
+'Veličina paketa':['Parcel size','Размер посылки'],'Ime i telefon':['Name and phone','Имя и телефон'],
+'S: do 2 kg (filter, senzor, pločice)':['S: up to 2 kg (filter, sensor, brake pads)','S: до 2 кг (фильтр, датчик, колодки)'],
+'M: do 10 kg (pumpa, brizgaljke, set zupčastog kaiša)':['M: up to 10 kg (pump, injectors, timing belt kit)','M: до 10 кг (насос, форсунки, комплект ГРМ)'],
+'L: do 30 kg (pumpa visokog pritiska, turbina, anlaser)':['L: up to 30 kg (fuel pump, turbo, starter)','L: до 30 кг (ТНВД, турбина, стартер)'],
+'XL: preko 30 kg (mjenjač, motor, zamajac)':['XL: over 30 kg (gearbox, engine, flywheel)','XL: больше 30 кг (коробка, двигатель, маховик)'],
+'Plaćate nama':['You pay us','Платите нам'],'Tarife su primjer. Adresu za dostavu kod prodavca šaljemo vam u četu nakon plaćanja.':['These rates are examples. We\u2019ll send you the delivery address to give the seller in the chat once you\u2019ve paid.','Тарифы для примера. Адрес, который указать у продавца для доставки, пришлём в чат после оплаты.'],
+'Platite karticom':['Pay by card','Оплатить картой'],'Zatvori':['Close','Закрыть'],'Plaćanje primljeno (maket). Javićemo se u četu.':['Payment received (mockup). We\u2019ll get in touch in the chat.','Оплата получена (макет). Напишем вам в чат.'],
+'Dostava do Crne Gore':['Shipping to Montenegro','Доставка до Черногории'],'PDV 21% i carina (Crna Gora)':['21% VAT and import duty (Montenegro)','НДС 21% и таможня (Черногория)'],'Naša usluga':['Our service','Наша услуга'],'Kupite u prodavnici ↗':['Buy at the shop ↗','Купить в магазине ↗'],'Bez naše provizije':['No fee from us','Без нашей комиссии']});
+return {goBtn,allSup,pay,offerLink,supLink,SUP,order,offerRow,avail,srcBadge,chips,shopBtn,bindTheme,themeUi,$,esc,norm,isVin,P,byId,price,eur,pkey,bname,products,product,cart,T,F,FX,trX,D,tr,init,chat,chatOpen,openChat:()=>chatOpen(true),icDraw,get L(){return L},setL(x){L=x;trChat()},ui};
 })();

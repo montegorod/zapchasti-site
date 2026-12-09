@@ -6,7 +6,7 @@
 <title>Maket: rezultati pretrage</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=20261209">
+<link rel="stylesheet" href="site.css?v=20261209b">
 </head>
 <body>
 <main class="pg"><div class="wrap pick">
@@ -36,7 +36,8 @@
     <div class="msg" id="msg" role="status" style="margin:12px 0 0;max-width:none"></div>
   </div>
 </div></main>
-<script src="common.js?v=20261209"></script>
+<script src="suppliers.js?v=20261209b"></script>
+<script src="common.js?v=20261209b"></script>
 <script>
 {
 const {$,esc,norm,P,eur,T,FX,price,pkey}=Z;
@@ -66,7 +67,7 @@ const D2={
 'Original ima jednu karticu sa svim ponudama. Zamjenske djelove možete naručiti odmah iz liste ispod. Cijene su konačne: dostava, carina i PDV su uračunati.':['The genuine part has one card with all its offers. Parts from other brands are listed below, and you can order them right from the list. Prices are final: shipping, import duty and VAT are already included.','У оригинала одна карточка со всеми предложениями. Аналоги собраны в список ниже, заказать можно прямо из него. Цены окончательные: доставка, таможня и НДС уже включены.'],
 'Zamjenski djelovi — sve ponude':['Parts from other brands: every offer','Аналоги: все предложения'],
 'Sve ponude drugih proizvođača i dobavljača u jednoj listi. Obično su jeftinije od originala, a kvalitet zavisi od marke.':['Every offer from other brands and suppliers in one list. They usually cost less than the genuine part, and the quality depends on the brand.','Все предложения других производителей и поставщиков одним списком. Обычно дешевле оригинала, качество зависит от марки.'],
-'Najpovoljnije':['Lowest price','Дешевле всех'],'Najbrže':['Fastest','Быстрее всех'],'Naruči':['Order','Заказать'],'Iz čega je cijena':['What makes up the price','Из чего цена'],'Cijena prodavnice':['Shop price','Цена магазина'],'besplatno':['free','бесплатно'],
+'Najpovoljnije':['Lowest price','Дешевле всех'],'Najbrže':['Fastest','Быстрее всех'],'Naruči':['Order','Заказать'],'Dio (plaćate prodavcu na njegovom sajtu)':['Part (you pay the seller on their website)','Деталь (платите продавцу на его сайте)'],'Original ima jednu karticu sa svim ponudama, zamjenski djelovi su u listi ispod. Dio naručujete i plaćate kod prodavca na njegovom sajtu, a dostavu i carinu do Crne Gore plaćate nama posebno. Cijene su konačne: dostava, carina i PDV su uračunati.':['The genuine part has one card with all its offers, and parts from other brands are listed below. You order and pay for the part on the seller’s website, and pay us separately for shipping and customs to Montenegro. Prices are final: shipping, import duty and VAT are already included.','У оригинала одна карточка со всеми предложениями, аналоги списком ниже. Деталь заказываете и оплачиваете у продавца на его сайте, а доставку и растаможку до Черногории оплачиваете нам отдельно. Цены окончательные: доставка, таможня и НДС уже включены.'],'Iz čega je cijena':['What makes up the price','Из чего цена'],'Cijena prodavnice':['Shop price','Цена магазина'],'besplatno':['free','бесплатно'],
 'Zamjenski djelovi':['Parts from other brands','Аналоги'],
 'Dio iste marke koju ugrađuje proizvođač auta.':['Made by the same company that supplies the car maker.','Деталь той же марки, что ставит завод.'],
 'Isti dio drugih proizvođača. Obično je jeftiniji, a kvalitet zavisi od marke.':['The same part made by other companies. It usually costs less, and the quality depends on the brand.','Та же деталь других производителей. Обычно дешевле, качество зависит от марки.'],
@@ -93,14 +94,14 @@ function card(pr){const u=`deo.html?k=${encodeURIComponent(pr.k)}`,one=pr.min===
 function aoRow(p,cheap,fast){const x=price(p),me=p.src==='me',u=`deo.html?k=${encodeURIComponent(pkey(p))}`;
   const rows=me
    ?`<tr><td>Cijena prodavnice</td><td>${eur(x.total)}</td></tr><tr><td>Naša usluga</td><td class="fr">besplatno</td></tr>`
-   :`<tr><td>Dio (plaćate direktno prodavcu)</td><td>${eur(x.part)}</td></tr><tr><td>Dostava do Crne Gore</td><td>${eur(x.ship)}</td></tr><tr><td>PDV 21% i carina (Crna Gora)</td><td>${eur(x.vat)}</td></tr><tr><td>Naša usluga</td><td>${eur(x.svc)}</td></tr>`;
+   :`<tr><td>Dio (plaćate prodavcu na njegovom sajtu)</td><td>${eur(x.part)}</td></tr><tr><td>Dostava do Crne Gore</td><td>${eur(x.ship)}</td></tr><tr><td>PDV 21% i carina (Crna Gora)</td><td>${eur(x.vat)}</td></tr><tr><td>Naša usluga</td><td>${eur(x.svc)}</td></tr>`;
   return `<article class="ao${cheap?' ao-best':''}${me?' row-me':''}">
   <div class="aoi"><div class="aoh">${cheap?'<span class="badge b-best">Najpovoljnije</span>':''}${fast?'<span class="badge b-fast">Najbrže</span>':''}${Z.srcBadge(p)}<span class="aos">${esc(p.sup)}</span></div>
     <h3><b>${esc(Z.bname(p.brand))}</b> <span class="aoa">${esc(p.art)}</span></h3>
     <div class="meta"><span>${esc(p.name)}</span></div>
     ${Z.avail(p)}
     <details class="aob"><summary>Iz čega je cijena</summary><table class="brk">${rows}<tr class="tot"><td>Ukupno</td><td>${eur(x.total)}</td></tr></table></details></div>
-  <div class="aop"><span class="pz">${eur(x.total)}</span><small>Konačna cijena</small>${me?Z.shopBtn(p):`<button class="btn" type="button" data-order="${p.id}" aria-haspopup="dialog">Naruči</button><a class="aod" href="${u}">Detalji</a>`}</div>
+  <div class="aop"><span class="pz">${eur(x.total)}</span><small>Konačna cijena</small>${Z.goBtn(p)}${me?'':`<a class="aod" href="${u}">Detalji</a>`}</div>
 </article>`}
 function aoList(prods){const s=$('#srt').value,tot=p=>price(p).total;
   const o=prods.filter(p=>!p.or).flatMap(p=>p.offers);if(!o.length)return '';
@@ -117,17 +118,17 @@ function blocks(prods,many){const o=prods.filter(p=>p.or),z=prods.filter(p=>!p.o
 function render(){
   $('#crumbs').innerHTML=`<a href="index.html">Početna</a> › ${mode==='car'?`<span>Djelovi za vaše vozilo</span>`:`<span>Rezultati pretrage</span>`}`;
   $('#h').textContent=mode==='q'?`„${qs}“`:mode==='vin'?`VIN ${c}`:(mk?[mk,md,mt].filter(Boolean).join(' '):katN?T(katN):T('Svi djelovi'));
-  $('#lead').textContent='Original ima jednu karticu sa svim ponudama. Zamjenske djelove možete naručiti odmah iz liste ispod. Cijene su konačne: dostava, carina i PDV su uračunati.';
+  $('#lead').textContent='Original ima jednu karticu sa svim ponudama, zamjenski djelovi su u listi ispod. Dio naručujete i plaćate kod prodavca na njegovom sajtu, a dostavu i carinu do Crne Gore plaćate nama posebno. Cijene su konačne: dostava, carina i PDV su uračunati.';
   $('#car').innerHTML=mode==='car'&&mk?`<span class="carchip">${esc([mk,md,mt].filter(Boolean).join(' · '))} <a href="index.html#marke" style="font-weight:400">Promijeni vozilo</a></span>`:'';
   $('#cats').innerHTML=mode==='car'?`<div class="cats2">${KATS.map(([n,s])=>{const u=new URLSearchParams({mk,md,mt,kat:n});for(const k of [...u.keys()])if(!u.get(k))u.delete(k);return `<a href="delovi.html?${u}" aria-current="${n===katN}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${s}</svg>${n}</a>`}).join('')}</div>`:'';
   const brands=[...new Set(base.map(p=>Z.bname(p.brand)))].sort();
   $('#fbr').innerHTML=brands.map(b=>`<label class="ck"><input type="checkbox" data-b="${esc(b)}" ${brandSel.has(b)?'checked':''}>${esc(b)}</label>`).join('')||'<span class="meta">—</span>';
   if(mode==='vin'){$('#list').innerHTML=`<div class="empty">Otvaramo katalog po VIN-u…</div>`;return}
-  if(!base.length){$('#list').innerHTML=`<div class="box"><h3 style="margin-bottom:8px">U bazi maketa nema ovog broja.</h3><p>Na pravom sajtu robot provjerava cijenu i stanje kod dobavljača u trenutku pretrage. Ako dio ne pronađe, pišite nam u četu: javimo cijenu i rok, obično isti dan.</p><p class="ex" style="margin:0">Probajte: <a href="delovi.html?q=R2AA-13-H50">R2AA-13-H50</a> · <a href="delovi.html?q=A6510702887">A 651 070 28 87</a> · <a href="delovi.html?mk=Volkswagen">Volkswagen</a></p><button class="btn" type="button" style="margin-top:14px" data-chat>Pišite nam u četu</button></div>`;return}
+  if(!base.length){$('#list').innerHTML=mode==='q'?Z.allSup(qs):`<div class="empty">Nijedan dio ne odgovara filterima.</div>`;return}
   const l=filtered();
   if(!l.length){$('#list').innerHTML=`<div class="empty">Nijedan dio ne odgovara filterima. <button class="ghost" type="button" id="reset">Poništi filtere</button></div>`;return}
   const prods=Z.products(l),gs=[...new Set(prods.map(p=>p.g))];
-  if(gs.length===1)$('#list').innerHTML=`<p class="meta" style="margin:0 0 12px">${FX('found',l.length)}</p>`+blocks(prods,false);
+  if(gs.length===1)$('#list').innerHTML=`<p class="meta" style="margin:0 0 12px">${FX('found',l.length)}</p>`+blocks(prods,false)+(mode==='q'?Z.allSup(qs):'');
   else{/* više dijelova (pretraga po autu ili kategoriji): svaki dio svoj odjeljak, redom po najnižoj cijeni */
     const sect=gs.map(g=>{const ps=prods.filter(p=>p.g===g);return {g,ps,min:Math.min(...ps.map(p=>p.min)),fast:Math.min(...ps.map(p=>p.fast))}});
     const s=$('#srt').value;sect.sort(s==='dy'?(a,b)=>a.fast-b.fast||a.min-b.min:(a,b)=>a.min-b.min);
@@ -137,7 +138,6 @@ const redraw=()=>{render();Z.tr($('main'));Z.trX($('main'));Z.tr($('#crumbs'))};
 document.addEventListener('change',e=>{if(e.target.dataset.b!==undefined){e.target.checked?brandSel.add(e.target.dataset.b):brandSel.delete(e.target.dataset.b)}if(e.target.closest('.side'))redraw()});
 document.addEventListener('click',e=>{
   /* Naruči iz liste zamjenskih: isti modal kao na deo.html */
-  const b=e.target.closest('[data-order]');if(b){Z.order([{id:b.dataset.order,q:1}],{opener:b});return}
   if(e.target.id==='reset'){for(const i of document.querySelectorAll('.side input'))i.checked=!!(i.dataset.f||i.dataset.s);brandSel.clear();$('#srt').value='rec';redraw()}});
 Z.init(D2,render);
 const si=document.querySelector('.sub input');if(si)si.value=qs;
