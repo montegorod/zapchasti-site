@@ -6,7 +6,7 @@
 <title>Maket početne stranice</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=20261209d">
+<link rel="stylesheet" href="site.css?v=20261209e">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -105,8 +105,9 @@
   <div><b>Kontakt</b><a href="#" id="chatlink">Pišite nam u četu</a><a href="#">Podgorica, adresa skladišta</a><a href="#">Pon–Pet 8–17, Sub 9–14</a></div>
 </div><div class="wrap legal">© NAZIV SAJTA d.o.o., Crna Gora · cijene u eurima sa PDV-om · maket, verzija 4</div></footer>
 
-<script src="suppliers.js?v=20261209d"></script>
-<script src="common.js?v=20261209d"></script>
+<script src="suppliers.js?v=20261209e"></script>
+<script src="catalog.js?v=20261209e"></script>
+<script src="common.js?v=20261209e"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -129,7 +130,7 @@ const D={
 'Ne znate broj dijela? Upišite VIN — otvara se katalog vašeg auta.':["Don't know the part number? Type in your VIN and the parts catalogue for your car opens.",'Не знаете номер детали? Введите VIN, и откроется каталог вашей машины.'],
 'Auto djelovi po marki':['Parts by car make','Запчасти по марке'],'Sve zemlje':['All countries','Все страны'],
 'Njemačka':['Germany','Германия'],'Francuska':['France','Франция'],'Italija':['Italy','Италия'],'Španija':['Spain','Испания'],'Češka':['Czech Republic','Чехия'],'Rumunija':['Romania','Румыния'],'Švedska':['Sweden','Швеция'],'V. Britanija':['UK','Великобритания'],'Japan':['Japan','Япония'],'Koreja':['Korea','Корея'],'SAD':['USA','США'],'Kina':['China','Китай'],'Srbija / Rusija':['Serbia / Russia','Сербия / Россия'],
-'Prikaži sve marke':['Show all makes','Показать все марки'],'Prikaži samo najtraženije':['Show top makes only','Только популярные'],
+'Prikaži sve marke':['Show all makes','Показать все марки'],'Učitavamo modele…':['Loading models…','Загружаем модели…'],'Učitavamo motore…':['Loading engines…','Загружаем двигатели…'],'Katalog ne odgovara':['Catalogue not responding','Каталог не отвечает'],'Najtraženije':['Most popular','Популярные'],'Izaberite model i motor: tada vidimo grupe djelova baš za vaše vozilo.':['Pick the model and engine so we can show the part groups for your exact car.','Выберите модель и двигатель: тогда покажем группы деталей именно для вашей машины.'],'Izaberite model':['Choose a model','Выберите модель'],'Izaberite motor':['Choose an engine','Выберите двигатель'],'Prikaži samo najtraženije':['Show top makes only','Только популярные'],
 'Najprodavanije kategorije':['Best-selling categories','Популярные категории'],'Mali servis':['Basic service','Малое ТО'],'filter ulja, vazduha, goriva':['oil, air and fuel filters','фильтры масла, воздуха, топлива'],'Veliki servis':['Major service','Большое ТО'],'set zupčastog kaiša, pumpa':['timing belt kit, water pump','комплект ГРМ, помпа'],'LED / Xenon sijalice':['LED and xenon bulbs','LED и ксеноновые лампы'],'Auto kuka':['Tow bars','Фаркопы'],'uređaj za vuču':['towing equipment','тягово-сцепное устройство'],'Akumulatori':['Batteries','Аккумуляторы'],'Ulja i maziva':['Oils and lubricants','Масла и смазки'],'motorna hemija':['car care fluids','автохимия'],
 'Kočioni sistem':['Brakes','Тормозная система'],'Filteri':['Filters','Фильтры'],'Kvačilo i mjenjač':['Clutch and gearbox','Сцепление и КПП'],'Vješanje i amortizeri':['Suspension and shocks','Подвеска и амортизаторы'],'Elektrika i paljenje':['Electrics and ignition','Электрика и зажигание'],'Hlađenje motora':['Engine cooling','Охлаждение двигателя'],'Izduvni sistem':['Exhaust','Выхлопная система'],'Osvjetljenje':['Lighting','Освещение'],'Ulja i tečnosti':['Oils and fluids','Масла и жидкости'],'Brisači':['Wipers','Дворники'],
 'Izdvojeni djelovi':['Featured parts','Избранные детали'],'Na stanju u Srbiji · stiže za 3–5 dana':['In stock in Serbia · arrives in 3–5 days','Есть в Сербии · привезём за 3–5 дней'],'Pogledaj ponude':['See offers','Смотреть предложения'],'Brizgaljka Bosch':['Bosch injector','Форсунка Bosch'],'Brizgaljka Denso':['Denso injector','Форсунка Denso'],'Dvomaseni zamajac LuK':['LuK dual-mass flywheel','Двухмассовый маховик LuK'],'Pumpa visokog pritiska Bosch':['Bosch high-pressure fuel pump','ТНВД Bosch'],
@@ -215,6 +216,29 @@ $('#mk').addEventListener('change',e=>setMk(e.target.value));
 $('#md').addEventListener('change',e=>{const m=M[sel]||{'Model A (primjer)':['Motor 1'],'Model B (primjer)':['Motor 1']};const l=m[e.target.value];$('#mt').disabled=!l;$('#mt').innerHTML=l?opt(l,'Izaberite motor'):'<option>Prvo izaberite model</option>';tr($('.flt'))});
 $('#brands').addEventListener('click',e=>{const b=e.target.closest('.br');if(!b)return;setMk(b.dataset.b);$('#mk').scrollIntoView({block:'center',behavior:'smooth'});$('#md').focus({preventScroll:true})});
 $('#show').addEventListener('click',()=>{const t=[$('#mk').value,$('#md').disabled?'':$('#md').value,$('#mt').disabled?'':$('#mt').value].filter(Boolean).join(' · ');if(!$('#mk').value)return say(T('Izaberite marku, model i motor.'));const u=new URLSearchParams({mk:$('#mk').value});if(!$('#md').disabled&&$('#md').value)u.set('md',$('#md').value);if(!$('#mt').disabled&&$('#mt').value)u.set('mt',$('#mt').value);location.href='delovi.html?'+u});
+/* --- pravi katalog (Auto Parts Catalog): marka → model → motor iz kataloga; bez CATALOG_API ostaje primjer --- */
+if(window.ZC&&ZC.on()){
+  /* skidamo slušaoce primjera: zamijenimo elemente kopijama */
+  for(const id of ['mk','md','mt','show','brands']){const el=$('#'+id),c=el.cloneNode(true);el.replaceWith(c)}
+  const up=x=>String(x||'').toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  const AL={VOLKSWAGEN:'VW'};
+  let MK=[];
+  const fill=(el,ph,l,f)=>{el.innerHTML=`<option value="">${ph}</option>`+l.map(x=>`<option value="${esc(x.id)}">${esc(f(x))}</option>`).join('');el.disabled=!l.length;tr(el.parentNode)};
+  const yrs=x=>x.from?` (${String(x.from).slice(0,4)}–${x.to?String(x.to).slice(0,4):''})`:'';
+  ZC.makes().then(l=>{MK=l;const top=B.filter(b=>b[2]).map(b=>l.find(m=>up(m.name)===(AL[up(b[0])]||up(b[0])))).filter(Boolean);
+    $('#mk').innerHTML='<option value="">Izaberite marku</option>'+(top.length?`<optgroup label="Najtraženije">${top.map(m=>`<option value="${m.id}">${esc(m.name)}</option>`).join('')}</optgroup>`:'')+`<optgroup label="Sve marke (${l.length})">${l.map(m=>`<option value="${m.id}">${esc(m.name)}</option>`).join('')}</optgroup>`;tr($('.flt'))})
+   .catch(()=>{});
+  const pickMk=async id=>{$('#mk').value=id;fill($('#mt'),'Prvo izaberite model',[],x=>x);$('#md').innerHTML='<option>Učitavamo modele…</option>';$('#md').disabled=true;tr($('.flt'));
+    try{fill($('#md'),'Izaberite model',await ZC.models(id),x=>x.name+yrs(x))}catch(e){$('#md').innerHTML='<option>Katalog ne odgovara</option>'}};
+  $('#mk').addEventListener('change',e=>{if(e.target.value)pickMk(e.target.value)});
+  $('#md').addEventListener('change',async e=>{if(!e.target.value)return;$('#mt').innerHTML='<option>Učitavamo motore…</option>';$('#mt').disabled=true;tr($('.flt'));
+    try{fill($('#mt'),'Izaberite motor',await ZC.vehicles(e.target.value),x=>x.name)}catch(er){$('#mt').innerHTML='<option>Katalog ne odgovara</option>'}});
+  $('#brands').addEventListener('click',e=>{const b=e.target.closest('.br');if(!b)return;const n=b.dataset.b,m=MK.find(x=>up(x.name)===(AL[up(n)]||up(n)));sel=n;drawBrands();if(m)pickMk(m.id);$('#mk').scrollIntoView({block:'center',behavior:'smooth'})});
+  $('#show').addEventListener('click',()=>{const t=s=>s.selectedOptions[0]?s.selectedOptions[0].text:'';
+    if(!$('#mk').value)return say(T('Izaberite marku, model i motor.'));
+    if(!$('#mt').value)return say(T('Izaberite model i motor: tada vidimo grupe djelova baš za vaše vozilo.'));
+    location.href='vin.html?'+new URLSearchParams({vehicle:$('#mt').value,car:[t($('#mk')),t($('#md')),t($('#mt'))].join(' · ')})});
+}
 $('#tags').innerHTML=['Kočioni disk','Set kvačila','Filter za ulje','Akumulator','Brizgaljka','Zamajac'].map(t=>`<button type="button">${t}</button>`).join('');
 $('#tags').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('#q').value=b.textContent;$('#srch').requestSubmit()}});
 

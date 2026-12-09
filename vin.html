@@ -6,7 +6,7 @@
 <title>Maket: katalog po VIN-u</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=20261209d">
+<link rel="stylesheet" href="site.css?v=20261209e">
 <style>
 .vf{display:flex;gap:8px;max-width:640px;margin:0 0 8px}
 .vf input{flex:1;min-height:48px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);padding:0 14px;font-size:18px;letter-spacing:1px;text-transform:uppercase;font-family:ui-monospace,Consolas,monospace}
@@ -63,9 +63,9 @@
   <div id="car"></div>
   <div id="cat"></div>
 </div></main>
-<script src="suppliers.js?v=20261209d"></script>
-<script src="catalog.js?v=20261209d"></script>
-<script src="common.js?v=20261209d"></script>
+<script src="suppliers.js?v=20261209e"></script>
+<script src="catalog.js?v=20261209e"></script>
+<script src="common.js?v=20261209e"></script>
 <script>
 {
 const {$,esc,T}=Z;
@@ -206,6 +206,8 @@ async function liveArts(n,btn){$('#lv-cat').querySelectorAll('[data-k]').forEach
   }catch(e){A.innerHTML=`<p class="cerr">${esc(e.message)}</p>`}}
 Z.init(D2,render);
 liveInit().then(isLive=>{const q=new URLSearchParams(location.search).get('vin');
+  const sp=new URLSearchParams(location.search);
+  if(isLive&&sp.get('vehicle')){liveCar({vehicle:sp.get('vehicle'),label:sp.get('car')||''});return}
   if(q){$('#vin').value=q;if(isLive)$('#vf').requestSubmit();else setVin(q,false)}else $('#vin').focus()});
 }
 </script>
