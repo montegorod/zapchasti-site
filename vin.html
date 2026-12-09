@@ -152,6 +152,7 @@ async function liveInit(){
   if(!window.ZC||!ZC.on())return false;
   $('#vnote').hidden=true;const L=$('#live');L.hidden=false;
   L.innerHTML=`<h2>Nemate VIN? Izaberite auto</h2><div class="sel3"><select id="lv-mk" aria-label="Marka"><option value="">Marka…</option></select><select id="lv-md" aria-label="Model" disabled><option value="">Model…</option></select><select id="lv-vh" aria-label="Motor" disabled><option value="">Motor…</option></select></div><div id="lv-car"></div><div id="lv-cat"></div><div id="lv-art"></div>`;
+  Z.tr(L);
   const mk=$('#lv-mk'),md=$('#lv-md'),vh=$('#lv-vh');
   const opt=(el,l,f)=>{el.innerHTML=`<option value="">${el.options[0].text}</option>`+l.map(x=>`<option value="${esc(x.id)}">${esc(f(x))}</option>`).join('');el.disabled=!l.length};
   const err=(el,e)=>{el.innerHTML=`<p class="cerr">Katalog trenutno ne odgovara (${esc(e.message)}). Pišite nam u četu.</p>`;Z.tr(el)};
