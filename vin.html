@@ -6,7 +6,7 @@
 <title>Maket: katalog po VIN-u</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=20261209b">
+<link rel="stylesheet" href="site.css?v=20261209c">
 <style>
 .vf{display:flex;gap:8px;max-width:640px;margin:0 0 8px}
 .vf input{flex:1;min-height:48px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);padding:0 14px;font-size:18px;letter-spacing:1px;text-transform:uppercase;font-family:ui-monospace,Consolas,monospace}
@@ -34,6 +34,17 @@
 .plist .n{width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700}
 .plist .num{font-family:ui-monospace,Consolas,monospace;font-weight:600;color:var(--acc)}
 .plist .go{font-size:13px;color:var(--mut);white-space:nowrap}
+.sel3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:900px;margin:0 0 16px}
+.sel3 select{min-height:46px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);padding:0 10px;font-size:15px}
+.ctree{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin:0 0 16px}
+.ctree button{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-align:left;font-weight:600;color:var(--ink);cursor:pointer}
+.ctree button[aria-pressed=true]{border-color:var(--acc);background:var(--acc2);color:var(--acc)}
+.alist{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.alist a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.alist a:hover{background:var(--acc2)}.alist .num{font-family:ui-monospace,Consolas,monospace;font-weight:600;color:var(--acc)}
+.alist .oem{display:block;font-size:12px;color:var(--mut)}
+.cerr{color:light-dark(#a3242c,#f3b1b5)}
+@media(max-width:700px){.sel3{grid-template-columns:1fr}}
 @media(max-width:900px){.carc{grid-template-columns:repeat(2,minmax(0,1fr))}.carc div{border-bottom:1px solid var(--line)}.cat3{grid-template-columns:1fr}}
 @media(max-width:600px){.vf{flex-direction:column}}
 </style>
@@ -47,12 +58,14 @@
     <button class="btn" type="submit">Otvori katalog</button>
   </form>
   <p class="verr" id="verr" role="alert"></p>
-  <p class="vnote">Maket: ovdje će biti katalog proizvođača (plaćeni katalog, npr. Parts-Catalogs). Nađete dio na šemi, kliknete broj i odmah vidite ponude.</p>
+  <section id="live" hidden></section>
+  <p class="vnote" id="vnote">Maket: ovdje će biti katalog proizvođača (plaćeni katalog, npr. Parts-Catalogs). Nađete dio na šemi, kliknete broj i odmah vidite ponude.</p>
   <div id="car"></div>
   <div id="cat"></div>
 </div></main>
-<script src="suppliers.js?v=20261209b"></script>
-<script src="common.js?v=20261209b"></script>
+<script src="suppliers.js?v=20261209c"></script>
+<script src="catalog.js?v=20261209c"></script>
+<script src="common.js?v=20261209c"></script>
 <script>
 {
 const {$,esc,T}=Z;
@@ -114,6 +127,11 @@ $('#cat').addEventListener('mouseover',e=>{const a=e.target.closest('[data-k]');
 $('#cat').addEventListener('mouseout',e=>{const a=e.target.closest('[data-k]');if(a)hl(a.dataset.k,false)});
 
 const D2={
+'Nemate VIN? Izaberite auto':["No VIN to hand? Pick your car",'Нет VIN? Выберите машину'],'Marka…':['Make…','Марка…'],'Model…':['Model…','Модель…'],'Motor…':['Engine…','Двигатель…'],
+'Tražimo auto po VIN-u…':['Looking up your car by VIN…','Ищем машину по VIN…'],'Vaše vozilo':['Your car','Ваша машина'],'Učitavamo grupe djelova…':['Loading part groups…','Загружаем группы деталей…'],
+'← Sve grupe':['← All groups','← Все группы'],'Učitavamo djelove…':['Loading parts…','Загружаем детали…'],'U ovoj grupi katalog nema djelova za vaše vozilo.':['The catalogue has no parts in this group for your car.','В этой группе для вашей машины деталей нет.'],
+'Kliknite dio: tražimo taj broj kod svih dobavljača.':['Click a part and we\u2019ll search for that number at every supplier.','Нажмите деталь: найдём этот номер у всех поставщиков.'],'Pokaži OEM brojeve':['Show car maker numbers (OEM)','Показать OEM-номера'],
+'Katalog je prepoznao auto, ali ne i tačnu verziju. Izaberite marku, model i motor iznad.':['The catalogue recognised the car but not the exact version. Pick the make, model and engine above.','Каталог узнал машину, но не точную версию. Выберите марку, модель и двигатель выше.'],
 'Katalog po VIN-u':['Find parts by VIN','Каталог по VIN'],'Početna':['Home','Главная'],
 'Upišite VIN, otvara se katalog vašeg auta.':['Type in your VIN and the parts catalogue for your car opens.','Введите VIN, и откроется каталог вашей машины.'],
 'VIN broj (17 znakova)':['VIN (17 characters)','VIN (17 символов)'],'Otvori katalog':['Open the catalogue','Открыть каталог'],
@@ -127,9 +145,48 @@ const D2={
 'Brizgaljka':['Fuel injector','Форсунка'],'Pumpa visokog pritiska':['High-pressure fuel pump','ТНВД'],'Kočioni diskovi':['Brake discs','Тормозные диски'],'Kočione pločice':['Brake pads','Тормозные колодки'],'Filter ulja':['Oil filter','Масляный фильтр'],'Dvomaseni zamajac':['Dual-mass flywheel','Двухмассовый маховик'],'Amortizer':['Shock absorber','Амортизатор'],
 'Ponude →':['See offers →','Предложения →'],
 'Kliknite broj dijela: vidite original i zamjenske djelove sa konačnim cijenama.':['Click a part number to see genuine and aftermarket parts, with the full price for each.','Нажмите номер детали: увидите оригинал и аналоги с итоговыми ценами.']};
+
+/* --- pravi katalog (Auto Parts Catalog preko našeg posrednika); bez CATALOG_API ostaje maket --- */
+const LV={car:null,cat:null};
+async function liveInit(){
+  if(!window.ZC||!ZC.on())return false;
+  $('#vnote').hidden=true;const L=$('#live');L.hidden=false;
+  L.innerHTML=`<h2>Nemate VIN? Izaberite auto</h2><div class="sel3"><select id="lv-mk" aria-label="Marka"><option value="">Marka…</option></select><select id="lv-md" aria-label="Model" disabled><option value="">Model…</option></select><select id="lv-vh" aria-label="Motor" disabled><option value="">Motor…</option></select></div><div id="lv-car"></div><div id="lv-cat"></div><div id="lv-art"></div>`;
+  const mk=$('#lv-mk'),md=$('#lv-md'),vh=$('#lv-vh');
+  const opt=(el,l,f)=>{el.innerHTML=`<option value="">${el.options[0].text}</option>`+l.map(x=>`<option value="${esc(x.id)}">${esc(f(x))}</option>`).join('');el.disabled=!l.length};
+  const err=(el,e)=>{el.innerHTML=`<p class="cerr">Katalog trenutno ne odgovara (${esc(e.message)}). Pišite nam u četu.</p>`;Z.tr(el)};
+  try{opt(mk,await ZC.makes(),x=>x.name)}catch(e){err($('#lv-car'),e)}
+  mk.onchange=async()=>{opt(md,[],x=>x);opt(vh,[],x=>x);if(!mk.value)return;try{opt(md,await ZC.models(mk.value),x=>x.name+(x.from?` (${String(x.from).slice(0,4)}–${x.to?String(x.to).slice(0,4):''})`:''))}catch(e){err($('#lv-car'),e)}};
+  md.onchange=async()=>{opt(vh,[],x=>x);if(!md.value)return;try{opt(vh,await ZC.vehicles(md.value),x=>[x.name,x.kw&&x.kw+' kW',x.fuel,x.from&&String(x.from).slice(0,4)].filter(Boolean).join(' · '))}catch(e){err($('#lv-car'),e)}};
+  vh.onchange=()=>{if(vh.value)liveCar({vehicle:vh.value,label:[mk.selectedOptions[0].text,md.selectedOptions[0].text,vh.selectedOptions[0].text].join(' · ')})};
+  /* VIN: katalog dekodira VIN; ako vrati vozilo, odmah otvaramo kategorije */
+  $('#vf').addEventListener('submit',async e=>{e.preventDefault();e.stopImmediatePropagation();const v=clean($('#vin').value);
+    if(!RX.test(v)){$('#verr').textContent=v.length!==17?'VIN ima tačno 17 znakova (slova i brojevi, bez I, O i Q).':'VIN ne smije sadržati slova I, O i Q.';Z.tr($('#verr'));return}
+    $('#verr').textContent='';const u=new URL(location.href);u.searchParams.set('vin',v);history.replaceState(null,'',u);
+    $('#lv-car').innerHTML='<p class="meta">Tražimo auto po VIN-u…</p>';Z.tr($('#lv-car'));
+    try{const i=ZC.vinInfo(await ZC.vin(v));const label=[i.make,i.model,i.engine,i.year].filter(Boolean).join(' · ')||v;
+      if(i.vehicle)liveCar({vehicle:i.vehicle,label});
+      else{$('#lv-car').innerHTML=`<div class="box"><b>${esc(label)}</b><p class="meta" style="display:block">Katalog je prepoznao auto, ali ne i tačnu verziju. Izaberite marku, model i motor iznad.</p></div>`;Z.tr($('#lv-car'))}
+    }catch(er){err($('#lv-car'),er)}},true);
+  return true}
+async function liveCar(c){LV.car=c;LV.cat=null;$('#lv-art').innerHTML='';
+  $('#lv-car').innerHTML=`<div class="box"><small class="meta">Vaše vozilo</small><br><b>${esc(c.label)}</b></div>`;
+  $('#lv-cat').innerHTML='<p class="meta">Učitavamo grupe djelova…</p>';Z.tr($('#lv-car'));Z.tr($('#lv-cat'));
+  try{const t=await ZC.categories(c.vehicle);LV.tree=t;liveTree(t,null)}catch(e){$('#lv-cat').innerHTML=`<p class="cerr">${esc(e.message)}</p>`}}
+function liveTree(nodes,parent){const leaf=n=>!n.kids||!n.kids.length;
+  $('#lv-cat').innerHTML=`<h2>${parent?esc(parent.name):'Grupe djelova'}</h2>${parent?'<p><button class="ghost" type="button" id="lv-up">← Sve grupe</button></p>':''}<div class="ctree">${nodes.map((n,k)=>`<button type="button" data-k="${k}">${esc(n.name)}${leaf(n)?'':' ›'}</button>`).join('')}</div>`;
+  Z.tr($('#lv-cat'));const up=$('#lv-up');if(up)up.onclick=()=>liveTree(LV.tree,null);
+  $('#lv-cat').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const n=nodes[+b.dataset.k];if(leaf(n))liveArts(n,b);else liveTree(n.kids,n)})}
+async function liveArts(n,btn){$('#lv-cat').querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',b===btn));
+  const A=$('#lv-art');A.innerHTML='<p class="meta">Učitavamo djelove…</p>';Z.tr(A);
+  try{const l=await ZC.articles(LV.car.vehicle,n.id);
+    if(!l.length){A.innerHTML='<div class="empty">U ovoj grupi katalog nema djelova za vaše vozilo.</div>';Z.tr(A);return}
+    A.innerHTML=`<h2>${esc(n.name)}</h2><p class="meta" style="display:block">Kliknite dio: tražimo taj broj kod svih dobavljača.</p><div class="alist">${l.map(a=>`<a href="delovi.html?q=${encodeURIComponent(a.no)}" data-id="${esc(a.id)}"><span><b>${esc(a.brand)}</b> <span class="num">${esc(a.no)}</span><br>${esc(a.name)}<span class="oem"></span></span><span class="go">Ponude →</span></a>`).join('')}</div><p><button class="ghost" type="button" id="lv-oem">Pokaži OEM brojeve</button></p>`;
+    Z.tr(A);$('#lv-oem').onclick=async()=>{const ids=l.map(a=>a.id).filter(Boolean).slice(0,50);try{const o=await ZC.oem(ids);for(const x of o){const s=A.querySelector(`[data-id="${CSS.escape(x.id)}"] .oem`);if(s)s.textContent+=(s.textContent?', ':'OEM: ')+[x.brand,x.oem].filter(Boolean).join(' ')}$('#lv-oem').remove()}catch(e){$('#lv-oem').textContent=e.message}};
+  }catch(e){A.innerHTML=`<p class="cerr">${esc(e.message)}</p>`}}
 Z.init(D2,render);
-const q=new URLSearchParams(location.search).get('vin');
-if(q){$('#vin').value=q;setVin(q,false)}else $('#vin').focus();
+liveInit().then(isLive=>{const q=new URLSearchParams(location.search).get('vin');
+  if(q){$('#vin').value=q;if(isLive)$('#vf').requestSubmit();else setVin(q,false)}else $('#vin').focus()});
 }
 </script>
 </body>

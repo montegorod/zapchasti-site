@@ -6,7 +6,7 @@
 <title>Maket: rezultati pretrage</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=20261209b">
+<link rel="stylesheet" href="site.css?v=20261209c">
 </head>
 <body>
 <main class="pg"><div class="wrap pick">
@@ -32,12 +32,13 @@
     <p class="lead" id="lead"></p>
     <div id="car"></div>
     <div id="cats"></div>
-    <div id="list"></div>
+    <div id="catm"></div><div id="list"></div>
     <div class="msg" id="msg" role="status" style="margin:12px 0 0;max-width:none"></div>
   </div>
 </div></main>
-<script src="suppliers.js?v=20261209b"></script>
-<script src="common.js?v=20261209b"></script>
+<script src="suppliers.js?v=20261209c"></script>
+<script src="catalog.js?v=20261209c"></script>
+<script src="common.js?v=20261209c"></script>
 <script>
 {
 const {$,esc,norm,P,eur,T,FX,price,pkey}=Z;
@@ -67,7 +68,7 @@ const D2={
 'Original ima jednu karticu sa svim ponudama. Zamjenske djelove možete naručiti odmah iz liste ispod. Cijene su konačne: dostava, carina i PDV su uračunati.':['The genuine part has one card with all its offers. Parts from other brands are listed below, and you can order them right from the list. Prices are final: shipping, import duty and VAT are already included.','У оригинала одна карточка со всеми предложениями. Аналоги собраны в список ниже, заказать можно прямо из него. Цены окончательные: доставка, таможня и НДС уже включены.'],
 'Zamjenski djelovi — sve ponude':['Parts from other brands: every offer','Аналоги: все предложения'],
 'Sve ponude drugih proizvođača i dobavljača u jednoj listi. Obično su jeftinije od originala, a kvalitet zavisi od marke.':['Every offer from other brands and suppliers in one list. They usually cost less than the genuine part, and the quality depends on the brand.','Все предложения других производителей и поставщиков одним списком. Обычно дешевле оригинала, качество зависит от марки.'],
-'Najpovoljnije':['Lowest price','Дешевле всех'],'Najbrže':['Fastest','Быстрее всех'],'Naruči':['Order','Заказать'],'Dio (plaćate prodavcu na njegovom sajtu)':['Part (you pay the seller on their website)','Деталь (платите продавцу на его сайте)'],'Original ima jednu karticu sa svim ponudama, zamjenski djelovi su u listi ispod. Dio naručujete i plaćate kod prodavca na njegovom sajtu, a dostavu i carinu do Crne Gore plaćate nama posebno. Cijene su konačne: dostava, carina i PDV su uračunati.':['The genuine part has one card with all its offers, and parts from other brands are listed below. You order and pay for the part on the seller’s website, and pay us separately for shipping and customs to Montenegro. Prices are final: shipping, import duty and VAT are already included.','У оригинала одна карточка со всеми предложениями, аналоги списком ниже. Деталь заказываете и оплачиваете у продавца на его сайте, а доставку и растаможку до Черногории оплачиваете нам отдельно. Цены окончательные: доставка, таможня и НДС уже включены.'],'Iz čega je cijena':['What makes up the price','Из чего цена'],'Cijena prodavnice':['Shop price','Цена магазина'],'besplatno':['free','бесплатно'],
+'Najpovoljnije':['Lowest price','Дешевле всех'],'Najbrže':['Fastest','Быстрее всех'],'Naruči':['Order','Заказать'],'Šta je ovaj broj u katalogu':['What this number is in the catalogue','Что это за номер по каталогу'],'Provjeravamo broj u katalogu…':['Checking the number in the catalogue…','Проверяем номер в каталоге…'],'Dio (plaćate prodavcu na njegovom sajtu)':['Part (you pay the seller on their website)','Деталь (платите продавцу на его сайте)'],'Original ima jednu karticu sa svim ponudama, zamjenski djelovi su u listi ispod. Dio naručujete i plaćate kod prodavca na njegovom sajtu, a dostavu i carinu do Crne Gore plaćate nama posebno. Cijene su konačne: dostava, carina i PDV su uračunati.':['The genuine part has one card with all its offers, and parts from other brands are listed below. You order and pay for the part on the seller’s website, and pay us separately for shipping and customs to Montenegro. Prices are final: shipping, import duty and VAT are already included.','У оригинала одна карточка со всеми предложениями, аналоги списком ниже. Деталь заказываете и оплачиваете у продавца на его сайте, а доставку и растаможку до Черногории оплачиваете нам отдельно. Цены окончательные: доставка, таможня и НДС уже включены.'],'Iz čega je cijena':['What makes up the price','Из чего цена'],'Cijena prodavnice':['Shop price','Цена магазина'],'besplatno':['free','бесплатно'],
 'Zamjenski djelovi':['Parts from other brands','Аналоги'],
 'Dio iste marke koju ugrađuje proizvođač auta.':['Made by the same company that supplies the car maker.','Деталь той же марки, что ставит завод.'],
 'Isti dio drugih proizvođača. Obično je jeftiniji, a kvalitet zavisi od marke.':['The same part made by other companies. It usually costs less, and the quality depends on the brand.','Та же деталь других производителей. Обычно дешевле, качество зависит от марки.'],
@@ -140,6 +141,11 @@ document.addEventListener('click',e=>{
   /* Naruči iz liste zamjenskih: isti modal kao na deo.html */
   if(e.target.id==='reset'){for(const i of document.querySelectorAll('.side input'))i.checked=!!(i.dataset.f||i.dataset.s);brandSel.clear();$('#srt').value='rec';redraw()}});
 Z.init(D2,render);
+/* pravi katalog: šta je taj broj i koji brojevi analoga postoje (jedan upit, keš na serveru) */
+if(window.ZC&&ZC.on()&&mode==='q'&&qs){const box=$('#catm');box.innerHTML='<p class="meta">Provjeravamo broj u katalogu…</p>';Z.tr(box);
+  ZC.search(qs).then(l=>{if(!l.length){box.innerHTML='';return}
+    box.innerHTML=`<section class="blk"><h2 class="grp"><span>Šta je ovaj broj u katalogu</span></h2><div class="alist2">${l.slice(0,30).map(a=>`<a href="delovi.html?q=${encodeURIComponent(a.no)}"><b>${esc(a.brand)}</b> <span class="num">${esc(a.no)}</span> · ${esc(a.name)}</a>`).join('')}</div></section>`;Z.tr(box)})
+  .catch(()=>{box.innerHTML=''})}
 const si=document.querySelector('.sub input');if(si)si.value=qs;
 }
 </script>
