@@ -1,7 +1,7 @@
 /* Katalog djelova (Auto Parts Catalog, RapidAPI) preko našeg servera-posrednika (site/catalog-proxy).
    Autor: Igor/Claude, 2026-12-09. Ključ API-ja NIJE ovdje: stoji samo na serveru-posredniku.
    Dok CATALOG_API nije upisan, sajt radi kao maket (primjer podataka). */
-window.CATALOG_API = '';
+window.CATALOG_API = 'https://zapchasti-catalog.monte-gorodnichii.workers.dev';
 try{ if(!window.CATALOG_API) window.CATALOG_API = localStorage.getItem('catalogApi') || ''; }catch(e){} /* za test: localStorage.catalogApi */   /* npr. 'https://zapchasti-catalog.<ime>.workers.dev' — upisuje Claude posle postavljanja */
 
 window.ZC = (() => {
@@ -22,30 +22,25 @@ window.ZC = (() => {
     return [];
   }
   /* alternative u regexu (a|b|c) provjeravamo redom: prva ima prednost */
-  const pick = (o, re) => { if (!o) return ''; const fl = re.flags; for (const alt of re.source.split('|')) { const r = new RegExp(alt, fl); for (const [k, v] of Object.entries(o)) if (r.test(k) && (typeof v === 'string' || typeof v === 'number') && v !== '') return v; } return ''; };
+  const alts = src => { const out = []; let d = 0, cur = ''; for (const ch of src) { if (ch === '(') d++; if (ch === ')') d--; if (ch === '|' && d === 0) { out.push(cur); cur = ''; } else cur += ch; } out.push(cur); return out; };
+  const pick = (o, re) => { if (!o) return ''; const fl = re.flags; for (const alt of alts(re.source)) { const r = new RegExp(alt, fl); for (const [k, v] of Object.entries(o)) if (r.test(k) && (typeof v === 'string' || typeof v === 'number') && v !== '') return v; } return ''; };
   const idOf = (o, w) => pick(o, new RegExp('^' + w + 'Id$', 'i')) || pick(o, new RegExp(w + '.*Id$', 'i'));
   const nameOf = (o, w) => pick(o, new RegExp('^' + w + '(Name|Description)$', 'i')) || pick(o, /Name$/i) || pick(o, /Description$/i) || pick(o, /name/i);
-  /* stablo kategorija: svi čvorovi koji imaju id i naziv, sa djecom */
-  function tree(x, depth = 0) {
-    const out = [];
-    const walk = (node, lvl) => {
-      if (Array.isArray(node)) { node.forEach(n => walk(n, lvl)); return; }
-      if (!node || typeof node !== 'object') return;
-      const cid = pick(node, /^categoryId$|^productGroupId$|Id$/i), nm = pick(node, /categoryName|^name$|Description$|Name$/i);
-      const kids = Object.values(node).filter(v => v && typeof v === 'object');
-      if (cid && nm) { const item = { id: String(cid), name: String(nm), lvl, kids: [] }; out.push(item); kids.forEach(k => { const sub = tree(k, lvl + 1); item.kids.push(...sub.filter(s => s.lvl === lvl + 1)); }); }
-      else kids.forEach(k => walk(k, lvl));
-    };
-    walk(x, depth); return out;
+  /* stablo kategorija: {categories: {"<id>": {text, children: {...}}}} — id je ključ, naziv u "text" */
+  function tree(x) {
+    const conv = obj => Object.entries(obj || {}).filter(([, v]) => v && typeof v === 'object' && v.text)
+      .map(([k, v]) => ({ id: k, name: String(v.text), kids: conv(Array.isArray(v.children) ? {} : v.children) }))
+      .sort((a, b) => a.name.localeCompare(b.name));
+    return conv((x && x.categories) || x);
   }
   const api = {
     on,
     makes: () => get('/makes').then(j => list(j).map(o => ({ id: String(idOf(o, 'manufacturer') || idOf(o, 'manu')), name: String(nameOf(o, 'manufacturer')) })).filter(o => o.id && o.name).sort((a, b) => a.name.localeCompare(b.name))),
     models: mf => get('/models?mf=' + mf).then(j => list(j).map(o => ({ id: String(idOf(o, 'model')), name: String(nameOf(o, 'model')), from: pick(o, /yearOf|from|start/i), to: pick(o, /yearTo|to$|end/i) })).filter(o => o.id)),
-    vehicles: m => get('/vehicles?model=' + m).then(j => list(j).map(o => ({ id: String(idOf(o, 'vehicle') || idOf(o, 'type') || idOf(o, 'car')), name: String(pick(o, /typeEngineName|engineName|typeName|description|name/i)), kw: pick(o, /kw/i), hp: pick(o, /hp|ps/i), fuel: pick(o, /fuel/i), from: pick(o, /constructionIntervalStart|yearFrom|from/i), to: pick(o, /constructionIntervalEnd|yearTo|to$/i) })).filter(o => o.id)),
+    vehicles: m => get('/vehicles?model=' + m).then(j => list(j).map(o => ({ id: String(idOf(o, 'vehicle') || idOf(o, 'type') || idOf(o, 'car')), name: String(pick(o, /typeEngineName|engineName|typeName|description|name/i)), kw: pick(o, /kw/i), hp: pick(o, /hp|ps/i), fuel: pick(o, /fuel/i), from: pick(o, /constructionIntervalStart|yearFrom|from/i), to: pick(o, /constructionIntervalEnd|yearTo|to$/i) })).filter((o, i, a) => o.id && a.findIndex(y => y.id === o.id) === i)),
     categories: v => get('/categories?vehicle=' + v).then(tree),
     articles: (v, c) => get(`/articles?vehicle=${v}&cat=${c}`).then(j => list(j).map(o => ({ id: String(idOf(o, 'article')), no: String(pick(o, /^articleNo$|articleNumber/i)), brand: String(pick(o, /supplierName|brandName|brand/i)), name: String(pick(o, /articleProductName|productName|genericArticle|name/i)) })).filter(o => o.no)),
-    oem: ids => get('/oem?ids=' + ids.join(',')).then(j => list(j).map(o => ({ id: String(idOf(o, 'article')), oem: String(pick(o, /oemNo|oeNumber|oemNumber|articleOemNo/i)), brand: String(pick(o, /oemBrand|brand|manufacturer/i)) })).filter(o => o.oem)),
+    oem: ids => get('/oem?ids=' + ids.join(',')).then(j => list(j).flatMap(o => (Array.isArray(o.oemNo) ? o.oemNo : [o]).map(x => ({ id: String(idOf(o, 'article')), oem: String(pick(x, /oemDisplayNo|oemNo|oeNumber/i)), brand: String(pick(x, /oemBrand|brand/i)) }))).filter(o => o.oem)),
     vin: v => get('/vin?v=' + encodeURIComponent(v)),
     search: n => get('/search?n=' + encodeURIComponent(n)).then(j => list(j).map(o => ({ id: String(idOf(o, 'article')), no: String(pick(o, /^articleNo$|articleNumber/i)), brand: String(pick(o, /supplierName|brandName|brand/i)), name: String(pick(o, /articleProductName|productName|name/i)) })).filter(o => o.no)),
     /* iz odgovora VIN dekodera izvlačimo marku, model i vozilo (ako ih katalog vrati) */
