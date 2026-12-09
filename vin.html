@@ -6,7 +6,7 @@
 <title>Maket: katalog po VIN-u</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=20261209e">
+<link rel="stylesheet" href="site.css?v=20261209f">
 <style>
 .vf{display:flex;gap:8px;max-width:640px;margin:0 0 8px}
 .vf input{flex:1;min-height:48px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);padding:0 14px;font-size:18px;letter-spacing:1px;text-transform:uppercase;font-family:ui-monospace,Consolas,monospace}
@@ -63,9 +63,9 @@
   <div id="car"></div>
   <div id="cat"></div>
 </div></main>
-<script src="suppliers.js?v=20261209e"></script>
-<script src="catalog.js?v=20261209e"></script>
-<script src="common.js?v=20261209e"></script>
+<script src="suppliers.js?v=20261209f"></script>
+<script src="catalog.js?v=20261209f"></script>
+<script src="common.js?v=20261209f"></script>
 <script>
 {
 const {$,esc,T}=Z;
@@ -157,7 +157,7 @@ async function liveInit(){
   const opt=(el,l,f)=>{el.innerHTML=`<option value="">${el.options[0].text}</option>`+l.map(x=>`<option value="${esc(x.id)}">${esc(f(x))}</option>`).join('');el.disabled=!l.length};
   const err=(el,e)=>{el.innerHTML=`<p class="cerr">Katalog trenutno ne odgovara (${esc(e.message)}). Pišite nam u četu.</p>`;Z.tr(el)};
   try{opt(mk,await ZC.makes(),x=>x.name)}catch(e){err($('#lv-car'),e)}
-  mk.onchange=async()=>{opt(md,[],x=>x);opt(vh,[],x=>x);if(!mk.value)return;try{opt(md,await ZC.models(mk.value),x=>x.name+(x.from?` (${String(x.from).slice(0,4)}–${x.to?String(x.to).slice(0,4):''})`:''))}catch(e){err($('#lv-car'),e)}};
+  mk.onchange=async()=>{opt(md,[],x=>x);opt(vh,[],x=>x);if(!mk.value)return;try{const l=await ZC.models(mk.value);md.innerHTML=`<option value="">${md.options[0].text}</option>`+ZC.modelOptions(l,x=>x.name+(x.from?` (${String(x.from).slice(0,4)}–${x.to?String(x.to).slice(0,4):''})`:''));md.disabled=!l.length}catch(e){err($('#lv-car'),e)}};
   md.onchange=async()=>{opt(vh,[],x=>x);if(!md.value)return;try{opt(vh,await ZC.vehicles(md.value),x=>[x.name,x.kw&&x.kw+' kW',x.fuel,x.from&&String(x.from).slice(0,4)].filter(Boolean).join(' · '))}catch(e){err($('#lv-car'),e)}};
   vh.onchange=()=>{if(vh.value)liveCar({vehicle:vh.value,label:[mk.selectedOptions[0].text,md.selectedOptions[0].text,vh.selectedOptions[0].text].join(' · ')})};
   /* VIN: katalog dekodira VIN; ako vrati vozilo, odmah otvaramo kategorije */

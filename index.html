@@ -6,7 +6,7 @@
 <title>Maket početne stranice</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=20261209e">
+<link rel="stylesheet" href="site.css?v=20261209f">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -105,9 +105,9 @@
   <div><b>Kontakt</b><a href="#" id="chatlink">Pišite nam u četu</a><a href="#">Podgorica, adresa skladišta</a><a href="#">Pon–Pet 8–17, Sub 9–14</a></div>
 </div><div class="wrap legal">© NAZIV SAJTA d.o.o., Crna Gora · cijene u eurima sa PDV-om · maket, verzija 4</div></footer>
 
-<script src="suppliers.js?v=20261209e"></script>
-<script src="catalog.js?v=20261209e"></script>
-<script src="common.js?v=20261209e"></script>
+<script src="suppliers.js?v=20261209f"></script>
+<script src="catalog.js?v=20261209f"></script>
+<script src="common.js?v=20261209f"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -229,7 +229,7 @@ if(window.ZC&&ZC.on()){
     $('#mk').innerHTML='<option value="">Izaberite marku</option>'+(top.length?`<optgroup label="Najtraženije">${top.map(m=>`<option value="${m.id}">${esc(m.name)}</option>`).join('')}</optgroup>`:'')+`<optgroup label="Sve marke (${l.length})">${l.map(m=>`<option value="${m.id}">${esc(m.name)}</option>`).join('')}</optgroup>`;tr($('.flt'))})
    .catch(()=>{});
   const pickMk=async id=>{$('#mk').value=id;fill($('#mt'),'Prvo izaberite model',[],x=>x);$('#md').innerHTML='<option>Učitavamo modele…</option>';$('#md').disabled=true;tr($('.flt'));
-    try{fill($('#md'),'Izaberite model',await ZC.models(id),x=>x.name+yrs(x))}catch(e){$('#md').innerHTML='<option>Katalog ne odgovara</option>'}};
+    try{const l=await ZC.models(id);$('#md').innerHTML=`<option value="">Izaberite model</option>`+ZC.modelOptions(l,x=>x.name+yrs(x));$('#md').disabled=!l.length;tr($('.flt'))}catch(e){$('#md').innerHTML='<option>Katalog ne odgovara</option>'}};
   $('#mk').addEventListener('change',e=>{if(e.target.value)pickMk(e.target.value)});
   $('#md').addEventListener('change',async e=>{if(!e.target.value)return;$('#mt').innerHTML='<option>Učitavamo motore…</option>';$('#mt').disabled=true;tr($('.flt'));
     try{fill($('#mt'),'Izaberite motor',await ZC.vehicles(e.target.value),x=>x.name)}catch(er){$('#mt').innerHTML='<option>Katalog ne odgovara</option>'}});

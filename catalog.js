@@ -36,8 +36,15 @@ window.ZC = (() => {
   const api = {
     on,
     makes: () => get('/makes').then(j => list(j).map(o => ({ id: String(idOf(o, 'manufacturer') || idOf(o, 'manu')), name: String(nameOf(o, 'manufacturer')) })).filter(o => o.id && o.name).sort((a, b) => a.name.localeCompare(b.name))),
-    models: mf => get('/models?mf=' + mf).then(j => list(j).map(o => ({ id: String(idOf(o, 'model')), name: String(nameOf(o, 'model')), from: pick(o, /yearOf|from|start/i), to: pick(o, /yearTo|to$|end/i) })).filter(o => o.id)),
-    vehicles: m => get('/vehicles?model=' + m).then(j => list(j).map(o => ({ id: String(idOf(o, 'vehicle') || idOf(o, 'type') || idOf(o, 'car')), name: String(pick(o, /typeEngineName|engineName|typeName|description|name/i)), kw: pick(o, /kw/i), hp: pick(o, /hp|ps/i), fuel: pick(o, /fuel/i), from: pick(o, /constructionIntervalStart|yearFrom|from/i), to: pick(o, /constructionIntervalEnd|yearTo|to$/i) })).filter((o, i, a) => o.id && a.findIndex(y => y.id === o.id) === i)),
+    models: mf => get('/models?mf=' + mf).then(j => list(j).map(o => ({ id: String(idOf(o, 'model')), name: String(nameOf(o, 'model')), from: pick(o, /yearOf|from|start/i), to: pick(o, /yearTo|to$|end/i) })).filter(o => o.id)
+      /* po abecedi, pa po godini početka: GOLF IV, GOLF V, GOLF VI… */
+      .filter((o, i, a) => a.findIndex(y => y.name === o.name && y.from === o.from) === i)   /* katalog ponekad ponavlja isti model */
+      .sort((a, b) => a.name.localeCompare(b.name, 'en', { numeric: true }) || String(a.from).localeCompare(String(b.from)))),
+    /* <option> grupisani po porodici modela (prva riječ: OCTAVIA, FABIA…) */
+    modelOptions: (l, label) => { const g = new Map(); for (const m of l) { const f = m.name.split(/[\s(]/)[0] || m.name; if (!g.has(f)) g.set(f, []); g.get(f).push(m); }
+      const e = x => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+      return [...g].map(([f, ms]) => `<optgroup label="${e(f)}">${ms.map(m => `<option value="${e(m.id)}">${e(label(m))}</option>`).join('')}</optgroup>`).join(''); },
+    vehicles: m => get('/vehicles?model=' + m).then(j => list(j).map(o => ({ id: String(idOf(o, 'vehicle') || idOf(o, 'type') || idOf(o, 'car')), name: String(pick(o, /typeEngineName|engineName|typeName|description|name/i)), kw: pick(o, /kw/i), hp: pick(o, /hp|ps/i), fuel: pick(o, /fuel/i), from: pick(o, /constructionIntervalStart|yearFrom|from/i), to: pick(o, /constructionIntervalEnd|yearTo|to$/i) })).filter((o, i, a) => o.id && a.findIndex(y => y.id === o.id) === i).sort((a, b) => a.name.localeCompare(b.name, 'en', { numeric: true }))),
     categories: v => get('/categories?vehicle=' + v).then(tree),
     articles: (v, c) => get(`/articles?vehicle=${v}&cat=${c}`).then(j => list(j).map(o => ({ id: String(idOf(o, 'article')), no: String(pick(o, /^articleNo$|articleNumber/i)), brand: String(pick(o, /supplierName|brandName|brand/i)), name: String(pick(o, /articleProductName|productName|genericArticle|name/i)) })).filter(o => o.no)),
     oem: ids => get('/oem?ids=' + ids.join(',')).then(j => list(j).flatMap(o => (Array.isArray(o.oemNo) ? o.oemNo : [o]).map(x => ({ id: String(idOf(o, 'article')), oem: String(pick(x, /oemDisplayNo|oemNo|oeNumber/i)), brand: String(pick(x, /oemBrand|brand/i)) }))).filter(o => o.oem)),
