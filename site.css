@@ -339,3 +339,6 @@ footer .wrap.legal{display:block;padding-top:14px;padding-bottom:14px}
 .gen img{width:100%;aspect-ratio:16/10;object-fit:contain;background:#fff;border-radius:6px}
 .gen b{font-size:12px;line-height:1.25}.gen small{font-size:11px;color:var(--mut)}
 .gen:hover{border-color:var(--acc)}.gen[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc2)}
+/* logotipi marki */
+.br .em{background:#fff;overflow:hidden}
+.br .em img{width:78%;height:78%;object-fit:contain}

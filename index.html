@@ -6,7 +6,7 @@
 <title>Maket početne stranice</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=20261209g">
+<link rel="stylesheet" href="site.css?v=20261209h">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -105,9 +105,9 @@
   <div><b>Kontakt</b><a href="#" id="chatlink">Pišite nam u četu</a><a href="#">Podgorica, adresa skladišta</a><a href="#">Pon–Pet 8–17, Sub 9–14</a></div>
 </div><div class="wrap legal">© NAZIV SAJTA d.o.o., Crna Gora · cijene u eurima sa PDV-om · maket, verzija 4</div></footer>
 
-<script src="suppliers.js?v=20261209g"></script>
-<script src="catalog.js?v=20261209g"></script>
-<script src="common.js?v=20261209g"></script>
+<script src="suppliers.js?v=20261209h"></script>
+<script src="catalog.js?v=20261209h"></script>
+<script src="common.js?v=20261209h"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -198,10 +198,12 @@ document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.cl
 const C={de:['Njemačka','<rect width="30" height="7" fill="#000"/><rect y="7" width="30" height="7" fill="#d00"/><rect y="14" width="30" height="6" fill="#fc0"/>'],fr:['Francuska','<rect width="10" height="20" fill="#0055a4"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#ef4135"/>'],it:['Italija','<rect width="10" height="20" fill="#009246"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#ce2b37"/>'],es:['Španija','<rect width="30" height="20" fill="#c60b1e"/><rect y="5" width="30" height="10" fill="#ffc400"/>'],cz:['Češka','<rect width="30" height="10" fill="#fff"/><rect y="10" width="30" height="10" fill="#d7141a"/><path d="M0 0l15 10L0 20z" fill="#11457e"/>'],ro:['Rumunija','<rect width="10" height="20" fill="#002b7f"/><rect x="10" width="10" height="20" fill="#fcd116"/><rect x="20" width="10" height="20" fill="#ce1126"/>'],se:['Švedska','<rect width="30" height="20" fill="#006aa7"/><rect x="9" width="4" height="20" fill="#fecc00"/><rect y="8" width="30" height="4" fill="#fecc00"/>'],gb:['V. Britanija','<rect width="30" height="20" fill="#012169"/><path d="M0 0l30 20M30 0L0 20" stroke="#fff" stroke-width="4"/><path d="M0 0l30 20M30 0L0 20" stroke="#c8102e" stroke-width="1.5"/><path d="M15 0v20M0 10h30" stroke="#fff" stroke-width="6"/><path d="M15 0v20M0 10h30" stroke="#c8102e" stroke-width="3.5"/>'],jp:['Japan','<rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="6" fill="#bc002d"/>'],kr:['Koreja','<rect width="30" height="20" fill="#fff"/><path d="M9 10a6 6 0 0 1 12 0z" fill="#cd2e3a"/><path d="M9 10a6 6 0 0 0 12 0z" fill="#0047a0"/>'],us:['SAD','<rect width="30" height="20" fill="#fff"/><path d="M0 1.5h30M0 4.6h30M0 7.7h30M0 10.8h30M0 13.9h30M0 17h30" stroke="#b22234" stroke-width="1.6"/><rect width="13" height="10.8" fill="#3c3b6e"/>'],cn:['Kina','<rect width="30" height="20" fill="#de2910"/><path d="M6 3l1.2 3.6H11l-3 2.2 1.1 3.6L6 10.2 2.9 12.4 4 8.8 1 6.6h3.8z" fill="#ffde00"/>'],rs:['Srbija / Rusija','<rect width="30" height="7" fill="#c6363c"/><rect y="7" width="30" height="7" fill="#0c4076"/><rect y="14" width="30" height="6" fill="#fff"/>']};
 const B=[['Volkswagen','de',1],['Opel','de',1],['Audi','de',1],['BMW','de',1],['Mercedes-Benz','de',1],['Škoda','cz',1],['Renault','fr',1],['Peugeot','fr',1],['Citroën','fr',1],['Fiat','it',1],['Alfa Romeo','it',1],['Ford','us',1],['Toyota','jp',1],['Nissan','jp',1],['Mazda','jp',1],['Hyundai','kr',1],['Kia','kr',1],['Dacia','ro',1],['Seat','es',1],['Volvo','se',1],
 ['Porsche','de'],['Smart','de'],['DS','fr'],['Lancia','it'],['Iveco','it'],['Cupra','es'],['Saab','se'],['Land Rover','gb'],['Jaguar','gb'],['Mini','gb'],['Honda','jp'],['Suzuki','jp'],['Mitsubishi','jp'],['Subaru','jp'],['Lexus','jp'],['Infiniti','jp'],['Isuzu','jp'],['SsangYong','kr'],['Daewoo','kr'],['Chevrolet','us'],['Jeep','us'],['Chrysler','us'],['Dodge','us'],['Tesla','us'],['MG','cn'],['BYD','cn'],['Chery','cn'],['Lada','rs'],['Zastava','rs']];
+/* logotip marke: logos/<slug>.png (car-logos-dataset) */
+const logoSlug=n=>n.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/\s+/g,'-');
 const mono=n=>n.replace(/[^A-Za-zÀ-ž ]/g,' ').split(/\s+/).filter(Boolean).map(w=>w[0]).join('').slice(0,2).toUpperCase()||n.slice(0,2);
 let land='',all=false,sel='';
 $('#flags').innerHTML=`<button type="button" data-c="" aria-pressed="true">Sve zemlje</button>`+Object.entries(C).map(([k,[n,f]])=>`<button type="button" data-c="${k}" aria-pressed="false"><svg viewBox="0 0 30 20" aria-hidden="true">${f}</svg>${n}</button>`).join('');
-const drawBrands=()=>{const list=B.filter(b=>land?b[1]===land:(all||b[2]));$('#brands').innerHTML=list.map(([n])=>`<button type="button" class="br" data-b="${esc(n)}" aria-pressed="${n===sel}"><span class="em">${esc(mono(n))}</span>${esc(n)}</button>`).join('');
+const drawBrands=()=>{const list=B.filter(b=>land?b[1]===land:(all||b[2]));$('#brands').innerHTML=list.map(([n])=>`<button type="button" class="br" data-b="${esc(n)}" aria-pressed="${n===sel}"><span class="em"><img src="logos/${logoSlug(n)}.png" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(mono(n))}'))"></span>${esc(n)}</button>`).join('');
   $('#cnt').textContent=land?X.cntLand[L](list.length,T(C[land][0])):all?X.cntAll[L](B.length):X.cntTop[L](B.length);
   $('#all').hidden=!!land;$('#all').textContent=T(all?'Prikaži samo najtraženije':'Prikaži sve marke');tr($('#brands'));tr($('#flags'))};
 $('#flags').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;land=b.dataset.c;for(const x of $('#flags').children)x.setAttribute('aria-pressed',x===b);drawBrands()});
