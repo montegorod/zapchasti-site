@@ -49,8 +49,8 @@ button,select,input{font:inherit}
 .tabs button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;min-height:44px;cursor:pointer;font-size:14px}
 .tabs button[aria-pressed=true]{background:var(--blk);color:#fff;border-color:var(--blk)}
 .lbl{font-size:13px;color:var(--mut);margin:10px 0 6px;display:block}
-.vt{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
-.vt button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:6px 2px;cursor:pointer;font-size:11px;display:grid;justify-items:center;gap:2px;min-height:52px}
+.vt{display:grid;grid-template-columns:repeat(auto-fit,minmax(62px,1fr));gap:5px}
+.vt button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:6px 2px;cursor:pointer;font-size:11px;line-height:1.15;display:grid;justify-items:center;align-content:center;gap:3px;min-height:56px;min-width:0;overflow:hidden;text-align:center;overflow-wrap:anywhere}
 .vt button[aria-pressed=true]{border-color:var(--acc);background:var(--acc2);color:var(--acc)}
 .vt svg{width:26px;height:20px}
 .flt select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:0 10px;font-size:16px}

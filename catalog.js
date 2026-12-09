@@ -8,8 +8,11 @@ window.ZC = (() => {
   const base = () => (window.CATALOG_API || '').replace(/\/+$/, '');
   const on = () => !!base();
   const mem = new Map();
+  /* tip vozila (1 auto, 4 kombi, 2 kamion, 3 motocikl, 10 traktor) ide u svaki upit kataloga */
+  let TYPE = '1';
   async function get(path) {
     if (!on()) throw new Error('off');
+    if (TYPE !== '1' && !/^\/(search|oem|vin)\?/.test(path)) path += (path.includes('?') ? '&' : '?') + 'type=' + TYPE;
     if (mem.has(path)) return mem.get(path);
     const p = fetch(base() + path).then(async r => { const j = await r.json().catch(() => null); if (!r.ok) throw new Error((j && j.error) || ('HTTP ' + r.status)); return j; });
     mem.set(path, p); p.catch(() => mem.delete(path)); return p;
@@ -35,6 +38,7 @@ window.ZC = (() => {
   }
   const api = {
     on,
+    get type() { return TYPE; }, setType(t) { TYPE = ['1', '2', '3', '4', '10'].includes(String(t)) ? String(t) : '1'; },
     makes: () => get('/makes').then(j => list(j).map(o => ({ id: String(idOf(o, 'manufacturer') || idOf(o, 'manu')), name: String(nameOf(o, 'manufacturer')) })).filter(o => o.id && o.name).sort((a, b) => a.name.localeCompare(b.name))),
     models: mf => get('/models?mf=' + mf).then(j => list(j).map(o => ({ id: String(idOf(o, 'model')), name: String(nameOf(o, 'model')), from: pick(o, /yearOf|from|start/i), to: pick(o, /yearTo|to$|end/i) })).filter(o => o.id)
       /* po abecedi, pa po godini početka: GOLF IV, GOLF V, GOLF VI… */
