@@ -1,5 +1,7 @@
 /* Njemački prevod sajta (DE). Ključ = tekst na crnogorskom (kao u D/D2), vrijednost = njemački. Autor: Igor/Claude, 2026-12-10. */
 window.DE = Object.assign(window.DE || {
+  'Prijavite grešku': 'Fehler melden', 'Prijavite grešku na stranici': 'Fehler auf dieser Seite melden', 'Šta ne radi ili nije tačno? Netačan opis, pogrešna cijena, spora stranica, bilo šta.': 'Was funktioniert nicht oder stimmt nicht? Falsche Beschreibung, falscher Preis, langsame Seite – alles.',
+  'Opišite problem': 'Beschreiben Sie das Problem', 'Kontakt (nije obavezno)': 'Kontakt (optional)', 'Pošalji': 'Senden', 'Hvala! Poruka je poslata.': 'Danke! Ihre Nachricht wurde gesendet.', 'Nije poslato. Pokušajte ponovo.': 'Nicht gesendet. Bitte versuchen Sie es erneut.',
   'Test: dugme radi bez plaćanja.': 'Test: Die Schaltfläche funktioniert ohne Zahlung.',
   'Prodavac iz Srbije': 'Verkäufer in Serbien', 'Prodavac iz EU': 'Verkäufer in der EU', 'Kupi kod prodavca': 'Beim Verkäufer kaufen', 'O dijelu': 'Über das Teil', 'Kako kupiti': 'So kaufen Sie',
   'Učitavamo fotografije i opis dijela…': 'Fotos und Beschreibung werden geladen…', 'Prodavac nije objavio fotografije ni opis.': 'Der Verkäufer hat keine Fotos und keine Beschreibung veröffentlicht.',

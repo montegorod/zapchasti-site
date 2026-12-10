@@ -246,6 +246,10 @@ function init(dict,fn){Object.assign(D,dict||{});render=fn||render;
   bindTheme();apply()}
 /* zajednički rječnik (EN i RU napisani za čitaoca, ne prevedeni od riječi do riječi) */
 Object.assign(D,{
+'Prijavite grešku':['Report a problem','Сообщить об ошибке'],'Prijavite grešku na stranici':['Report a problem on this page','Сообщить об ошибке на странице'],
+'Šta ne radi ili nije tačno? Netačan opis, pogrešna cijena, spora stranica, bilo šta.':['What\u2019s wrong or not working? A wrong description, a wrong price, a slow page \u2014 anything.','Что не работает или неверно? Неточное описание, неправильная цена, тормозит страница — что угодно.'],
+'Opišite problem':['Describe the problem','Опишите проблему'],'Kontakt (nije obavezno)':['Your contact (optional)','Контакт (необязательно)'],'Pošalji':['Send','Отправить'],
+'Hvala! Poruka je poslata.':['Thanks! Your message has been sent.','Спасибо! Сообщение отправлено.'],'Nije poslato. Pokušajte ponovo.':['Couldn\u2019t send it. Please try again.','Не отправилось. Попробуйте ещё раз.'],
 'Plaćate nama: dostavu do Crne Gore, carinu i PDV 21% i našu uslugu. Poslije plaćanja otvara se stranica dijela kod prodavca.':['You pay us for shipping to Montenegro, customs, 21% VAT and our service. After that, the seller\u2019s page for the part opens.','Вы оплачиваете нам доставку до Черногории, растаможку, НДС 21% и нашу услугу. После оплаты откроется страница детали у продавца.'],
 'Tarife su primjer. Plaćanje karticom preko banke (terminal se još povezuje).':['Rates are examples. Card payment goes through the bank (the terminal is still being connected).','Тарифы для примера. Оплата картой через банк (терминал ещё подключаем).'],
 'Plaćanje primljeno (maket). Stranica dijela kod prodavca je otvorena za vas.':['Payment received (demo). The seller\u2019s page for this part is now unlocked.','Оплата получена (макет). Страница детали у продавца теперь открыта.'],
@@ -527,4 +531,27 @@ Object.assign(D,{
 'Prihvatam uslove platnog servisa i rezervaciju iznosa':['I accept the payment service terms and the hold on my card','Принимаю условия платёжного сервиса и блокировку суммы на карте']});
 const SRC_CLS={rs:'b-rs',eu:'b-eu',me:'b-me'},SRC_TXT={rs:'Iz Srbije',eu:'Iz EU',me:'U Crnoj Gori'};
 return {TA,trTitle,langUi,bindLang,SRC_CLS,SRC_TXT,goBtn,allSup,pay,offerLink,supLink,SUP,order,offerRow,avail,srcBadge,chips,shopBtn,bindTheme,themeUi,$,esc,norm,isVin,P,byId,price,eur,pkey,bname,products,product,cart,T,F,FX,trX,D,tr,init,chat,chatOpen,openChat:()=>chatOpen(true),icDraw,get L(){return L},setL(x){L=x;trChat()},ui};
+})();
+
+/* „Prijavite grešku": dugme sa bubom na desnoj ivici ekrana, poruka ide na naš server (/feedback). Igor, 10.12. */
+(()=>{const BUG='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 9h8v6a4 4 0 0 1-8 0z"/><path d="M9 9a3 3 0 0 1 6 0"/><path d="M12 13v6M4 13h4M16 13h4M5 8l3 2M19 8l-3 2M5 19l3-2M19 19l-3-2"/></svg>';
+  const add=()=>{if(document.getElementById('bugbtn'))return;
+    document.body.insertAdjacentHTML('beforeend',`<button type="button" id="bugbtn" class="bugbtn" title="Prijavite grešku na stranici" aria-label="Prijavite grešku na stranici">${BUG}<span>Prijavite grešku</span></button>`);
+    const b=document.getElementById('bugbtn');if(window.Z&&Z.tr)Z.tr(b);
+    b.addEventListener('click',()=>{let d=document.getElementById('bugdlg');if(d)d.remove();
+      document.body.insertAdjacentHTML('beforeend',`<dialog class="paydlg" id="bugdlg" aria-labelledby="bugh"><form method="dialog" class="payf">
+      <h2 id="bugh">Prijavite grešku na stranici</h2><p class="meta" style="display:block">Šta ne radi ili nije tačno? Netačan opis, pogrešna cijena, spora stranica, bilo šta.</p>
+      <label>Opišite problem<textarea id="bug-t" rows="5" maxlength="3000" required></textarea></label>
+      <label>Kontakt (nije obavezno)<input id="bug-c" autocomplete="email"></label>
+      <div class="payb"><button class="btn" type="button" id="bug-go">Pošalji</button><button class="ghost" value="x">Zatvori</button></div>
+      <p class="chatok" id="bug-ok" role="status" hidden></p></form></dialog>`);
+      d=document.getElementById('bugdlg');if(window.Z&&Z.tr)Z.tr(d);
+      d.querySelector('#bug-go').addEventListener('click',()=>{const t=d.querySelector('#bug-t').value.trim();if(t.length<3){d.querySelector('#bug-t').focus();return}
+        const ok=d.querySelector('#bug-ok'),T=k=>(window.Z&&Z.T?Z.T(k):k);
+        fetch((window.CATALOG_API||'https://zapchasti-catalog.monte-gorodnichii.workers.dev').replace(/\/+$/,'')+'/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:t,contact:d.querySelector('#bug-c').value,page:location.href,lang:(localStorage.getItem('lang')||'me')})})
+          .then(r=>r.json()).then(j=>{ok.hidden=false;ok.textContent=T(j.ok?'Hvala! Poruka je poslata.':'Nije poslato. Pokušajte ponovo.');if(j.ok)setTimeout(()=>d.close(),1500)})
+          .catch(()=>{ok.hidden=false;ok.textContent=T('Nije poslato. Pokušajte ponovo.')})});
+      d.addEventListener('close',()=>d.remove());d.showModal()})};
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',add);else add();
+  document.addEventListener('click',e=>{if(e.target.closest('#lang [data-l]'))setTimeout(()=>{const b=document.getElementById('bugbtn');if(b&&window.Z&&Z.tr)Z.tr(b)},50)});
 })();
