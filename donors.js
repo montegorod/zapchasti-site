@@ -36,12 +36,22 @@ window.ZD = (() => {
     if (memo.has(n)) return memo.get(n);
     const k = N(n), items = [];
     const p = fxReady.then(() => run(n, r => { if (r && r.items) for (const it of r.items) items.push({ ...it, d: r.d }); })).then(() => {
-      const ex = items.filter(o => o.stock === true && (N(o.art) === k || (k.length >= 5 && N(o.art).includes(k)))).map(landed).filter(v => v != null).sort((a, b) => a - b);
-      if (!ex.length) return { min: null, count: 0 };
+      const same = items.filter(o => N(o.art) === k || (k.length >= 5 && N(o.art).includes(k)));
+      const ex = same.filter(o => o.stock === true).map(landed).filter(v => v != null).sort((a, b) => a - b);
+      if (!ex.length) return { min: null, count: 0, items: same };
       const med = ex[ex.length >> 1], ok = ex.filter(v => v >= med * 0.3);
-      return { min: ok[0], count: ok.length };
+      return { min: ok[0], count: ok.length, items: same };
     }).catch(() => ({ min: null, count: 0 }));
     memo.set(n, p); return p;
   }
-  return { on, donors, offer, run, eur, fxReady, landed, from };
+  /* photo(items): prva slika sa stranice nekog od prodavaca (preko /detail, slika ide kroz naš server); prvo oni koji imaju na stanju */
+  async function photo(items) {
+    const l = [...(items || [])].sort((a, b) => (b.stock === true) - (a.stock === true)).slice(0, 3);
+    for (const o of l) {
+      try { const j = await fetch(base() + '/detail?d=' + encodeURIComponent(o.d) + '&u=' + encodeURIComponent(o.url)).then(r => r.json());
+        if (j && j.images && j.images.length) return base() + j.images[0]; } catch (e) {}
+    }
+    return null;
+  }
+  return { on, donors, offer, run, eur, fxReady, landed, from, photo };
 })();
