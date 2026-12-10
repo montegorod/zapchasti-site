@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css?v=20261211h">
+<link rel="stylesheet" href="site.css?v=20261211i">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -114,10 +114,10 @@
   <div><b>Kontakt</b><a href="#" id="chatlink">Pišite nam u četu</a><a href="#">Podgorica, adresa skladišta</a><a href="#">Pon–Pet 8–17, Sub 9–14</a></div>
 </div><div class="wrap legal">© Parts Panorama d.o.o., Crna Gora · cijene u eurima sa PDV-om · maket, verzija 4</div></footer>
 
-<script src="suppliers.js?v=20261211h"></script>
-<script src="catalog.js?v=20261211h"></script>
-<script src="de.js?v=20261211h"></script>
-<script src="common.js?v=20261211h"></script>
+<script src="suppliers.js?v=20261211i"></script>
+<script src="catalog.js?v=20261211i"></script>
+<script src="de.js?v=20261211i"></script>
+<script src="common.js?v=20261211i"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -167,7 +167,7 @@ const D={
 '© Parts Panorama d.o.o., Crna Gora · cijene u eurima sa PDV-om · maket, verzija 4':['© Parts Panorama d.o.o., Montenegro · prices in euros incl. VAT · mockup, version 4','© Parts Panorama d.o.o., Черногория · цены в евро с НДС · макет, версия 4'],
 'Parts Panorama':['Parts Panorama','Parts Panorama'],'Upišite broj dijela, OEM broj ili VIN.':['Enter a part number, OEM number or VIN.','Введите номер детали, OEM-номер или VIN.'],'Izaberite marku, model i motor.':['Choose a make, model and engine.','Выберите марку, модель и двигатель.'],
 'Glavni meni':['Main menu','Главное меню'],'Svijetla tema':['Light theme','Светлая тема'],'Tamna tema':['Dark theme','Тёмная тема'],'Zemlja proizvođača':['Country of origin','Страна производителя'],
-'Model A (primjer)':['Model A (example)','Модель A (пример)'],'Model B (primjer)':['Model B (example)','Модель B (пример)'],'Motor 1':['Engine 1','Двигатель 1'],'Sve marke':['All makes','Все марки']};
+'Model A (primjer)':['Model A (example)','Модель A (пример)'],'Model B (primjer)':['Model B (example)','Модель B (пример)'],'Motor 1':['Engine 1','Двигатель 1'],'Sve marke':['All makes','Все марки'],'Izaberite karoseriju':['Choose the body type','Выберите кузов'],'Ove marke nema u katalogu':['This make is not in the catalogue','Этой марки нет в каталоге']};
 const X={cntLand:{me:(n,c)=>`${n} marki iz zemlje: ${c}`,en:(n,c)=>`${n} makes from ${c}`,ru:(n,c)=>`Марок из страны «${c}»: ${n}`},
 cntAll:{me:n=>`Sve marke: ${n}`,en:n=>`All makes: ${n}`,ru:n=>`Все марки: ${n}`},
 cat:{me:t=>`Maket: ovdje se otvara katalog djelova za ${t}.`,en:t=>`Mockup: the parts catalogue for ${t} opens here.`,ru:t=>`Макет: здесь откроется каталог деталей для ${t}.`},
@@ -215,9 +215,9 @@ const B=[['Volkswagen','de',1],['Opel','de',1],['Audi','de',1],['BMW','de',1],['
 /* logotip marke: logos/<slug>.png (car-logos-dataset) */
 const logoSlug=n=>n.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/\s+/g,'-');
 const mono=n=>n.replace(/[^A-Za-zÀ-ž ]/g,' ').split(/\s+/).filter(Boolean).map(w=>w[0]).join('').slice(0,2).toUpperCase()||n.slice(0,2);
-let land='',all=false,sel='';
+let land='',all=false,sel='';const PP={mk:'',miss:false,draw:null};
 $('#flags').innerHTML=`<button type="button" data-c="" aria-pressed="true">Sve zemlje</button>`+Object.entries(C).map(([k,[n,f]])=>`<button type="button" data-c="${k}" aria-pressed="false"><svg viewBox="0 0 30 20" aria-hidden="true">${f}</svg>${n}</button>`).join('');
-const drawBrands=()=>{const list=B.filter(b=>land?b[1]===land:(all||b[2]));$('#brands').innerHTML=list.map(([n])=>`<button type="button" class="br" data-b="${esc(n)}" aria-pressed="${n===sel}"><span class="em"><img src="logos/${logoSlug(n)}.png?v=2" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(mono(n))}'))"></span>${esc(n)}</button>`).join('');
+const drawBrands=()=>{if(PP.mk&&PP.draw)return PP.draw();$('#brands').classList.remove('pp');$('#flags').style.display='';const list=B.filter(b=>land?b[1]===land:(all||b[2]));$('#brands').innerHTML=list.map(([n])=>`<button type="button" class="br" data-b="${esc(n)}" aria-pressed="${n===sel}"><span class="em"><img src="logos/${logoSlug(n)}.png?v=2" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(mono(n))}'))"></span>${esc(n)}</button>`).join('');
   $('#cnt').textContent='';   /* podnaslov ispod marki uklonjen (Mihail, 09.12) */
   $('#all').hidden=!!land;$('#all').textContent=T(all?'Prikaži samo najtraženije':'Prikaži sve marke');tr($('#brands'));tr($('#flags'))};
 $('#flags').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;land=b.dataset.c;for(const x of $('#flags').children)x.setAttribute('aria-pressed',x===b);drawBrands()});
@@ -249,19 +249,57 @@ if(window.ZC&&ZC.on()){
   if(!$('#gen')){$('#md').insertAdjacentHTML('afterend','<div id="gen"></div>')}
   let MODELS=[];
   /* tip vozila mijenja marke, modele i djelove */
-  $('#vt').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(!b||b.dataset.t===ZC.type)return;ZC.setType(b.dataset.t);
+  $('#vt').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(!b||b.dataset.t===ZC.type)return;ZC.setType(b.dataset.t);PP.mk='';sel='';
     MODELS=[];$('#gen').innerHTML='';fill($('#md'),'Prvo izaberite marku',[],x=>x);fill($('#mt'),'Prvo izaberite model',[],x=>x);$('#mk').innerHTML='<option>Učitavamo marke…</option>';loadMakes()});
   const pickMk=async id=>{$('#mk').value=id;MODELS=[];$('#gen').innerHTML='';fill($('#mt'),'Prvo izaberite model',[],x=>x);$('#md').innerHTML='<option>Učitavamo modele…</option>';$('#md').disabled=true;tr($('.flt'));
     try{MODELS=await ZC.models(id);const fams=[...new Set(MODELS.map(ZC.family))];
-      $('#md').innerHTML='<option value="">Izaberite model</option>'+fams.map(f=>`<option>${esc(f)}</option>`).join('');$('#md').disabled=!fams.length;tr($('.flt'))}
-    catch(e){$('#md').innerHTML='<option>Katalog ne odgovara</option>'}};
+      $('#md').innerHTML='<option value="">Izaberite model</option>'+fams.map(f=>`<option>${esc(f)}</option>`).join('');$('#md').disabled=!fams.length;tr($('.flt'));PP.draw&&PP.draw()}
+    catch(e){$('#md').innerHTML='<option>Katalog ne odgovara</option>';PP.draw&&PP.draw()}};
   const pickModel=async mid=>{$('#gen').querySelectorAll('.gen').forEach(b=>b.setAttribute('aria-pressed',b.dataset.model===mid));$('#mt').innerHTML='<option>Učitavamo motore…</option>';$('#mt').disabled=true;tr($('.flt'));
-    try{fill($('#mt'),'Izaberite motor',await ZC.vehicles(mid),ZC.engineLabel)}catch(er){$('#mt').innerHTML='<option>Katalog ne odgovara</option>'}};
+    try{fill($('#mt'),'Izaberite motor',await ZC.vehicles(mid),ZC.engineLabel)}catch(er){$('#mt').innerHTML='<option>Katalog ne odgovara</option>'}PP.draw&&PP.draw()};
   $('#mk').addEventListener('change',e=>{if(e.target.value)pickMk(e.target.value)});
   $('#md').addEventListener('change',e=>{const f=e.target.value;fill($('#mt'),'Prvo izaberite model',[],x=>x);if(!f){$('#gen').innerHTML='';return}
     const l=MODELS.filter(m=>ZC.family(m)===f);$('#gen').innerHTML=`<span class="lbl">Generacija</span>`+ZC.genTiles(l);tr($('#gen'));if(l.length===1)pickModel(l[0].id)});
   $('#gen').addEventListener('click',e=>{const b=e.target.closest('.gen');if(b)pickModel(b.dataset.model)});
-  $('#brands').addEventListener('click',e=>{const b=e.target.closest('.br');if(!b)return;const n=b.dataset.b,m=MK.find(x=>up(x.name)===(AL[up(n)]||up(n)));sel=n;drawBrands();if(m)pickMk(m.id);$('#mk').scrollIntoView({block:'center',behavior:'smooth'})});
+  /* izbor vozila u zoni marki: marka → model → karoserija → motor; isto se bira i u filteru lijevo (Igor, 10.12) */
+  const bName=c=>{const b=B.find(x=>(AL[up(x[0])]||up(x[0]))===up(c));return b?b[0]:c};
+  const yy=(f,t)=>f?String(f).slice(0,4)+'–'+(t?String(t).slice(0,4):''):'';
+  const logo=n=>`<span class="em"><img src="logos/${logoSlug(n)}.png?v=2" alt="" onerror="this.replaceWith(document.createTextNode('${esc(mono(n))}'))"></span>`;
+  const famList=()=>{const g=new Map();for(const m of MODELS){const f=ZC.family(m);if(!g.has(f))g.set(f,[]);g.get(f).push(m)}
+    return [...g].map(([f,l])=>({f,img:ZC.img(l[l.length-1].id),y:yy(l.map(m=>String(m.from||'')).filter(Boolean).sort()[0],l.some(m=>!m.to)?'':l.map(m=>String(m.to)).sort().pop())}))};
+  const tile=(attr,img,name,y)=>`<button type="button" class="gen" ${attr}><img loading="lazy" alt="" src="${esc(img)}" onerror="this.style.visibility='hidden'"><b>${esc(name)}</b><small>${y}</small></button>`;
+  PP.draw=()=>{if(!PP.mk)return;const Bx=$('#brands');Bx.classList.add('pp');$('#flags').style.display='none';$('#all').hidden=true;
+    const fam=$('#md').disabled?'':$('#md').value,g=$('#gen .gen[aria-pressed=true]'),mid=g?g.dataset.model:'',mtOk=!$('#mt').disabled,vid=mtOk?$('#mt').value:'';
+    const F=fam&&famList().find(x=>x.f===fam),M1=mid&&MODELS.find(m=>m.id===mid),E=vid?$('#mt').selectedOptions[0].text:'';
+    let row=`<button type="button" class="br pp-on" data-pp="mk">${logo(PP.mk)}${esc(PP.mk)}</button>`;
+    if(F)row+=tile('data-pp="fam"',F.img,F.f,F.y).replace('class="gen"','class="gen pp-on"');
+    if(M1)row+=tile('data-pp="gen"',ZC.img(M1.id),M1.name,yy(M1.from,M1.to)).replace('class="gen"','class="gen pp-on"');
+    if(E){const [a,...r]=E.split(' · ');row+=`<button type="button" class="pp-eng pp-on" data-pp="mt"><b>${esc(a)}</b><small>${esc(r.join(' · '))}</small></button>`}
+    let lbl='',body;
+    if(PP.miss)body=`<p class="pp-wait">Ove marke nema u katalogu</p>`;
+    else if(!F){lbl='Izaberite model';body=!MODELS.length?`<p class="pp-wait">${/Katalog ne odgovara/.test($('#md').textContent)?'Katalog ne odgovara':'Učitavamo modele…'}</p>`:`<div class="gens">${famList().map(x=>tile(`data-fam="${esc(x.f)}"`,x.img,x.f,x.y)).join('')}</div>`}
+    else if(!M1){lbl='Izaberite karoseriju';body=ZC.genTiles(MODELS.filter(m=>ZC.family(m)===fam))}
+    else if(!vid){lbl='Izaberite motor';const o=[...$('#mt').options].filter(x=>x.value);body=!mtOk||!o.length?`<p class="pp-wait">${esc(($('#mt').selectedOptions[0]||{}).text||'Učitavamo motore…')}</p>`:`<div class="pp-engs">${o.map(x=>{const [a,...r]=x.text.split(' · ');return `<button type="button" data-vid="${esc(x.value)}"><b>${esc(a)}</b><small>${esc(r.join(' · '))}</small></button>`}).join('')}</div>`}
+    else body=`<button class="btn pp-go" type="button">Prikaži djelove</button>`;
+    Bx.innerHTML=`<div class="pp-row">${row}<button type="button" class="ghost pp-reset">Sve marke</button></div>${lbl?`<span class="lbl pp-lbl">${lbl}</span>`:''}${body}`;tr(Bx)};
+  const resetMt=()=>fill($('#mt'),'Prvo izaberite model',[],x=>x);
+  const chg=el=>el.dispatchEvent(new Event('change'));
+  $('#brands').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+    if(t.classList.contains('pp-reset')){PP.mk='';PP.miss=false;sel='';$('#mk').value='';MODELS=[];$('#gen').innerHTML='';fill($('#md'),'Prvo izaberite marku',[],x=>x);resetMt();drawBrands();return}
+    if(t.dataset.b){const n=t.dataset.b,m=MK.find(x=>up(x.name)===(AL[up(n)]||up(n)));sel=n;PP.mk=n;PP.miss=!m;MODELS=[];$('#gen').innerHTML='';
+      if(m)pickMk(m.id);else{$('#mk').value='';fill($('#md'),'Prvo izaberite marku',[],x=>x);resetMt()}PP.draw();$('#marke').scrollIntoView({block:'start',behavior:'smooth'});return}
+    if(t.dataset.fam!=null){$('#md').value=t.dataset.fam;chg($('#md'));return}
+    if(t.dataset.model){pickModel(t.dataset.model);PP.draw();return}
+    if(t.dataset.vid){$('#mt').value=t.dataset.vid;PP.draw();return}
+    if(t.classList.contains('pp-go'))return $('#show').click();
+    const k=t.dataset.pp;
+    if(k==='mk'){if(!$('#md').value||PP.miss)return $('#brands .pp-reset').click();$('#md').value='';chg($('#md'));return}
+    if(k==='fam'){$('#gen').querySelectorAll('.gen').forEach(b=>b.setAttribute('aria-pressed','false'));resetMt();PP.draw();return}
+    if(k==='gen'||k==='mt'){$('#mt').value='';PP.draw()}});
+  /* izbor lijevo prati i zona marki */
+  $('#mk').addEventListener('change',e=>{if(!e.target.value)return;PP.mk=bName(e.target.selectedOptions[0].text);PP.miss=false;sel=PP.mk;PP.draw()});
+  $('#md').addEventListener('change',()=>PP.draw());
+  $('#mt').addEventListener('change',()=>PP.draw());
   $('#show').addEventListener('click',()=>{const t=s=>s.selectedOptions[0]?s.selectedOptions[0].text:'';
     if(!$('#mk').value)return say(T('Izaberite marku, model i motor.'));
     if(!$('#mt').value)return say(T('Izaberite model i motor: tada vidimo grupe djelova baš za vaše vozilo.'));

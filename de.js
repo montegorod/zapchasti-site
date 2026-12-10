@@ -621,7 +621,7 @@ window.XDE = Object.assign(window.XDE || {}, {
 });
 /* Dodato pri provjeri jezika (10.12): naslovi kartica, atributi, ostaci bez prevoda. */
 Object.assign(window.DE, {
-'Jezik':'Sprache','Količina':'Menge','Model':'Modell','Sve marke':'Alle Marken',
+'Jezik':'Sprache','Količina':'Menge','Model':'Modell','Sve marke':'Alle Marken','Izaberite karoseriju':'Karosserie wählen','Ove marke nema u katalogu':'Diese Marke ist nicht im Katalog',
 'Maket početne stranice':'Autoteile aus Serbien, der EU und Montenegro (Demo)','Maket: rezultati pretrage':'Suchergebnisse (Demo)','Maket: ponude za dio':'Angebote für dieses Teil (Demo)',
 'Maket: korpa i narudžba':'Warenkorb und Bestellung (Demo)','Maket: uslovi kupovine':'Kaufbedingungen (Demo)','Maket: katalog po VIN-u':'Teile nach VIN finden (Demo)',
 'npr. ND-100144':'z. B. ND-100144','Marko, +382 6x xxx xxx':'Marko, +382 6x xxx xxx','PaySpot — test':'PaySpot (Test)',

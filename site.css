@@ -421,3 +421,20 @@ footer .wrap.legal{display:block;padding-top:14px;padding-bottom:14px}
 /* znak ≈ sa objašnjenjem */
 .apx{position:relative;display:inline-block;cursor:help;color:var(--mut);font-weight:600;border-bottom:1px dotted var(--mut);line-height:1}
 .apx:hover::after,.apx:focus::after{content:attr(data-tip);position:absolute;right:0;bottom:calc(100% + 8px);width:min(300px,80vw);padding:10px 12px;border-radius:8px;background:#1d2026;color:#eef0f3;font:400 13px/1.45 system-ui,sans-serif;text-align:left;white-space:normal;box-shadow:0 8px 24px rgba(0,0,0,.35);z-index:40}
+
+/* izbor vozila u zoni marki (Igor, 10.12) */
+#marke{scroll-margin-top:70px}
+#brands.pp{display:block}
+.pp-row{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;padding-bottom:14px;margin-bottom:6px;border-bottom:1px solid var(--line)}
+.pp-row .br{width:118px}.pp-row .gen{width:160px}
+.pp-on{border-color:var(--acc)!important;box-shadow:0 0 0 2px var(--acc2)}
+.pp-eng,.pp-engs button{display:grid;gap:3px;align-content:center;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;color:var(--ink);font-size:14px}
+.pp-eng{max-width:300px}.pp-eng small,.pp-engs small{color:var(--mut);font-size:12px;line-height:1.35}
+.pp-engs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.pp-engs button:hover,.pp-row button:hover{border-color:var(--acc)}
+.pp-reset{align-self:center;margin-left:auto}
+.pp-lbl{font-weight:600;color:var(--ink);font-size:15px}
+.pp-wait{color:var(--mut)}
+@media(prefers-reduced-motion:no-preference){#brands.pp>:not(.pp-row){animation:ppin .25s ease-out}}
+@keyframes ppin{from{opacity:0;transform:translateY(8px)}}
+@media(max-width:600px){.pp-row .br{width:96px}.pp-row .gen{width:130px}.pp-reset{margin-left:0}}
