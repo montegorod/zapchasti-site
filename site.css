@@ -341,4 +341,4 @@ footer .wrap.legal{display:block;padding-top:14px;padding-bottom:14px}
 .gen:hover{border-color:var(--acc)}.gen[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc2)}
 /* logotipi marki */
 .br .em{background:#fff;overflow:hidden}
-.br .em img{width:100%;height:100%;object-fit:contain;padding:3px;box-sizing:border-box}
+.br .em img{width:100%;height:100%;object-fit:contain}
