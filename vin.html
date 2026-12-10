@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css?v=20261211i">
+<link rel="stylesheet" href="site.css?v=20261211j">
 <style>
 .vf{display:flex;gap:8px;max-width:640px;margin:0 0 8px}
 .vf input{flex:1;min-height:48px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);padding:0 14px;font-size:18px;letter-spacing:1px;text-transform:uppercase;font-family:ui-monospace,Consolas,monospace}
@@ -44,6 +44,13 @@
 .alist a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
 .alist a:hover{background:var(--acc2)}.alist .num{font-family:ui-monospace,Consolas,monospace;font-weight:600;color:var(--acc)}
 .alist .oem{display:block;font-size:12px;color:var(--mut)}
+.asec{margin:0 0 18px}.asec h3{font:700 18px Archivo,Inter,sans-serif;margin:0 0 4px;display:flex;gap:8px;align-items:center}
+.asec .meta{margin:0 0 8px}.asec.orig .alist{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc2)}
+.tag-or{font:700 11px Inter,sans-serif;text-transform:uppercase;letter-spacing:.5px;background:var(--acc);color:#fff;border-radius:5px;padding:3px 7px}
+.alist .pzc{display:grid;justify-items:end;align-content:center;gap:1px;white-space:nowrap;text-align:right;min-width:110px}
+.alist .pzc .pz{font:700 17px Archivo,Inter,sans-serif;color:var(--ink)}.alist .pzc .pz small{font:500 13px Inter,sans-serif;color:var(--mut);margin-right:4px}
+.alist .pzc .na{font-size:13px;color:var(--mut)}.alist .pzc .lk{font-size:13px;color:var(--acc)}
+.alist .pzc .wait{font-size:13px;color:var(--mut)}
 .cerr{color:light-dark(#a3242c,#f3b1b5)}
 @media(max-width:700px){.sel3{grid-template-columns:1fr}}
 @media(max-width:900px){.carc{grid-template-columns:repeat(2,minmax(0,1fr))}.carc div{border-bottom:1px solid var(--line)}.cat3{grid-template-columns:1fr}}
@@ -64,10 +71,12 @@
   <div id="car"></div>
   <div id="cat"></div>
 </div></main>
-<script src="suppliers.js?v=20261211i"></script>
-<script src="catalog.js?v=20261211i"></script>
-<script src="de.js?v=20261211i"></script>
-<script src="common.js?v=20261211i"></script>
+<script src="suppliers.js?v=20261211j"></script>
+<script src="catalog.js?v=20261211j"></script>
+<script src="donors.js?v=20261211j"></script>
+<script src="catnames.js?v=20261211j"></script>
+<script src="de.js?v=20261211j"></script>
+<script src="common.js?v=20261211j"></script>
 <script>
 {
 const {$,esc,T}=Z;
@@ -146,7 +155,7 @@ const D2={
 'Izaberite grupu djelova: otvara se šema i spisak brojeva.':['Pick a group to see the diagram and the list of part numbers.','Выберите группу: откроется схема и список номеров.'],
 'Šema (maket):':['Diagram (mockup):','Схема (макет):'],'Šema (maket)':['Diagram (mockup)','Схема (макет)'],
 'Brizgaljka':['Fuel injector','Форсунка'],'Pumpa visokog pritiska':['High-pressure fuel pump','ТНВД'],'Kočioni diskovi':['Brake discs','Тормозные диски'],'Kočione pločice':['Brake pads','Тормозные колодки'],'Filter ulja':['Oil filter','Масляный фильтр'],'Dvomaseni zamajac':['Dual-mass flywheel','Двухмассовый маховик'],'Amortizer':['Shock absorber','Амортизатор'],
-'Ponude →':['See offers →','Предложения →'],
+'Ponude →':['See offers →','Предложения →'],'Sve ponude →':['All offers →','Все предложения →'],'od':['from','от'],'Nema na stanju':['Out of stock','Нет в наличии'],'Originalni dio proizvođača vozila':['Made by the car maker','Оригинальная деталь производителя автомобиля'],'Broj dijela kod proizvođača auta. Po njemu tražimo original kod svih prodavaca.':['The car maker\u2019s own part number. We use it to find the genuine part at every seller.','Номер детали у производителя машины. По нему ищем оригинал у всех продавцов.'],'Zamjenski djelovi (analozi)':['Parts from other brands','Аналоги'],'Djelovi drugih proizvođača koji odgovaraju vašem vozilu. Obično su jeftiniji od originala.':['Parts from other makers that fit your car. They usually cost less than the genuine part.','Детали других производителей, которые подходят к вашей машине. Обычно дешевле оригинала.'],'Tražimo originalni broj…':['Looking up the genuine part number…','Ищем оригинальный номер…'],'Katalog ne navodi originalni broj za ovaj dio.':['The catalogue doesn\u2019t list a genuine part number for this part.','Каталог не указывает оригинальный номер для этой детали.'],
 'Kliknite broj dijela: vidite original i zamjenske djelove sa konačnim cijenama.':['Click a part number to see genuine and aftermarket parts, with the full price for each.','Нажмите номер детали: увидите оригинал и аналоги с итоговыми ценами.']};
 
 /* --- pravi katalog (Auto Parts Catalog preko našeg posrednika); bez CATALOG_API ostaje maket --- */
@@ -197,8 +206,15 @@ async function liveCar(c){LV.car=c;LV.cat=null;$('#lv-art').innerHTML='';
   $('#lv-car').innerHTML=`<div class="box"><small class="meta">Vaše vozilo</small><br><b>${esc(c.label)}</b></div>`;
   $('#lv-cat').innerHTML='<p class="meta">Učitavamo grupe djelova…</p>';Z.tr($('#lv-car'));Z.tr($('#lv-cat'));
   try{const t=await ZC.categories(c.vehicle);LV.tree=t;liveTree(t,null)}catch(e){$('#lv-cat').innerHTML=`<p class="cerr">${esc(e.message)}</p>`}}
-function liveTree(nodes,parent){const leaf=n=>!n.kids||!n.kids.length;
-  $('#lv-cat').innerHTML=`<h2>${parent?esc(parent.name):'Grupe djelova'}</h2>${parent?'<p><button class="ghost" type="button" id="lv-up">← Sve grupe</button></p>':''}<div class="ctree">${nodes.map((n,k)=>`<button type="button" data-k="${k}">${esc(n.name)}${leaf(n)?'':' ›'}</button>`).join('')}</div>`;
+/* nazivi grupa iz kataloga su na engleskom: prevod po rječniku catnames.js (ME/RU/DE), EN ostaje kako je */
+const curL=()=>{const l=document.documentElement.lang||'';return l.startsWith('sr')?'me':l.slice(0,2)||'me'};
+const cn=en=>{const d=(window.CATN||{})[curL()];return d&&d[en]||en};
+const cnS=en=>`<span class="cn" data-en="${esc(en)}">${esc(cn(en))}</span>`;
+const cnAll=()=>{document.querySelectorAll('.cn[data-en]').forEach(e=>{const t=cn(e.dataset.en);if(e.textContent!==t)e.textContent=t});
+  document.querySelectorAll('.ctree').forEach(c=>[...c.children].sort((x,y)=>x.textContent.localeCompare(y.textContent,curL()==='me'?'sr-Latn':curL())).forEach(b=>c.append(b)))};
+new MutationObserver(cnAll).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+function liveTree(nodes,parent){const leaf=n=>!n.kids||!n.kids.length;nodes=[...nodes].sort((x,y)=>cn(x.name).localeCompare(cn(y.name),curL()==='me'?'sr-Latn':curL()));
+  $('#lv-cat').innerHTML=`<h2>${parent?cnS(parent.name):'Grupe djelova'}</h2>${parent?'<p><button class="ghost" type="button" id="lv-up">← Sve grupe</button></p>':''}<div class="ctree">${nodes.map((n,k)=>`<button type="button" data-k="${k}">${cnS(n.name)}${leaf(n)?'':' ›'}</button>`).join('')}</div>`;
   Z.tr($('#lv-cat'));const up=$('#lv-up');if(up)up.onclick=()=>liveTree(LV.tree,null);
   $('#lv-cat').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const n=nodes[+b.dataset.k];if(leaf(n))liveArts(n,b);else liveTree(n.kids,n)})}
 async function liveArts(n,btn){$('#lv-cat').querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',b===btn));
@@ -206,19 +222,34 @@ async function liveArts(n,btn){$('#lv-cat').querySelectorAll('[data-k]').forEach
   /* poznate marke prvo, ostale po abecedi */
   const TOP=['BOSCH','MANN-FILTER','MAHLE','HENGST FILTER','KNECHT','WIX FILTERS','FILTRON','UFI','PURFLUX','FEBI BILSTEIN','SWAG','MEYLE','LEMFÖRDER','TRW','ATE','BREMBO','TEXTAR','ZIMMERMANN','SACHS','LUK','VALEO','INA','SKF','GATES','CONTITECH','DAYCO','DENSO','NGK','BERU','DELPHI','CONTINENTAL','HELLA','MONROE','KYB','BILSTEIN','ELRING','VICTOR REINZ','CORTECO','PIERBURG','NRF','BEHR','MAHLE ORIGINAL','VAICO','VEMO','TOPRAN','METZGER','HERTH+BUSS JAKOPARTS','BLUE PRINT','NIPPARTS','ASHIKA'];
   const rank=b=>{const k=TOP.indexOf(String(b).toUpperCase());return k<0?999:k};
+  const OEM_MK=/^(VW|VAG|VOLKSWAGEN|AUDI|SKODA|SEAT|CUPRA|OE|OEM|ORIGINAL|BMW|MINI|MERCEDES|DAIMLER|OPEL|GM|FORD|RENAULT|DACIA|PEUGEOT|CITROEN|PSA|STELLANTIS|FIAT|ALFA|LANCIA|TOYOTA|LEXUS|NISSAN|MAZDA|HONDA|HYUNDAI|KIA|VOLVO|MITSUBISHI|SUBARU|SUZUKI|JAGUAR|LAND|PORSCHE|MOPAR|MOTORCRAFT)$/;
+  const isOE=b=>OEM_MK.test(String(b||'').toUpperCase().normalize('NFD').replace(/[^A-Z0-9 ]/g,' ').trim().split(/\s+/)[0]||'');
+  const row=(no,brand,name,id)=>`<a href="delovi.html?q=${encodeURIComponent(no)}"${id?` data-id="${esc(id)}"`:''} data-no="${esc(no)}"><span><b>${esc(brand)}</b> <span class="num">${esc(no)}</span>${name?'<br>'+cnS(name):''}<span class="oem"></span></span><span class="pzc"><span class="wait">…</span><span class="lk">Sve ponude →</span></span></a>`;
   try{const l=(await ZC.articles(LV.car.vehicle,n.id)).sort((a,b)=>rank(a.brand)-rank(b.brand)||a.brand.localeCompare(b.brand));
     if(!l.length){A.innerHTML='<div class="empty">U ovoj grupi katalog nema djelova za vaše vozilo.</div>';Z.tr(A);return}
-    A.innerHTML=`<h2>${esc(n.name)}</h2><div id="lv-oe"></div><p class="meta" style="display:block"><span>Ili izaberite konkretan dio: tražimo taj broj kod svih dobavljača.</span> (${l.length})</p><div class="alist">${l.map(a=>`<a href="delovi.html?q=${encodeURIComponent(a.no)}" data-id="${esc(a.id)}"><span><b>${esc(a.brand)}</b> <span class="num">${esc(a.no)}</span><br>${esc(a.name)}<span class="oem"></span></span><span class="go">Ponude →</span></a>`).join('')}</div>`;
-    Z.tr(A);
-    /* originalni (OEM) brojevi za prvih 50 djelova: jedan upit; najčešći broj = original za ovo vozilo */
+    const oe=l.filter(a=>isOE(a.brand)),an=l.filter(a=>!isOE(a.brand));
+    A.innerHTML=`<h2>${cnS(n.name)}</h2>
+      <div class="asec orig"><h3><span class="tag-or">Original</span> <span>Originalni dio proizvođača vozila</span></h3><p class="meta" style="display:block">Broj dijela kod proizvođača auta. Po njemu tražimo original kod svih prodavaca.</p><div class="alist" id="lv-orig">${oe.map(a=>row(a.no,a.brand,a.name,a.id)).join('')}${oe.length?'':'<p class="meta" style="display:block;padding:10px 14px;margin:0" id="lv-ow">Tražimo originalni broj…</p>'}</div></div>
+      <div class="asec"><h3>Zamjenski djelovi (analozi)</h3><p class="meta" style="display:block"><span>Djelovi drugih proizvođača koji odgovaraju vašem vozilu. Obično su jeftiniji od originala.</span> (${an.length})</p><div class="alist">${an.map(a=>row(a.no,a.brand,a.name,a.id)).join('')}</div></div>`;
+    Z.tr(A);prices(A);A.scrollIntoView({block:'start',behavior:'smooth'});
+    /* originalni (OEM) brojevi za prvih 50 djelova: jedan upit; najčešći brojevi = original za ovo vozilo */
     try{const o=await ZC.oem(l.slice(0,50).map(a=>a.id).filter(Boolean));const nn=x=>x.replace(/\s+/g,'').toUpperCase();
-      const per={},cnt={},disp={};for(const x of o){const k=nn(x.oem);(per[x.id]=per[x.id]||new Set()).add(k);disp[k]=disp[k]||x.oem}
+      const per={},cnt={},disp={},br={};for(const x of o){const k=nn(x.oem);(per[x.id]=per[x.id]||new Set()).add(k);disp[k]=disp[k]||x.oem;br[k]=br[k]||x.brand}
       for(const set of Object.values(per))for(const k of set)cnt[k]=(cnt[k]||0)+1;
       for(const [id,set] of Object.entries(per)){const s2=A.querySelector(`[data-id="${CSS.escape(id)}"] .oem`);if(s2)s2.textContent='OEM: '+[...set].slice(0,6).map(k=>disp[k]).join(', ')+(set.size>6?' …':'')}
-      const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,4).map(([k])=>k);
-      if(top.length){$('#lv-oe').innerHTML=`<div class="box" style="margin-bottom:14px"><b>Originalni broj (OEM) za vaše vozilo</b><p class="meta" style="display:block;margin:4px 0 8px">Po ovom broju dobavljači nalaze i original i sve zamjenske djelove.</p><div style="display:flex;gap:8px;flex-wrap:wrap">${top.map(k=>`<a class="btn" style="display:inline-grid;place-items:center;text-decoration:none;min-height:40px;padding:0 14px" href="delovi.html?q=${encodeURIComponent(k)}">${esc(disp[k])} →</a>`).join('')}</div></div>`;Z.tr($('#lv-oe'))}
-    }catch(e){}
+      const srt=Object.entries(cnt).sort((a,b)=>b[1]-a[1]),top=srt.filter(([,c],i)=>i===0||c>=2).slice(0,4).map(([k])=>k),have=new Set(oe.map(a=>nn(a.no)));
+      const add=top.filter(k=>!have.has(k));
+      if(add.length){$('#lv-orig').insertAdjacentHTML('beforeend',add.map(k=>row(disp[k],br[k]||'Original',n.name,'')).join(''))}
+      const w=$('#lv-ow');if(w){if(add.length)w.remove();else w.textContent=Z.T('Katalog ne navodi originalni broj za ovaj dio.')}
+      Z.tr($('#lv-orig'));prices($('#lv-orig'));
+    }catch(e){const w=$('#lv-ow');if(w)w.textContent=Z.T('Katalog ne navodi originalni broj za ovaj dio.')}
   }catch(e){A.innerHTML=`<p class="cerr">${esc(e.message)}</p>`}}
+/* cijena „od X €" za svaki dio: pitamo prodavce kad se red pojavi na ekranu, najviše 3 broja odjednom, originali prvi */
+const PQ=[];let PRUN=0;
+const pump=()=>{while(PRUN<3&&PQ.length){const a=PQ.shift();PRUN++;ZD.from(a.dataset.no).then(r=>{const c=a.querySelector('.pzc');
+  c.firstElementChild.outerHTML=r.min!=null?`<span class="pz"><small>od</small>${Z.eur(r.min)}</span>`:`<span class="na">Nema na stanju</span>`;Z.tr(c)}).finally(()=>{PRUN--;pump()})}};
+const PIO='IntersectionObserver' in window?new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){PIO.unobserve(e.target);if(e.target.closest('#lv-orig'))PQ.unshift(e.target);else PQ.push(e.target);pump()}},{rootMargin:'200px'}):null;
+function prices(root){if(!window.ZD||!ZD.on())return;let k=0;root.querySelectorAll('a[data-no]:not([data-pq])').forEach(a=>{a.dataset.pq=1;const o=a.closest('#lv-orig');if(o)PQ.unshift(a);else if(k++<6||!PIO)PQ.push(a);else PIO.observe(a)});pump()}
 Z.init(D2,render);
 liveInit().then(isLive=>{const q=new URLSearchParams(location.search).get('vin');
   const sp=new URLSearchParams(location.search);

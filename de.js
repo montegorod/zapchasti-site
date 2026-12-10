@@ -589,7 +589,7 @@ window.DE = Object.assign(window.DE || {
 'Šema (maket):':'Zeichnung (Demo):',
 'Šema (maket)':'Zeichnung (Demo)',
 'Amortizer':'Stoßdämpfer',
-'Ponude →':'Angebote →',
+'Ponude →':'Angebote →','Sve ponude →':'Alle Angebote →','od':'ab','Nema na stanju':'Nicht auf Lager','Originalni dio proizvođača vozila':'Originalteil des Fahrzeugherstellers','Broj dijela kod proizvođača auta. Po njemu tražimo original kod svih prodavaca.':'Die Teilenummer des Autoherstellers. Damit suchen wir das Originalteil bei allen Händlern.','Zamjenski djelovi (analozi)':'Teile anderer Hersteller','Djelovi drugih proizvođača koji odgovaraju vašem vozilu. Obično su jeftiniji od originala.':'Teile anderer Hersteller, die zu Ihrem Auto passen. Meist günstiger als das Originalteil.','Tražimo originalni broj…':'Wir suchen die Originalnummer…','Katalog ne navodi originalni broj za ovaj dio.':'Der Katalog nennt für dieses Teil keine Originalnummer.',
 'Kliknite broj dijela: vidite original i zamjenske djelove sa konačnim cijenama.':'Klicken Sie auf eine Teilenummer, dann sehen Sie Originalteile und Teile anderer Marken, jeweils mit dem Endpreis.'
 });
 

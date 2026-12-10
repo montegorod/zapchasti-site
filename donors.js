@@ -19,5 +19,29 @@ window.ZD = (() => {
   let FX = { EUR: 1, RSD: 117.67, CZK: 24.46, BAM: 1.95583, PLN: 4.448, HUF: 368.0, GBP: 0.8343, DKK: 7.474, SEK: 11.25, USD: 1.088 };
   const fxReady = fetch('https://open.er-api.com/v6/latest/EUR').then(r => r.json()).then(j => { if (j && j.rates) FX = { ...FX, ...j.rates, EUR: 1 }; }).catch(() => {});
   const eur = (v, c) => v == null || !c ? null : (FX[c] ? Math.round(v / FX[c] * 100) / 100 : null);
-  return { on, donors, offer, run, eur, fxReady };
+  /* cijena do kupca kao u pretrazi (delovi.html): CG = cijena prodavnice; prodavac iz EU koji sam šalje = (dio + dostava) × 1,21 + 10 €;
+     ostalo preko nas = dio + naša dostava, PDV i carina, usluga (Z.payCalc) */
+  const grp = id => id.slice(0, 2) === 'me' ? 'me' : id.slice(0, 2) === 'rs' ? 'rs' : 'eu';
+  const N = x => String(x || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  function landed(o) {
+    const e = eur(o.price, o.currency); if (e == null) return null; const g = grp(o.d); if (g === 'me') return e;
+    const s = ((window.Z && Z.SUP) || []).find(x => x.id === o.d) || {};
+    if (g === 'eu' && s.me === 'yes') return o.ship == null ? null : Math.round(((e + o.ship) * 1.21 + 10) * 100) / 100;
+    if (!window.Z || !Z.payCalc) return null;
+    return Math.round((e + Z.payCalc(g === 'rs' ? 'rs' : 'eu', e, e < 30 ? 'S' : e < 150 ? 'M' : e < 400 ? 'L' : 'XL').total) * 100) / 100;
+  }
+  /* from(n): najniža cijena do kupca za tačno taj broj, samo „na stanju"; sumnjivo jeftine (ispod 30% medijane) ne računamo */
+  const memo = new Map();
+  function from(n) {
+    if (memo.has(n)) return memo.get(n);
+    const k = N(n), items = [];
+    const p = fxReady.then(() => run(n, r => { if (r && r.items) for (const it of r.items) items.push({ ...it, d: r.d }); })).then(() => {
+      const ex = items.filter(o => o.stock === true && (N(o.art) === k || (k.length >= 5 && N(o.art).includes(k)))).map(landed).filter(v => v != null).sort((a, b) => a - b);
+      if (!ex.length) return { min: null, count: 0 };
+      const med = ex[ex.length >> 1], ok = ex.filter(v => v >= med * 0.3);
+      return { min: ok[0], count: ok.length };
+    }).catch(() => ({ min: null, count: 0 }));
+    memo.set(n, p); return p;
+  }
+  return { on, donors, offer, run, eur, fxReady, landed, from };
 })();
