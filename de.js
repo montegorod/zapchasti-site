@@ -1,5 +1,8 @@
 /* Njemački prevod sajta (DE). Ključ = tekst na crnogorskom (kao u D/D2), vrijednost = njemački. Autor: Igor/Claude, 2026-12-10. */
 window.DE = Object.assign(window.DE || {
+  'Najrelevantnije': 'Passt am besten', 'Najbrža dostava': 'Schnellste Lieferung', 'Najbliže (Crna Gora → Srbija → EU)': 'Nächste zuerst (Montenegro → Serbien → EU)', 'Najbliže': 'Nächste zuerst', 'Redoslijed': 'Sortieren',
+  'U prodavnici u Crnoj Gori': 'Im Laden in Montenegro', 'Iz Srbije: 3–5 dana': 'Aus Serbien: 3–5 Tage', 'Iz EU: 7–10 dana': 'Aus der EU: 7–10 Tage',
+  'kod prodavca': 'beim Verkäufer', 'cijene preračunate u € po današnjem kursu': 'Preise zum heutigen Kurs in € umgerechnet',
   'KS': 'PS',
   'Platite našu uslugu': 'Versand bezahlen',}, {
 /* --- zaglavlje, meni, podnožje --- */
