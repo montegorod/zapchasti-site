@@ -191,7 +191,7 @@ function liveRow(o,best,fast){const g=grpOf(o.d),me=g==='me',self=selfShip(o),do
   return `<article class="ao${me?' row-me':''}${best?' ao-best':''}${open?' ao-open':''}"><div class="aoi"><div class="aoh">${best?'<span class="badge b-best">Najpovoljnije</span>':''}${fast?'<span class="badge b-fast">Najbrže</span>':''}<span class="badge ${Z.SRC_CLS[g]}">${Z.SRC_TXT[g]}</span><span class="aos">${esc(selName(o))}</span></div>
     <h3>${o.brand?`<b>${esc(o.brand)}</b> `:''}<span class="aoa">${esc(o.art||'')}</span></h3>
     <div class="meta"><span>${esc(o.name)}</span></div>
-    <div class="meta">${o.stock===true?'<span class="ok">Na stanju kod prodavca</span> · ':o.stock===false?'<span class="wait">Nema na stanju</span> · ':''}<span>${self?'Prodavac šalje sam u Crnu Goru: 5–7 dana':DTXT[g]}</span></div></div>
+    <div class="meta">${(o.stockLive??o.stock)===true?'<span class="ok">Na stanju kod prodavca</span> · ':(o.stockLive??o.stock)===false?'<span class="wait">Nema na stanju</span> · ':''}<span>${self?'Prodavac šalje sam u Crnu Goru: 5–7 dana':DTXT[g]}</span></div></div>
   <div class="aop">${self&&door!=null?`<span class="pz">${apx(o,'self')}${money(door,'EUR')}</span><small><span>do vrata, sa dostavom i PDV-om</span><br>${money(o.eur,'EUR')} + <span>dostava</span> ${money(o.ship,'EUR')} + <span>PDV 21% i carinjenje</span></small>`
   :!me&&!self&&o.eur!=null?`<span class="pz">${apx(o,'our')}${money(ourTotal(o),'EUR')}</span><small><span>sa dostavom i carinom do vas</span><br><span>dio kod prodavca:</span> ${money(o.price,o.currency||'EUR')}</small>`
   :`<span class="pz">${o.eur==null?'—':apx(o,'')+money(o.eur,'EUR')}</span><small>${o.eur==null?'Cijena na sajtu prodavca':me?'cijena u prodavnici':o.currency!=='EUR'?`<span>${money(o.price,o.currency)}</span> <span>kod prodavca</span>`:'Cijena kod prodavca'}</small>`}
@@ -210,7 +210,7 @@ function detHtml(o){const x=DET[o.url];
   ${x.specs&&x.specs.length?`<table class="gspec">${x.specs.map(([k,v])=>`<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</table>`:''}
   ${x.desc?`<p class="gdesc">${esc(x.desc)}</p>`:''}`}
 function loadDet(o){if(DET[o.url]||!window.CATALOG_API)return;DET[o.url]=null;
-  fetch(CATALOG_API.replace(/\/+$/,'')+'/detail?d='+encodeURIComponent(o.d)+'&u='+encodeURIComponent(o.url)).then(r=>r.json()).then(j=>{DET[o.url]={images:j.images||[],desc:j.desc||'',specs:j.specs||[],stock:typeof j.stock==='boolean'?j.stock:null};if(typeof j.stock==='boolean')o.stock=j.stock;liveDraw()}).catch(()=>{DET[o.url]={images:[],desc:'',specs:[],stock:null};liveDraw()})}
+  fetch(CATALOG_API.replace(/\/+$/,'')+'/detail?d='+encodeURIComponent(o.d)+'&u='+encodeURIComponent(o.url)).then(r=>r.json()).then(j=>{DET[o.url]={images:j.images||[],desc:j.desc||'',specs:j.specs||[],stock:typeof j.stock==='boolean'?j.stock:null};if(typeof j.stock==='boolean')o.stockLive=j.stock;liveDraw()}).catch(()=>{DET[o.url]={images:[],desc:'',specs:[],stock:null};liveDraw()})}
 /* stanje sa stranice dijela, provjereno kad kupac otvori uputstvo */
 function stockHtml(o){const x=DET[o.url];
   if(!x)return '<p class="gstock gs-wait"><span>Provjeravamo stanje kod prodavca…</span></p>';
