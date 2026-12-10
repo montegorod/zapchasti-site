@@ -248,7 +248,7 @@ function sameItem(l){const N=LNORM(qs),ex=l.filter(o=>LNORM(o.art)===N||LNORM(o.
 function liveHtml(){const ok=k=>{const e=document.querySelector(`[data-s=${k}]`);return !e||e.checked};
   for(const o of LIVE.items){o.eur=ZD.eur(o.price,o.currency);o.cmp=selfShip(o)?doorEur(o):gated(o)?ourTotal(o):o.eur}
   const keep=sameItem(LIVE.items);
-  const l=LIVE.items.filter(o=>keep(o)&&ok(grpOf(o.d))&&(!$('#fst').checked||o.stock!==false)&&(!$('#fd5').checked||DAYS[grpOf(o.d)]<=5));
+  const l=LIVE.items.filter(o=>keep(o)&&ok(grpOf(o.d))&&o.stock!==false&&(!$('#fst').checked||o.stock===true)&&(!$('#fd5').checked||DAYS[grpOf(o.d)]<=5)); /* нет в наличии — не показываем совсем (решение Игоря 10.12) */
   const pr=o=>o.cmp==null?1e9:o.cmp,dy=o=>(selfShip(o)?6:DAYS[grpOf(o.d)])+(o.stock===false?20:0),ord={me:0,rs:1,eu:2};
   const srt=$('#srt').value;
   const cmp={rec:(a,b)=>rel(b)-rel(a)||pr(a)-pr(b),pa:(a,b)=>pr(a)-pr(b)||rel(b)-rel(a),dy:(a,b)=>dy(a)-dy(b)||pr(a)-pr(b)}[srt]||((a,b)=>rel(b)-rel(a));
