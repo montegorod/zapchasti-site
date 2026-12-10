@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Maket početne stranice</title>
+<title>Parts Panorama · auto djelovi iz Srbije, EU i Crne Gore</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=20261211g">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css?v=20261211h">
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <a class="logo" href="#"><i>D</i>NAZIV SAJTA</a>
+  <a class="logo" href="#"><svg class="pp-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#1f4fd8"/><path d="M12 42A20 20 0 0 1 52 42" fill="none" stroke="#fff" stroke-width="6.5" stroke-dasharray="10.4 2.7"/><path d="M49.34 32.03A20 20 0 0 1 52 42" fill="none" stroke="#ffa53a" stroke-width="6.5"/><g class="pp-needle"><path d="M32 42L45.9 36.4" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/></g><circle cx="32" cy="42" r="4.6" fill="#fff"/><circle cx="32" cy="42" r="1.8" fill="#1f4fd8"/><path d="M14 53.5H50" stroke="#fff" stroke-opacity=".45" stroke-width="2.4" stroke-linecap="round"/></svg><span class="lw">Parts<b>Panorama</b></span></a>
   <nav class="nav" aria-label="Glavni meni"><a href="#kategorije">Kategorije</a><a href="#marke">Marke</a><a href="#servisi">Za servise</a><a href="#kontakt">Kontakt</a></nav>
   <div class="tl"><div class="lang" id="lang"><button type="button" class="lcur" aria-haspopup="true" aria-expanded="false" aria-label="Jezik"><span id="lcur">ME</span><svg viewBox="0 0 12 8" width="10" height="7" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><div class="lmenu" hidden><button type="button" data-l="me"><b>ME</b>Crnogorski</button><button type="button" data-l="en"><b>EN</b>English</button><button type="button" data-l="de"><b>DE</b>Deutsch</button><button type="button" data-l="ru"><b>RU</b>Русский</button></div></div><button type="button" class="thm" id="theme"></button><button type="button">EUR €</button><a href="#marke">Moja garaža</a><a href="#">Prijava</a></div>
 </div></header>
@@ -111,12 +112,12 @@
   <div><b>Informacije</b><a href="#">O nama</a><a href="#">Uslovi korišćenja</a><a href="#">Politika privatnosti</a><a href="#">Blog i savjeti</a></div>
   <div><b>Za firme</b><a href="#servisi">Nalog za servise</a><a href="#">Saradnja</a><a href="#">Veleprodaja</a></div>
   <div><b>Kontakt</b><a href="#" id="chatlink">Pišite nam u četu</a><a href="#">Podgorica, adresa skladišta</a><a href="#">Pon–Pet 8–17, Sub 9–14</a></div>
-</div><div class="wrap legal">© NAZIV SAJTA d.o.o., Crna Gora · cijene u eurima sa PDV-om · maket, verzija 4</div></footer>
+</div><div class="wrap legal">© Parts Panorama d.o.o., Crna Gora · cijene u eurima sa PDV-om · maket, verzija 4</div></footer>
 
-<script src="suppliers.js?v=20261211g"></script>
-<script src="catalog.js?v=20261211g"></script>
-<script src="de.js?v=20261211g"></script>
-<script src="common.js?v=20261211g"></script>
+<script src="suppliers.js?v=20261211h"></script>
+<script src="catalog.js?v=20261211h"></script>
+<script src="de.js?v=20261211h"></script>
+<script src="common.js?v=20261211h"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -163,8 +164,8 @@ const D={
 'Zašto kupovati kod nas':['Why buy from us','Почему стоит покупать у нас'],'2 miliona+ djelova':['2 million+ parts','Более 2 млн деталей'],'sa cijenom u eurima i rokom kod svakog dijela':['each with a price in euros and a delivery time','у каждой цена в евро и срок'],'Brza dostava':['Fast delivery','Быстрая доставка'],'iz Srbije u sve gradove Crne Gore za 3–5 dana':['from Serbia to anywhere in Montenegro in 3–5 days','из Сербии в любой город Черногории за 3–5 дней'],'Konačna cijena':['No surprises at checkout','Итоговая цена'],'dostava, carina i PDV uračunati':['delivery, customs and VAT already included','доставка, таможня и НДС уже включены'],'Katalog po VIN-u':['Parts catalogue by VIN','Каталог по VIN'],'nađete dio na šemi svog auta':['find the part on a diagram of your own car','найдите деталь на схеме своей машины'],'Original i zamjenski':['Genuine and aftermarket','Оригинал и аналоги'],'provjereni proizvođači, garancija':['trusted brands, with a warranty','проверенные бренды, гарантия'],'posebne cijene i plaćanje na fakturu':['trade prices and pay by invoice','спеццены и оплата по счёту'],
 'Kupovina':['Shopping','Покупка'],'Isporuka i dostava':['Delivery','Доставка'],'Načini plaćanja':['Payment options','Способы оплаты'],'Povrat i reklamacije':['Returns and faulty parts','Возврат и обмен'],'Garancija':['Warranty','Гарантия'],'Informacije':['Information','Информация'],'O nama':['About us','О нас'],'Uslovi korišćenja':['Terms of use','Условия использования'],'Politika privatnosti':['Privacy policy','Политика конфиденциальности'],'Blog i savjeti':['Blog and tips','Блог и советы'],'Za firme':['For businesses','Для компаний'],'Nalog za servise':['Garage account','Аккаунт для сервисов'],'Saradnja':['Partnerships','Сотрудничество'],'Veleprodaja':['Wholesale','Опт'],
 'Pišite nam u četu':['Send us a message in the chat','Напишите нам в чат'],'Podgorica, adresa skladišta':['Podgorica, warehouse address','Подгорица, адрес склада'],'Pon–Pet 8–17, Sub 9–14':['Mon–Fri 8–17, Sat 9–14','Пн–Пт 8–17, Сб 9–14'],
-'© NAZIV SAJTA d.o.o., Crna Gora · cijene u eurima sa PDV-om · maket, verzija 4':['© SITE NAME d.o.o., Montenegro · prices in euros incl. VAT · mockup, version 4','© НАЗВАНИЕ САЙТА d.o.o., Черногория · цены в евро с НДС · макет, версия 4'],
-'NAZIV SAJTA':['SITE NAME','НАЗВАНИЕ САЙТА'],'Upišite broj dijela, OEM broj ili VIN.':['Enter a part number, OEM number or VIN.','Введите номер детали, OEM-номер или VIN.'],'Izaberite marku, model i motor.':['Choose a make, model and engine.','Выберите марку, модель и двигатель.'],
+'© Parts Panorama d.o.o., Crna Gora · cijene u eurima sa PDV-om · maket, verzija 4':['© Parts Panorama d.o.o., Montenegro · prices in euros incl. VAT · mockup, version 4','© Parts Panorama d.o.o., Черногория · цены в евро с НДС · макет, версия 4'],
+'Parts Panorama':['Parts Panorama','Parts Panorama'],'Upišite broj dijela, OEM broj ili VIN.':['Enter a part number, OEM number or VIN.','Введите номер детали, OEM-номер или VIN.'],'Izaberite marku, model i motor.':['Choose a make, model and engine.','Выберите марку, модель и двигатель.'],
 'Glavni meni':['Main menu','Главное меню'],'Svijetla tema':['Light theme','Светлая тема'],'Tamna tema':['Dark theme','Тёмная тема'],'Zemlja proizvođača':['Country of origin','Страна производителя'],
 'Model A (primjer)':['Model A (example)','Модель A (пример)'],'Model B (primjer)':['Model B (example)','Модель B (пример)'],'Motor 1':['Engine 1','Двигатель 1'],'Sve marke':['All makes','Все марки']};
 const X={cntLand:{me:(n,c)=>`${n} marki iz zemlje: ${c}`,en:(n,c)=>`${n} makes from ${c}`,ru:(n,c)=>`Марок из страны «${c}»: ${n}`},

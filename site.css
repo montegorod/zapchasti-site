@@ -17,7 +17,12 @@ button,select,input{font:inherit}
 .top{background:var(--blk);color:#e9ebef;position:sticky;top:0;z-index:5}
 .top .wrap{display:flex;align-items:center;gap:14px;min-height:60px;flex-wrap:nowrap}
 .logo{white-space:nowrap;flex-shrink:0;font:800 22px Archivo,sans-serif;letter-spacing:.5px;text-decoration:none;display:flex;align-items:center;gap:10px}
-.logo i{width:30px;height:30px;border-radius:7px;background:var(--acc);display:grid;place-items:center;font-style:normal;font-size:15px}
+.logo{gap:9px;color:#fff}.logo .pp-mark{width:34px;height:34px;flex-shrink:0;display:block}
+.logo .lw{font:800 21px/1 Archivo,sans-serif;letter-spacing:.1px}.logo .lw b{font-weight:600;color:#8fb0ff;margin-left:6px}
+.pp-needle{transform-box:view-box;transform-origin:32px 42px}
+@media(prefers-reduced-motion:no-preference){.pp-needle{animation:ppsweep 1.5s cubic-bezier(.3,.7,.3,1) .2s both}.logo:hover .pp-needle{animation:ppnudge .6s ease-in-out}}
+@keyframes ppsweep{0%{transform:rotate(-158deg)}70%{transform:rotate(9deg)}100%{transform:rotate(0)}}
+@keyframes ppnudge{0%,100%{transform:rotate(0)}40%{transform:rotate(-40deg)}}
 .nav{display:flex;gap:2px;flex-wrap:nowrap;margin-right:auto;white-space:nowrap}
 .nav a,.tl a,.tl button{color:#c8ccd3;text-decoration:none;padding:8px 10px;border-radius:6px;font-size:14px;background:none;border:0;cursor:pointer;min-height:40px}
 .nav a:hover,.tl a:hover,.tl button:hover{background:#23262b;color:#fff}
@@ -352,7 +357,7 @@ footer .wrap.legal{display:block;padding-top:14px;padding-bottom:14px}
 .br .em img{width:100%;height:100%;object-fit:contain}
 
 /* jedna linija zaglavlja na užim ekranima: sitniji razmaci, na telefonu meni se sakriva (v. 600px) */
-@media(max-width:1320px){.nav a,.tl a,.tl button{padding:7px 6px;font-size:13px}.top .wrap{gap:6px}.logo{font-size:18px}.tl .cart{padding:7px 10px!important}}
+@media(max-width:1320px){.nav a,.tl a,.tl button{padding:7px 6px;font-size:13px}.top .wrap{gap:6px}.logo .lw{font-size:18px}.logo .pp-mark{width:30px;height:30px}.tl .cart{padding:7px 10px!important}}
 @media(max-width:1180px){.top .wrap{flex-wrap:wrap;padding-top:6px;padding-bottom:6px}.tl{margin-left:auto}}
 .st-q{outline:2px dashed #e8a33d;outline-offset:-2px}
 .qm{display:inline-grid;place-items:center;width:20px;height:20px;margin-left:6px;border-radius:50%;background:#e8a33d;color:#111;font-size:13px;font-weight:800;vertical-align:middle;cursor:help}
