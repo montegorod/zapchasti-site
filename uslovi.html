@@ -6,7 +6,7 @@
 <title>Maket: uslovi kupovine</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=20261210v">
+<link rel="stylesheet" href="site.css?v=20261210w">
 <style>
 .us{max-width:880px}
 .us .draft{background:light-dark(#fff4d6,#3a2f10);color:light-dark(#5a4300,#f3dc9b);border:1px solid light-dark(#f0d48a,#5a4a1c);border-radius:10px;padding:10px 14px;font-size:14px;font-weight:600;margin:0 0 18px}
@@ -30,7 +30,7 @@
   <h1>Uslovi kupovine</h1>
   <p class="draft">Nacrt teksta — provjerava pravnik prije objave.</p>
   <nav class="toc" aria-label="Sadržaj">
-    <a href="#dostava">Dostava</a><a href="#placanje">Plaćanje</a><a href="#povrat">Povrat i reklamacije</a><a href="#pomoc">Pomoć pri izboru</a>
+    <a href="#dostava">Dostava</a><a href="#placanje">Plaćanje</a><a href="#cijene">Cijene i kurs</a><a href="#povrat">Povrat i reklamacije</a><a href="#pomoc">Pomoć pri izboru</a>
   </nav>
 
   <section class="box" id="dostava">
@@ -54,6 +54,15 @@
     <h3>Za firme i servise</h3>
     <p>Plaćanje na fakturu.</p>
     <div class="src"><span class="badge b-me">U Crnoj Gori</span><p>Kod prodavnica u Crnoj Gori plaćate direktno njima.</p></div>
+  </section>
+
+  <section class="box" id="cijene">
+    <h2>Cijene i kurs</h2>
+    <p>Cijene prodavaca iz Srbije i drugih zemalja koje ne koriste euro prikazujemo u eurima, da biste lakše poredili. To je približan iznos po kursu na dan pretrage, označen znakom ≈.</p>
+    <p>Dio plaćate prodavcu u njegovoj valuti (na primjer u dinarima). Konačan iznos u eurima određuje vaša banka: njen kurs i naknada za konverziju. Može biti malo veći ili manji od prikazanog.</p>
+    <p>Cijena na ponudi s natpisom „sa dostavom i carinom do vas“ je procjena ukupnog iznosa: dio + dostava do Crne Gore + PDV 21% i carina + naša usluga.</p>
+    <p>Mi nijesmo prodavac dijela. Cijenu dijela, dostupnost i uslove prodaje određuje prodavac.</p>
+    <p class="key">Našu uslugu (dostava do Crne Gore, carina, PDV i naša naknada) obračunavamo u eurima. Plaćate tačno iznos koji vidite prije plaćanja.</p>
   </section>
 
   <section class="box" id="povrat">
@@ -88,12 +97,19 @@
     <p class="mut">Savjet: upišite VIN u pretragu, otvara se katalog vašeg auta i tačni brojevi dijelova.</p>
   </section>
 </div></main>
-<script src="suppliers.js?v=20261210v"></script>
-<script src="de.js?v=20261210v"></script>
-<script src="common.js?v=20261210v"></script>
+<script src="suppliers.js?v=20261210w"></script>
+<script src="de.js?v=20261210w"></script>
+<script src="common.js?v=20261210w"></script>
 <script>
 {
 const D2={
+'Cijene i kurs':['Prices and exchange rates','Цены и курс'],
+'Cijene prodavaca iz Srbije i drugih zemalja koje ne koriste euro prikazujemo u eurima, da biste lakše poredili. To je približan iznos po kursu na dan pretrage, označen znakom ≈.':['We show prices from sellers in Serbia and other countries that don\u2019t use the euro in euros, so they\u2019re easier to compare. It\u2019s an approximate amount at the exchange rate on the day you search, marked with ≈.','Цены продавцов из Сербии и других стран без евро мы показываем в евро, чтобы их было проще сравнивать. Это примерная сумма по курсу на день поиска, она отмечена знаком ≈.'],
+'Dio plaćate prodavcu u njegovoj valuti (na primjer u dinarima). Konačan iznos u eurima određuje vaša banka: njen kurs i naknada za konverziju. Može biti malo veći ili manji od prikazanog.':['You pay the seller for the part in their currency (dinars, for example). Your bank decides the final amount in euros, using its own rate and conversion fee, so it may be a little higher or lower than shown.','Деталь вы оплачиваете продавцу в его валюте (например, в динарах). Итоговую сумму в евро определяет ваш банк: его курс и комиссия за конвертацию. Она может быть немного больше или меньше показанной.'],
+'Cijena na ponudi s natpisom „sa dostavom i carinom do vas“ je procjena ukupnog iznosa: dio + dostava do Crne Gore + PDV 21% i carina + naša usluga.':['A price marked \u201cincl. shipping and customs to you\u201d is an estimate of the total: the part + shipping to Montenegro + 21% VAT and customs + our service.','Цена с подписью «с доставкой и растаможкой до вас» — это оценка общей суммы: деталь + доставка до Черногории + НДС 21% и растаможка + наша услуга.'],
+'Mi nijesmo prodavac dijela. Cijenu dijela, dostupnost i uslove prodaje određuje prodavac.':['We don\u2019t sell the part ourselves. The seller sets the part\u2019s price, availability and terms of sale.','Мы не продаём саму деталь. Цену детали, наличие и условия продажи определяет продавец.'],
+'Našu uslugu (dostava do Crne Gore, carina, PDV i naša naknada) obračunavamo u eurima. Plaćate tačno iznos koji vidite prije plaćanja.':['We charge for our service (shipping to Montenegro, customs, VAT and our fee) in euros. You pay exactly the amount you see before you pay.','Нашу услугу (доставка до Черногории, растаможка, НДС и наша комиссия) мы считаем в евро. Вы платите ровно ту сумму, которую видите перед оплатой.'],
+
 "Uslovi kupovine":["Buying terms","Условия покупки"],
 "Nacrt teksta — provjerava pravnik prije objave.":["Draft text. A lawyer will check it before it goes live.","Черновик текста: перед публикацией его проверит юрист."],
 "Sadržaj":["Contents","Содержание"],

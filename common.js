@@ -177,7 +177,7 @@ function payLive(L){let d=document.getElementById('paydlg');if(d)d.remove();
   <p class="meta" style="display:block">Plaćate nama: dostavu do Crne Gore, carinu i PDV 21% i našu uslugu. Poslije plaćanja otvara se stranica dijela kod prodavca.</p>
   <p style="margin:0"><b>${esc(L.name||'')}</b> · <span>${L.zone==='rs'?'Prodavac iz Srbije':'Prodavac iz EU'}</span></p>
   <label>Cijena dijela kod prodavca, €<input id="pay-p" type="number" min="0" step="0.01" value="${L.part!=null?L.part:100}"></label>
-  <label>Veličina paketa<select id="pay-z"><option value="S">S: do 2 kg (filter, senzor, pločice)</option><option value="M" selected>M: do 10 kg (pumpa, brizgaljke, set zupčastog kaiša)</option><option value="L">L: do 30 kg (pumpa visokog pritiska, turbina, anlaser)</option><option value="XL">XL: preko 30 kg (mjenjač, motor, zamajac)</option></select></label>
+  <label>Veličina paketa<select id="pay-z">${[['S','S: do 2 kg (filter, senzor, pločice)'],['M','M: do 10 kg (pumpa, brizgaljke, set zupčastog kaiša)'],['L','L: do 30 kg (pumpa visokog pritiska, turbina, anlaser)'],['XL','XL: preko 30 kg (mjenjač, motor, zamajac)']].map(([v,t])=>`<option value="${v}"${v===(L.size||'M')?' selected':''}>${t}</option>`).join('')}</select></label>
   <label>Ime i telefon<input id="pay-c" autocomplete="name" placeholder="Marko, +382 6x xxx xxx"></label>
   <table class="brk" id="pay-t"></table>
   <p class="meta" style="display:block">Tarife su primjer. Plaćanje karticom preko banke (terminal se još povezuje).</p>
@@ -530,7 +530,7 @@ Object.assign(D,{
 'Iznos se sada samo rezerviše na kartici. Naplaćuje se tek kad prodavac izda predračun.':['Right now the amount is only put on hold. You’re charged once the seller issues the invoice.','Сейчас сумма только блокируется. Списание будет, когда продавец выставит счёт.'],
 'Prihvatam uslove platnog servisa i rezervaciju iznosa':['I accept the payment service terms and the hold on my card','Принимаю условия платёжного сервиса и блокировку суммы на карте']});
 const SRC_CLS={rs:'b-rs',eu:'b-eu',me:'b-me'},SRC_TXT={rs:'Iz Srbije',eu:'Iz EU',me:'U Crnoj Gori'};
-return {TA,trTitle,langUi,bindLang,SRC_CLS,SRC_TXT,goBtn,allSup,pay,offerLink,supLink,SUP,order,offerRow,avail,srcBadge,chips,shopBtn,bindTheme,themeUi,$,esc,norm,isVin,P,byId,price,eur,pkey,bname,products,product,cart,T,F,FX,trX,D,tr,init,chat,chatOpen,openChat:()=>chatOpen(true),icDraw,get L(){return L},setL(x){L=x;trChat()},ui};
+return {payCalc,TA,trTitle,langUi,bindLang,SRC_CLS,SRC_TXT,goBtn,allSup,pay,offerLink,supLink,SUP,order,offerRow,avail,srcBadge,chips,shopBtn,bindTheme,themeUi,$,esc,norm,isVin,P,byId,price,eur,pkey,bname,products,product,cart,T,F,FX,trX,D,tr,init,chat,chatOpen,openChat:()=>chatOpen(true),icDraw,get L(){return L},setL(x){L=x;trChat()},ui};
 })();
 
 /* „Prijavite grešku": dugme sa bubom na desnoj ivici ekrana, poruka ide na naš server (/feedback). Igor, 10.12. */

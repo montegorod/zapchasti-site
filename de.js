@@ -1,5 +1,15 @@
 /* Njemački prevod sajta (DE). Ključ = tekst na crnogorskom (kao u D/D2), vrijednost = njemački. Autor: Igor/Claude, 2026-12-10. */
 window.DE = Object.assign(window.DE || {
+  'sa dostavom i carinom do vas': 'inkl. Versand und Zoll bis zu Ihnen', 'dio kod prodavca:': 'Teil beim Verkäufer:', 'cijena u prodavnici': 'Ladenpreis', 'cijene u € su približne, po današnjem kursu': 'Preise in € sind ungefähr, zum heutigen Kurs',
+  'Približna cijena u eurima po kursu od {d}. Dio plaćate prodavcu u njegovoj valuti, a konačan iznos u eurima određuje vaša banka (kurs i naknada za konverziju).': 'Ungefährer Preis in Euro zum Kurs vom {d}. Sie bezahlen den Verkäufer in seiner Währung; den Endbetrag in Euro bestimmt Ihre Bank (Kurs und Umrechnungsgebühr).',
+  'Procjena: dio + dostava do Crne Gore + PDV 21% i carina + naša usluga. Tačan iznos naše usluge vidite pri plaćanju.': 'Schätzung: Teil + Versand nach Montenegro + 21 % MwSt. und Zoll + unser Service. Den genauen Betrag für unseren Teil sehen Sie vor der Zahlung.',
+  'Procjena: dio + dostava prodavca + PDV 21% i carinjenje kod kurira.': 'Schätzung: Teil + Versand des Verkäufers + 21 % MwSt. und Zollgebühren beim Kurier.',
+  'Cijene i kurs': 'Preise und Wechselkurs',
+  'Cijene prodavaca iz Srbije i drugih zemalja koje ne koriste euro prikazujemo u eurima, da biste lakše poredili. To je približan iznos po kursu na dan pretrage, označen znakom ≈.': 'Preise von Verkäufern aus Serbien und anderen Ländern ohne Euro zeigen wir in Euro, damit Sie leichter vergleichen können. Es ist ein ungefährer Betrag zum Kurs am Tag der Suche, gekennzeichnet mit ≈.',
+  'Dio plaćate prodavcu u njegovoj valuti (na primjer u dinarima). Konačan iznos u eurima određuje vaša banka: njen kurs i naknada za konverziju. Može biti malo veći ili manji od prikazanog.': 'Das Teil bezahlen Sie beim Verkäufer in seiner Währung (zum Beispiel in Dinar). Den Endbetrag in Euro bestimmt Ihre Bank mit ihrem Kurs und ihrer Umrechnungsgebühr. Er kann etwas höher oder niedriger sein als angezeigt.',
+  'Cijena na ponudi s natpisom „sa dostavom i carinom do vas“ je procjena ukupnog iznosa: dio + dostava do Crne Gore + PDV 21% i carina + naša usluga.': 'Ein Preis mit dem Hinweis „inkl. Versand und Zoll bis zu Ihnen“ ist eine Schätzung des Gesamtbetrags: Teil + Versand nach Montenegro + 21 % MwSt. und Zoll + unser Service.',
+  'Mi nijesmo prodavac dijela. Cijenu dijela, dostupnost i uslove prodaje određuje prodavac.': 'Wir verkaufen das Teil nicht selbst. Preis, Verfügbarkeit und Verkaufsbedingungen legt der Verkäufer fest.',
+  'Našu uslugu (dostava do Crne Gore, carina, PDV i naša naknada) obračunavamo u eurima. Plaćate tačno iznos koji vidite prije plaćanja.': 'Unseren Service (Versand nach Montenegro, Zoll, MwSt. und unsere Gebühr) berechnen wir in Euro. Sie zahlen genau den Betrag, den Sie vor der Zahlung sehen.',
   'Prijavite grešku': 'Fehler melden', 'Prijavite grešku na stranici': 'Fehler auf dieser Seite melden', 'Šta ne radi ili nije tačno? Netačan opis, pogrešna cijena, spora stranica, bilo šta.': 'Was funktioniert nicht oder stimmt nicht? Falsche Beschreibung, falscher Preis, langsame Seite – alles.',
   'Opišite problem': 'Beschreiben Sie das Problem', 'Kontakt (nije obavezno)': 'Kontakt (optional)', 'Pošalji': 'Senden', 'Hvala! Poruka je poslata.': 'Danke! Ihre Nachricht wurde gesendet.', 'Nije poslato. Pokušajte ponovo.': 'Nicht gesendet. Bitte versuchen Sie es erneut.',
   'Test: dugme radi bez plaćanja.': 'Test: Die Schaltfläche funktioniert ohne Zahlung.',
@@ -29,7 +39,7 @@ window.DE = Object.assign(window.DE || {
   'Broj dijela:': 'Teilenummer:',
   'Najrelevantnije': 'Passt am besten', 'Najbrža dostava': 'Schnellste Lieferung', 'Najbliže (Crna Gora → Srbija → EU)': 'Nächste zuerst (Montenegro → Serbien → EU)', 'Najbliže': 'Nächste zuerst', 'Redoslijed': 'Sortieren',
   'U prodavnici u Crnoj Gori': 'Im Laden in Montenegro', 'Iz Srbije: 3–5 dana': 'Aus Serbien: 3–5 Tage', 'Iz EU: 7–10 dana': 'Aus der EU: 7–10 Tage',
-  'kod prodavca': 'beim Verkäufer', 'cijene preračunate u € po današnjem kursu': 'Preise zum heutigen Kurs in € umgerechnet',
+  'kod prodavca': 'beim Verkäufer', 'cijene u € su približne, po današnjem kursu': 'Preise zum heutigen Kurs in € umgerechnet',
   'KS': 'PS',
   'Platite našu uslugu': 'Versand bezahlen',}, {
 /* --- zaglavlje, meni, podnožje --- */
