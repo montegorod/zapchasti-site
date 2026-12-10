@@ -1,6 +1,10 @@
 /* Njemački prevod sajta (DE). Ključ = tekst na crnogorskom (kao u D/D2), vrijednost = njemački. Autor: Igor/Claude, 2026-12-10. */
 window.DE = Object.assign(window.DE || {
-  '27 prodavnica': '27 Shops', 'u Srbiji, EU i Crnoj Gori': 'in Serbien, der EU und Montenegro',
+  'Prodavac šalje sam u Crnu Goru: 5–7 dana': 'Der Verkäufer liefert direkt nach Montenegro: 5–7 Tage', '+ dostava i carina (plaćate nama)': '+ Versand und Zoll (zahlen Sie an uns)',
+  'do vrata, sa dostavom i PDV-om': 'bis zur Haustür, mit Versand und MwSt.', 'dostava': 'Versand', 'PDV 21% i carinjenje': '21 % MwSt. und Zollgebühren',
+  'Pređite na plaćanje, izaberite dostavu u Crnu Goru i upišite svoju adresu.': 'Gehen Sie zur Kasse, wählen Sie Lieferung nach Montenegro und geben Sie Ihre eigene Adresse ein.',
+  'Platite narudžbu kod prodavca. PDV 21% i carinjenje plaćate kuriru kad vam donese paket.': 'Bezahlen Sie beim Verkäufer. Die 21 % MwSt. und die Zollgebühren zahlen Sie dem Kurier, wenn er das Paket bringt.',
+  'prodavnica: Srbija, EU, Crna Gora': 'Shops in Serbien, der EU und Montenegro',
   'Kupi kod prodavca ↗': 'Beim Verkäufer kaufen ↗',
   'Kako kupiti kod prodavca': 'So kaufen Sie beim Verkäufer', 'Otvori stranicu dijela kod prodavca ↗': 'Teil auf der Seite des Verkäufers öffnen ↗',
   'Prijavite se na sajt prodavca (otvara se u susjednoj kartici). Ako ste već kupovali u toj prodavnici, uđite sa svojim podacima. Ako niste, prvo se registrujte.': 'Melden Sie sich auf der Seite des Verkäufers an (sie öffnet sich in einem neuen Tab). Wenn Sie dort schon gekauft haben, melden Sie sich mit Ihren Daten an. Wenn nicht, registrieren Sie sich zuerst.',

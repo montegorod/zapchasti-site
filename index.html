@@ -6,7 +6,7 @@
 <title>Maket početne stranice</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=20261210q">
+<link rel="stylesheet" href="site.css?v=20261210r">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -115,10 +115,10 @@
   <div><b>Kontakt</b><a href="#" id="chatlink">Pišite nam u četu</a><a href="#">Podgorica, adresa skladišta</a><a href="#">Pon–Pet 8–17, Sub 9–14</a></div>
 </div><div class="wrap legal">© NAZIV SAJTA d.o.o., Crna Gora · cijene u eurima sa PDV-om · maket, verzija 4</div></footer>
 
-<script src="suppliers.js?v=20261210q"></script>
-<script src="catalog.js?v=20261210q"></script>
-<script src="de.js?v=20261210q"></script>
-<script src="common.js?v=20261210q"></script>
+<script src="suppliers.js?v=20261210r"></script>
+<script src="catalog.js?v=20261210r"></script>
+<script src="de.js?v=20261210r"></script>
+<script src="common.js?v=20261210r"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -130,7 +130,7 @@ const D={
 'Auto djelovi iz Srbije, EU i Crne Gore — uporedite cijene na jednom mjestu':['Car parts from Serbia, the EU and Montenegro. Compare prices in one place.','Автозапчасти из Сербии, ЕС и Черногории: сравните цены в одном месте'],
 'Broj dijela, OEM broj ili VIN (17 znakova)':['Part number, OEM number or VIN (17 characters)','Номер детали, OEM-номер или VIN (17 символов)'],
 'Pretraži':['Search','Найти'],'Primjer:':['Try:','Например:'],'Gdje je VIN broj?':['Where do I find my VIN?','Где найти VIN?'],
-'djelova u pretrazi':['parts to search','деталей в поиске'],'zadovoljnih kupaca':['happy customers','довольных клиентов'],'3–5 dana':['3–5 days','3–5 дней'],'dostava iz Srbije':['delivery from Serbia','доставка из Сербии'],'12 mjeseci':['12 months','12 месяцев'],'garancija na djelove':['warranty on parts','гарантия на детали'],'27 prodavnica':['27 shops','27 магазинов'],'u Srbiji, EU i Crnoj Gori':['in Serbia, the EU and Montenegro','в Сербии, ЕС и Черногории'],
+'djelova u pretrazi':['parts to search','деталей в поиске'],'zadovoljnih kupaca':['happy customers','довольных клиентов'],'3–5 dana':['3–5 days','3–5 дней'],'dostava iz Srbije':['delivery from Serbia','доставка из Сербии'],'12 mjeseci':['12 months','12 месяцев'],'garancija na djelove':['warranty on parts','гарантия на детали'],'prodavnica: Srbija, EU, Crna Gora':['shops in Serbia, the EU and Montenegro','магазинов в Сербии, ЕС и Черногории'],
 'Brojke su primjer za maket, prave dolaze iz baze i od dobavljača.':['These numbers are placeholders. Real ones will come from our database and suppliers.','Цифры для примера, настоящие придут из базы и от поставщиков.'],
 'Pronađite pravi dio':['Find the right part','Подберите деталь'],'Auto djelovi':['Car parts','Запчасти'],'Karoserija':['Body parts','Кузов'],'Tip vozila':['Vehicle type','Тип машины'],
 'Auto':['Car','Легковая'],'Auto i kombi':['Cars and vans','Легковые и фургоны'],'Kombi':['Van','Фургон'],'Kamion':['Truck','Грузовик'],'Motocikl':['Motorbike','Мотоцикл'],'Traktor':['Tractor','Трактор'],
@@ -201,7 +201,7 @@ const ic={store:'<path d="M3 9l2-5h14l2 5"/><path d="M4 9v11h16V9"/><path d="M3 
 const svg=(k,extra='')=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ${extra}>${ic[k]}</svg>`;
 
 /* 2.500.000+: NoviDelovi ~2,27 mil. (sitemap 10.12), Deloovi 219 hilj., Imperija 12,7 hilj., oglasi; kupci i rok su privremeni; garancija nije potvrđena (Igor, 10.12) */
-$('#stats').innerHTML=[['box','2.500.000+','djelova u pretrazi'],['users','1.235+','zadovoljnih kupaca'],['truck','3–5 dana','dostava iz Srbije'],['store','27 prodavnica','u Srbiji, EU i Crnoj Gori']].map(([i,b,s,q])=>`<div class="st${q?' st-q':''}">${svg(i)}<div><b>${b}${q?'<span class="qm" title="Za provjeru: garancija vjerovatno zavisi od prodavca i vrste dijela">?</span>':''}</b><span>${s}</span></div></div>`).join('');
+$('#stats').innerHTML=[['box','2.500.000+','djelova u pretrazi'],['users','1.235+','zadovoljnih kupaca'],['truck','3–5 dana','dostava iz Srbije'],['store','27','prodavnica: Srbija, EU, Crna Gora']].map(([i,b,s,q])=>`<div class="st${q?' st-q':''}">${svg(i)}<div><b>${b}${q?'<span class="qm" title="Za provjeru: garancija vjerovatno zavisi od prodavca i vrste dijela">?</span>':''}</b><span>${s}</span></div></div>`).join('');
 
 /* tip vozila */
 const vt=[['Auto i kombi','<path d="M2 14l2-5h16l2 5v3H2z"/><circle cx="6.5" cy="17" r="1.8"/><circle cx="17.5" cy="17" r="1.8"/>'],['Kamion','<path d="M1 5h13v11H1zM14 9h5l4 4v3h-9"/><circle cx="5" cy="17" r="1.8"/><circle cx="18" cy="17" r="1.8"/>'],['Motocikl','<circle cx="5" cy="15" r="3.5"/><circle cx="19" cy="15" r="3.5"/><path d="M5 15l5-6h4l5 6M13 9l-2-3h-3"/>'],['Traktor','<circle cx="6" cy="15" r="4"/><circle cx="19" cy="17" r="2.5"/><path d="M6 11V5h6l2 6h6v5"/>']];
