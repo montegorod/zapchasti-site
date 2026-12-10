@@ -6,7 +6,7 @@
 <title>Maket: rezultati pretrage</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=20261210x">
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
 <main class="pg"><div class="wrap pick">
@@ -36,11 +36,11 @@
     <div class="msg" id="msg" role="status" style="margin:12px 0 0;max-width:none"></div>
   </div>
 </div></main>
-<script src="suppliers.js?v=20261210x"></script>
-<script src="catalog.js?v=20261210x"></script>
-<script src="donors.js?v=20261210x"></script>
-<script src="de.js?v=20261210x"></script>
-<script src="common.js?v=20261210x"></script>
+<script src="suppliers.js"></script>
+<script src="catalog.js"></script>
+<script src="donors.js"></script>
+<script src="de.js"></script>
+<script src="common.js"></script>
 <script>
 {
 const {$,esc,norm,P,eur,T,FX,price,pkey}=Z;
@@ -106,7 +106,7 @@ const D2={
 'Provjeravamo prodavce…':['Checking sellers…','Проверяем продавцов…'],
 'Pretraga kod prodavaca trenutno nije dostupna.':['Seller search isn’t available right now.','Поиск у продавцов сейчас недоступен.'],
 'Kupi kod prodavca ↗':['Buy from the seller ↗','Купить у продавца ↗'],'Cijena kod prodavca':['Seller’s price','Цена продавца'],'Cijena na sajtu prodavca':['Price on the seller’s site','Цена на сайте продавца'],
-'Na stanju kod prodavca':['In stock at the seller','В наличии у продавца'],'Nema na stanju':['Out of stock','Нет в наличии'],'Bez naše provizije':['No fee from us','Без нашей комиссии'],
+'Na stanju kod prodavca':['In stock at the seller','В наличии у продавца'],'Provjeravamo stanje kod prodavca…':['Checking whether the seller has it in stock…','Проверяем наличие у продавца…'],'Upravo provjereno: dio je na stanju kod prodavca.':['Just checked: the seller has this part in stock.','Только что проверили: деталь есть у продавца.'],'Upravo provjereno: prodavac trenutno nema ovaj dio. Ne plaćajte ga, nego nam pišite u čet: naći ćemo vam drugi.':["Just checked: the seller doesn\u2019t have this part right now. Please don\u2019t pay for it. Message us in the chat and we\u2019ll find you another one.",'Только что проверили: сейчас этой детали у продавца нет. Не оплачивайте её, напишите нам в чат, подберём другую.'],'Prodavac ne prikazuje stanje na svom sajtu.':["The seller doesn\u2019t show on their website whether it\u2019s in stock.",'Продавец не показывает наличие на своём сайте.'],'Nema na stanju':['Out of stock','Нет в наличии'],'Bez naše provizije':['No fee from us','Без нашей комиссии'],
 'Tražimo ovaj broj kod prodavaca uživo. „Kupi kod prodavca“ vodi pravo na stranicu tog dijela: tamo ga kupujete po cijeni prodavca. Dostavu i carinu do Crne Gore plaćate nama posebno.':['We look this number up at each seller in real time. “Buy from the seller” takes you straight to that part’s page, where you buy it at the seller’s price. You pay us separately for shipping and customs to Montenegro.','Ищем этот номер у продавцов прямо сейчас. «Купить у продавца» ведёт прямо на страницу этой детали: там вы покупаете её по цене продавца. Доставку и растаможку до Черногории оплачиваете нам отдельно.'],
 'Kod prodavaca koje pretražujemo automatski ovaj broj nije pronađen. Probajte drugo pisanje broja ili ga potražite ručno kod svih prodavaca ispod.':['None of the sellers we search automatically has this number. Try writing it differently, or look it up yourself at any of the sellers below.','У продавцов, которых мы проверяем автоматически, этого номера нет. Попробуйте написать номер иначе или поищите его сами у любого продавца ниже.'],'Djelovi za vaše vozilo':['Parts for your car','Детали для вашей машины'],'Svi djelovi':['All parts','Все детали'],
 'U bazi maketa nema ovog broja.':['This number isn\u2019t in the mockup database.','Этого номера нет в базе макета.'],
@@ -210,21 +210,27 @@ function detHtml(o){const x=DET[o.url];
   ${x.specs&&x.specs.length?`<table class="gspec">${x.specs.map(([k,v])=>`<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</table>`:''}
   ${x.desc?`<p class="gdesc">${esc(x.desc)}</p>`:''}`}
 function loadDet(o){if(DET[o.url]||!window.CATALOG_API)return;DET[o.url]=null;
-  fetch(CATALOG_API.replace(/\/+$/,'')+'/detail?d='+encodeURIComponent(o.d)+'&u='+encodeURIComponent(o.url)).then(r=>r.json()).then(j=>{DET[o.url]={images:j.images||[],desc:j.desc||'',specs:j.specs||[]};liveDraw()}).catch(()=>{DET[o.url]={images:[],desc:'',specs:[]};liveDraw()})}
-function guideHtml(o,me,self){const gate=gated(o),paid=PAID.has(o.url);loadDet(o);
+  fetch(CATALOG_API.replace(/\/+$/,'')+'/detail?d='+encodeURIComponent(o.d)+'&u='+encodeURIComponent(o.url)).then(r=>r.json()).then(j=>{DET[o.url]={images:j.images||[],desc:j.desc||'',specs:j.specs||[],stock:typeof j.stock==='boolean'?j.stock:null};if(typeof j.stock==='boolean')o.stock=j.stock;liveDraw()}).catch(()=>{DET[o.url]={images:[],desc:'',specs:[],stock:null};liveDraw()})}
+/* stanje sa stranice dijela, provjereno kad kupac otvori uputstvo */
+function stockHtml(o){const x=DET[o.url];
+  if(!x)return '<p class="gstock gs-wait"><span>Provjeravamo stanje kod prodavca…</span></p>';
+  if(x.stock===true)return '<p class="gstock gs-ok">✓ <span>Upravo provjereno: dio je na stanju kod prodavca.</span></p>';
+  if(x.stock===false)return '<p class="gstock gs-no">⚠ <span>Upravo provjereno: prodavac trenutno nema ovaj dio. Ne plaćajte ga, nego nam pišite u čet: naći ćemo vam drugi.</span></p>';
+  return '<p class="gstock gs-unk"><span>Prodavac ne prikazuje stanje na svom sajtu.</span></p>'}
+function guideHtml(o,me,self){const gate=gated(o),paid=PAID.has(o.url);loadDet(o);const gone=DET[o.url]&&DET[o.url].stock===false;
   const login='Prijavite se na sajt prodavca (otvara se u susjednoj kartici). Ako ste već kupovali u toj prodavnici, uđite sa svojim podacima. Ako niste, prvo se registrujte.';
   const back='Vratite se na stranicu ovog dijela. Ako ste je izgubili, ovdje ponovo kliknite „Kupi kod prodavca": ista stranica dijela otvoriće se opet.';
   const st=me?[login,back,'Dodajte dio u korpu.','Pređite na plaćanje i platite narudžbu kod prodavca.']
     :self?[login,back,'Dodajte dio u korpu.','Pređite na plaćanje, izaberite dostavu u Crnu Goru i upišite svoju adresu.','Platite narudžbu kod prodavca. PDV 21% i carinjenje plaćate kuriru kad vam donese paket.']
     :['__PAY__',login,back,'Dodajte dio u korpu.','Pređite na plaćanje.','__ADDR__','Platite narudžbu kod prodavca.'];
   const li=st.map(t=>t==='__ADDR__'?`<li><span>Izaberite dostavu na adresu i upišite našu adresu za prijem:</span><div class="gaddr"><span class="gtxt">${esc(PICKUP)}</span><button type="button" class="gcp" data-copy="${esc(PICKUP)}" title="Kopiraj adresu" aria-label="Kopiraj adresu">${COPYIC}</button></div></li>`
-    :t==='__PAY__'?`<li class="gpay"><span>Prvo platite nama dostavu i carinu do Crne Gore. Poslije plaćanja otvara se stranica dijela kod prodavca.</span><div class="gb">${paid?'<span class="gpaid">✓ Plaćeno</span>':`<button class="btn" type="button" data-pay-live="${esc(o.url)}">Platite dostavu i carinu</button>`}</div></li>`
+    :t==='__PAY__'?`<li class="gpay"><span>Prvo platite nama dostavu i carinu do Crne Gore. Poslije plaćanja otvara se stranica dijela kod prodavca.</span><div class="gb">${paid?'<span class="gpaid">✓ Plaćeno</span>':gone?'<button class="btn" type="button" disabled>Platite dostavu i carinu</button>':`<button class="btn" type="button" data-pay-live="${esc(o.url)}">Platite dostavu i carinu</button>`}</div></li>`
     :`<li><span>${t}</span></li>`).join('');
   const lock=gate&&!paid&&!TEST_UNLOCK;
   const open=lock?`<button class="btn gopen" type="button" disabled>Otvori stranicu dijela kod prodavca</button><p class="meta glock">Dugme se otvara poslije plaćanja dostave i carine.</p>`
     :`<a class="btn gopen" href="#" data-go="${esc(o.url)}">Otvori stranicu dijela kod prodavca ↗</a>${gate&&!paid&&TEST_UNLOCK?'<p class="meta glock">Test: dugme radi bez plaćanja.</p>':''}`;
   return `<div class="guide"><div class="gh"><b>O dijelu</b><button type="button" class="gx" data-gclose="${esc(o.url)}" aria-label="Zatvori">×</button></div>
-  <div class="gdet">${detHtml(o)}</div>
+  <div class="gdet">${detHtml(o)}</div>${stockHtml(o)}
   <h4 class="gt">Kako kupiti</h4>
   <ol>${li}</ol>${open}</div>`}
 const LSORT={rec:'Najrelevantnije',pa:'Najniža cijena',dy:'Najbrža dostava'};
