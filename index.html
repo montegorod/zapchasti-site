@@ -6,7 +6,7 @@
 <title>Maket početne stranice</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=20261211f">
+<link rel="stylesheet" href="site.css?v=20261211g">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -22,17 +22,17 @@
     <button class="btn" type="submit">Pretraži</button>
   </form>
   <div class="ex">Primjer:
-    <!-- primjeri: naziv dijela + auto → pretraga po originalnom broju, prikazuju se svi artikli raznih proizvođača (Igor, 10.12) -->
-    <button type="button" data-q="03L115562" data-t="Filter ulja" data-car="VW Golf 6 / Passat 2.0 TDI"><span>Filter ulja</span> · VW Golf 6 / Passat 2.0 TDI</button>
-    <button type="button" data-q="1K0615301AA" data-t="Prednji kočioni disk" data-car="VW Golf 5/6, Škoda Octavia 2"><span>Prednji kočioni disk</span> · VW Golf 5/6, Škoda Octavia 2</button>
-    <button type="button" data-q="1K0698151A" data-t="Prednje kočione pločice" data-car="VW Golf 5/6, Škoda Octavia 2"><span>Prednje kočione pločice</span> · VW Golf 5/6, Škoda Octavia 2</button>
-    <button type="button" data-q="5Q0698151" data-t="Prednje kočione pločice" data-car="VW Golf 7, Škoda Octavia 3"><span>Prednje kočione pločice</span> · VW Golf 7, Škoda Octavia 3</button>
-    <button type="button" data-q="04E115561H" data-t="Filter ulja" data-car="VW Golf 7 1.4 TSI"><span>Filter ulja</span> · VW Golf 7 1.4 TSI</button>
-    <button type="button" data-q="11427953125" data-t="Filter ulja" data-car="BMW 320d / 520d"><span>Filter ulja</span> · BMW 320d / 520d</button>
-    <button type="button" data-q="5650359" data-t="Filter ulja" data-car="Opel Astra J 1.6"><span>Filter ulja</span> · Opel Astra J 1.6</button>
-    <button type="button" data-q="1109CK" data-t="Filter ulja" data-car="Peugeot / Citroën 1.6 HDi"><span>Filter ulja</span> · Peugeot / Citroën 1.6 HDi</button>
-    <button type="button" data-q="90915YZZE1" data-t="Filter ulja" data-car="Toyota Corolla / Auris"><span>Filter ulja</span> · Toyota Corolla / Auris</button>
-    <button type="button" data-q="6R0129607E" data-t="Kućište filtera vazduha" data-car="VW Polo / Škoda Fabia"><span>Kućište filtera vazduha</span> · VW Polo / Škoda Fabia</button>
+    <!-- primjeri: originalni broj dijela (naziv i auto sitno) → pretraga po originalnom broju, prikazuju se svi artikli raznih proizvođača (Igor, 10.12) -->
+    <button type="button" data-q="03L115562" data-t="Filter ulja" data-car="VW Golf 6 / Passat 2.0 TDI" title="Filter ulja · VW Golf 6 / Passat 2.0 TDI"><b>03L115562</b> <small class="exn">(<span>Filter ulja</span> · VW Golf 6 / Passat 2.0 TDI)</small></button>
+    <button type="button" data-q="1K0615301AA" data-t="Prednji kočioni disk" data-car="VW Golf 5/6, Škoda Octavia 2" title="Prednji kočioni disk · VW Golf 5/6, Škoda Octavia 2"><b>1K0615301AA</b> <small class="exn">(<span>Prednji kočioni disk</span> · VW Golf 5/6, Škoda Octavia 2)</small></button>
+    <button type="button" data-q="1K0698151A" data-t="Prednje kočione pločice" data-car="VW Golf 5/6, Škoda Octavia 2" title="Prednje kočione pločice · VW Golf 5/6, Škoda Octavia 2"><b>1K0698151A</b> <small class="exn">(<span>Prednje kočione pločice</span> · VW Golf 5/6, Škoda Octavia 2)</small></button>
+    <button type="button" data-q="5Q0698151" data-t="Prednje kočione pločice" data-car="VW Golf 7, Škoda Octavia 3" title="Prednje kočione pločice · VW Golf 7, Škoda Octavia 3"><b>5Q0698151</b> <small class="exn">(<span>Prednje kočione pločice</span> · VW Golf 7, Škoda Octavia 3)</small></button>
+    <button type="button" data-q="04E115561H" data-t="Filter ulja" data-car="VW Golf 7 1.4 TSI" title="Filter ulja · VW Golf 7 1.4 TSI"><b>04E115561H</b> <small class="exn">(<span>Filter ulja</span> · VW Golf 7 1.4 TSI)</small></button>
+    <button type="button" data-q="11427953125" data-t="Filter ulja" data-car="BMW 320d / 520d" title="Filter ulja · BMW 320d / 520d"><b>11427953125</b> <small class="exn">(<span>Filter ulja</span> · BMW 320d / 520d)</small></button>
+    <button type="button" data-q="5650359" data-t="Filter ulja" data-car="Opel Astra J 1.6" title="Filter ulja · Opel Astra J 1.6"><b>5650359</b> <small class="exn">(<span>Filter ulja</span> · Opel Astra J 1.6)</small></button>
+    <button type="button" data-q="1109CK" data-t="Filter ulja" data-car="Peugeot / Citroën 1.6 HDi" title="Filter ulja · Peugeot / Citroën 1.6 HDi"><b>1109CK</b> <small class="exn">(<span>Filter ulja</span> · Peugeot / Citroën 1.6 HDi)</small></button>
+    <button type="button" data-q="90915YZZE1" data-t="Filter ulja" data-car="Toyota Corolla / Auris" title="Filter ulja · Toyota Corolla / Auris"><b>90915YZZE1</b> <small class="exn">(<span>Filter ulja</span> · Toyota Corolla / Auris)</small></button>
+    <button type="button" data-q="6R0129607E" data-t="Kućište filtera vazduha" data-car="VW Polo / Škoda Fabia" title="Kućište filtera vazduha · VW Polo / Škoda Fabia"><b>6R0129607E</b> <small class="exn">(<span>Kućište filtera vazduha</span> · VW Polo / Škoda Fabia)</small></button>
     <button type="button" data-q="WVWZZZ1KZAW000000">WVWZZZ1KZAW000000</button>
     <a class="vin" href="#vin">Gdje je VIN broj?</a></div>
   <div class="msg" id="msg" role="status"></div>
@@ -113,10 +113,10 @@
   <div><b>Kontakt</b><a href="#" id="chatlink">Pišite nam u četu</a><a href="#">Podgorica, adresa skladišta</a><a href="#">Pon–Pet 8–17, Sub 9–14</a></div>
 </div><div class="wrap legal">© NAZIV SAJTA d.o.o., Crna Gora · cijene u eurima sa PDV-om · maket, verzija 4</div></footer>
 
-<script src="suppliers.js?v=20261211f"></script>
-<script src="catalog.js?v=20261211f"></script>
-<script src="de.js?v=20261211f"></script>
-<script src="common.js?v=20261211f"></script>
+<script src="suppliers.js?v=20261211g"></script>
+<script src="catalog.js?v=20261211g"></script>
+<script src="de.js?v=20261211g"></script>
+<script src="common.js?v=20261211g"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -199,7 +199,7 @@ const ic={store:'<path d="M3 9l2-5h14l2 5"/><path d="M4 9v11h16V9"/><path d="M3 
 const svg=(k,extra='')=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ${extra}>${ic[k]}</svg>`;
 
 /* 2.500.000+: NoviDelovi ~2,27 mil. (sitemap 10.12), Deloovi 219 hilj., Imperija 12,7 hilj., oglasi; kupci i rok su privremeni; garancija nije potvrđena (Igor, 10.12) */
-$('#stats').innerHTML=[['box','2.500.000+','djelova u pretrazi'],['users','1.235+','zadovoljnih kupaca'],['truck','3–5 dana','dostava iz Srbije'],['store','21','prodavnica: Srbija, EU, Crna Gora']].map(([i,b,s,q])=>`<div class="st${q?' st-q':''}">${svg(i)}<div><b>${b}${q?'<span class="qm" title="Za provjeru: garancija vjerovatno zavisi od prodavca i vrste dijela">?</span>':''}</b><span>${s}</span></div></div>`).join('');
+$('#stats').innerHTML=[['box','2.500.000+','djelova u pretrazi'],['users','1.235+','zadovoljnih kupaca'],['truck','3–5 dana','dostava iz Srbije'],['store','19','prodavnica: Srbija, EU, Crna Gora']].map(([i,b,s,q])=>`<div class="st${q?' st-q':''}">${svg(i)}<div><b>${b}${q?'<span class="qm" title="Za provjeru: garancija vjerovatno zavisi od prodavca i vrste dijela">?</span>':''}</b><span>${s}</span></div></div>`).join('');
 
 /* tip vozila */
 const vt=[['Auto i kombi','<path d="M2 14l2-5h16l2 5v3H2z"/><circle cx="6.5" cy="17" r="1.8"/><circle cx="17.5" cy="17" r="1.8"/>'],['Kamion','<path d="M1 5h13v11H1zM14 9h5l4 4v3h-9"/><circle cx="5" cy="17" r="1.8"/><circle cx="18" cy="17" r="1.8"/>'],['Motocikl','<circle cx="5" cy="15" r="3.5"/><circle cx="19" cy="15" r="3.5"/><path d="M5 15l5-6h4l5 6M13 9l-2-3h-3"/>'],['Traktor','<circle cx="6" cy="15" r="4"/><circle cx="19" cy="17" r="2.5"/><path d="M6 11V5h6l2 6h6v5"/>']];
