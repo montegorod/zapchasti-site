@@ -6,7 +6,7 @@
 <title>Maket: rezultati pretrage</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=20261210p">
+<link rel="stylesheet" href="site.css?v=20261210q">
 </head>
 <body>
 <main class="pg"><div class="wrap pick">
@@ -36,11 +36,11 @@
     <div class="msg" id="msg" role="status" style="margin:12px 0 0;max-width:none"></div>
   </div>
 </div></main>
-<script src="suppliers.js?v=20261210p"></script>
-<script src="catalog.js?v=20261210p"></script>
-<script src="donors.js?v=20261210p"></script>
-<script src="de.js?v=20261210p"></script>
-<script src="common.js?v=20261210p"></script>
+<script src="suppliers.js?v=20261210q"></script>
+<script src="catalog.js?v=20261210q"></script>
+<script src="donors.js?v=20261210q"></script>
+<script src="de.js?v=20261210q"></script>
+<script src="common.js?v=20261210q"></script>
 <script>
 {
 const {$,esc,norm,P,eur,T,FX,price,pkey}=Z;
@@ -66,8 +66,10 @@ else if(qs){mode='q';const ql=qs.toLowerCase();
 }}else{mode='car';base=P.filter(p=>(!mk||p.mk===mk)&&(!katN||p.kat===katN));}
 const isHit=pr=>mode==='q'&&pr.offers.some(o=>norm(o.art)===c||(o.or&&o.oem.some(x=>norm(x)===c)));
 
+/* adresa prijema (isti tekst kao PICKUP niže; ovdje zbog rječnika) */
+const PICKUP0='RECIG d.o.o. (prijem pošiljki), adresa partnera-prevoznika u Beogradu, biće upisana';
 const D2={
-'Odakle':['Where it comes from','Откуда'],'Vrsta dijela':['Type of part','Тип детали'],'Proizvođač':['Brand','Производитель'],'Dostupnost':['Availability','Наличие'],'Samo na stanju':['In stock only','Только в наличии'],'Stiže za najviše 5 dana':['Arrives within 5 days','Привезём не дольше 5 дней'],'Redoslijed':['Sort by','Сортировка'],'Preporučeno':['Recommended','Рекомендуем'],'Najniža cijena':['Lowest price','Сначала дешевле'],'Najkraći rok':['Fastest delivery','Сначала быстрее'],'Filteri':['Filters','Фильтры'],
+'Odakle':['Where it comes from','Откуда'],'Vrsta dijela':['Type of part','Тип детали'],'Proizvođač':['Brand','Производитель'],'Dostupnost':['Availability','Наличие'],'Samo na stanju':['In stock only','Только в наличии'],'Stiže za najviše 5 dana':['Arrives within 5 days','Привезём за 5 дней или быстрее'],'Redoslijed':['Sort by','Сортировка'],'Preporučeno':['Recommended','Рекомендуем'],'Najniža cijena':['Lowest price','Сначала дешевле'],'Najkraći rok':['Fastest delivery','Сначала быстрее'],'Filteri':['Filters','Фильтры'],
 'Ne znate broj dijela? Upišite VIN — otvara se katalog vašeg auta.':['Don\u2019t know the part number? Enter your VIN and we\u2019ll open the parts catalogue for your exact car.','Не знаете номер детали? Введите VIN, и откроется каталог именно вашей машины.'],
 'Original ima jednu karticu sa svim ponudama. Zamjenske djelove možete naručiti odmah iz liste ispod. Cijene su konačne: dostava, carina i PDV su uračunati.':['The genuine part has one card with all its offers. Parts from other brands are listed below, and you can order them right from the list. Prices are final: shipping, import duty and VAT are already included.','У оригинала одна карточка со всеми предложениями. Аналоги собраны в список ниже, заказать можно прямо из него. Цены окончательные: доставка, таможня и НДС уже включены.'],
 'Zamjenski djelovi — sve ponude':['Parts from other brands: every offer','Аналоги: все предложения'],
@@ -84,7 +86,7 @@ const D2={
 'Dodajte dio u korpu.':['Add the part to your cart.','Положите деталь в корзину.'],'Pređite na plaćanje.':['Go to checkout.','Перейдите к оформлению.'],'Pređite na plaćanje i platite narudžbu kod prodavca.':['Go to checkout and pay the seller.','Перейдите к оформлению и оплатите заказ продавцу.'],
 'Izaberite dostavu na adresu i upišite našu adresu za prijem:':['Choose delivery to an address and enter our receiving address:','Выберите доставку по адресу и укажите наш адрес для приёма:'],'Platite narudžbu kod prodavca.':['Pay the seller for your order.','Оплатите заказ продавцу.'],
 'Sačuvajte broj narudžbe koji vam prodavac pokaže, pa kliknite dugme ispod: „Platite dostavu i carinu".':['Note down the order number the seller gives you, then click the button below: \u201cPay for shipping and customs\u201d.','Сохраните номер заказа, который покажет продавец, и нажмите кнопку ниже: «Оплатить доставку и растаможку».'],
-'Ponude prodavaca':['Offers from sellers','Предложения продавцов'],'kod prodavca':['at the seller','у продавца'],'cijene preračunate u € po današnjem kursu':['prices converted to € at today’s rate','цены пересчитаны в € по сегодняшнему курсу'],'Najrelevantnije':['Best match','Самые подходящие'],'Najbrža dostava':['Fastest delivery','Быстрее всего доставка'],'Najbliže (Crna Gora → Srbija → EU)':['Closest first (Montenegro → Serbia → EU)','Сначала ближайшие (Черногория → Сербия → ЕС)'],'Najbliže':['Closest first','Сначала ближайшие'],'Redoslijed':['Sort by','Порядок'],
+'Ponude prodavaca':['Offers from sellers','Предложения продавцов'],'kod prodavca':['at the seller','у продавца'],'cijene preračunate u € po današnjem kursu':['prices converted to € at today’s rate','цены пересчитаны в € по сегодняшнему курсу'],'Najrelevantnije':['Best match','Самые подходящие'],'Najbrža dostava':['Fastest delivery','Сначала быстрая доставка'],'Najbliže (Crna Gora → Srbija → EU)':['Closest first (Montenegro → Serbia → EU)','Сначала ближайшие (Черногория → Сербия → ЕС)'],'Najbliže':['Closest first','Сначала ближайшие'],'Redoslijed':['Sort by','Сортировка'],
 'U prodavnici u Crnoj Gori':['In a shop in Montenegro','В магазине в Черногории'],'Iz Srbije: 3–5 dana':['From Serbia: 3–5 days','Из Сербии: 3–5 дней'],'Iz EU: 7–10 dana':['From the EU: 7–10 days','Из ЕС: 7–10 дней'],
 'Provjeravamo prodavce…':['Checking sellers…','Проверяем продавцов…'],
 'Pretraga kod prodavaca trenutno nije dostupna.':['Seller search isn’t available right now.','Поиск у продавцов сейчас недоступен.'],
@@ -95,7 +97,8 @@ const D2={
 'U bazi maketa nema ovog broja.':['This number isn\u2019t in the mockup database.','Этого номера нет в базе макета.'],
 'Na pravom sajtu robot provjerava cijenu i stanje kod dobavljača u trenutku pretrage. Ako dio ne pronađe, pišite nam u četu: javimo cijenu i rok, obično isti dan.':['On the real site, prices and stock are checked with suppliers the moment you search. If nothing comes up, message us in the chat and we\u2019ll get back to you with a price and delivery time, usually the same day.','На настоящем сайте цена и наличие проверяются у поставщиков в момент поиска. Если ничего не нашлось, напишите нам в чат: сообщим цену и срок, обычно в тот же день.'],
 'Probajte:':['Try:','Попробуйте:'],'Pišite nam u četu':['Message us in the chat','Напишите нам в чат'],
-'Nijedan dio ne odgovara filterima.':['Nothing matches these filters.','Под эти фильтры ничего нет.'],'Poništi filtere':['Clear filters','Сбросить фильтры'],'Promijeni vozilo':['Change car','Сменить машину'],'Kategorija':['Category','Категория'],'Otvaramo katalog po VIN-u…':['Opening the catalogue for your VIN…','Открываем каталог по VIN…']};
+'Nijedan dio ne odgovara filterima.':['Nothing matches these filters.','Под эти фильтры ничего нет.'],'Poništi filtere':['Clear filters','Сбросить фильтры'],'Promijeni vozilo':['Change car','Сменить машину'],'Kategorija':['Category','Категория'],'Otvaramo katalog po VIN-u…':['Opening the catalogue for your VIN…','Открываем каталог по VIN…'],
+[PICKUP0]:['RECIG d.o.o. (parcel receiving): our courier partner\u2019s address in Belgrade, coming soon','RECIG d.o.o. (приём посылок): адрес партнёра-перевозчика в Белграде, появится позже']};
 
 function card(pr){const u=`deo.html?k=${encodeURIComponent(pr.k)}`,one=pr.min===pr.max;
   const pz=pr.or?(one?eur(pr.min):FX('range',eur(pr.min),eur(pr.max))):(one?eur(pr.min):FX('from',eur(pr.min)));
@@ -193,7 +196,7 @@ function liveHtml(){const ok=k=>{const e=document.querySelector(`[data-s=${k}]`)
     good=ex.filter(o=>o.eur>=med*0.3),best=good.length>1?[...good].sort((a,b)=>pr(a)-pr(b))[0]:null,fast=good.length>1?[...good].sort((a,b)=>dy(a)-dy(b)||pr(a)-pr(b))[0]:null;
   const st=LIVE.total<0?'Provjeravamo prodavce…':LIVE.total===0?'Pretraga kod prodavaca trenutno nije dostupna.':LIVE.done<LIVE.total?FX('liveRun',LIVE.done,LIVE.total,l.length):FX('liveDone',LIVE.total,l.length);
   const bar=`<div class="lbar"><label class="lsort"><span>Redoslijed</span><select id="lsrt">${Object.entries(LSORT).map(([k,t])=>`<option value="${k}"${k===srt?' selected':''}>${t}</option>`).join('')}</select></label></div>`;
-  return `<section class="blk"><h2 class="grp">Ponude prodavaca</h2>${bar}<p class="meta" style="margin:0 0 12px">${st} · cijene preračunate u € po današnjem kursu</p>${l.length?`<div class="aol">${l.map(o=>liveRow(o,o===best,o===fast)).join('')}</div>`:LIVE.done===LIVE.total&&LIVE.total>0?'<div class="empty">Kod prodavaca koje pretražujemo automatski ovaj broj nije pronađen. Probajte drugo pisanje broja ili ga potražite ručno kod svih prodavaca ispod.</div>':''}</section>`}
+  return `<section class="blk"><h2 class="grp">Ponude prodavaca</h2>${bar}<p class="meta" style="margin:0 0 12px">${st} · <span>cijene preračunate u € po današnjem kursu</span></p>${l.length?`<div class="aol">${l.map(o=>liveRow(o,o===best,o===fast)).join('')}</div>`:LIVE.done===LIVE.total&&LIVE.total>0?'<div class="empty">Kod prodavaca koje pretražujemo automatski ovaj broj nije pronađen. Probajte drugo pisanje broja ili ga potražite ručno kod svih prodavaca ispod.</div>':''}</section>`}
 function liveDraw(){const b=$('#live');if(!b)return;b.innerHTML=liveHtml();Z.tr(b);Z.trX(b)}
 
 function render(){
@@ -231,7 +234,7 @@ document.addEventListener('click',e=>{
     /* svaki sljedeći klik: ista kartica prodavca (po imenu), uvijek opet na stranici ovog dijela */
     WIN[u]=window.open(u,'zp_'+btoa(unescape(encodeURIComponent(u))).replace(/[^A-Za-z0-9]/g,'').slice(-24));return}
   const x=e.target.closest('[data-gclose]');if(x){GUIDE.delete(x.dataset.gclose);liveDraw();return}
-  const c=e.target.closest('[data-copy]');if(c){navigator.clipboard&&navigator.clipboard.writeText(c.dataset.copy);const t=c.textContent;c.textContent=Z.T('Kopirano ✓');setTimeout(()=>{c.textContent=t},1500)}});
+  const c=e.target.closest('[data-copy]');if(c){navigator.clipboard&&navigator.clipboard.writeText(c.dataset.copy);const t=c.innerHTML;c.textContent='✓';setTimeout(()=>{c.innerHTML=t},1500)}});
 document.addEventListener('change',e=>{if(e.target.id==='lsrt'){$('#srt').value=e.target.value;liveDraw()}});
 if(mode==='live')ZD.fxReady.then(()=>liveDraw());
 Z.init(D2,render);

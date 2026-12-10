@@ -585,3 +585,14 @@ window.XDE = Object.assign(window.XDE || {}, {
  vin:c=>`VIN ${c} erkannt. Demo: Hier öffnen sich die Teilezeichnungen aus dem Katalog des Autoherstellers.`,
  res:v=>`Demo: Ergebnisse für „${v}“: Originalteile und Teile anderer Marken, jeweils mit Preis in € und Lieferzeit.`
 });
+/* Dodato pri provjeri jezika (10.12): naslovi kartica, atributi, ostaci bez prevoda. */
+Object.assign(window.DE, {
+'Jezik':'Sprache','Količina':'Menge','Model':'Modell','Sve marke':'Alle Marken',
+'Maket početne stranice':'Autoteile aus Serbien, der EU und Montenegro (Demo)','Maket: rezultati pretrage':'Suchergebnisse (Demo)','Maket: ponude za dio':'Angebote für dieses Teil (Demo)',
+'Maket: korpa i narudžba':'Warenkorb und Bestellung (Demo)','Maket: uslovi kupovine':'Kaufbedingungen (Demo)','Maket: katalog po VIN-u':'Teile nach VIN finden (Demo)',
+'npr. ND-100144':'z. B. ND-100144','Marko, +382 6x xxx xxx':'Marko, +382 6x xxx xxx','PaySpot — test':'PaySpot (Test)',
+'Model A (primjer)':'Modell A (Beispiel)','Model B (primjer)':'Modell B (Beispiel)','Motor 1':'Motor 1',
+'RECIG d.o.o. (prijem pošiljki), adresa partnera-prevoznika u Beogradu, biće upisana':'RECIG d.o.o. (Paketannahme): Adresse unseres Versandpartners in Belgrad, folgt in Kürze',
+'Katalog trenutno ne odgovara.':'Der Katalog antwortet gerade nicht.','Pišite nam u četu.':'Schreiben Sie uns im Chat.',
+'Ili izaberite konkretan dio: tražimo taj broj kod svih dobavljača.':'Oder wählen Sie ein bestimmtes Teil: Wir suchen diese Nummer bei allen Lieferanten.'
+});

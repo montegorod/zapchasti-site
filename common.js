@@ -96,7 +96,12 @@ const D={};
 const T=k=>L==='me'||!D[k]?k:L==='de'?((window.DE||{})[k]||D[k][0]):D[k][L==='en'?0:1];
 const orig=new WeakMap();
 function tr(root){if(!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(!orig.has(n))orig.set(n,n.nodeValue);const o=orig.get(n),k=o.trim();if(!k)continue;if(D[k]||L==='me')n.nodeValue=o.replace(k,T(k))}
-  for(const el of root.querySelectorAll('[placeholder],[aria-label]'))for(const a of ['placeholder','aria-label']){if(!el.hasAttribute(a))continue;const ka='data-o-'+a;if(!el.hasAttribute(ka))el.setAttribute(ka,el.getAttribute(a));el.setAttribute(a,T(el.getAttribute(ka)))}}
+  for(const el of root.querySelectorAll('[placeholder],[aria-label],[title],optgroup[label]'))for(const a of ATR){if(!el.hasAttribute(a))continue;const ka='data-o-'+a;if(!el.hasAttribute(ka))el.setAttribute(ka,el.getAttribute(a));el.setAttribute(a,TA(el.getAttribute(ka)))}}
+/* atributi (placeholder, aria-label, title, label grupe u <select>) i naslov kartice; „Sve marke (698)“: prevodi se tekst, broj ostaje */
+const ATR=['placeholder','aria-label','title','label'];
+function TA(v){if(D[v]||L==='me')return T(v);const m=/^(.*?)(\s*\(\d+\))$/.exec(v);return m&&D[m[1]]?T(m[1])+m[2]:v}
+const TITLE0=document.title;
+const trTitle=()=>{document.title=TA(TITLE0)};
 const pl=(n,a,b,c)=>{const m10=n%10,m100=n%100;return m10===1&&m100!==11?a:m10>=2&&m10<=4&&(m100<12||m100>14)?b:c};
 const X={
  liveRun:{me:(d,t,n)=>`Provjereno ${d} od ${t} prodavaca · pronađeno ponuda: ${n}`,en:(d,t,n)=>`Checked ${d} of ${t} sellers · ${n} offers found so far`,ru:(d,t,n)=>`Проверено продавцов: ${d} из ${t} · найдено предложений: ${n}`},
@@ -210,7 +215,7 @@ function bindLang(set){const w=document.getElementById('lang');if(!w)return;cons
   m.addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;show(false);set(b.dataset.l)});
   document.addEventListener('click',e=>{if(!w.contains(e.target))show(false)});
   document.addEventListener('keydown',e=>{if(e.key==='Escape')show(false)});langUi()}
-function apply(){document.documentElement.lang=L==='me'?'sr-Latn-ME':L;langUi();render();tr(document.body);trX(document.body);ui();themeUi()}
+function apply(){document.documentElement.lang=L==='me'?'sr-Latn-ME':L;langUi();trTitle();render();tr(document.body);trX(document.body);ui();themeUi()}
 /* init za unutrašnje stranice: ubaci zaglavlje/podnožje/čet, rječnik, crtanje */
 function init(dict,fn){Object.assign(D,dict||{});render=fn||render;
   document.body.insertAdjacentHTML('afterbegin',HDR);document.body.insertAdjacentHTML('beforeend',FTR);chat();
@@ -281,7 +286,7 @@ function oBody(st){const s=oSums(),d=O.d,many=O.items.length>1;
    <p class="note2">Prodavac šalje dio našem logističaru, a mi ga dostavljamo vama u Crnoj Gori.</p>`;
   if(st===3)return `<table class="brk om-sum">
     <tr><td>Prodavac</td><td>${O.sel.map(x=>`<b>${esc(x.name)}</b>`).join(', ')}</td></tr>
-    <tr><td>Djelovi</td><td>${O.items.map(l=>`${esc(l.p.brand)} ${esc(l.p.art)}${l.q>1?' × '+l.q:''}`).join('<br>')}</td></tr>
+    <tr><td>Djelovi</td><td>${O.items.map(l=>`<span>${esc(l.p.brand)}</span> ${esc(l.p.art)}${l.q>1?' × '+l.q:''}`).join('<br>')}</td></tr>
     <tr><td>Kupac</td><td>${esc(d.nm)}<br>${esc(d.ph)}<br>${esc(d.em)}</td></tr>
     <tr><td>Dostava</td><td><span>${DLN[d.dl]}</span>${d.dl==='kur'?`<br>${esc(d.ct)}, ${esc(d.ad)}`:''}</td></tr>
     <tr class="tot"><td>Ukupno</td><td>${eur(s.total)}</td></tr></table>
@@ -293,7 +298,7 @@ function oBody(st){const s=oSums(),d=O.d,many=O.items.length>1;
   if(st===5)return `<p class="om-info"><span aria-hidden="true">ⓘ</span> <span>Vaša narudžba se potvrđuje. Obično traje nekoliko minuta. Možete zatvoriti prozor: javićemo vam e-poštom.</span></p>
    <ol class="om-ck" id="om-ck" style="margin-top:14px">
     <li><span>Iznos je rezervisan na kartici</span><small>${eur(s.total)}</small></li>
-    <li><span>Naručujemo kod prodavca na vaše ime</span><small>${O.sel.map(x=>esc(x.name)).join(', ')}</small></li>
+    <li><span>Naručujemo kod prodavca na vaše ime</span><small>${O.sel.map(x=>`<span>${esc(x.name)}</span>`).join(', ')}</small></li>
     <li><span>Prodavac je izdao predračun br.</span><small>${O.sel.map(x=>x.pd).join(', ')}</small></li>
     <li><span>Platni servis plaća predračun prodavcu</span><small>${eur(s.part)}</small></li>
     <li><span>Ostatak ide NAZIV SAJTA</span><small>${eur(s.us)}</small></li>
@@ -471,6 +476,30 @@ Object.assign(D,{
 'Plaćate nama':['You pay us','Платите нам'],'Tarife su primjer. Adresu za dostavu kod prodavca šaljemo vam u četu nakon plaćanja.':['These rates are examples. We\u2019ll send you the delivery address to give the seller in the chat once you\u2019ve paid.','Тарифы для примера. Адрес, который указать у продавца для доставки, пришлём в чат после оплаты.'],
 'Platite karticom':['Pay by card','Оплатить картой'],'Zatvori':['Close','Закрыть'],'Plaćanje primljeno (maket). Javićemo se u četu.':['Payment received (mockup). We\u2019ll get in touch in the chat.','Оплата получена (макет). Напишем вам в чат.'],
 'Dostava do Crne Gore':['Shipping to Montenegro','Доставка до Черногории'],'PDV 21% i carina (Crna Gora)':['21% VAT and import duty (Montenegro)','НДС 21% и таможня (Черногория)'],'Naša usluga':['Our service','Наша услуга'],'Kupite u prodavnici ↗':['Buy at the shop ↗','Купить в магазине ↗'],'Bez naše provizije':['No fee from us','Без нашей комиссии']});
+/* naslovi kartica, atributi i ostaci koji nisu imali prevod (provjera jezika 10.12) */
+Object.assign(D,{
+'Jezik':['Language','Язык'],'Količina':['Quantity','Количество'],'Model':['Model','Модель'],'Sve marke':['All makes','Все марки'],'Najtraženije':['Most popular','Популярные'],
+'Maket početne stranice':['Car parts from Serbia, the EU and Montenegro (mockup)','Автозапчасти из Сербии, ЕС и Черногории (макет)'],
+'Maket: rezultati pretrage':['Search results (mockup)','Результаты поиска (макет)'],'Maket: ponude za dio':['Offers for this part (mockup)','Предложения на деталь (макет)'],
+'Maket: korpa i narudžba':['Cart and checkout (mockup)','Корзина и заказ (макет)'],'Maket: uslovi kupovine':['Terms of sale (mockup)','Условия покупки (макет)'],'Maket: katalog po VIN-u':['Find parts by VIN (mockup)','Каталог по VIN (макет)'],
+'npr. ND-100144':['e.g. ND-100144','например, ND-100144'],'Marko, +382 6x xxx xxx':['Marko, +382 6x xxx xxx','Марко, +382 6x xxx xxx'],'PaySpot — test':['PaySpot (test)','PaySpot (тест)'],
+/* prepravljeni prevodi: RU bez kalki („логист“ = čovjek, ne firma), EN bez „complaints“ */
+'Kvačilo i mjenjač':['Clutch and gearbox','Сцепление и коробка передач'],'Povrat i reklamacije':['Returns and faulty parts','Возврат и обмен'],
+'Ovlašćujem NAZIV SAJTA da u moje ime i sa mojim podacima naruči ovaj dio kod prodavca, sa dostavom našem logističaru.':['I give SITE NAME permission to order this part from the seller in my name, using my details, and have it sent to its delivery partner.','Поручаю НАЗВАНИЕ САЙТА заказать эту деталь у продавца от моего имени и с моими данными, с доставкой перевозчику сайта.'],
+'Ovlašćujem NAZIV SAJTA da u moje ime i sa mojim podacima naruči ove djelove kod prodavca, sa dostavom našem logističaru.':['I give SITE NAME permission to order these parts from the sellers in my name, using my details, and have them sent to its delivery partner.','Поручаю НАЗВАНИЕ САЙТА заказать эти детали у продавцов от моего имени и с моими данными, с доставкой перевозчику сайта.'],
+'Ovlašćujem NAZIV SAJTA da u moje ime otvori nalog kod prodavca sa mojim podacima i naruči ovaj dio sa dostavom našem logističaru.':['I give SITE NAME permission to set up an account with the seller in my name, using my details, and to order this part to be sent to its delivery partner.','Поручаю НАЗВАНИЕ САЙТА завести на моё имя аккаунт у продавца с моими данными и заказать эту деталь с доставкой перевозчику сайта.'],
+'Ovlašćujem NAZIV SAJTA da u moje ime otvori nalog kod prodavca sa mojim podacima i naruči ove djelove sa dostavom našem logističaru.':['I give SITE NAME permission to set up accounts with the sellers in my name, using my details, and to order these parts to be sent to its delivery partner.','Поручаю НАЗВАНИЕ САЙТА завести на моё имя аккаунты у продавцов с моими данными и заказать эти детали с доставкой перевозчику сайта.'],
+'Saglasan/na sam da se moji lični podaci (ime, telefon, e-pošta) proslijede prodavcu, logističaru i platnom servisu radi ove narudžbe.':['I agree that my personal details (name, phone and email) can be shared with the seller, the delivery company and the payment service for this order.','Я согласен(на), чтобы мои личные данные (имя, телефон, эл. почта) получили продавец, перевозчик и платёжный сервис для этого заказа.'],
+'Prodavac šalje dio našem logističaru, a mi ga dostavljamo vama u Crnoj Gori.':['The seller ships the part to our delivery partner, and we bring it to you in Montenegro.','Продавец отправляет деталь нашему перевозчику, а мы доставляем её вам в Черногории.'],
+'Prodavac šalje dio našem logističaru.':['The seller sends the part to our delivery partner.','Продавец отправляет деталь нашему перевозчику.'],
+'Naš ugovor o usluzi pokriva samo naručivanje, dostavu i carinjenje.':['Our agreement with you covers only placing the order, delivery and customs.','Наш договор с вами касается только заказа, доставки и растаможки.'],
+'Ostatak ide NAZIV SAJTA':['The rest goes to SITE NAME','Остальное получает НАЗВАНИЕ САЙТА'],
+'Platni servis samo rezerviše iznos na vašoj kartici. Novac se još ne skida.':['The payment service only puts a hold on the amount on your card. No money is taken yet.','Платёжный сервис только блокирует сумму на карте. Деньги пока не списываются.'],
+'Iznos je rezervisan na kartici':['The amount is on hold on your card','Сумма заблокирована на карте'],'Rezerviši':['Put on hold','Заблокировать сумму'],'Rezervišemo iznos…':['Putting the amount on hold…','Блокируем сумму…'],
+'Ako prodavac ne potvrdi narudžbu, rezervacija se poništava i novac ostaje vama.':['If the seller doesn’t confirm the order, the hold is released and you keep your money.','Если продавец не подтвердит заказ, блокировка снимается и деньги остаются у вас.'],
+'po predračunu (izdaje se nakon rezervacije)':['by invoice (issued after the hold)','по счёту (выставляется после блокировки суммы)'],
+'Iznos se sada samo rezerviše na kartici. Naplaćuje se tek kad prodavac izda predračun.':['Right now the amount is only put on hold. You’re charged once the seller issues the invoice.','Сейчас сумма только блокируется. Списание будет, когда продавец выставит счёт.'],
+'Prihvatam uslove platnog servisa i rezervaciju iznosa':['I accept the payment service terms and the hold on my card','Принимаю условия платёжного сервиса и блокировку суммы на карте']});
 const SRC_CLS={rs:'b-rs',eu:'b-eu',me:'b-me'},SRC_TXT={rs:'Iz Srbije',eu:'Iz EU',me:'U Crnoj Gori'};
-return {langUi,bindLang,SRC_CLS,SRC_TXT,goBtn,allSup,pay,offerLink,supLink,SUP,order,offerRow,avail,srcBadge,chips,shopBtn,bindTheme,themeUi,$,esc,norm,isVin,P,byId,price,eur,pkey,bname,products,product,cart,T,F,FX,trX,D,tr,init,chat,chatOpen,openChat:()=>chatOpen(true),icDraw,get L(){return L},setL(x){L=x;trChat()},ui};
+return {TA,trTitle,langUi,bindLang,SRC_CLS,SRC_TXT,goBtn,allSup,pay,offerLink,supLink,SUP,order,offerRow,avail,srcBadge,chips,shopBtn,bindTheme,themeUi,$,esc,norm,isVin,P,byId,price,eur,pkey,bname,products,product,cart,T,F,FX,trX,D,tr,init,chat,chatOpen,openChat:()=>chatOpen(true),icDraw,get L(){return L},setL(x){L=x;trChat()},ui};
 })();

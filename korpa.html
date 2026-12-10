@@ -6,13 +6,13 @@
 <title>Maket: korpa i narudžba</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=20261210p">
+<link rel="stylesheet" href="site.css?v=20261210q">
 </head>
 <body>
 <main class="pg"><div class="wrap" id="root"></div></main>
-<script src="suppliers.js?v=20261210p"></script>
-<script src="de.js?v=20261210p"></script>
-<script src="common.js?v=20261210p"></script>
+<script src="suppliers.js?v=20261210q"></script>
+<script src="de.js?v=20261210q"></script>
+<script src="common.js?v=20261210q"></script>
 <script>
 {
 const {$,esc,byId,price,eur,cart,T,pkey}=Z;
@@ -29,7 +29,7 @@ const D2={
 'Plaćanje':['Payment','Оплата'],'Karticom, na stranici platnog servisa':['By card, on the payment service page','Картой, на странице платёжного сервиса'],'Jedno plaćanje. Platni servis ga dijeli: iznos za dio ide direktno prodavcu, a dostava, carina i naša usluga nama.':['You pay once and the payment service splits it: the money for the part goes straight to the seller, and delivery, customs and our fee come to us.','Один платёж, платёжный сервис делит его: деньги за деталь идут прямо продавцу, а доставка, таможня и наша услуга нам.'],
 'Pregled narudžbe':['Order summary','Ваш заказ'],'Dostava po Crnoj Gori':['Delivery in Montenegro','Доставка по Черногории'],'Za plaćanje':['To pay','К оплате'],
 'Prihvatam uslove korišćenja i pravila povrata.':['I accept the terms of use and the returns policy.','Принимаю условия использования и правила возврата.'],
-'Povrat i reklamacije idu po uslovima dobavljača: 14 dana od prijema za povrat bez navođenja razloga, dio mora biti neugrađen. Vraćanje je sporo i plaća ga kupac, zato provjerite broj dijela prije plaćanja.':['Returns and faulty parts are handled under the supplier’s terms: you have 14 days from delivery to send a part back without giving a reason, as long as it has not been fitted. Sending it back is slow and paid by you, so please double-check the part number before you pay.','Возврат и претензии по условиям поставщика: 14 дней с получения на возврат без объяснения причин, деталь не должна быть установлена. Обратная отправка медленная и за счёт покупателя, поэтому проверьте номер детали до оплаты.'],'Uslovi povrata':['Return terms','Условия возврата'],
+'Povrat i reklamacije idu po uslovima dobavljača: 14 dana od prijema za povrat bez navođenja razloga, dio mora biti neugrađen. Vraćanje je sporo i plaća ga kupac, zato provjerite broj dijela prije plaćanja.':['Returns and faulty parts are handled under the supplier’s terms: you have 14 days from delivery to send a part back without giving a reason, as long as it has not been fitted. Sending it back is slow and paid by you, so please double-check the part number before you pay.','Возврат и обмен — по условиям поставщика: 14 дней с получения на возврат без объяснения причин, деталь не должна быть установлена. Обратная отправка медленная и за счёт покупателя, поэтому проверьте номер детали до оплаты.'],'Uslovi povrata':['Return terms','Условия возврата'],
 'Potvrdi narudžbu':['Place order','Оформить заказ'],'Popunite obavezna polja.':['Please fill in the required fields.','Заполните обязательные поля.'],
 'Maket: plaćanje ide preko platnog servisa PaySpot u test režimu. Ništa se ne šalje i ne naplaćuje.':['Mockup: payment goes through the PaySpot payment service in test mode. Nothing is sent and no money is taken.','Макет: оплата через платёжный сервис PaySpot в тестовом режиме. Ничего не отправляется и не списывается.'],
 'Hvala, narudžba je primljena':['Thanks, we\'ve got your order','Спасибо, заказ принят'],
@@ -49,7 +49,7 @@ function render(){
   const s=sums(),firm=S.who==='firm';
   $('#root').innerHTML=`<h1>Korpa</h1><div class="cartg" style="margin-top:14px">
   <div>
-    <div class="box">${ls.map(l=>`<div class="line"><div><a href="deo.html?k=${encodeURIComponent(pkey(l.p))}"><b>${esc(l.p.name)}</b></a><div style="margin:2px 0"><span class="badge ${l.p.or?'b-or':'b-zm'}">${l.p.or?'Original':'Zamjenski'}</span>${Z.srcBadge(l.p)}</div><div class="meta"><span>${esc(l.p.brand)} ${esc(l.p.art)}</span><span>${esc(l.p.car)}</span><span>${esc(l.p.sup)}</span></div></div>
+    <div class="box">${ls.map(l=>`<div class="line"><div><a href="deo.html?k=${encodeURIComponent(pkey(l.p))}"><b>${esc(l.p.name)}</b></a><div style="margin:2px 0"><span class="badge ${l.p.or?'b-or':'b-zm'}">${l.p.or?'Original':'Zamjenski'}</span>${Z.srcBadge(l.p)}</div><div class="meta"><span><span>${esc(l.p.brand)}</span> ${esc(l.p.art)}</span><span>${esc(l.p.car)}</span><span>${esc(l.p.sup)}</span></div></div>
       <span class="qty"><button type="button" data-q="${l.id}" data-d="-1" aria-label="−">−</button><input value="${l.q}" readonly aria-label="Količina"><button type="button" data-q="${l.id}" data-d="1" aria-label="+">+</button></span>
       <b style="white-space:nowrap">${eur(l.pr.total*l.q)}</b><button class="x" type="button" data-rm="${l.id}">Ukloni</button></div>`).join('')}</div>
     <form id="fo" novalidate>
