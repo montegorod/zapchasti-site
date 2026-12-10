@@ -1,5 +1,6 @@
 /* Njemački prevod sajta (DE). Ključ = tekst na crnogorskom (kao u D/D2), vrijednost = njemački. Autor: Igor/Claude, 2026-12-10. */
 window.DE = Object.assign(window.DE || {
+  'Test: dugme radi bez plaćanja.': 'Test: Die Schaltfläche funktioniert ohne Zahlung.',
   'Prodavac iz Srbije': 'Verkäufer in Serbien', 'Prodavac iz EU': 'Verkäufer in der EU', 'Kupi kod prodavca': 'Beim Verkäufer kaufen', 'O dijelu': 'Über das Teil', 'Kako kupiti': 'So kaufen Sie',
   'Učitavamo fotografije i opis dijela…': 'Fotos und Beschreibung werden geladen…', 'Prodavac nije objavio fotografije ni opis.': 'Der Verkäufer hat keine Fotos und keine Beschreibung veröffentlicht.',
   'Prvo platite nama dostavu i carinu do Crne Gore. Poslije plaćanja otvara se stranica dijela kod prodavca.': 'Bezahlen Sie zuerst bei uns Versand und Zoll bis Montenegro. Danach öffnet sich die Seite des Teils beim Verkäufer.',

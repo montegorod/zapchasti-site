@@ -6,7 +6,7 @@
 <title>Maket: rezultati pretrage</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=20261210s">
+<link rel="stylesheet" href="site.css?v=20261210t">
 </head>
 <body>
 <main class="pg"><div class="wrap pick">
@@ -36,11 +36,11 @@
     <div class="msg" id="msg" role="status" style="margin:12px 0 0;max-width:none"></div>
   </div>
 </div></main>
-<script src="suppliers.js?v=20261210s"></script>
-<script src="catalog.js?v=20261210s"></script>
-<script src="donors.js?v=20261210s"></script>
-<script src="de.js?v=20261210s"></script>
-<script src="common.js?v=20261210s"></script>
+<script src="suppliers.js?v=20261210t"></script>
+<script src="catalog.js?v=20261210t"></script>
+<script src="donors.js?v=20261210t"></script>
+<script src="de.js?v=20261210t"></script>
+<script src="common.js?v=20261210t"></script>
 <script>
 {
 const {$,esc,norm,P,eur,T,FX,price,pkey}=Z;
@@ -86,7 +86,7 @@ const D2={
 'Pređite na plaćanje, izaberite dostavu u Crnu Goru i upišite svoju adresu.':['Go to checkout, choose delivery to Montenegro and enter your own address.','Перейдите к оформлению, выберите доставку в Черногорию и укажите свой адрес.'],
 'Platite narudžbu kod prodavca. PDV 21% i carinjenje plaćate kuriru kad vam donese paket.':['Pay the seller. You pay the 21% VAT and customs fees to the courier when your parcel arrives.','Оплатите заказ продавцу. НДС 21% и оформление оплатите курьеру, когда он привезёт посылку.'],
 'Prodavac iz Srbije':['Seller in Serbia','Продавец из Сербии'],'Prodavac iz EU':['Seller in the EU','Продавец из ЕС'],'Kupi kod prodavca':['Buy from the seller','Купить у продавца'],
-'O dijelu':['About this part','О детали'],'Kako kupiti':['How to buy','Как купить'],'Učitavamo fotografije i opis dijela…':['Loading photos and description…','Загружаем фото и описание…'],'Prodavac nije objavio fotografije ni opis.':['The seller hasn\u2019t posted photos or a description.','Продавец не выложил фото и описание.'],
+'Test: dugme radi bez plaćanja.':['Test: this button works without payment.','Тест: кнопка работает без оплаты.'],'O dijelu':['About this part','О детали'],'Kako kupiti':['How to buy','Как купить'],'Učitavamo fotografije i opis dijela…':['Loading photos and description…','Загружаем фото и описание…'],'Prodavac nije objavio fotografije ni opis.':['The seller hasn\u2019t posted photos or a description.','Продавец не выложил фото и описание.'],
 'Prvo platite nama dostavu i carinu do Crne Gore. Poslije plaćanja otvara se stranica dijela kod prodavca.':['First, pay us for shipping and customs to Montenegro. After that, the seller\u2019s page for this part opens.','Сначала оплатите нам доставку и растаможку до Черногории. После оплаты откроется страница этой детали у продавца.'],
 '✓ Plaćeno':['✓ Paid','✓ Оплачено'],'Otvori stranicu dijela kod prodavca':['Open this part on the seller\u2019s site','Открыть деталь на сайте продавца'],'Dugme se otvara poslije plaćanja dostave i carine.':['This button unlocks once shipping and customs are paid.','Кнопка станет активной после оплаты доставки и растаможки.'],
 'Tražimo ovaj broj kod prodavaca uživo. Kod prodavaca iz Srbije i EU prvo plaćate nama dostavu i carinu do Crne Gore, zatim se otvara stranica dijela kod prodavca i kupujete ga po njegovoj cijeni. U Crnoj Gori kupujete direktno.':['We look this number up at each seller in real time. For sellers in Serbia and the EU, you first pay us for shipping and customs to Montenegro; then the seller\u2019s page for the part opens and you buy it at their price. In Montenegro you buy directly.','Ищем этот номер у продавцов прямо сейчас. У продавцов из Сербии и ЕС сначала оплачиваете нам доставку и растаможку до Черногории, затем открывается страница детали у продавца, и вы покупаете её по его цене. В Черногории покупаете напрямую.'],
@@ -168,6 +168,8 @@ const doorEur=o=>o.eur==null||o.ship==null?null:Math.round(((o.eur+o.ship)*1.21+
    Prodavac iz EU koji sam šalje u CG (Spareto): ime skriveno, plaćanja nama nema, dugme odmah radi. */
 const hiddenSel=o=>grpOf(o.d)!=='me';
 const gated=o=>hiddenSel(o)&&!selfShip(o);
+/* TEST (Igor, 10.12): dugme ka prodavcu radi i bez plaćanja, da bismo provjerili prodavce. Prije puštanja: false */
+const TEST_UNLOCK=true;
 const PAID=new Set((()=>{try{return JSON.parse(localStorage.getItem('zp_paid')||'[]')}catch(e){return []}})());
 const savePaid=()=>{try{localStorage.setItem('zp_paid',JSON.stringify([...PAID].slice(-50)))}catch(e){}};
 const selName=o=>{const g=grpOf(o.d);return g==='me'?SUPX(o.d).name:g==='rs'?'Prodavac iz Srbije':'Prodavac iz EU'};
@@ -203,9 +205,9 @@ function guideHtml(o,me,self){const gate=gated(o),paid=PAID.has(o.url);loadDet(o
   const li=st.map(t=>t==='__ADDR__'?`<li><span>Izaberite dostavu na adresu i upišite našu adresu za prijem:</span><div class="gaddr"><span class="gtxt">${esc(PICKUP)}</span><button type="button" class="gcp" data-copy="${esc(PICKUP)}" title="Kopiraj adresu" aria-label="Kopiraj adresu">${COPYIC}</button></div></li>`
     :t==='__PAY__'?`<li class="gpay"><span>Prvo platite nama dostavu i carinu do Crne Gore. Poslije plaćanja otvara se stranica dijela kod prodavca.</span><div class="gb">${paid?'<span class="gpaid">✓ Plaćeno</span>':`<button class="btn" type="button" data-pay-live="${esc(o.url)}">Platite dostavu i carinu</button>`}</div></li>`
     :`<li><span>${t}</span></li>`).join('');
-  const lock=gate&&!paid;
+  const lock=gate&&!paid&&!TEST_UNLOCK;
   const open=lock?`<button class="btn gopen" type="button" disabled>Otvori stranicu dijela kod prodavca</button><p class="meta glock">Dugme se otvara poslije plaćanja dostave i carine.</p>`
-    :`<a class="btn gopen" href="#" data-go="${esc(o.url)}">Otvori stranicu dijela kod prodavca ↗</a>`;
+    :`<a class="btn gopen" href="#" data-go="${esc(o.url)}">Otvori stranicu dijela kod prodavca ↗</a>${gate&&!paid&&TEST_UNLOCK?'<p class="meta glock">Test: dugme radi bez plaćanja.</p>':''}`;
   return `<div class="guide"><div class="gh"><b>O dijelu</b><button type="button" class="gx" data-gclose="${esc(o.url)}" aria-label="Zatvori">×</button></div>
   <div class="gdet">${detHtml(o)}</div>
   <h4 class="gt">Kako kupiti</h4>
@@ -271,7 +273,7 @@ document.addEventListener('click',e=>{
        Pregledač ne dozvoljava da nova kartica ostane u pozadini, zato sajt prodavca otvara dugme u uputstvu. */
     if(!GUIDE.has(u)&&!g.closest('.guide')){GUIDE.add(u);liveDraw();const a=[...document.querySelectorAll('#live .ao-open')].find(x=>x.querySelector('[data-gclose]').dataset.gclose===u);if(a)a.scrollIntoView({block:'nearest',behavior:'smooth'});return}
     /* Srbija/EU bez plaćanja: ne otvaramo prodavca, samo pokažemo uputstvo */
-    const it=LIVE.items.find(x=>x.url===u);if(it&&gated(it)&&!PAID.has(u)){const a=[...document.querySelectorAll('#live .ao-open')].find(x=>x.querySelector('[data-gclose]').dataset.gclose===u);if(a)a.scrollIntoView({block:'nearest',behavior:'smooth'});return}
+    const it=LIVE.items.find(x=>x.url===u);if(it&&gated(it)&&!PAID.has(u)&&!TEST_UNLOCK){const a=[...document.querySelectorAll('#live .ao-open')].find(x=>x.querySelector('[data-gclose]').dataset.gclose===u);if(a)a.scrollIntoView({block:'nearest',behavior:'smooth'});return}
     /* svaki sljedeći klik: ista kartica prodavca (po imenu), uvijek opet na stranici ovog dijela */
     WIN[u]=window.open(u,'zp_'+btoa(unescape(encodeURIComponent(u))).replace(/[^A-Za-z0-9]/g,'').slice(-24));return}
   const pl=e.target.closest('[data-pay-live]');if(pl){const it=LIVE.items.find(x=>x.url===pl.dataset.payLive);if(it)Z.pay({live:{key:it.url,part:it.eur,zone:grpOf(it.d),name:[it.brand,it.art].filter(Boolean).join(' ')}});return}
