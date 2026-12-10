@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css?v=20261211o">
+<link rel="stylesheet" href="site.css?v=20261211p">
 <style>
 .vf{display:flex;gap:8px;max-width:640px;margin:0 0 8px}
 .vf input{flex:1;min-height:48px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);padding:0 14px;font-size:18px;letter-spacing:1px;text-transform:uppercase;font-family:ui-monospace,Consolas,monospace}
@@ -77,14 +77,14 @@
   <div id="car"></div>
   <div id="cat"></div>
 </div></main>
-<script src="suppliers.js?v=20261211o"></script>
-<script src="catalog.js?v=20261211o"></script>
-<script src="carsvg.js?v=20261211o"></script>
-<script src="models/index.js?v=20261211o"></script>
-<script src="donors.js?v=20261211o"></script>
-<script src="catnames.js?v=20261211o"></script>
-<script src="de.js?v=20261211o"></script>
-<script src="common.js?v=20261211o"></script>
+<script src="suppliers.js?v=20261211p"></script>
+<script src="catalog.js?v=20261211p"></script>
+<script src="carsvg.js?v=20261211p"></script>
+<script src="models/index.js?v=20261211p"></script>
+<script src="donors.js?v=20261211p"></script>
+<script src="catnames.js?v=20261211p"></script>
+<script src="de.js?v=20261211p"></script>
+<script src="common.js?v=20261211p"></script>
 <script>
 {
 const {$,esc,T}=Z;
@@ -220,7 +220,12 @@ async function liveCar(c){LV.car=c;LV.cat=null;$('#lv-art').innerHTML='';
   try{const t=await ZC.categories(c.vehicle);LV.tree=t;liveTree(t,null)}catch(e){$('#lv-cat').innerHTML=`<p class="cerr">${esc(e.message)}</p>`}}
 /* nazivi grupa iz kataloga su na engleskom: prevod po rječniku catnames.js (ME/RU/DE), EN ostaje kako je */
 const curL=()=>{const l=document.documentElement.lang||'';return l.startsWith('sr')?'me':l.slice(0,2)||'me'};
-const cn=en=>{const d=(window.CATN||{})[curL()];return d&&d[en]||en};
+/* nema u rječniku: probaj bez obzira na velika/mala slova, pa složeni naziv po dijelovima (X/Y); šta ostane — u window.CATN_MISS */
+const CNL={};const cnLow=l=>CNL[l]||(CNL[l]=Object.fromEntries(Object.entries((window.CATN||{})[l]||{}).map(([k,v])=>[k.toLowerCase(),v])));
+window.CATN_MISS=new Set();
+const cn=en=>{const l=curL(),d=(window.CATN||{})[l];if(!d)return en;if(d[en])return d[en];const lo=cnLow(l),k=String(en).toLowerCase().trim();if(lo[k])return lo[k];
+  const parts=k.split(/\s*\/\s*-?/).filter(Boolean);if(parts.length>1){const t=parts.map(p=>lo[p]);if(t.every(Boolean))return t.map((x,i)=>i?x.charAt(0).toLowerCase()+x.slice(1):x).join(' / ')}
+  window.CATN_MISS.add(en);return en};
 const cnS=en=>`<span class="cn" data-en="${esc(en)}">${esc(cn(en))}</span>`;
 const cnAll=()=>{document.querySelectorAll('.cn[data-en]').forEach(e=>{const t=cn(e.dataset.en);if(e.textContent!==t)e.textContent=t});
   document.querySelectorAll('.ctree').forEach(c=>[...c.children].sort((x,y)=>x.textContent.localeCompare(y.textContent,curL()==='me'?'sr-Latn':curL())).forEach(b=>c.append(b)))};
