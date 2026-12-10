@@ -140,16 +140,17 @@ const KIND={o:'Original',n:'Novi',u:'Polovni',k:'Karoserija'};
 const SGRP=[['me','U Crnoj Gori','Kupujete direktno u prodavnici. Naša usluga nije potrebna.',s=>s.me==='local'],
  ['dir','Sami šalju u Crnu Goru','Naručujete kod prodavca sa dostavom na vašu adresu. Carinu možemo riješiti mi.',s=>s.me==='yes'],
  ['via','Dostava preko nas','Prodavac ne šalje u Crnu Goru. Naručite kod njega, a dostavu i carinu platite nama.',s=>s.me!=='local'&&s.me!=='yes']];
-function allSup(n){const row=(s,g)=>{const has=!!s.tpl;return `<li class="sp"><span class="spn"><b>${esc(s.name)}</b><span class="spc">${esc(s.country)}</span>${[...(s.kind||'')].map(k=>`<span class="spk">${KIND[k]}</span>`).join('')}</span>
+function allSup(n,onlyLocal){const row=(s,g)=>{const has=!!s.tpl;return `<li class="sp"><span class="spn"><b>${esc(s.name)}</b><span class="spc">${esc(s.country)}</span>${[...(s.kind||'')].map(k=>`<span class="spk">${KIND[k]}</span>`).join('')}</span>
   <span class="spa"><a class="${has?'btn':'ghost'} sp-go" href="${esc(supLink(s,n))}" target="_blank" rel="noopener">${has?'Traži ovaj broj ↗':'Otvori sajt ↗'}</a>${g==='via'?`<button class="ghost paysvc" type="button" data-pay-sup="${esc(s.id)}">Platite dostavu</button>`:''}</span></li>`};
   return `<section class="blk allsup" id="svi"><h2 class="grp">Potražite ovaj broj kod svih dobavljača</h2>
   <p class="bsub">Klik vodi na sajt prodavca, pretraga po broju se otvara odmah. Dio naručujete i plaćate kod prodavca. Ako vam treba pomoć, <a href="#" data-chat>pišite nam u četu</a>.</p>
-  ${SGRP.map(([g,t,h,f])=>{const l=SUP.filter(f).sort((a,b)=>(b.tpl?1:0)-(a.tpl?1:0)||b.ok-a.ok||a.name.localeCompare(b.name));return l.length?`<details class="spg"${g==='me'?' open':''}><summary><b>${t}</b> · ${l.length}</summary><p class="meta">${h}</p><ul class="spl">${l.map(s=>row(s,g)).join('')}</ul></details>`:''}).join('')}</section>`}
+  ${SGRP.filter(([g])=>!onlyLocal||g==='me').map(([g,t,h,f])=>{const l=SUP.filter(f).sort((a,b)=>(b.tpl?1:0)-(a.tpl?1:0)||b.ok-a.ok||a.name.localeCompare(b.name));return l.length?`<details class="spg"${g==='me'?' open':''}><summary><b>${t}</b> · ${l.length}</summary><p class="meta">${h}</p><ul class="spl">${l.map(s=>row(s,g)).join('')}</ul></details>`:''}).join('')}</section>`}
 
 /* --- plaćanje naše usluge: dostava do CG, carina i PDV CG, naša provizija (tarife su primjer) --- */
 const TAR={rs:{S:12,M:20,L:35,XL:70},eu:{S:25,M:40,L:70,XL:140}};
 function payCalc(zone,part,size){const ship=TAR[zone][size],vat=(part+ship)*.21,svc=Math.max(4,part*.12);return {ship:r2(ship),vat:r2(vat),svc:r2(svc),total:r2(ship+vat+svc)}}
 function pay(opt={}){let d=document.getElementById('paydlg');if(d)d.remove();
+  if(opt.live)return payLive(opt.live);
   const p=opt.id?byId(opt.id):null,s0=supById(opt.sup||(p&&p.shop)),list=SUP.filter(s=>s.me!=='local');
   document.body.insertAdjacentHTML('beforeend',`<dialog class="paydlg" id="paydlg" aria-labelledby="payh"><form method="dialog" class="payf">
   <h2 id="payh">Platite dostavu i carinu</h2>
@@ -168,6 +169,26 @@ function pay(opt={}){let d=document.getElementById('paydlg');if(d)d.remove();
   const calc=e=>{if(e)fromOffer=null;const s=supById(d.querySelector('#pay-s').value)||{},zone=(s.country==='RS'||s.country==='BA')?'rs':'eu',x=fromOffer?{ship:fromOffer.ship,vat:fromOffer.vat,svc:fromOffer.svc,total:r2(fromOffer.ship+fromOffer.vat+fromOffer.svc)}:payCalc(zone,+d.querySelector('#pay-p').value||0,d.querySelector('#pay-z').value);
     d.querySelector('#pay-t').innerHTML=`<tr><td>Dostava do Crne Gore</td><td>${eur(x.ship)}</td></tr><tr><td>PDV 21% i carina (Crna Gora)</td><td>${eur(x.vat)}</td></tr><tr><td>Naša usluga</td><td>${eur(x.svc)}</td></tr><tr class="tot"><td>Plaćate nama</td><td>${eur(x.total)}</td></tr>`;tr(d)};
   d.addEventListener('input',calc);d.querySelector('#pay-go').addEventListener('click',()=>{d.querySelector('#pay-ok').hidden=false;tr(d)});
+  d.addEventListener('close',()=>d.remove());calc();tr(d);d.showModal()}
+/* plaćanje prije otvaranja prodavca (Srbija/EU): prodavac se ne imenuje; poslije uspjeha šaljemo događaj zp:paid */
+function payLive(L){let d=document.getElementById('paydlg');if(d)d.remove();
+  document.body.insertAdjacentHTML('beforeend',`<dialog class="paydlg" id="paydlg" aria-labelledby="payh"><form method="dialog" class="payf">
+  <h2 id="payh">Platite dostavu i carinu</h2>
+  <p class="meta" style="display:block">Plaćate nama: dostavu do Crne Gore, carinu i PDV 21% i našu uslugu. Poslije plaćanja otvara se stranica dijela kod prodavca.</p>
+  <p style="margin:0"><b>${esc(L.name||'')}</b> · <span>${L.zone==='rs'?'Prodavac iz Srbije':'Prodavac iz EU'}</span></p>
+  <label>Cijena dijela kod prodavca, €<input id="pay-p" type="number" min="0" step="0.01" value="${L.part!=null?L.part:100}"></label>
+  <label>Veličina paketa<select id="pay-z"><option value="S">S: do 2 kg (filter, senzor, pločice)</option><option value="M" selected>M: do 10 kg (pumpa, brizgaljke, set zupčastog kaiša)</option><option value="L">L: do 30 kg (pumpa visokog pritiska, turbina, anlaser)</option><option value="XL">XL: preko 30 kg (mjenjač, motor, zamajac)</option></select></label>
+  <label>Ime i telefon<input id="pay-c" autocomplete="name" placeholder="Marko, +382 6x xxx xxx"></label>
+  <table class="brk" id="pay-t"></table>
+  <p class="meta" style="display:block">Tarife su primjer. Plaćanje karticom preko banke (terminal se još povezuje).</p>
+  <div class="payb"><button class="btn" type="button" id="pay-go">Platite karticom</button><button class="ghost" value="x">Zatvori</button></div>
+  <p class="chatok" id="pay-ok" role="status" hidden>Plaćanje primljeno (maket). Stranica dijela kod prodavca je otvorena za vas.</p></form></dialog>`);
+  d=document.getElementById('paydlg');
+  const calc=()=>{const x=payCalc(L.zone==='rs'?'rs':'eu',+d.querySelector('#pay-p').value||0,d.querySelector('#pay-z').value);
+    d.querySelector('#pay-t').innerHTML=`<tr><td>Dostava do Crne Gore</td><td>${eur(x.ship)}</td></tr><tr><td>PDV 21% i carina (Crna Gora)</td><td>${eur(x.vat)}</td></tr><tr><td>Naša usluga</td><td>${eur(x.svc)}</td></tr><tr class="tot"><td>Plaćate nama</td><td>${eur(x.total)}</td></tr>`;tr(d)};
+  d.addEventListener('input',calc);
+  /* MAKET: pravi terminal (Lovćen banka) potvrđuje plaćanje serveru, server tek tada daje link prodavca */
+  d.querySelector('#pay-go').addEventListener('click',()=>{d.querySelector('#pay-ok').hidden=false;tr(d);setTimeout(()=>{document.dispatchEvent(new CustomEvent('zp:paid',{detail:{key:L.key}}));d.close()},1200)});
   d.addEventListener('close',()=>d.remove());calc();tr(d);d.showModal()}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-pay],[data-pay-sup]');if(!a)return;e.preventDefault();pay({id:a.dataset.pay||'',sup:a.dataset.paySup||''})});
 function offerRow(p,detailsOnly){const pr=price(p),u=`deo.html?k=${encodeURIComponent(pkey(p))}`;return `<div class="row${p.src==='me'?' row-me':''}"><a class="ph" href="${u}" aria-label="${esc(p.name)}">${icDraw}</a><div>
@@ -225,6 +246,10 @@ function init(dict,fn){Object.assign(D,dict||{});render=fn||render;
   bindTheme();apply()}
 /* zajednički rječnik (EN i RU napisani za čitaoca, ne prevedeni od riječi do riječi) */
 Object.assign(D,{
+'Plaćate nama: dostavu do Crne Gore, carinu i PDV 21% i našu uslugu. Poslije plaćanja otvara se stranica dijela kod prodavca.':['You pay us for shipping to Montenegro, customs, 21% VAT and our service. After that, the seller\u2019s page for the part opens.','Вы оплачиваете нам доставку до Черногории, растаможку, НДС 21% и нашу услугу. После оплаты откроется страница детали у продавца.'],
+'Tarife su primjer. Plaćanje karticom preko banke (terminal se još povezuje).':['Rates are examples. Card payment goes through the bank (the terminal is still being connected).','Тарифы для примера. Оплата картой через банк (терминал ещё подключаем).'],
+'Plaćanje primljeno (maket). Stranica dijela kod prodavca je otvorena za vas.':['Payment received (demo). The seller\u2019s page for this part is now unlocked.','Оплата получена (макет). Страница детали у продавца теперь открыта.'],
+'Prodavac iz Srbije':['Seller in Serbia','Продавец из Сербии'],'Prodavac iz EU':['Seller in the EU','Продавец из ЕС'],
 'KS':['hp','л.с.'],'Platite našu uslugu':['Pay for shipping','Оплатить доставку'],
 'Kategorije':['Categories','Категории'],'Marke':['Car makes','Марки'],'Za servise':['For garages','Для автосервисов'],'Kontakt':['Contact','Контакты'],
 'Moja garaža':['My garage','Мой гараж'],'Prijava':['Sign in','Войти'],'NAZIV SAJTA':['SITE NAME','НАЗВАНИЕ САЙТА'],'Glavni meni':['Main menu','Главное меню'],'Pretraga':['Search','Поиск'],

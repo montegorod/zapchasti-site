@@ -1,5 +1,13 @@
 /* Njemački prevod sajta (DE). Ključ = tekst na crnogorskom (kao u D/D2), vrijednost = njemački. Autor: Igor/Claude, 2026-12-10. */
 window.DE = Object.assign(window.DE || {
+  'Prodavac iz Srbije': 'Verkäufer in Serbien', 'Prodavac iz EU': 'Verkäufer in der EU', 'Kupi kod prodavca': 'Beim Verkäufer kaufen', 'O dijelu': 'Über das Teil', 'Kako kupiti': 'So kaufen Sie',
+  'Učitavamo fotografije i opis dijela…': 'Fotos und Beschreibung werden geladen…', 'Prodavac nije objavio fotografije ni opis.': 'Der Verkäufer hat keine Fotos und keine Beschreibung veröffentlicht.',
+  'Prvo platite nama dostavu i carinu do Crne Gore. Poslije plaćanja otvara se stranica dijela kod prodavca.': 'Bezahlen Sie zuerst bei uns Versand und Zoll bis Montenegro. Danach öffnet sich die Seite des Teils beim Verkäufer.',
+  '✓ Plaćeno': '✓ Bezahlt', 'Otvori stranicu dijela kod prodavca': 'Teil auf der Seite des Verkäufers öffnen', 'Dugme se otvara poslije plaćanja dostave i carine.': 'Die Schaltfläche wird nach der Zahlung von Versand und Zoll freigeschaltet.',
+  'Tražimo ovaj broj kod prodavaca uživo. Kod prodavaca iz Srbije i EU prvo plaćate nama dostavu i carinu do Crne Gore, zatim se otvara stranica dijela kod prodavca i kupujete ga po njegovoj cijeni. U Crnoj Gori kupujete direktno.': 'Wir suchen diese Nummer live bei den Verkäufern. Bei Verkäufern in Serbien und der EU bezahlen Sie zuerst bei uns Versand und Zoll bis Montenegro; danach öffnet sich die Seite des Teils und Sie kaufen es zum Preis des Verkäufers. In Montenegro kaufen Sie direkt.',
+  'Plaćate nama: dostavu do Crne Gore, carinu i PDV 21% i našu uslugu. Poslije plaćanja otvara se stranica dijela kod prodavca.': 'Sie bezahlen bei uns Versand bis Montenegro, Zoll, 21 % MwSt. und unseren Service. Danach öffnet sich die Seite des Teils beim Verkäufer.',
+  'Tarife su primjer. Plaćanje karticom preko banke (terminal se još povezuje).': 'Die Tarife sind Beispiele. Kartenzahlung über die Bank (das Terminal wird noch angebunden).',
+  'Plaćanje primljeno (maket). Stranica dijela kod prodavca je otvorena za vas.': 'Zahlung erhalten (Demo). Die Seite des Teils beim Verkäufer ist jetzt freigeschaltet.',
   'Prodavac šalje sam u Crnu Goru: 5–7 dana': 'Der Verkäufer liefert direkt nach Montenegro: 5–7 Tage', '+ dostava i carina (plaćate nama)': '+ Versand und Zoll (zahlen Sie an uns)',
   'do vrata, sa dostavom i PDV-om': 'bis zur Haustür, mit Versand und MwSt.', 'dostava': 'Versand', 'PDV 21% i carinjenje': '21 % MwSt. und Zollgebühren',
   'Pređite na plaćanje, izaberite dostavu u Crnu Goru i upišite svoju adresu.': 'Gehen Sie zur Kasse, wählen Sie Lieferung nach Montenegro und geben Sie Ihre eigene Adresse ein.',
