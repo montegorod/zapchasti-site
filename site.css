@@ -364,3 +364,4 @@ footer .wrap.legal{display:block;padding-top:14px;padding-bottom:14px}
 /* dugme u zaglavlju: tekst uvijek staje */
 .tl .cart{white-space:nowrap;display:inline-flex;align-items:center;padding:8px 14px!important;border-radius:8px!important;line-height:1.2}
 .tl{flex-shrink:0}
+.hlab{font-weight:500;color:var(--mut)}

@@ -6,7 +6,7 @@
 <title>Maket: rezultati pretrage</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=20261210k">
+<link rel="stylesheet" href="site.css?v=20261210l">
 </head>
 <body>
 <main class="pg"><div class="wrap pick">
@@ -36,11 +36,11 @@
     <div class="msg" id="msg" role="status" style="margin:12px 0 0;max-width:none"></div>
   </div>
 </div></main>
-<script src="suppliers.js?v=20261210k"></script>
-<script src="catalog.js?v=20261210k"></script>
-<script src="donors.js?v=20261210k"></script>
-<script src="de.js?v=20261210k"></script>
-<script src="common.js?v=20261210k"></script>
+<script src="suppliers.js?v=20261210l"></script>
+<script src="catalog.js?v=20261210l"></script>
+<script src="donors.js?v=20261210l"></script>
+<script src="de.js?v=20261210l"></script>
+<script src="common.js?v=20261210l"></script>
 <script>
 {
 const {$,esc,norm,P,eur,T,FX,price,pkey}=Z;
@@ -78,7 +78,7 @@ const D2={
 'Isti dio drugih proizvođača. Obično je jeftiniji, a kvalitet zavisi od marke.':['The same part made by other companies. It usually costs less, and the quality depends on the brand.','Та же деталь других производителей. Обычно дешевле, качество зависит от марки.'],
 'Traženi broj':['Your number','Ваш номер'],'Konačna cijena':['Final price','Итоговая цена'],'Pogledaj ponude →':['See offers →','Смотреть предложения →'],
 'Rezultati pretrage':['Search results','Результаты поиска'],
-'Ponude prodavaca':['Offers from sellers','Предложения продавцов'],'kod prodavca':['at the seller','у продавца'],'cijene preračunate u € po današnjem kursu':['prices converted to € at today’s rate','цены пересчитаны в € по сегодняшнему курсу'],'Najrelevantnije':['Best match','Самые подходящие'],'Najbrža dostava':['Fastest delivery','Быстрее всего доставка'],'Najbliže (Crna Gora → Srbija → EU)':['Closest first (Montenegro → Serbia → EU)','Сначала ближайшие (Черногория → Сербия → ЕС)'],'Najbliže':['Closest first','Сначала ближайшие'],'Redoslijed':['Sort by','Порядок'],
+'Broj dijela:':['Part number:','Артикул:'],'Ponude prodavaca':['Offers from sellers','Предложения продавцов'],'kod prodavca':['at the seller','у продавца'],'cijene preračunate u € po današnjem kursu':['prices converted to € at today’s rate','цены пересчитаны в € по сегодняшнему курсу'],'Najrelevantnije':['Best match','Самые подходящие'],'Najbrža dostava':['Fastest delivery','Быстрее всего доставка'],'Najbliže (Crna Gora → Srbija → EU)':['Closest first (Montenegro → Serbia → EU)','Сначала ближайшие (Черногория → Сербия → ЕС)'],'Najbliže':['Closest first','Сначала ближайшие'],'Redoslijed':['Sort by','Порядок'],
 'U prodavnici u Crnoj Gori':['In a shop in Montenegro','В магазине в Черногории'],'Iz Srbije: 3–5 dana':['From Serbia: 3–5 days','Из Сербии: 3–5 дней'],'Iz EU: 7–10 dana':['From the EU: 7–10 days','Из ЕС: 7–10 дней'],
 'Provjeravamo prodavce…':['Checking sellers…','Проверяем продавцов…'],
 'Pretraga kod prodavaca trenutno nije dostupna.':['Seller search isn’t available right now.','Поиск у продавцов сейчас недоступен.'],
@@ -176,7 +176,7 @@ function liveDraw(){const b=$('#live');if(!b)return;b.innerHTML=liveHtml();Z.tr(
 
 function render(){
   $('#crumbs').innerHTML=`<a href="index.html">Početna</a> › ${mode==='car'?`<span>Djelovi za vaše vozilo</span>`:`<span>Rezultati pretrage</span>`}`;
-  $('#h').textContent=mode==='q'||mode==='live'?`„${qs}“`:mode==='vin'?`VIN ${c}`:(mk?[mk,md,mt].filter(Boolean).join(' '):katN?T(katN):T('Svi djelovi'));
+  if(mode==='q'||mode==='live')$('#h').innerHTML=`<span class="hlab">Broj dijela:</span> ${esc(qs)}`;else $('#h').textContent=mode==='vin'?`VIN ${c}`:(mk?[mk,md,mt].filter(Boolean).join(' '):katN?T(katN):T('Svi djelovi'));
   $('#lead').textContent='Original ima jednu karticu sa svim ponudama, zamjenski djelovi su u listi ispod. Dio naručujete i plaćate kod prodavca na njegovom sajtu, a dostavu i carinu do Crne Gore plaćate nama posebno. Cijene su konačne: dostava, carina i PDV su uračunati.';
   $('#car').innerHTML=mode==='car'&&mk?`<span class="carchip">${esc([mk,md,mt].filter(Boolean).join(' · '))} <a href="index.html#marke" style="font-weight:400">Promijeni vozilo</a></span>`:'';
   $('#cats').innerHTML=mode==='car'?`<div class="cats2">${KATS.map(([n,s])=>{const u=new URLSearchParams({mk,md,mt,kat:n});for(const k of [...u.keys()])if(!u.get(k))u.delete(k);return `<a href="delovi.html?${u}" aria-current="${n===katN}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${s}</svg>${n}</a>`}).join('')}</div>`:'';
