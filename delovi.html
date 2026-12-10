@@ -45,7 +45,7 @@
 {
 const {$,esc,norm,P,eur,T,FX,price,pkey}=Z;
 const q=new URLSearchParams(location.search);
-const qs=(q.get('q')||'').trim(),kat=q.get('kat')||'',mk=q.get('mk')||'',md=q.get('md')||'',mt=q.get('mt')||'';
+const qs=(q.get('q')||'').trim(),pt=(q.get('t')||'').trim(),pcar=(q.get('car')||'').trim(),kat=q.get('kat')||'',mk=q.get('mk')||'',md=q.get('md')||'',mt=q.get('mt')||'';
 const c=norm(qs);
 /* VIN ima svoju stranicu: katalog po VIN-u */
 if(Z.isVin(c))location.replace('vin.html?vin='+encodeURIComponent(c));
@@ -254,7 +254,7 @@ function liveHtml(){const ok=k=>{const e=document.querySelector(`[data-s=${k}]`)
   const cmp={rec:(a,b)=>rel(b)-rel(a)||pr(a)-pr(b),pa:(a,b)=>pr(a)-pr(b)||rel(b)-rel(a),dy:(a,b)=>dy(a)-dy(b)||pr(a)-pr(b)}[srt]||((a,b)=>rel(b)-rel(a));
   l.sort(cmp);
   /* značke samo za tačan broj (ne za analoge) i bez sumnjivo jeftinih (isti broj, drugi proizvod): ispod 30% medijane */
-  const ex=l.filter(o=>o.cmp!=null&&o.stock!==false&&LNORM(o.art).includes(LNORM(qs))),med=ex.length?[...ex].sort((a,b)=>pr(a)-pr(b))[ex.length>>1].cmp:0,
+  const ex0=l.filter(o=>o.cmp!=null&&o.stock!==false&&LNORM(o.art).includes(LNORM(qs))),ex=ex0.length>1?ex0:l.filter(o=>o.cmp!=null&&o.stock!==false),med=ex.length?[...ex].sort((a,b)=>pr(a)-pr(b))[ex.length>>1].cmp:0,
     good=ex.filter(o=>o.cmp>=med*0.3),best=good.length>1?[...good].sort((a,b)=>pr(a)-pr(b))[0]:null,fast=good.length>1?[...good].sort((a,b)=>dy(a)-dy(b)||pr(a)-pr(b))[0]:null;
   const st=LIVE.total<0?'Provjeravamo prodavce…':LIVE.total===0?'Pretraga kod prodavaca trenutno nije dostupna.':LIVE.done<LIVE.total?FX('liveRun',LIVE.done,LIVE.total,l.length):FX('liveDone',LIVE.total,l.length);
   const bar=`<div class="lbar"><label class="lsort"><span>Redoslijed</span><select id="lsrt">${Object.entries(LSORT).map(([k,t])=>`<option value="${k}"${k===srt?' selected':''}>${t}</option>`).join('')}</select></label></div>`;
@@ -263,7 +263,8 @@ function liveDraw(){const b=$('#live');if(!b)return;b.innerHTML=liveHtml();Z.tr(
 
 function render(){
   $('#crumbs').innerHTML=`<a href="index.html">Početna</a> › ${mode==='car'?`<span>Djelovi za vaše vozilo</span>`:`<span>Rezultati pretrage</span>`}`;
-  if(mode==='q'||mode==='live')$('#h').innerHTML=`<span class="hlab">Broj dijela:</span> ${esc(qs)}`;else $('#h').textContent=mode==='vin'?`VIN ${c}`:(mk?[mk,md,mt].filter(Boolean).join(' '):katN?T(katN):T('Svi djelovi'));
+  if((mode==='q'||mode==='live')&&pt)$('#h').innerHTML=`<span>${esc(pt)}</span>${pcar?` <span class="hcar">· ${esc(pcar)}</span>`:''}<span class="hsub"><span>Originalni broj</span> ${esc(qs)} · <span>svi odgovarajući artikli raznih proizvođača</span></span>`;
+  else if(mode==='q'||mode==='live')$('#h').innerHTML=`<span class="hlab">Broj dijela:</span> ${esc(qs)}`;else $('#h').textContent=mode==='vin'?`VIN ${c}`:(mk?[mk,md,mt].filter(Boolean).join(' '):katN?T(katN):T('Svi djelovi'));
   $('#lead').textContent='Original ima jednu karticu sa svim ponudama, zamjenski djelovi su u listi ispod. Dio naručujete i plaćate kod prodavca na njegovom sajtu, a dostavu i carinu do Crne Gore plaćate nama posebno. Cijene su konačne: dostava, carina i PDV su uračunati.';
   $('#car').innerHTML=mode==='car'&&mk?`<span class="carchip">${esc([mk,md,mt].filter(Boolean).join(' · '))} <a href="index.html#marke" style="font-weight:400">Promijeni vozilo</a></span>`:'';
   $('#cats').innerHTML=mode==='car'?`<div class="cats2">${KATS.map(([n,s])=>{const u=new URLSearchParams({mk,md,mt,kat:n});for(const k of [...u.keys()])if(!u.get(k))u.delete(k);return `<a href="delovi.html?${u}" aria-current="${n===katN}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${s}</svg>${n}</a>`}).join('')}</div>`:'';

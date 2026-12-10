@@ -22,18 +22,17 @@
     <button class="btn" type="submit">Pretraži</button>
   </form>
   <div class="ex">Primjer:
-    <!-- test brojevi: zajedno pokrivaju sve prodavce koje tražimo automatski (Igor, 10.12; kasnije ukloniti) -->
-    <button type="button" data-q="HU7008z">HU7008z</button>
-    <button type="button" data-q="6R0129607E">6R0129607E</button>
-    <button type="button" data-q="826715">826715</button>
-    <button type="button" data-q="GDB107">GDB107</button>
-    <button type="button" data-q="T43219">T43219</button>
-    <button type="button" data-q="03L115562">03L115562</button>
-    <button type="button" data-q="1EB246048051">1EB246048051</button>
-    <button type="button" data-q="5650359">5650359</button>
-    <button type="button" data-q="3397014118">3397014118</button>
-    <button type="button" data-q="420 0222 10">420 0222 10</button>
-    <button type="button" data-q="001-121">001-121</button>
+    <!-- primjeri: naziv dijela + auto → pretraga po originalnom broju, prikazuju se svi artikli raznih proizvođača (Igor, 10.12) -->
+    <button type="button" data-q="03L115562" data-t="Filter ulja" data-car="VW Golf 6 / Passat 2.0 TDI"><span>Filter ulja</span> · VW Golf 6 / Passat 2.0 TDI</button>
+    <button type="button" data-q="1K0615301AA" data-t="Prednji kočioni disk" data-car="VW Golf 5/6, Škoda Octavia 2"><span>Prednji kočioni disk</span> · VW Golf 5/6, Škoda Octavia 2</button>
+    <button type="button" data-q="1K0698151A" data-t="Prednje kočione pločice" data-car="VW Golf 5/6, Škoda Octavia 2"><span>Prednje kočione pločice</span> · VW Golf 5/6, Škoda Octavia 2</button>
+    <button type="button" data-q="5Q0698151" data-t="Prednje kočione pločice" data-car="VW Golf 7, Škoda Octavia 3"><span>Prednje kočione pločice</span> · VW Golf 7, Škoda Octavia 3</button>
+    <button type="button" data-q="04E115561H" data-t="Filter ulja" data-car="VW Golf 7 1.4 TSI"><span>Filter ulja</span> · VW Golf 7 1.4 TSI</button>
+    <button type="button" data-q="11427953125" data-t="Filter ulja" data-car="BMW 320d / 520d"><span>Filter ulja</span> · BMW 320d / 520d</button>
+    <button type="button" data-q="5650359" data-t="Filter ulja" data-car="Opel Astra J 1.6"><span>Filter ulja</span> · Opel Astra J 1.6</button>
+    <button type="button" data-q="1109CK" data-t="Filter ulja" data-car="Peugeot / Citroën 1.6 HDi"><span>Filter ulja</span> · Peugeot / Citroën 1.6 HDi</button>
+    <button type="button" data-q="90915YZZE1" data-t="Filter ulja" data-car="Toyota Corolla / Auris"><span>Filter ulja</span> · Toyota Corolla / Auris</button>
+    <button type="button" data-q="6R0129607E" data-t="Kućište filtera vazduha" data-car="VW Polo / Škoda Fabia"><span>Kućište filtera vazduha</span> · VW Polo / Škoda Fabia</button>
     <button type="button" data-q="WVWZZZ1KZAW000000">WVWZZZ1KZAW000000</button>
     <a class="vin" href="#vin">Gdje je VIN broj?</a></div>
   <div class="msg" id="msg" role="status"></div>
@@ -160,7 +159,7 @@ const D={
 'Narudžba':['Order','Заказ'],
 'Šta kupci kažu o nama':['What our customers say','Отзывы клиентов'],'Ovdje će biti prave recenzije kupaca nakon prvih narudžbi. U maketu ih ne izmišljamo.':['Real customer reviews will go here after the first orders. We don\'t make them up for the mockup.','Здесь будут настоящие отзывы после первых заказов. В макете мы их не выдумываем.'],
 'Najtraženiji auto djelovi':['Most searched parts','Самые популярные запчасти'],
-'Filter ulja':['Oil filter','Масляный фильтр'],'Filter za vazduh':['Air filter','Воздушный фильтр'],'Motorno ulje':['Engine oil','Моторное масло'],'Kočione pločice':['Brake pads','Тормозные колодки'],'Kočioni diskovi':['Brake discs','Тормозные диски'],'Amortizeri':['Shock absorbers','Амортизаторы'],'Set zupčastog kaiša':['Timing belt kit','Комплект ремня ГРМ'],'Komplet kvačila':['Clutch kit','Комплект сцепления'],'Metlice brisača':['Wiper blades','Щётки стеклоочистителя'],'Brizgaljke':['Injectors','Форсунки'],'Dvomaseni zamajac':['Dual-mass flywheel','Двухмассовый маховик'],'Lanac razvoda':['Timing chain','Цепь ГРМ'],'EGR ventil':['EGR valve','Клапан EGR'],'Turbina':['Turbocharger','Турбина'],'Svjećice za grijanje':['Glow plugs','Свечи накаливания'],
+'Filter ulja':['Oil filter','Масляный фильтр'],'Prednji kočioni disk':['Front brake disc','Передний тормозной диск'],'Prednje kočione pločice':['Front brake pads','Передние тормозные колодки'],'Kućište filtera vazduha':['Air filter housing','Корпус воздушного фильтра'],'Filter za vazduh':['Air filter','Воздушный фильтр'],'Motorno ulje':['Engine oil','Моторное масло'],'Kočione pločice':['Brake pads','Тормозные колодки'],'Kočioni diskovi':['Brake discs','Тормозные диски'],'Amortizeri':['Shock absorbers','Амортизаторы'],'Set zupčastog kaiša':['Timing belt kit','Комплект ремня ГРМ'],'Komplet kvačila':['Clutch kit','Комплект сцепления'],'Metlice brisača':['Wiper blades','Щётки стеклоочистителя'],'Brizgaljke':['Injectors','Форсунки'],'Dvomaseni zamajac':['Dual-mass flywheel','Двухмассовый маховик'],'Lanac razvoda':['Timing chain','Цепь ГРМ'],'EGR ventil':['EGR valve','Клапан EGR'],'Turbina':['Turbocharger','Турбина'],'Svjećice za grijanje':['Glow plugs','Свечи накаливания'],
 'Zašto kupovati kod nas':['Why buy from us','Почему стоит покупать у нас'],'2 miliona+ djelova':['2 million+ parts','Более 2 млн деталей'],'sa cijenom u eurima i rokom kod svakog dijela':['each with a price in euros and a delivery time','у каждой цена в евро и срок'],'Brza dostava':['Fast delivery','Быстрая доставка'],'iz Srbije u sve gradove Crne Gore za 3–5 dana':['from Serbia to anywhere in Montenegro in 3–5 days','из Сербии в любой город Черногории за 3–5 дней'],'Konačna cijena':['No surprises at checkout','Итоговая цена'],'dostava, carina i PDV uračunati':['delivery, customs and VAT already included','доставка, таможня и НДС уже включены'],'Katalog po VIN-u':['Parts catalogue by VIN','Каталог по VIN'],'nađete dio na šemi svog auta':['find the part on a diagram of your own car','найдите деталь на схеме своей машины'],'Original i zamjenski':['Genuine and aftermarket','Оригинал и аналоги'],'provjereni proizvođači, garancija':['trusted brands, with a warranty','проверенные бренды, гарантия'],'posebne cijene i plaćanje na fakturu':['trade prices and pay by invoice','спеццены и оплата по счёту'],
 'Kupovina':['Shopping','Покупка'],'Isporuka i dostava':['Delivery','Доставка'],'Načini plaćanja':['Payment options','Способы оплаты'],'Povrat i reklamacije':['Returns and faulty parts','Возврат и обмен'],'Garancija':['Warranty','Гарантия'],'Informacije':['Information','Информация'],'O nama':['About us','О нас'],'Uslovi korišćenja':['Terms of use','Условия использования'],'Politika privatnosti':['Privacy policy','Политика конфиденциальности'],'Blog i savjeti':['Blog and tips','Блог и советы'],'Za firme':['For businesses','Для компаний'],'Nalog za servise':['Garage account','Аккаунт для сервисов'],'Saradnja':['Partnerships','Сотрудничество'],'Veleprodaja':['Wholesale','Опт'],
 'Pišite nam u četu':['Send us a message in the chat','Напишите нам в чат'],'Podgorica, adresa skladišta':['Podgorica, warehouse address','Подгорица, адрес склада'],'Pon–Pet 8–17, Sub 9–14':['Mon–Fri 8–17, Sat 9–14','Пн–Пт 8–17, Сб 9–14'],
@@ -279,7 +278,7 @@ $('#srch').addEventListener('submit',e=>{e.preventDefault();const v=$('#q').valu
   location.href='delovi.html?q='+encodeURIComponent(v)});
 $('#vinfocus').addEventListener('click',()=>{$('#q').focus({preventScroll:true});$('#hero').scrollIntoView({behavior:'smooth'})});
 $('#chatlink').addEventListener('click',e=>{e.preventDefault();if(Z.openChat)return Z.openChat();const w=document.querySelector('[id*=chat]:not(#chatlink) button,[class*=chat] button,button[id*=chat],button[class*=chat]');if(w)w.click()});
-document.querySelector('.ex').addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(b){$('#q').value=b.dataset.q;$('#srch').requestSubmit()}});
+document.querySelector('.ex').addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(!b)return;if(b.dataset.t)return location.href='delovi.html?'+new URLSearchParams({q:b.dataset.q,t:b.dataset.t,car:b.dataset.car});$('#q').value=b.dataset.q;$('#srch').requestSubmit()});
 
 /* blokovi kao NoviDelovi */
 $('#top').innerHTML=[['filter','Mali servis','filter ulja, vazduha, goriva'],['wrench','Veliki servis','set zupčastog kaiša, pumpa'],['light','LED / Xenon sijalice',''],['hook','Auto kuka','uređaj za vuču'],['bat','Akumulatori',''],['drop','Ulja i maziva','motorna hemija']].map(([i,n,s])=>`<a class="cat" href="delovi.html?kat=${encodeURIComponent(n)}">${svg(i)}<div>${n}<small>${s}</small></div></a>`).join('');

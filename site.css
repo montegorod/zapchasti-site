@@ -39,6 +39,7 @@ button,select,input{font:inherit}
 .srch input:focus{outline:none}.srch:focus-within{outline:3px solid var(--acc)}
 .btn{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:0 26px;min-height:48px;font-weight:600;cursor:pointer}
 .ex{max-width:860px;margin:10px auto 0;display:flex;gap:6px 14px;flex-wrap:wrap;font-size:14px;color:var(--mut)}
+.hcar{font-weight:500;color:var(--mut)}.hsub{display:block;font-size:15px;font-weight:400;color:var(--mut);margin-top:6px}
 .ex button{background:none;border:0;color:var(--acc);cursor:pointer;padding:2px 0;text-decoration:underline;text-underline-offset:3px}
 .ex .vin{margin-left:auto}
 .msg{max-width:860px;margin:12px auto 0;background:var(--acc2);border-radius:8px;padding:10px 14px;font-size:15px;display:none}
