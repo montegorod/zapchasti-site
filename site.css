@@ -396,6 +396,7 @@ footer .wrap.legal{display:block;padding-top:14px;padding-bottom:14px}
 .gpaid{display:inline-block;margin-top:6px;color:#17803d;font-weight:700}
 .gopen[disabled]{opacity:.45;cursor:not-allowed}
 .glock{margin:-6px 0 10px}
+.guide .btn:disabled{opacity:.45;cursor:not-allowed;filter:grayscale(.6)}
 .gstock{margin:10px 0 4px;padding:8px 12px;border-radius:8px;font-size:14px;line-height:1.4}
 .gs-ok{background:rgba(23,128,61,.10);color:#17803d;font-weight:600}
 .gs-no{background:rgba(179,38,30,.10);color:#b3261e;font-weight:600}
