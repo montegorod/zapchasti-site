@@ -541,11 +541,11 @@ return {TA,trTitle,langUi,bindLang,SRC_CLS,SRC_TXT,goBtn,allSup,pay,offerLink,su
     b.addEventListener('click',()=>{let d=document.getElementById('bugdlg');if(d)d.remove();
       document.body.insertAdjacentHTML('beforeend',`<dialog class="paydlg" id="bugdlg" aria-labelledby="bugh"><form method="dialog" class="payf">
       <h2 id="bugh">Prijavite grešku na stranici</h2><p class="meta" style="display:block">Šta ne radi ili nije tačno? Netačan opis, pogrešna cijena, spora stranica, bilo šta.</p>
-      <label>Opišite problem<textarea id="bug-t" rows="5" maxlength="3000" required></textarea></label>
+      <label>Opišite problem<textarea id="bug-t" rows="5" maxlength="3000"></textarea></label>
       <label>Kontakt (nije obavezno)<input id="bug-c" autocomplete="email"></label>
-      <div class="payb"><button class="btn" type="button" id="bug-go">Pošalji</button><button class="ghost" value="x">Zatvori</button></div>
+      <div class="payb"><button class="btn" type="button" id="bug-go">Pošalji</button><button class="ghost" type="button" id="bug-x">Zatvori</button></div>
       <p class="chatok" id="bug-ok" role="status" hidden></p></form></dialog>`);
-      d=document.getElementById('bugdlg');if(window.Z&&Z.tr)Z.tr(d);
+      d=document.getElementById('bugdlg');if(window.Z&&Z.tr)Z.tr(d);d.querySelector('#bug-x').addEventListener('click',()=>d.close());
       d.querySelector('#bug-go').addEventListener('click',()=>{const t=d.querySelector('#bug-t').value.trim();if(t.length<3){d.querySelector('#bug-t').focus();return}
         const ok=d.querySelector('#bug-ok'),T=k=>(window.Z&&Z.T?Z.T(k):k);
         fetch((window.CATALOG_API||'https://zapchasti-catalog.monte-gorodnichii.workers.dev').replace(/\/+$/,'')+'/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:t,contact:d.querySelector('#bug-c').value,page:location.href,lang:(localStorage.getItem('lang')||'me')})})

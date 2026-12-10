@@ -6,7 +6,7 @@
 <title>Maket: rezultati pretrage</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=20261210u">
+<link rel="stylesheet" href="site.css?v=20261210v">
 </head>
 <body>
 <main class="pg"><div class="wrap pick">
@@ -36,11 +36,11 @@
     <div class="msg" id="msg" role="status" style="margin:12px 0 0;max-width:none"></div>
   </div>
 </div></main>
-<script src="suppliers.js?v=20261210u"></script>
-<script src="catalog.js?v=20261210u"></script>
-<script src="donors.js?v=20261210u"></script>
-<script src="de.js?v=20261210u"></script>
-<script src="common.js?v=20261210u"></script>
+<script src="suppliers.js?v=20261210v"></script>
+<script src="catalog.js?v=20261210v"></script>
+<script src="donors.js?v=20261210v"></script>
+<script src="de.js?v=20261210v"></script>
+<script src="common.js?v=20261210v"></script>
 <script>
 {
 const {$,esc,norm,P,eur,T,FX,price,pkey}=Z;
@@ -190,12 +190,13 @@ const COPYIC='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke
 /* fotografije i opis dijela sa sajta prodavca (preko našeg servera: bez imena i adrese prodavca) */
 function detHtml(o){const x=DET[o.url];
   if(!x)return '<p class="meta">Učitavamo fotografije i opis dijela…</p>';
-  if(!x.images.length&&!x.desc)return '<p class="meta">Prodavac nije objavio fotografije ni opis.</p>';
+  if(!x.images.length&&!x.desc&&!(x.specs&&x.specs.length))return '<p class="meta">Prodavac nije objavio fotografije ni opis.</p>';
   const api=(window.CATALOG_API||'').replace(/\/+$/,''),im=x.images.map(u=>api+u);
   return `${im.length?`<div class="gal2"><img class="gmain" src="${esc(im[0])}" alt="${esc(o.name)}" loading="lazy">${im.length>1?`<div class="gthumbs">${im.map((u,i)=>`<button type="button" class="gth${i?'':' on'}" data-gimg="${esc(u)}"><img src="${esc(u)}" alt="" loading="lazy"></button>`).join('')}</div>`:''}</div>`:''}
+  ${x.specs&&x.specs.length?`<table class="gspec">${x.specs.map(([k,v])=>`<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</table>`:''}
   ${x.desc?`<p class="gdesc">${esc(x.desc)}</p>`:''}`}
 function loadDet(o){if(DET[o.url]||!window.CATALOG_API)return;DET[o.url]=null;
-  fetch(CATALOG_API.replace(/\/+$/,'')+'/detail?d='+encodeURIComponent(o.d)+'&u='+encodeURIComponent(o.url)).then(r=>r.json()).then(j=>{DET[o.url]={images:j.images||[],desc:j.desc||''};liveDraw()}).catch(()=>{DET[o.url]={images:[],desc:''};liveDraw()})}
+  fetch(CATALOG_API.replace(/\/+$/,'')+'/detail?d='+encodeURIComponent(o.d)+'&u='+encodeURIComponent(o.url)).then(r=>r.json()).then(j=>{DET[o.url]={images:j.images||[],desc:j.desc||'',specs:j.specs||[]};liveDraw()}).catch(()=>{DET[o.url]={images:[],desc:'',specs:[]};liveDraw()})}
 function guideHtml(o,me,self){const gate=gated(o),paid=PAID.has(o.url);loadDet(o);
   const login='Prijavite se na sajt prodavca (otvara se u susjednoj kartici). Ako ste već kupovali u toj prodavnici, uđite sa svojim podacima. Ako niste, prvo se registrujte.';
   const back='Vratite se na stranicu ovog dijela. Ako ste je izgubili, ovdje ponovo kliknite „Kupi kod prodavca": ista stranica dijela otvoriće se opet.';
@@ -271,7 +272,8 @@ document.addEventListener('click',e=>{
   if(g&&g.closest('#live')){e.preventDefault();const u=g.dataset.go;
     /* prvi klik na kartici: samo otvaramo uputstvo, kupac ostaje kod nas i čita.
        Pregledač ne dozvoljava da nova kartica ostane u pozadini, zato sajt prodavca otvara dugme u uputstvu. */
-    if(!GUIDE.has(u)&&!g.closest('.guide')){GUIDE.add(u);liveDraw();const a=[...document.querySelectorAll('#live .ao-open')].find(x=>x.querySelector('[data-gclose]').dataset.gclose===u);if(a)a.scrollIntoView({block:'nearest',behavior:'smooth'});return}
+    /* „Kupi kod prodavca" u redu samo otvara/zatvara okno, nikad ne vodi kod prodavca */
+    if(!g.closest('.guide')){if(GUIDE.has(u)){GUIDE.delete(u);liveDraw();return}GUIDE.add(u);liveDraw();const a=[...document.querySelectorAll('#live .ao-open')].find(x=>x.querySelector('[data-gclose]').dataset.gclose===u);if(a)a.scrollIntoView({block:'nearest',behavior:'smooth'});return}
     /* Srbija/EU bez plaćanja: ne otvaramo prodavca, samo pokažemo uputstvo */
     const it=LIVE.items.find(x=>x.url===u);if(it&&gated(it)&&!PAID.has(u)&&!TEST_UNLOCK){const a=[...document.querySelectorAll('#live .ao-open')].find(x=>x.querySelector('[data-gclose]').dataset.gclose===u);if(a)a.scrollIntoView({block:'nearest',behavior:'smooth'});return}
     /* svaki sljedeći klik: ista kartica prodavca (po imenu), uvijek opet na stranici ovog dijela */

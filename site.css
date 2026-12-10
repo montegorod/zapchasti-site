@@ -402,3 +402,6 @@ footer .wrap.legal{display:block;padding-top:14px;padding-bottom:14px}
 .bugbtn:hover{color:var(--ink);border-color:var(--acc)}
 #bugdlg textarea{width:100%;font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
 @media(max-width:600px){.bugbtn span{display:none}.bugbtn{padding:10px 6px}}
+.gspec{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 10px}
+.gspec th,.gspec td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.gspec th{font-weight:500;color:var(--mut);width:45%}
