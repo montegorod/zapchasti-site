@@ -365,3 +365,13 @@ footer .wrap.legal{display:block;padding-top:14px;padding-bottom:14px}
 .tl .cart{white-space:nowrap;display:inline-flex;align-items:center;padding:8px 14px!important;border-radius:8px!important;line-height:1.2}
 .tl{flex-shrink:0}
 .hlab{font-weight:500;color:var(--mut)}
+/* uputstvo u kartici ponude */
+.ao.ao-open{border-color:var(--acc)}
+.guide{grid-column:1/-1;margin-top:12px;padding:14px 16px;border-radius:10px;background:var(--acc2);border:1px solid var(--line)}
+.guide .gh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.guide .gx{background:none;border:0;font-size:22px;line-height:1;color:var(--mut);cursor:pointer;min-width:36px;min-height:36px}
+.guide ol{margin:0 0 12px;padding-left:22px;display:grid;gap:8px;font-size:14.5px}
+.gaddr{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.gaddr code{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 10px;font:inherit;font-size:14px}
+.guide .gb{display:flex;gap:10px;flex-wrap:wrap}
+.guide .gb a{display:inline-flex;align-items:center;text-decoration:none}

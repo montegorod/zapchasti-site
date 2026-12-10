@@ -1,5 +1,10 @@
 /* Njemački prevod sajta (DE). Ključ = tekst na crnogorskom (kao u D/D2), vrijednost = njemački. Autor: Igor/Claude, 2026-12-10. */
 window.DE = Object.assign(window.DE || {
+  'Šta dalje': 'So geht es weiter', 'Kopiraj adresu': 'Adresse kopieren', 'Kopirano ✓': 'Kopiert ✓', 'Vrati se na sajt prodavca ↗': 'Zurück zur Seite des Verkäufers ↗', 'Upišite našu adresu za prijem:': 'Geben Sie unsere Empfangsadresse ein:',
+  'Na sajtu prodavca (otvoren je u kartici desno) prijavite se. Ako nemate nalog, prvo se registrujte, pa se vratite na stranicu ovog dijela.': 'Melden Sie sich auf der Seite des Verkäufers an (sie ist im Tab rechts geöffnet). Noch kein Konto? Dann registrieren Sie sich zuerst und gehen danach zurück zur Seite dieses Teils.',
+  'Dodajte dio u korpu.': 'Legen Sie das Teil in den Warenkorb.', 'Pređite na plaćanje.': 'Gehen Sie zur Kasse.', 'Pređite na plaćanje i platite narudžbu kod prodavca.': 'Gehen Sie zur Kasse und bezahlen Sie beim Verkäufer.',
+  'Izaberite dostavu na adresu.': 'Wählen Sie Lieferung an eine Adresse.', 'Platite narudžbu kod prodavca.': 'Bezahlen Sie die Bestellung beim Verkäufer.',
+  'Sačuvajte broj narudžbe koji vam prodavac pokaže, pa kliknite dugme ispod: „Platite dostavu i carinu".': 'Notieren Sie die Bestellnummer, die der Verkäufer Ihnen anzeigt, und klicken Sie dann unten auf „Versand und Zoll bezahlen".',
   'Broj dijela:': 'Teilenummer:',
   'Najrelevantnije': 'Passt am besten', 'Najbrža dostava': 'Schnellste Lieferung', 'Najbliže (Crna Gora → Srbija → EU)': 'Nächste zuerst (Montenegro → Serbien → EU)', 'Najbliže': 'Nächste zuerst', 'Redoslijed': 'Sortieren',
   'U prodavnici u Crnoj Gori': 'Im Laden in Montenegro', 'Iz Srbije: 3–5 dana': 'Aus Serbien: 3–5 Tage', 'Iz EU: 7–10 dana': 'Aus der EU: 7–10 Tage',
