@@ -104,9 +104,9 @@
   <div><b>Kontakt</b><a href="#" id="chatlink">Pišite nam u četu</a><a href="#">Podgorica, adresa skladišta</a><a href="#">Pon–Pet 8–17, Sub 9–14</a></div>
 </div><div class="wrap legal">© NAZIV SAJTA d.o.o., Crna Gora · cijene u eurima sa PDV-om · maket, verzija 4</div></footer>
 
-<script src="suppliers.js?v=20261210a"></script>
-<script src="catalog.js?v=20261210a"></script>
-<script src="common.js?v=20261210a"></script>
+<script src="suppliers.js?v=20261210b"></script>
+<script src="catalog.js?v=20261210b"></script>
+<script src="common.js?v=20261210b"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -201,7 +201,7 @@ const logoSlug=n=>n.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replac
 const mono=n=>n.replace(/[^A-Za-zÀ-ž ]/g,' ').split(/\s+/).filter(Boolean).map(w=>w[0]).join('').slice(0,2).toUpperCase()||n.slice(0,2);
 let land='',all=false,sel='';
 $('#flags').innerHTML=`<button type="button" data-c="" aria-pressed="true">Sve zemlje</button>`+Object.entries(C).map(([k,[n,f]])=>`<button type="button" data-c="${k}" aria-pressed="false"><svg viewBox="0 0 30 20" aria-hidden="true">${f}</svg>${n}</button>`).join('');
-const drawBrands=()=>{const list=B.filter(b=>land?b[1]===land:(all||b[2]));$('#brands').innerHTML=list.map(([n])=>`<button type="button" class="br" data-b="${esc(n)}" aria-pressed="${n===sel}"><span class="em"><img src="logos/${logoSlug(n)}.png" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(mono(n))}'))"></span>${esc(n)}</button>`).join('');
+const drawBrands=()=>{const list=B.filter(b=>land?b[1]===land:(all||b[2]));$('#brands').innerHTML=list.map(([n])=>`<button type="button" class="br" data-b="${esc(n)}" aria-pressed="${n===sel}"><span class="em"><img src="logos/${logoSlug(n)}.png?v=2" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(mono(n))}'))"></span>${esc(n)}</button>`).join('');
   $('#cnt').textContent='';   /* podnaslov ispod marki uklonjen (Mihail, 09.12) */
   $('#all').hidden=!!land;$('#all').textContent=T(all?'Prikaži samo najtraženije':'Prikaži sve marke');tr($('#brands'));tr($('#flags'))};
 $('#flags').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;land=b.dataset.c;for(const x of $('#flags').children)x.setAttribute('aria-pressed',x===b);drawBrands()});
