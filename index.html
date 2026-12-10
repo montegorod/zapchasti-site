@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css?v=20261211m">
+<link rel="stylesheet" href="site.css?v=20261211o">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -114,12 +114,12 @@
   <div><b>Kontakt</b><a href="#" id="chatlink">Pišite nam u četu</a><a href="#">Podgorica, adresa skladišta</a><a href="#">Pon–Pet 8–17, Sub 9–14</a></div>
 </div><div class="wrap legal">© Parts Panorama d.o.o., Crna Gora · cijene u eurima sa PDV-om · maket, verzija 4</div></footer>
 
-<script src="suppliers.js?v=20261211m"></script>
-<script src="catalog.js?v=20261211m"></script>
-<script src="carsvg.js?v=20261211m"></script>
-<script src="models/index.js?v=20261211n"></script>
-<script src="de.js?v=20261211m"></script>
-<script src="common.js?v=20261211m"></script>
+<script src="suppliers.js?v=20261211o"></script>
+<script src="catalog.js?v=20261211o"></script>
+<script src="carsvg.js?v=20261211o"></script>
+<script src="models/index.js?v=20261211o"></script>
+<script src="de.js?v=20261211o"></script>
+<script src="common.js?v=20261211o"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -306,7 +306,7 @@ if(window.ZC&&ZC.on()){
     if(!$('#mk').value)return say(T('Izaberite marku, model i motor.'));
     if(!$('#mt').value)return say(T('Izaberite model i motor: tada vidimo grupe djelova baš za vaše vozilo.'));
     const g=$('#gen .gen[aria-pressed=true] b');
-    location.href='vin.html?'+new URLSearchParams({type:ZC.type,vehicle:$('#mt').value,car:[t($('#mk')),g?g.textContent:t($('#md')),t($('#mt'))].join(' · ')})});
+    const gm=$('#gen .gen[aria-pressed=true]');location.href='vin.html?'+new URLSearchParams({type:ZC.type,vehicle:$('#mt').value,mf:$('#mk').value,fam:$('#md').value,model:gm?gm.dataset.model:'',car:[t($('#mk')),g?g.textContent:t($('#md')),t($('#mt'))].join(' · ')})});
 }
 $('#tags').innerHTML=['Kočioni disk','Set kvačila','Filter za ulje','Akumulator','Brizgaljka','Zamajac'].map(t=>`<button type="button">${t}</button>`).join('');
 $('#tags').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('#q').value=b.textContent;$('#srch').requestSubmit()}});
