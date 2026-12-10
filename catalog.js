@@ -56,7 +56,7 @@ window.ZC = (() => {
           from: o.constructionIntervalStart || '', to: o.constructionIntervalEnd || '', codes: code ? [code] : [] }); }
       return [...by.values()].sort((a, b) => a.name.localeCompare(b.name, 'en', { numeric: true }) || (+a.kw || 0) - (+b.kw || 0) || String(a.from).localeCompare(String(b.from))); }),
     /* tekst motora: 2.0 TDI · 110 kW / 150 KS · Dizel · CRLB · 2013–2017 */
-    engineLabel: x => [x.name, x.kw && `${x.kw} kW / ${x.hp} KS`, x.fuel, x.codes.join(', '), x.from && (String(x.from).slice(0, 4) + '–' + (x.to ? String(x.to).slice(0, 4) : ''))].filter(Boolean).join(' · '),
+    engineLabel: x => [x.name, x.kw && `${x.kw} kW / ${x.hp} ${window.Z && Z.T ? Z.T('KS') : 'KS'}`, x.fuel, x.codes.join(', '), x.from && (String(x.from).slice(0, 4) + '–' + (x.to ? String(x.to).slice(0, 4) : ''))].filter(Boolean).join(' · '),
     /* slika modela: direktan link kataloga, bez upita (ne troši limit) */
     img: modelId => `https://fsn1.your-objectstorage.com/tecdoc2025/models/${modelId}.jpg`,
     family: m => (m.name.split(/[\s(]/)[0] || m.name),

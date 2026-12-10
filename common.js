@@ -220,6 +220,7 @@ function init(dict,fn){Object.assign(D,dict||{});render=fn||render;
   bindTheme();apply()}
 /* zajednički rječnik (EN i RU napisani za čitaoca, ne prevedeni od riječi do riječi) */
 Object.assign(D,{
+'KS':['hp','л.с.'],'Platite našu uslugu':['Pay for shipping','Оплатить доставку'],
 'Kategorije':['Categories','Категории'],'Marke':['Car makes','Марки'],'Za servise':['For garages','Для автосервисов'],'Kontakt':['Contact','Контакты'],
 'Moja garaža':['My garage','Мой гараж'],'Prijava':['Sign in','Войти'],'NAZIV SAJTA':['SITE NAME','НАЗВАНИЕ САЙТА'],'Glavni meni':['Main menu','Главное меню'],'Pretraga':['Search','Поиск'],
 'Broj dijela, OEM broj ili VIN (17 znakova)':['Part number, OEM number or VIN (17 characters)','Номер детали, OEM-номер или VIN (17 символов)'],'Pretraži':['Search','Найти'],
