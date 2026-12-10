@@ -1,8 +1,9 @@
 /* Njemački prevod sajta (DE). Ključ = tekst na crnogorskom (kao u D/D2), vrijednost = njemački. Autor: Igor/Claude, 2026-12-10. */
 window.DE = Object.assign(window.DE || {
+  'Kupi kod prodavca ↗': 'Beim Verkäufer kaufen ↗',
   'Kako kupiti kod prodavca': 'So kaufen Sie beim Verkäufer', 'Otvori stranicu dijela kod prodavca ↗': 'Teil auf der Seite des Verkäufers öffnen ↗',
   'Prijavite se na sajt prodavca (otvara se u susjednoj kartici). Ako ste već kupovali u toj prodavnici, uđite sa svojim podacima. Ako niste, prvo se registrujte.': 'Melden Sie sich auf der Seite des Verkäufers an (sie öffnet sich in einem neuen Tab). Wenn Sie dort schon gekauft haben, melden Sie sich mit Ihren Daten an. Wenn nicht, registrieren Sie sich zuerst.',
-  'Vratite se na stranicu ovog dijela. Ako ste je izgubili, ovdje ponovo kliknite „Otvori kod prodavca": ista stranica dijela otvoriće se opet.': 'Gehen Sie zurück zur Seite dieses Teils. Nicht mehr gefunden? Klicken Sie hier noch einmal auf „Beim Verkäufer öffnen": Dieselbe Seite öffnet sich wieder.',
+  'Vratite se na stranicu ovog dijela. Ako ste je izgubili, ovdje ponovo kliknite „Kupi kod prodavca": ista stranica dijela otvoriće se opet.': 'Gehen Sie zurück zur Seite dieses Teils. Nicht mehr gefunden? Klicken Sie hier noch einmal auf „Beim Verkäufer kaufen": Dieselbe Seite öffnet sich wieder.',
   'Izaberite dostavu na adresu i upišite našu adresu za prijem:': 'Wählen Sie Lieferung an eine Adresse und geben Sie unsere Empfangsadresse ein:',
   'Šta dalje': 'So geht es weiter', 'Kopiraj adresu': 'Adresse kopieren', 'Kopirano ✓': 'Kopiert ✓', 'Vrati se na sajt prodavca ↗': 'Zurück zur Seite des Verkäufers ↗', 'Upišite našu adresu za prijem:': 'Geben Sie unsere Empfangsadresse ein:',
   'Na sajtu prodavca (otvoren je u kartici desno) prijavite se. Ako nemate nalog, prvo se registrujte, pa se vratite na stranicu ovog dijela.': 'Melden Sie sich auf der Seite des Verkäufers an (sie ist im Tab rechts geöffnet). Noch kein Konto? Dann registrieren Sie sich zuerst und gehen danach zurück zur Seite dieses Teils.',
@@ -418,7 +419,7 @@ window.DE = Object.assign(window.DE || {
 'Cijena na sajtu prodavca':'Preis auf der Website des Verkäufers',
 'Na stanju kod prodavca':'Beim Verkäufer auf Lager',
 'Nema na stanju':'Nicht auf Lager',
-'Tražimo ovaj broj kod prodavaca uživo. „Otvori kod prodavca“ vodi pravo na stranicu tog dijela: tamo ga kupujete po cijeni prodavca. Dostavu i carinu do Crne Gore plaćate nama posebno.':'Wir suchen diese Nummer live bei den Verkäufern. „Beim Verkäufer öffnen“ führt Sie direkt zur Seite des Teils, wo Sie es zum Preis des Verkäufers kaufen. Versand und Zoll nach Montenegro bezahlen Sie getrennt bei uns.',
+'Tražimo ovaj broj kod prodavaca uživo. „Kupi kod prodavca“ vodi pravo na stranicu tog dijela: tamo ga kupujete po cijeni prodavca. Dostavu i carinu do Crne Gore plaćate nama posebno.':'Wir suchen diese Nummer live bei den Verkäufern. „Beim Verkäufer kaufen“ führt Sie direkt zur Seite des Teils, wo Sie es zum Preis des Verkäufers kaufen. Versand und Zoll nach Montenegro bezahlen Sie getrennt bei uns.',
 'Kod prodavaca koje pretražujemo automatski ovaj broj nije pronađen. Probajte drugo pisanje broja ili ga potražite ručno kod svih prodavaca ispod.':'Bei den Verkäufern, die wir automatisch durchsuchen, gibt es diese Nummer nicht. Schreiben Sie die Nummer etwas anders oder suchen Sie selbst bei den Verkäufern unten.',
 'Djelovi za vaše vozilo':'Teile für Ihr Auto',
 'Svi djelovi':'Alle Teile',
