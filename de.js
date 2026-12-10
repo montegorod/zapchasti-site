@@ -1,5 +1,9 @@
 /* Njemački prevod sajta (DE). Ključ = tekst na crnogorskom (kao u D/D2), vrijednost = njemački. Autor: Igor/Claude, 2026-12-10. */
 window.DE = Object.assign(window.DE || {
+  'Kako kupiti kod prodavca': 'So kaufen Sie beim Verkäufer', 'Otvori stranicu dijela kod prodavca ↗': 'Teil auf der Seite des Verkäufers öffnen ↗',
+  'Prijavite se na sajt prodavca (otvara se u susjednoj kartici). Ako ste već kupovali u toj prodavnici, uđite sa svojim podacima. Ako niste, prvo se registrujte.': 'Melden Sie sich auf der Seite des Verkäufers an (sie öffnet sich in einem neuen Tab). Wenn Sie dort schon gekauft haben, melden Sie sich mit Ihren Daten an. Wenn nicht, registrieren Sie sich zuerst.',
+  'Vratite se na stranicu ovog dijela. Ako ste je izgubili, ovdje ponovo kliknite „Otvori kod prodavca": ista stranica dijela otvoriće se opet.': 'Gehen Sie zurück zur Seite dieses Teils. Nicht mehr gefunden? Klicken Sie hier noch einmal auf „Beim Verkäufer öffnen": Dieselbe Seite öffnet sich wieder.',
+  'Izaberite dostavu na adresu i upišite našu adresu za prijem:': 'Wählen Sie Lieferung an eine Adresse und geben Sie unsere Empfangsadresse ein:',
   'Šta dalje': 'So geht es weiter', 'Kopiraj adresu': 'Adresse kopieren', 'Kopirano ✓': 'Kopiert ✓', 'Vrati se na sajt prodavca ↗': 'Zurück zur Seite des Verkäufers ↗', 'Upišite našu adresu za prijem:': 'Geben Sie unsere Empfangsadresse ein:',
   'Na sajtu prodavca (otvoren je u kartici desno) prijavite se. Ako nemate nalog, prvo se registrujte, pa se vratite na stranicu ovog dijela.': 'Melden Sie sich auf der Seite des Verkäufers an (sie ist im Tab rechts geöffnet). Noch kein Konto? Dann registrieren Sie sich zuerst und gehen danach zurück zur Seite dieses Teils.',
   'Dodajte dio u korpu.': 'Legen Sie das Teil in den Warenkorb.', 'Pređite na plaćanje.': 'Gehen Sie zur Kasse.', 'Pređite na plaćanje i platite narudžbu kod prodavca.': 'Gehen Sie zur Kasse und bezahlen Sie beim Verkäufer.',
