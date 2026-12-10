@@ -1,5 +1,6 @@
 /* Njemački prevod sajta (DE). Ključ = tekst na crnogorskom (kao u D/D2), vrijednost = njemački. Autor: Igor/Claude, 2026-12-10. */
 window.DE = Object.assign(window.DE || {
+  '27 prodavnica': '27 Shops', 'u Srbiji, EU i Crnoj Gori': 'in Serbien, der EU und Montenegro',
   'Kupi kod prodavca ↗': 'Beim Verkäufer kaufen ↗',
   'Kako kupiti kod prodavca': 'So kaufen Sie beim Verkäufer', 'Otvori stranicu dijela kod prodavca ↗': 'Teil auf der Seite des Verkäufers öffnen ↗',
   'Prijavite se na sajt prodavca (otvara se u susjednoj kartici). Ako ste već kupovali u toj prodavnici, uđite sa svojim podacima. Ako niste, prvo se registrujte.': 'Melden Sie sich auf der Seite des Verkäufers an (sie öffnet sich in einem neuen Tab). Wenn Sie dort schon gekauft haben, melden Sie sich mit Ihren Daten an. Wenn nicht, registrieren Sie sich zuerst.',
