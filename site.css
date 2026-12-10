@@ -3,7 +3,7 @@
    PICTURE: velika pretraga (broj dijela / VIN) na pozadini tehničkih crteža, ispod filter + mreža marki
    COLOUR and TYPE: crna #0e0f11, svijetla pozadina #f3f4f6, jedan akcent kobalt #1f4fd8; Archivo + Inter
    LAYOUT: crna traka → hero s pretragom i 4 brojke → filter 25% lijevo + zastave i marke desno → blokovi kao NoviDelovi → footer */
-:root{color-scheme:light dark;--bg:light-dark(#f3f4f6,#121417);--card:light-dark(#fff,#1b1e23);--ink:light-dark(#16181c,#e8eaee);--mut:light-dark(#5b616b,#9aa1ab);--line:light-dark(#dfe2e7,#2c3038);--acc:#1f4fd8;--acc2:light-dark(#e8eefc,#1c2747);--blk:#0e0f11;--draw:light-dark(#c3c9d2,#2a3039)}
+:root{color-scheme:light dark;--bg:light-dark(#f3f4f6,#121417);--card:light-dark(#fff,#1b1e23);--ink:light-dark(#16181c,#e8eaee);--mut:light-dark(#5b616b,#9aa1ab);--line:light-dark(#dfe2e7,#2c3038);--acc:#1f4fd8;--acc2:light-dark(#e8eefc,#1c2747);--blk:#0e0f11;--draw:light-dark(#c3c9d2,#23272e)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -15,14 +15,20 @@ button,select,input{font:inherit}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 /* traka */
 .top{background:var(--blk);color:#e9ebef;position:sticky;top:0;z-index:5}
-.top .wrap{display:flex;align-items:center;gap:18px;min-height:60px;flex-wrap:wrap}
+.top .wrap{display:flex;align-items:center;gap:14px;min-height:60px;flex-wrap:nowrap}
 .logo{font:800 22px Archivo,sans-serif;letter-spacing:.5px;text-decoration:none;display:flex;align-items:center;gap:10px}
 .logo i{width:30px;height:30px;border-radius:7px;background:var(--acc);display:grid;place-items:center;font-style:normal;font-size:15px}
-.nav{display:flex;gap:4px;flex-wrap:wrap;margin-right:auto}
+.nav{display:flex;gap:2px;flex-wrap:nowrap;margin-right:auto;white-space:nowrap}
 .nav a,.tl a,.tl button{color:#c8ccd3;text-decoration:none;padding:8px 10px;border-radius:6px;font-size:14px;background:none;border:0;cursor:pointer;min-height:40px}
 .nav a:hover,.tl a:hover,.tl button:hover{background:#23262b;color:#fff}
-.tl{display:flex;gap:2px;align-items:center;flex-wrap:wrap}
-.lang{display:flex;border:1px solid #33373e;border-radius:7px;overflow:hidden;margin-right:4px}.lang button{border-radius:0!important;min-width:40px;font-weight:600}.lang button[aria-pressed=true]{background:#fff!important;color:#0e0f11!important}
+.tl{display:flex;gap:2px;align-items:center;flex-wrap:nowrap;white-space:nowrap}
+.lang{position:relative;margin-right:2px}
+.lang .lcur{display:flex;align-items:center;gap:6px;font-weight:700;border:1px solid #33373e!important}
+.lmenu{position:absolute;right:0;top:calc(100% + 6px);min-width:170px;background:#181a1e;border:1px solid #33373e;border-radius:8px;padding:4px;display:grid;box-shadow:0 10px 30px rgba(0,0,0,.4);z-index:20}
+.lmenu[hidden]{display:none}
+.lmenu button{display:flex!important;gap:10px;align-items:center;text-align:left;width:100%;min-height:38px!important}
+.lmenu button b{min-width:24px;color:#fff}
+.lmenu button[aria-pressed=true]{background:#2a2e35!important;color:#fff!important}
 .cart{background:var(--acc)!important;color:#fff!important}
 /* hero */
 .hero{position:relative;border-bottom:1px solid var(--line);background-color:var(--bg);background-size:560px 560px}
@@ -342,3 +348,7 @@ footer .wrap.legal{display:block;padding-top:14px;padding-bottom:14px}
 /* logotipi marki */
 .br .em{background:#fff;overflow:hidden}
 .br .em img{width:100%;height:100%;object-fit:contain}
+
+/* jedna linija zaglavlja na užim ekranima: sitniji razmaci, na telefonu meni se sakriva (v. 600px) */
+@media(max-width:1180px){.nav a,.tl a,.tl button{padding:8px 7px;font-size:13.5px}.top .wrap{gap:8px}.logo{font-size:19px}}
+@media(max-width:980px){.top .wrap{flex-wrap:wrap}}

@@ -6,13 +6,13 @@
 <title>Maket početne stranice</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=20261210b">
+<link rel="stylesheet" href="site.css?v=20261210c">
 </head>
 <body>
 <header class="top"><div class="wrap">
   <a class="logo" href="#"><i>D</i>NAZIV SAJTA</a>
   <nav class="nav" aria-label="Glavni meni"><a href="#kategorije">Kategorije</a><a href="#marke">Marke</a><a href="#servisi">Za servise</a><a href="#kontakt">Kontakt</a></nav>
-  <div class="tl"><span class="lang" id="lang"><button type="button" data-l="me">ME</button><button type="button" data-l="en">EN</button><button type="button" data-l="ru">RU</button></span><button type="button" class="thm" id="theme"></button><button type="button">EUR €</button><a href="#marke">Moja garaža</a><a href="#">Prijava</a><a class="cart" id="paylink" href="#" data-pay="">Platite našu uslugu</a></div>
+  <div class="tl"><div class="lang" id="lang"><button type="button" class="lcur" aria-haspopup="true" aria-expanded="false" aria-label="Jezik"><span id="lcur">ME</span><svg viewBox="0 0 12 8" width="10" height="7" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><div class="lmenu" hidden><button type="button" data-l="me"><b>ME</b>Crnogorski</button><button type="button" data-l="en"><b>EN</b>English</button><button type="button" data-l="de"><b>DE</b>Deutsch</button><button type="button" data-l="ru"><b>RU</b>Русский</button></div></div><button type="button" class="thm" id="theme"></button><button type="button">EUR €</button><a href="#marke">Moja garaža</a><a href="#">Prijava</a><a class="cart" id="paylink" href="#" data-pay="">Platite našu uslugu</a></div>
 </div></header>
 
 <section class="hero" id="hero"><div class="wrap">
@@ -104,9 +104,10 @@
   <div><b>Kontakt</b><a href="#" id="chatlink">Pišite nam u četu</a><a href="#">Podgorica, adresa skladišta</a><a href="#">Pon–Pet 8–17, Sub 9–14</a></div>
 </div><div class="wrap legal">© NAZIV SAJTA d.o.o., Crna Gora · cijene u eurima sa PDV-om · maket, verzija 4</div></footer>
 
-<script src="suppliers.js?v=20261210b"></script>
-<script src="catalog.js?v=20261210b"></script>
-<script src="common.js?v=20261210b"></script>
+<script src="suppliers.js?v=20261210c"></script>
+<script src="catalog.js?v=20261210c"></script>
+<script src="de.js?v=20261210c"></script>
+<script src="common.js?v=20261210c"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -162,12 +163,13 @@ cat:{me:t=>`Maket: ovdje se otvara katalog djelova za ${t}.`,en:t=>`Mockup: the 
 vin:{me:c=>`VIN ${c} prepoznat. Maket: ovdje se otvara šema vozila po katalogu proizvođača.`,en:c=>`VIN ${c} recognised. Mockup: the car's parts diagrams from the maker's catalogue open here.`,ru:c=>`VIN ${c} распознан. Макет: здесь откроются схемы машины по каталогу производителя.`},
 res:{me:v=>`Maket: rezultati za „${v}“: original i zamjenski djelovi, cijena u € i rok dostave kod svakog dobavljača.`,en:v=>`Mockup: results for “${v}”: genuine and aftermarket parts, each with a price in € and a delivery time.`,ru:v=>`Макет: результаты по «${v}»: оригинал и аналоги, у каждого поставщика цена в € и срок.`}};
 let L='me';try{L=localStorage.getItem('lang')||'me'}catch(e){}
-const T=k=>L==='me'||!D[k]?k:D[k][L==='en'?0:1];
+const T=k=>L==='me'||!D[k]?k:L==='de'?((window.DE||{})[k]||D[k][0]):D[k][L==='en'?0:1];
+const XL=k=>X[k][L]||((window.XDE||{})[k])||X[k].en;
 const orig=new WeakMap();
 function tr(root){if(!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(!orig.has(n))orig.set(n,n.nodeValue);const o=orig.get(n),k=o.trim();if(!k)continue;if(D[k]||L==='me')n.nodeValue=o.replace(k,T(k))}
   for(const el of root.querySelectorAll('[placeholder],[aria-label]'))for(const a of ['placeholder','aria-label']){if(!el.hasAttribute(a))continue;const ka='data-o-'+a;if(!el.hasAttribute(ka))el.setAttribute(ka,el.getAttribute(a));el.setAttribute(a,T(el.getAttribute(ka)))}}
-function I18N(){document.documentElement.lang=L==='me'?'sr-Latn-ME':L;for(const b of document.querySelectorAll('#lang button'))b.setAttribute('aria-pressed',b.dataset.l===L);tr(document.body);drawBrands();Z.ui();Z.themeUi();const m=$('#msg');if(m.style.display==='block')m.style.display='none'}
-$('#lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;L=b.dataset.l;Z.setL(L);try{localStorage.setItem('lang',L)}catch(x){}I18N()});
+function I18N(){document.documentElement.lang=L==='me'?'sr-Latn-ME':L;Z.langUi();tr(document.body);drawBrands();Z.ui();Z.themeUi();const m=$('#msg');if(m.style.display==='block')m.style.display='none'}
+Z.bindLang(l=>{L=l;Z.setL(L);try{localStorage.setItem('lang',L)}catch(x){}I18N()});
 
 
 /* pozadina: tehnički crteži */
@@ -176,7 +178,7 @@ const disc=(cx,cy,r)=>{let h='';for(let i=0;i<5;i++){const a=i*1.2566;h+=`<circl
 const piston=(x,y)=>`<rect x="${x}" y="${y}" width="90" height="70" rx="6"/><line x1="${x}" y1="${y+14}" x2="${x+90}" y2="${y+14}"/><line x1="${x}" y1="${y+24}" x2="${x+90}" y2="${y+24}"/><circle cx="${x+45}" cy="${y+48}" r="9"/><path d="M${x+36} ${y+56}L${x+30} ${y+150}h30L${x+54} ${y+56}"/><circle cx="${x+45}" cy="${y+158}" r="20"/>`;
 const spring=(x,y)=>{let p=`M${x} ${y}`;for(let i=1;i<=10;i++)p+=`L${x+(i%2?28:-28)} ${y+i*12}`;return `<path d="${p}"/>`};
 const bg=`<svg xmlns="http://www.w3.org/2000/svg" width="560" height="560" fill="none" stroke="COLOR" stroke-width="1.6">${gear(110,120,62,14)}${gear(198,196,34,10)}${disc(420,150,84)}${piston(60,300)}${spring(330,330)}${gear(470,440,44,12)}<path d="M230 470h120M230 480h120M240 460v30M340 460v30"/></svg>`;
-const setBg=()=>{const c=getComputedStyle(document.documentElement).getPropertyValue('--draw').trim()||'#c3c9d2';$('#hero').style.backgroundImage=`url("data:image/svg+xml,${encodeURIComponent(bg.replace('COLOR',c))}")`};
+const setBg=()=>{const pr=document.createElement('i');pr.style.cssText='color:var(--draw);display:none';document.body.append(pr);const c=getComputedStyle(pr).color||'#c3c9d2';pr.remove();$('#hero').style.backgroundImage=`url("data:image/svg+xml,${encodeURIComponent(bg.replace('COLOR',c))}")`};
 setBg();new MutationObserver(setBg).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',setBg);
 

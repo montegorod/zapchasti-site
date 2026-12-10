@@ -93,12 +93,14 @@ function bindTheme(){const b=document.getElementById('theme');if(!b)return;b.add
 /* --- jezici --- */
 let L='me';try{L=localStorage.getItem('lang')||'me'}catch(e){}
 const D={};
-const T=k=>L==='me'||!D[k]?k:D[k][L==='en'?0:1];
+const T=k=>L==='me'||!D[k]?k:L==='de'?((window.DE||{})[k]||D[k][0]):D[k][L==='en'?0:1];
 const orig=new WeakMap();
 function tr(root){if(!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(!orig.has(n))orig.set(n,n.nodeValue);const o=orig.get(n),k=o.trim();if(!k)continue;if(D[k]||L==='me')n.nodeValue=o.replace(k,T(k))}
   for(const el of root.querySelectorAll('[placeholder],[aria-label]'))for(const a of ['placeholder','aria-label']){if(!el.hasAttribute(a))continue;const ka='data-o-'+a;if(!el.hasAttribute(ka))el.setAttribute(ka,el.getAttribute(a));el.setAttribute(a,T(el.getAttribute(ka)))}}
 const pl=(n,a,b,c)=>{const m10=n%10,m100=n%100;return m10===1&&m100!==11?a:m10>=2&&m10<=4&&(m100<12||m100>14)?b:c};
 const X={
+ liveRun:{me:(d,t,n)=>`Provjereno ${d} od ${t} prodavaca · pronađeno ponuda: ${n}`,en:(d,t,n)=>`Checked ${d} of ${t} sellers · ${n} offers found so far`,ru:(d,t,n)=>`Проверено продавцов: ${d} из ${t} · найдено предложений: ${n}`},
+ liveDone:{me:(t,n)=>`Provjereno prodavaca: ${t} · pronađeno ponuda: ${n}`,en:(t,n)=>`Checked ${t} sellers · ${n} offers found`,ru:(t,n)=>`Проверено продавцов: ${t} · найдено предложений: ${n}`},
  cart:{me:n=>`Korpa · ${n}`,en:n=>`Cart · ${n}`,ru:n=>`Корзина · ${n}`},
  stock:{me:(n,d)=>`Na stanju u Srbiji: ${n} kom · stiže za ${d} dana`,en:(n,d)=>`${n} in stock in Serbia · arrives in ${d} days`,ru:(n,d)=>`В Сербии: ${n} шт · привезём за ${d} дн.`},
  order:{me:d=>`Po narudžbi · stiže za ${d} dana`,en:d=>`Made to order · arrives in ${d} days`,ru:d=>`Под заказ · привезём за ${d} дн.`},
@@ -112,10 +114,11 @@ const X={
  fast:{me:d=>d?`najbrže: za ${d} dana`:'najbrže: danas, u prodavnici',en:d=>d?`fastest: ${d} days`:'fastest: today, at a local shop',ru:d=>d?`быстрее всего: за ${d} дн.`:'быстрее всего: сегодня, в магазине'},
  days:{me:d=>d?`${d} dana`:'danas',en:d=>d?`${d} days`:'today',ru:d=>d?`${d} дн.`:'сегодня'},
  offerN:{me:n=>`Ponuda ${n}`,en:n=>`Offer ${n}`,ru:n=>`Предложение ${n}`}};
-const F=(k,...a)=>X[k][L](...a);
+const XL=k=>X[k][L]||((window.XDE||{})[k])||X[k].en;
+const F=(k,...a)=>XL(k)(...a);
 /* tekst s brojem, koji se prevodi pri promjeni jezika (atribut data-x) */
-const FX=(k,...a)=>`<span data-x="${k}" data-a="${esc(JSON.stringify(a))}">${esc(X[k][L](...a))}</span>`;
-function trX(root){for(const el of (root||document).querySelectorAll('[data-x]'))el.textContent=X[el.dataset.x][L](...JSON.parse(el.dataset.a))}
+const FX=(k,...a)=>`<span data-x="${k}" data-a="${esc(JSON.stringify(a))}">${esc(XL(k)(...a))}</span>`;
+function trX(root){for(const el of (root||document).querySelectorAll('[data-x]'))el.textContent=XL(el.dataset.x)(...JSON.parse(el.dataset.a))}
 
 const icDraw='<svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h3l2-3h7l2 3h3v7h-3l-2 2H8l-2-2H3z"/><path d="M10 7V4h4v3"/></svg>';
 
@@ -171,7 +174,7 @@ ${avail(p)}</div>
 const HDR=`<header class="top"><div class="wrap">
  <a class="logo" href="index.html"><i>D</i>NAZIV SAJTA</a>
  <nav class="nav" aria-label="Glavni meni"><a href="index.html#kategorije">Kategorije</a><a href="index.html#marke">Marke</a><a href="index.html#servisi">Za servise</a><a href="#kontakt">Kontakt</a></nav>
- <div class="tl"><span class="lang" id="lang"><button type="button" data-l="me">ME</button><button type="button" data-l="en">EN</button><button type="button" data-l="ru">RU</button></span><button type="button" class="thm" id="theme"></button><button type="button">EUR €</button><a href="index.html#marke">Moja garaža</a><a href="#">Prijava</a><a class="cart" id="paylink" href="#" data-pay="">Platite našu uslugu</a></div>
+ <div class="tl"><div class="lang" id="lang"><button type="button" class="lcur" aria-haspopup="true" aria-expanded="false" aria-label="Jezik"><span id="lcur">ME</span><svg viewBox="0 0 12 8" width="10" height="7" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><div class="lmenu" hidden><button type="button" data-l="me"><b>ME</b>Crnogorski</button><button type="button" data-l="en"><b>EN</b>English</button><button type="button" data-l="de"><b>DE</b>Deutsch</button><button type="button" data-l="ru"><b>RU</b>Русский</button></div></div><button type="button" class="thm" id="theme"></button><button type="button">EUR €</button><a href="index.html#marke">Moja garaža</a><a href="#">Prijava</a><a class="cart" id="paylink" href="#" data-pay="">Platite našu uslugu</a></div>
 </div></header>
 <div class="mock">Maket: brojevi dijelova, dobavljači i cijene su primjer, ne pravi podaci.</div>
 <div class="sub"><div class="wrap"><form action="delovi.html" role="search" id="hsearch"><input name="q" aria-label="Pretraga" placeholder="Broj dijela, OEM broj ili VIN (17 znakova)" autocomplete="off"><button class="btn" type="submit">Pretraži</button></form><span class="crumbs" id="crumbs"></span></div></div>`;
@@ -199,11 +202,19 @@ function chat(){if(document.getElementById('chatb'))return;document.body.insertA
 
 function ui(){const a=$('#cartlink');if(a)a.textContent=F('cart',cart.count())}
 let render=()=>{};
-function apply(){document.documentElement.lang=L==='me'?'sr-Latn-ME':L;for(const b of document.querySelectorAll('#lang button'))b.setAttribute('aria-pressed',b.dataset.l===L);render();tr(document.body);trX(document.body);ui();themeUi()}
+/* jezik: padajući meni (kao na ricforex.com) */
+function langUi(){for(const b of document.querySelectorAll('#lang [data-l]'))b.setAttribute('aria-pressed',b.dataset.l===L);const c=document.getElementById('lcur');if(c)c.textContent=L.toUpperCase()}
+function bindLang(set){const w=document.getElementById('lang');if(!w)return;const m=w.querySelector('.lmenu'),cur=w.querySelector('.lcur');
+  const show=v=>{m.hidden=!v;cur.setAttribute('aria-expanded',v)};
+  cur.addEventListener('click',e=>{e.stopPropagation();show(m.hidden)});
+  m.addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;show(false);set(b.dataset.l)});
+  document.addEventListener('click',e=>{if(!w.contains(e.target))show(false)});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')show(false)});langUi()}
+function apply(){document.documentElement.lang=L==='me'?'sr-Latn-ME':L;langUi();render();tr(document.body);trX(document.body);ui();themeUi()}
 /* init za unutrašnje stranice: ubaci zaglavlje/podnožje/čet, rječnik, crtanje */
 function init(dict,fn){Object.assign(D,dict||{});render=fn||render;
   document.body.insertAdjacentHTML('afterbegin',HDR);document.body.insertAdjacentHTML('beforeend',FTR);chat();
-  $('#lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;L=b.dataset.l;try{localStorage.setItem('lang',L)}catch(x){}apply()});
+  bindLang(l=>{L=l;try{localStorage.setItem('lang',L)}catch(x){}apply()});
   /* VIN (17 znakova) iz pretrage vodi na katalog po VIN-u */
   $('#hsearch').addEventListener('submit',e=>{const v=norm(e.target.q.value);if(isVin(v)){e.preventDefault();location.href='vin.html?vin='+encodeURIComponent(v)}});
   bindTheme();apply()}
@@ -459,5 +470,6 @@ Object.assign(D,{
 'Plaćate nama':['You pay us','Платите нам'],'Tarife su primjer. Adresu za dostavu kod prodavca šaljemo vam u četu nakon plaćanja.':['These rates are examples. We\u2019ll send you the delivery address to give the seller in the chat once you\u2019ve paid.','Тарифы для примера. Адрес, который указать у продавца для доставки, пришлём в чат после оплаты.'],
 'Platite karticom':['Pay by card','Оплатить картой'],'Zatvori':['Close','Закрыть'],'Plaćanje primljeno (maket). Javićemo se u četu.':['Payment received (mockup). We\u2019ll get in touch in the chat.','Оплата получена (макет). Напишем вам в чат.'],
 'Dostava do Crne Gore':['Shipping to Montenegro','Доставка до Черногории'],'PDV 21% i carina (Crna Gora)':['21% VAT and import duty (Montenegro)','НДС 21% и таможня (Черногория)'],'Naša usluga':['Our service','Наша услуга'],'Kupite u prodavnici ↗':['Buy at the shop ↗','Купить в магазине ↗'],'Bez naše provizije':['No fee from us','Без нашей комиссии']});
-return {goBtn,allSup,pay,offerLink,supLink,SUP,order,offerRow,avail,srcBadge,chips,shopBtn,bindTheme,themeUi,$,esc,norm,isVin,P,byId,price,eur,pkey,bname,products,product,cart,T,F,FX,trX,D,tr,init,chat,chatOpen,openChat:()=>chatOpen(true),icDraw,get L(){return L},setL(x){L=x;trChat()},ui};
+const SRC_CLS={rs:'b-rs',eu:'b-eu',me:'b-me'},SRC_TXT={rs:'Iz Srbije',eu:'Iz EU',me:'U Crnoj Gori'};
+return {langUi,bindLang,SRC_CLS,SRC_TXT,goBtn,allSup,pay,offerLink,supLink,SUP,order,offerRow,avail,srcBadge,chips,shopBtn,bindTheme,themeUi,$,esc,norm,isVin,P,byId,price,eur,pkey,bname,products,product,cart,T,F,FX,trX,D,tr,init,chat,chatOpen,openChat:()=>chatOpen(true),icDraw,get L(){return L},setL(x){L=x;trChat()},ui};
 })();
