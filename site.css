@@ -352,3 +352,5 @@ footer .wrap.legal{display:block;padding-top:14px;padding-bottom:14px}
 /* jedna linija zaglavlja na užim ekranima: sitniji razmaci, na telefonu meni se sakriva (v. 600px) */
 @media(max-width:1180px){.nav a,.tl a,.tl button{padding:8px 7px;font-size:13.5px}.top .wrap{gap:8px}.logo{font-size:19px}}
 @media(max-width:980px){.top .wrap{flex-wrap:wrap}}
+.st-q{outline:2px dashed #e8a33d;outline-offset:-2px}
+.qm{display:inline-grid;place-items:center;width:20px;height:20px;margin-left:6px;border-radius:50%;background:#e8a33d;color:#111;font-size:13px;font-weight:800;vertical-align:middle;cursor:help}
