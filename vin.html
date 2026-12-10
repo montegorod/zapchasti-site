@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css?v=20261211k">
+<link rel="stylesheet" href="site.css?v=20261211l">
 <style>
 .vf{display:flex;gap:8px;max-width:640px;margin:0 0 8px}
 .vf input{flex:1;min-height:48px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);padding:0 14px;font-size:18px;letter-spacing:1px;text-transform:uppercase;font-family:ui-monospace,Consolas,monospace}
@@ -38,7 +38,8 @@
 .sel3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:900px;margin:0 0 16px}
 .sel3 select{min-height:46px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);padding:0 10px;font-size:15px}
 .ctree{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin:0 0 16px}
-.ctree button{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-align:left;font-weight:600;color:var(--ink);cursor:pointer}
+.ctree button{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-align:left;font-weight:600;font-size:15px;line-height:1.3;color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:58px}
+.ctree button .cn{flex:1;min-width:0;overflow-wrap:anywhere;hyphens:auto}.ctree .ar{flex:none;font-size:20px;line-height:1;color:var(--mut)}.ctree button:hover{border-color:var(--acc)}
 .ctree button[aria-pressed=true]{border-color:var(--acc);background:var(--acc2);color:var(--acc)}
 .alist{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .alist a{display:grid;grid-template-columns:64px minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
@@ -76,12 +77,12 @@
   <div id="car"></div>
   <div id="cat"></div>
 </div></main>
-<script src="suppliers.js?v=20261211k"></script>
-<script src="catalog.js?v=20261211k"></script>
-<script src="donors.js?v=20261211k"></script>
-<script src="catnames.js?v=20261211k"></script>
-<script src="de.js?v=20261211k"></script>
-<script src="common.js?v=20261211k"></script>
+<script src="suppliers.js?v=20261211l"></script>
+<script src="catalog.js?v=20261211l"></script>
+<script src="donors.js?v=20261211l"></script>
+<script src="catnames.js?v=20261211l"></script>
+<script src="de.js?v=20261211l"></script>
+<script src="common.js?v=20261211l"></script>
 <script>
 {
 const {$,esc,T}=Z;
@@ -219,7 +220,7 @@ const cnAll=()=>{document.querySelectorAll('.cn[data-en]').forEach(e=>{const t=c
   document.querySelectorAll('.ctree').forEach(c=>[...c.children].sort((x,y)=>x.textContent.localeCompare(y.textContent,curL()==='me'?'sr-Latn':curL())).forEach(b=>c.append(b)))};
 new MutationObserver(cnAll).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 function liveTree(nodes,parent){const leaf=n=>!n.kids||!n.kids.length;nodes=[...nodes].sort((x,y)=>cn(x.name).localeCompare(cn(y.name),curL()==='me'?'sr-Latn':curL()));
-  $('#lv-cat').innerHTML=`<h2>${parent?cnS(parent.name):'Grupe djelova'}</h2>${parent?'<p><button class="ghost" type="button" id="lv-up">← Sve grupe</button></p>':''}<div class="ctree">${nodes.map((n,k)=>`<button type="button" data-k="${k}">${cnS(n.name)}${leaf(n)?'':' ›'}</button>`).join('')}</div>`;
+  $('#lv-cat').innerHTML=`<h2>${parent?cnS(parent.name):'Grupe djelova'}</h2>${parent?'<p><button class="ghost" type="button" id="lv-up">← Sve grupe</button></p>':''}<div class="ctree">${nodes.map((n,k)=>`<button type="button" data-k="${k}">${cnS(n.name)}${leaf(n)?'':'<span class="ar" aria-hidden="true">›</span>'}</button>`).join('')}</div>`;
   Z.tr($('#lv-cat'));const up=$('#lv-up');if(up)up.onclick=()=>liveTree(LV.tree,null);
   $('#lv-cat').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const n=nodes[+b.dataset.k];if(leaf(n))liveArts(n,b);else liveTree(n.kids,n)})}
 async function liveArts(n,btn){$('#lv-cat').querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',b===btn));
