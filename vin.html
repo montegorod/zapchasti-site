@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css?v=20261211zi">
+<link rel="stylesheet" href="site.css?v=20261211zj">
 <style>
 .vf{display:flex;gap:8px;max-width:640px;margin:0 0 8px}
 .vf input{flex:1;min-height:48px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);padding:0 14px;font-size:18px;letter-spacing:1px;text-transform:uppercase;font-family:ui-monospace,Consolas,monospace}
@@ -78,15 +78,15 @@
   <div id="car"></div>
   <div id="cat"></div>
 </div></main>
-<script src="suppliers.js?v=20261211zi"></script>
-<script src="catalog.js?v=20261211zi"></script>
-<script src="carsvg.js?v=20261211zi"></script>
-<script src="models/index.js?v=20261211zi"></script>
-<script src="donors.js?v=20261211zi"></script>
-<script src="catnames.js?v=20261211zi"></script>
-<script src="de.js?v=20261211zi"></script>
-<script src="common.js?v=20261211zi"></script>
-<script src="vinhelp.js?v=20261211zi"></script>
+<script src="suppliers.js?v=20261211zj"></script>
+<script src="catalog.js?v=20261211zj"></script>
+<script src="carsvg.js?v=20261211zj"></script>
+<script src="models/index.js?v=20261211zj"></script>
+<script src="donors.js?v=20261211zj"></script>
+<script src="catnames.js?v=20261211zj"></script>
+<script src="de.js?v=20261211zj"></script>
+<script src="common.js?v=20261211zj"></script>
+<script src="vinhelp.js?v=20261211zj"></script>
 <script>
 {
 const {$,esc,T}=Z;
@@ -179,17 +179,19 @@ async function liveInit(){
   /* prvi red (Marka…/Model…/Motor…) uvijek iz crnogorskog ključa, da se prevodi i pri promjeni jezika */
   const PH={'lv-mk':'Marka…','lv-md':'Model…','lv-vh':'Motor…'};
   const opt=(el,l,f)=>{el.innerHTML=`<option value="">${PH[el.id]}</option>`+l.map(x=>`<option value="${esc(x.id)}">${esc(f(x))}</option>`).join('');el.disabled=!l.length;Z.tr(el)};
-  const err=(el,e)=>{el.innerHTML=`<p class="cerr"><span>Katalog trenutno ne odgovara.</span> <span>Pišite nam u četu.</span> <small>(${esc(e.message)})</small></p>`;Z.tr(el)};
-  try{opt(mk,await ZC.makes(),x=>x.name)}catch(e){err($('#lv-car'),e)}
+  /* e.down: server ne odgovara ni poslije 3 ponavljanja (ZNET, catalog.js) → miran tekst i „Pokušaj ponovo“ (re), Igor/Claude 11.12 */
+  const err=(el,e,re)=>{el.innerHTML=e&&e.down?ZNET.downHtml(re&&(()=>{el.innerHTML='';re()})):`<p class="cerr"><span>Katalog trenutno ne odgovara.</span> <span>Pišite nam u četu.</span> <small>(${esc(e.message)})</small></p>`;Z.tr(el)};
+  const loadMk=async()=>{try{opt(mk,await ZC.makes(),x=>x.name)}catch(e){err($('#lv-car'),e,loadMk)}};
+  await loadMk();
   let MODELS=[],MID='';
   L.querySelector('.sel3').insertAdjacentHTML('afterend','<div id="lv-gen"></div>');
   const G=$('#lv-gen');
-  mk.onchange=async()=>{opt(md,[],x=>x);opt(vh,[],x=>x);G.innerHTML='';if(!mk.value)return;try{MODELS=await ZC.models(mk.value);const fams=[...new Set(MODELS.map(ZC.family))];md.innerHTML=`<option value="">${PH['lv-md']}</option>`+fams.map(f=>`<option>${esc(f)}</option>`).join('');md.disabled=!fams.length;Z.tr(md)}catch(e){err($('#lv-car'),e)}};
+  mk.onchange=async()=>{opt(md,[],x=>x);opt(vh,[],x=>x);G.innerHTML='';if(!mk.value)return;try{MODELS=await ZC.models(mk.value);const fams=[...new Set(MODELS.map(ZC.family))];md.innerHTML=`<option value="">${PH['lv-md']}</option>`+fams.map(f=>`<option>${esc(f)}</option>`).join('');md.disabled=!fams.length;Z.tr(md)}catch(e){err($('#lv-car'),e,()=>mk.onchange())}};
   /* porodica → pločice generacija (slike bez upita); year: filter po godini iz VIN-a */
   const showGens=(f,year)=>{opt(vh,[],x=>x);let l=MODELS.filter(m=>ZC.family(m)===f);
     if(year){const y=l.filter(m=>{const a=parseInt(m.from),b=parseInt(m.to);return (!a||a<=year)&&(!b||b>=year)});if(y.length)l=y}
     G.innerHTML=l.length?`<h3 style="margin:4px 0 6px">Generacija</h3>`+ZC.genTiles(l):'';Z.tr(G);if(l.length===1)pickModel(l[0].id)};
-  const pickModel=async mid=>{MID=mid;G.querySelectorAll('.gen').forEach(b=>b.setAttribute('aria-pressed',b.dataset.model===mid));opt(vh,[],x=>x);try{opt(vh,await ZC.vehicles(mid),ZC.engineLabel)}catch(e){err($('#lv-car'),e)}};
+  const pickModel=async mid=>{MID=mid;G.querySelectorAll('.gen').forEach(b=>b.setAttribute('aria-pressed',b.dataset.model===mid));opt(vh,[],x=>x);try{opt(vh,await ZC.vehicles(mid),ZC.engineLabel)}catch(e){err($('#lv-car'),e,()=>pickModel(mid))}};
   md.onchange=()=>{if(md.value)showGens(md.value);else G.innerHTML=''};
   G.onclick=e=>{const b=e.target.closest('.gen');if(b)pickModel(b.dataset.model)};
   vh.onchange=()=>{const g=G.querySelector('.gen[aria-pressed=true] b');if(vh.value)liveCar({vehicle:vh.value,label:[mk.selectedOptions[0].text,g?g.textContent:md.value,vh.selectedOptions[0].text].join(' · ')})};
@@ -214,12 +216,12 @@ async function liveInit(){
         if(o){mk.value=o.value;await mk.onchange();const md=$('#lv-md'),w=up(i.model).split(' ')[0];
           const f=[...md.options].find(x=>x.value&&up(x.value)===w)||[...md.options].find(x=>x.value&&up(x.value).startsWith(w));
           if(f){md.value=f.value;$('#live')._showGens(f.value,parseInt(i.year)||0)}}}
-    }catch(er){err($('#lv-car'),er)}},true);
+    }catch(er){err($('#lv-car'),er,()=>{const f=$('#vf');f.requestSubmit?f.requestSubmit():f.dispatchEvent(new Event('submit',{cancelable:true}))})}},true);
   return true}
 async function liveCar(c){LV.car=c;LV.cat=null;$('#lv-art').innerHTML='';
   $('#lv-car').innerHTML=`<div class="box"><small class="meta">Vaše vozilo</small><br><b>${esc(c.label)}</b></div>`;
   $('#lv-cat').innerHTML='<p class="meta">Učitavamo grupe djelova…</p>';Z.tr($('#lv-car'));Z.tr($('#lv-cat'));
-  try{const t=await ZC.categories(c.vehicle);LV.tree=t;liveTree(t,null)}catch(e){$('#lv-cat').innerHTML=`<p class="cerr">${esc(e.message)}</p>`}}
+  try{const t=await ZC.categories(c.vehicle);LV.tree=t;liveTree(t,null)}catch(e){if(e&&e.down){$('#lv-cat').innerHTML=ZNET.downHtml(()=>liveCar(c));Z.tr($('#lv-cat'))}else $('#lv-cat').innerHTML=`<p class="cerr">${esc(e.message)}</p>`}}
 /* nazivi grupa iz kataloga su na engleskom: prevod po rječniku catnames.js (ME/RU/DE), EN ostaje kako je */
 const curL=()=>{const l=document.documentElement.lang||'';return l.startsWith('sr')?'me':l.slice(0,2)||'me'};
 /* nema u rječniku: probaj bez obzira na velika/mala slova, pa složeni naziv po dijelovima (X/Y); šta ostane — u window.CATN_MISS */
@@ -262,7 +264,7 @@ async function liveArts(n,btn){$('#lv-cat').querySelectorAll('[data-k]').forEach
       const w=$('#lv-ow');if(w){if(add.length)w.remove();else w.textContent=Z.T('Katalog ne navodi originalni broj za ovaj dio.')}
       Z.tr($('#lv-orig'));prices($('#lv-orig'));
     }catch(e){const w=$('#lv-ow');if(w)w.textContent=Z.T('Katalog ne navodi originalni broj za ovaj dio.')}
-  }catch(e){A.innerHTML=`<p class="cerr">${esc(e.message)}</p>`}}
+  }catch(e){if(e&&e.down){A.innerHTML=ZNET.downHtml(()=>liveArts(n,btn));Z.tr(A)}else A.innerHTML=`<p class="cerr">${esc(e.message)}</p>`}}
 /* cijena „od X €" za svaki dio: pitamo prodavce kad se red pojavi na ekranu, najviše 3 broja odjednom, originali prvi */
 const PQ=[];let PRUN=0;
 const pump=()=>{while(PRUN<3&&PQ.length){const a=PQ.shift();PRUN++;ZD.from(a.dataset.no).then(r=>{const c=a.querySelector('.pzc');

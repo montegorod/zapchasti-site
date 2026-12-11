@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css?v=20261211zi">
+<link rel="stylesheet" href="site.css?v=20261211zj">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -108,14 +108,14 @@
   <div><b>Kontakt</b><a href="#" id="chatlink">Pišite nam u četu</a><a href="#">Podgorica, adresa skladišta</a><a href="#">Pon–Pet 8–17, Sub 9–14</a></div>
 </div><div class="wrap legal">© Parts Panorama d.o.o., Crna Gora · cijene u eurima sa PDV-om · maket, verzija 4</div></footer>
 
-<script src="suppliers.js?v=20261211zi"></script>
-<script src="catalog.js?v=20261211zi"></script>
-<script src="catnames.js?v=20261211zi"></script>
-<script src="carsvg.js?v=20261211zi"></script>
-<script src="models/index.js?v=20261211zi"></script>
-<script src="de.js?v=20261211zi"></script>
-<script src="common.js?v=20261211zi"></script>
-<script src="stats.js?v=20261211zi"></script>
+<script src="suppliers.js?v=20261211zj"></script>
+<script src="catalog.js?v=20261211zj"></script>
+<script src="catnames.js?v=20261211zj"></script>
+<script src="carsvg.js?v=20261211zj"></script>
+<script src="models/index.js?v=20261211zj"></script>
+<script src="de.js?v=20261211zj"></script>
+<script src="common.js?v=20261211zj"></script>
+<script src="stats.js?v=20261211zj"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -245,9 +245,14 @@ if(window.ZC&&ZC.on()){
   let MK=[];
   const fill=(el,ph,l,f)=>{el.innerHTML=`<option value="">${ph}</option>`+l.map(x=>`<option value="${esc(x.id)}">${esc(f(x))}</option>`).join('');el.disabled=!l.length;tr(el.parentNode)};
   const yrs=x=>x.from?` (${String(x.from).slice(0,4)}–${x.to?String(x.to).slice(0,4):''})`:'';
-  const loadMakes=()=>ZC.makes().then(l=>{MK=l;const top=B.filter(b=>b[2]).map(b=>l.find(m=>up(m.name)===(AL[up(b[0])]||up(b[0])))).filter(Boolean);
+  /* server ne odgovara ni poslije 3 ponavljanja (ZNET, catalog.js): miran tekst, „Pokušaj ponovo“ i čet; PP.down = koji izbor je pao. Igor/Claude, 11.12. */
+  const BUSY='Katalog je trenutno zauzet. Pokušajte ponovo za minut.';let MKDOWN=false;
+  const mkBox=()=>{const b=$('#mk').nextElementSibling;return b&&b.classList.contains('zdown-box')?b:null};
+  const retryMk=()=>{MKDOWN=false;const b=mkBox();if(b)b.remove();$('#mk').innerHTML='<option>Učitavamo marke…</option>';tr($('.flt'));if(PP.mk){PP.miss=false;PP.draw()}
+    loadMakes().then(()=>{if(MKDOWN||!PP.mk)return;const m=MK.find(x=>up(x.name)===(AL[up(PP.mk)]||up(PP.mk)));PP.miss=!m;if(m)pickMk(m.id);PP.draw()})};
+  const loadMakes=()=>ZC.makes().then(l=>{MK=l;MKDOWN=false;{const b=mkBox();if(b)b.remove()}const top=B.filter(b=>b[2]).map(b=>l.find(m=>up(m.name)===(AL[up(b[0])]||up(b[0])))).filter(Boolean);
     $('#mk').innerHTML='<option value="">Izaberite marku</option>'+(top.length?`<optgroup label="Najtraženije">${top.map(m=>`<option value="${m.id}">${esc(m.name)}</option>`).join('')}</optgroup>`:'')+`<optgroup label="Sve marke (${l.length})">${l.map(m=>`<option value="${m.id}">${esc(m.name)}</option>`).join('')}</optgroup>`;tr($('.flt'))})
-   .catch(()=>{$('#mk').innerHTML='<option value="">Katalog ne odgovara</option>'});
+   .catch(e=>{if(e&&e.down){MKDOWN=true;$('#mk').innerHTML=`<option value="">${BUSY}</option>`;if(!mkBox())$('#mk').insertAdjacentHTML('afterend','<div class="zdown-box"></div>');mkBox().innerHTML=ZNET.downHtml(retryMk);tr($('.flt'))}else $('#mk').innerHTML='<option value="">Katalog ne odgovara</option>'});
   loadMakes();
   /* model = porodica (OCTAVIA), ispod pločice generacija sa slikama, pa motor sa snagom i godinama */
   if(!$('#gen')){$('#md').insertAdjacentHTML('afterend','<div id="gen"></div>')}
@@ -255,12 +260,12 @@ if(window.ZC&&ZC.on()){
   /* tip vozila mijenja marke, modele i djelove */
   $('#vt').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(!b||b.dataset.t===ZC.type)return;ZC.setType(b.dataset.t);PP.mk='';sel='';
     MODELS=[];$('#gen').innerHTML='';fill($('#md'),'Prvo izaberite marku',[],x=>x);fill($('#mt'),'Prvo izaberite model',[],x=>x);$('#mk').innerHTML='<option>Učitavamo marke…</option>';loadMakes()});
-  const pickMk=async id=>{$('#mk').value=id;MODELS=[];$('#gen').innerHTML='';fill($('#mt'),'Prvo izaberite model',[],x=>x);$('#md').innerHTML='<option>Učitavamo modele…</option>';$('#md').disabled=true;tr($('.flt'));
+  const pickMk=async id=>{PP.down=null;$('#mk').value=id;MODELS=[];$('#gen').innerHTML='';fill($('#mt'),'Prvo izaberite model',[],x=>x);$('#md').innerHTML='<option>Učitavamo modele…</option>';$('#md').disabled=true;tr($('.flt'));
     try{MODELS=await ZC.models(id);const fams=[...new Set(MODELS.map(ZC.family))];
       $('#md').innerHTML='<option value="">Izaberite model</option>'+fams.map(f=>`<option>${esc(f)}</option>`).join('');$('#md').disabled=!fams.length;tr($('.flt'));PP.draw&&PP.draw()}
-    catch(e){$('#md').innerHTML='<option>Katalog ne odgovara</option>';PP.draw&&PP.draw()}};
-  const pickModel=async mid=>{$('#gen').querySelectorAll('.gen').forEach(b=>b.setAttribute('aria-pressed',b.dataset.model===mid));$('#mt').innerHTML='<option>Učitavamo motore…</option>';$('#mt').disabled=true;tr($('.flt'));
-    try{fill($('#mt'),'Izaberite motor',await ZC.vehicles(mid),ZC.engineLabel)}catch(er){$('#mt').innerHTML='<option>Katalog ne odgovara</option>'}PP.draw&&PP.draw()};
+    catch(e){if(e&&e.down){$('#md').innerHTML=`<option>${BUSY}</option>`;tr($('.flt'));PP.down='md';PP.retry=()=>{pickMk(id);PP.draw()}}else $('#md').innerHTML='<option>Katalog ne odgovara</option>';PP.draw&&PP.draw()}};
+  const pickModel=async mid=>{PP.down=null;$('#gen').querySelectorAll('.gen').forEach(b=>b.setAttribute('aria-pressed',b.dataset.model===mid));$('#mt').innerHTML='<option>Učitavamo motore…</option>';$('#mt').disabled=true;tr($('.flt'));
+    try{fill($('#mt'),'Izaberite motor',await ZC.vehicles(mid),ZC.engineLabel)}catch(er){if(er&&er.down){$('#mt').innerHTML=`<option>${BUSY}</option>`;tr($('.flt'));PP.down='mt';PP.retry=()=>{pickModel(mid);PP.draw()}}else $('#mt').innerHTML='<option>Katalog ne odgovara</option>'}PP.draw&&PP.draw()};
   $('#mk').addEventListener('change',e=>{if(e.target.value)pickMk(e.target.value)});
   $('#md').addEventListener('change',e=>{const f=e.target.value;fill($('#mt'),'Prvo izaberite model',[],x=>x);if(!f){$('#gen').innerHTML='';return}
     const l=MODELS.filter(m=>ZC.family(m)===f);$('#gen').innerHTML=`<span class="lbl">Generacija</span>`+ZC.genTiles(l);tr($('#gen'));if(l.length===1)pickModel(l[0].id)});
@@ -280,10 +285,10 @@ if(window.ZC&&ZC.on()){
     if(M1)row+=tile('data-pp="gen"',ZC.img(M1.id),M1.name,yy(M1.from,M1.to)).replace('class="gen"','class="gen pp-on"');
     if(E){const [a,...r]=E.split(' · ');row+=`<button type="button" class="pp-eng pp-on" data-pp="mt"><b>${esc(a)}</b><small>${esc(r.join(' · '))}</small></button>`}
     let lbl='',body;
-    if(PP.miss)body=`<p class="pp-wait">Ove marke nema u katalogu</p>`;
-    else if(!F){lbl='Izaberite model';body=!MODELS.length?`<p class="pp-wait">${/Katalog ne odgovara/.test($('#md').textContent)?'Katalog ne odgovara':'Učitavamo modele…'}</p>`:`<div class="gens">${famList().map(x=>tile(`data-fam="${esc(x.f)}"`,x.img,x.f,x.y)).join('')}</div>`}
+    if(PP.miss)body=MKDOWN?ZNET.downHtml(retryMk):`<p class="pp-wait">Ove marke nema u katalogu</p>`;
+    else if(!F){lbl='Izaberite model';body=!MODELS.length?PP.down==='md'?ZNET.downHtml(PP.retry):`<p class="pp-wait">${/Katalog ne odgovara/.test($('#md').textContent)?'Katalog ne odgovara':'Učitavamo modele…'}</p>`:`<div class="gens">${famList().map(x=>tile(`data-fam="${esc(x.f)}"`,x.img,x.f,x.y)).join('')}</div>`}
     else if(!M1){lbl='Izaberite karoseriju';body=ZC.genTiles(MODELS.filter(m=>ZC.family(m)===fam))}
-    else if(!vid){lbl='Izaberite motor';const o=[...$('#mt').options].filter(x=>x.value);body=!mtOk||!o.length?`<p class="pp-wait">${esc(($('#mt').selectedOptions[0]||{}).text||'Učitavamo motore…')}</p>`:`<div class="pp-engs">${o.map(x=>{const [a,...r]=x.text.split(' · ');return `<button type="button" data-vid="${esc(x.value)}"><b>${esc(a)}</b><small>${esc(r.join(' · '))}</small></button>`}).join('')}</div>`}
+    else if(!vid){lbl='Izaberite motor';const o=[...$('#mt').options].filter(x=>x.value);body=!mtOk||!o.length?PP.down==='mt'?ZNET.downHtml(PP.retry):`<p class="pp-wait">${esc(($('#mt').selectedOptions[0]||{}).text||'Učitavamo motore…')}</p>`:`<div class="pp-engs">${o.map(x=>{const [a,...r]=x.text.split(' · ');return `<button type="button" data-vid="${esc(x.value)}"><b>${esc(a)}</b><small>${esc(r.join(' · '))}</small></button>`}).join('')}</div>`}
     else body=`<button class="btn pp-go" type="button">Prikaži djelove</button>`;
     Bx.innerHTML=`<div class="pp-row">${row}<button type="button" class="ghost pp-reset">Sve marke</button></div>${lbl?`<span class="lbl pp-lbl">${lbl}</span>`:''}${body}`;tr(Bx)};
   const resetMt=()=>fill($('#mt'),'Prvo izaberite model',[],x=>x);

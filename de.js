@@ -659,3 +659,8 @@ Object.assign(window.DE, {
 'plus desno (D+)':'Plus rechts (D+)','plus lijevo (L+)':'Plus links (L+)','Standardni':'Standard',
 'Standardni polovi (EU)':'Standardpole (EU)','Tanki polovi (Azija)':'Dünne Pole (asiatische Autos)','Azijsko kućište (JIS)':'Asiatisches Format (JIS)'
 });
+/* poruka kad server kataloga ne odgovara (ZNET.downHtml u catalog.js), Igor/Claude 11.12 */
+Object.assign(window.DE, {
+'Katalog je trenutno zauzet. Pokušajte ponovo za minut.':'Der Katalog ist gerade ausgelastet. Bitte versuchen Sie es in einer Minute noch einmal.',
+'Pokušaj ponovo':'Erneut versuchen','Pitajte nas u četu':'Fragen Sie uns im Chat'
+});

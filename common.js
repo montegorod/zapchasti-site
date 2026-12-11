@@ -666,6 +666,11 @@ Object.assign(D,{
 'Povezujemo se s prodavcima…':['Connecting to the sellers…','Подключаемся к продавцам…'],
 'dio kod prodavca':['part from the seller','деталь у продавца'],
 'dostava i carina po dogovoru s menadžerom':['delivery and customs agreed with our manager','доставка и таможня по договорённости с менеджером']});
+/* poruka kad server kataloga ne odgovara ni poslije ponavljanja (ZNET.downHtml u catalog.js), Igor/Claude 11.12 */
+Object.assign(D,{
+'Katalog je trenutno zauzet. Pokušajte ponovo za minut.':['The catalogue is busy right now. Please try again in a minute.','Каталог сейчас перегружен. Попробуйте ещё раз через минуту.'],
+'Pokušaj ponovo':['Try again','Попробовать ещё раз'],'Pitajte nas u četu':['Ask us in the chat','Спросите нас в чате']
+});
 return {DLV,dlvRange,garage,favBtn,srbShip,RSD,ptot,payCalc,sizeOf,limBadge,limLog,LIM_TXT,TA,trTitle,langUi,bindLang,SRC_CLS,SRC_TXT,goBtn,allSup,pay,offerLink,supLink,SUP,order,offerRow,avail,srcBadge,chips,shopBtn,bindTheme,themeUi,$,esc,norm,isVin,P,byId,price,eur,pkey,bname,products,product,cart,T,F,FX,trX,D,tr,init,chat,chatOpen,openChat:()=>chatOpen(true),icDraw,get L(){return L},setL(x){L=x;trChat()},ui};
 })();
 

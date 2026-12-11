@@ -4,6 +4,46 @@
 window.CATALOG_API = 'https://zapchasti-catalog.monte-gorodnichii.workers.dev';
 try{ if(!window.CATALOG_API) window.CATALOG_API = localStorage.getItem('catalogApi') || ''; }catch(e){} /* za test: localStorage.catalogApi */   /* npr. 'https://zapchasti-catalog.<ime>.workers.dev' — upisuje Claude posle postavljanja */
 
+/* Kad server-posrednik ne odgovara (mreža, 5xx, 429, isteklo vrijeme), ne pokazujemo grešku odmah: indikator učitavanja ostaje,
+   a upit ponavljamo sam: poslije 1 s, 2 s i 3 s (3 ponavljanja, ~6 s), mimo keša pregledača. Tek ako sve propadne —
+   miran tekst s dugmetom „Pokušaj ponovo“ i čet (ZNET.downHtml), i jedna poruka nama na /feedback: [CATALOG_DOWN] (jednom po sesiji).
+   Igor/Claude, 11.12. Koriste ga catalog.js (katalog), donors.js i delovi.html (prodavci), vin.html i index.html (poruka). */
+window.ZNET = (() => {
+  const WAIT = [1000, 2000, 3000], TIMEOUT = 20000;
+  const again = s => s === 408 || s === 429 || s >= 500;
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  /* get(url, opt): Response (i 4xx, njih ne ponavljamo) ili greška s e.down = true kad server ne odgovara ni poslije 3 ponavljanja */
+  async function get(url, opt = {}) {
+    let st = 0;
+    for (let i = 0; i <= WAIT.length; i++) {
+      if (i) await sleep(WAIT[i - 1]);
+      const ctl = typeof AbortController === 'function' ? new AbortController() : null, tm = ctl && setTimeout(() => ctl.abort(), TIMEOUT);
+      try {
+        const r = await fetch(url, { ...opt, ...(i ? { cache: 'no-store' } : {}), ...(ctl ? { signal: ctl.signal } : {}) });
+        if (!again(r.status)) return r;
+        st = r.status;
+      } catch (e) { st = e && e.name === 'AbortError' ? 'timeout' : 'network'; }
+      finally { if (tm) clearTimeout(tm); }
+    }
+    report(url, st);
+    const e = new Error('HTTP ' + st); e.down = true; e.status = st; throw e;
+  }
+  /* jedna poruka po sesiji pregledača, kao [LIMIT] u common.js */
+  function report(url, st) {
+    try { if (sessionStorage.getItem('zp_cdown')) return; sessionStorage.setItem('zp_cdown', '1'); } catch (e) { /* bez sessionStorage: šaljemo */ }
+    const api = (window.CATALOG_API || 'https://zapchasti-catalog.monte-gorodnichii.workers.dev').replace(/\/+$/, '');
+    try { fetch(api + '/feedback', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: `[CATALOG_DOWN] ${url} ${st}`, page: location.href, lang: window.Z ? Z.L : '' }), keepalive: true }).catch(() => {}); } catch (e) { /* */ }
+  }
+  /* poruka kad sva ponavljanja propadnu; retry = šta dugme radi (bez njega — ponovo učitaj stranicu). Tekst prevodi Z.tr/tr stranice. */
+  const FN = new Map(); let seq = 0;
+  function downHtml(retry) {
+    const k = String(++seq); FN.set(k, retry || (() => location.reload()));
+    return `<div class="zdown" role="status"><p><span>Katalog je trenutno zauzet. Pokušajte ponovo za minut.</span></p><p><button class="ghost" type="button" data-zretry="${k}">Pokušaj ponovo</button> <a href="#" data-chat>Pitajte nas u četu</a></p></div>`;
+  }
+  if (typeof document !== 'undefined') document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-zretry]'); if (!b) return; e.preventDefault(); const f = FN.get(b.dataset.zretry); FN.delete(b.dataset.zretry); (f || (() => location.reload()))(); });
+  return { get, downHtml, report, WAIT };
+})();
+
 window.ZC = (() => {
   const base = () => (window.CATALOG_API || '').replace(/\/+$/, '');
   const on = () => !!base();
@@ -14,8 +54,8 @@ window.ZC = (() => {
     if (!on()) throw new Error('off');
     if (TYPE !== '1' && !/^\/(search|oem|vin)\?/.test(path)) path += (path.includes('?') ? '&' : '?') + 'type=' + TYPE;
     if (mem.has(path)) return mem.get(path);
-    /* ako je odgovor greška (npr. 429 dok je katalog bio preopterećen), pregledač ga je mogao zapamtiti: pitamo ponovo mimo keša pregledača. Igor, 11.12. */
-    const p = fetch(base() + path).then(r => r.ok ? r : fetch(base() + path, { cache: 'reload' })).then(async r => { const j = await r.json().catch(() => null); if (!r.ok) throw new Error((j && j.error) || ('HTTP ' + r.status)); return j; });
+    /* greška (429, 5xx, mreža): ZNET ponavlja upit 3 puta mimo keša pregledača (zamijenio je jedno ponavljanje od 11.12). Igor, 11.12. */
+    const p = ZNET.get(base() + path).then(async r => { const j = await r.json().catch(() => null); if (!r.ok) throw new Error((j && j.error) || ('HTTP ' + r.status)); return j; });
     mem.set(path, p); p.catch(() => mem.delete(path)); return p;
   }
   /* odgovori kataloga imaju različite oblike: tražimo listu i polja po imenu, bez krutog šablona */

@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css?v=20261211zi">
+<link rel="stylesheet" href="site.css?v=20261211zj">
 </head>
 <body>
 <main class="pg"><div class="wrap pick">
@@ -37,13 +37,13 @@
     <div class="msg" id="msg" role="status" style="margin:12px 0 0;max-width:none"></div>
   </div>
 </div></main>
-<script src="suppliers.js?v=20261211zi"></script>
-<script src="catalog.js?v=20261211zi"></script>
-<script src="carsvg.js?v=20261211zi"></script>
-<script src="models/index.js?v=20261211zi"></script>
-<script src="donors.js?v=20261211zi"></script>
-<script src="de.js?v=20261211zi"></script>
-<script src="common.js?v=20261211zi"></script>
+<script src="suppliers.js?v=20261211zj"></script>
+<script src="catalog.js?v=20261211zj"></script>
+<script src="carsvg.js?v=20261211zj"></script>
+<script src="models/index.js?v=20261211zj"></script>
+<script src="donors.js?v=20261211zj"></script>
+<script src="de.js?v=20261211zj"></script>
+<script src="common.js?v=20261211zj"></script>
 <script>
 {
 const {$,esc,norm,P,eur,T,FX,price,pkey}=Z;
@@ -266,7 +266,7 @@ function detHtml(o){const x=DET[o.url];
   ${x.specs&&x.specs.length?`<table class="gspec">${x.specs.map(([k,v])=>`<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</table>`:''}
   ${x.desc?`<p class="gdesc">${esc(x.desc)}</p>`:''}`}
 function loadDet(o){if(DET[o.url]||!window.CATALOG_API)return;DET[o.url]=null;
-  fetch(CATALOG_API.replace(/\/+$/,'')+'/detail?d='+encodeURIComponent(o.d)+'&u='+encodeURIComponent(o.url)).then(r=>r.json()).then(j=>{DET[o.url]={images:j.images||[],desc:j.desc||'',specs:j.specs||[],stock:typeof j.stock==='boolean'?j.stock:null};if(typeof j.stock==='boolean')o.stockLive=j.stock;liveDraw()}).catch(()=>{DET[o.url]={images:[],desc:'',specs:[],stock:null};liveDraw()})}
+  ZNET.get(CATALOG_API.replace(/\/+$/,'')+'/detail?d='+encodeURIComponent(o.d)+'&u='+encodeURIComponent(o.url)).then(r=>r.json()).then(j=>{DET[o.url]={images:j.images||[],desc:j.desc||'',specs:j.specs||[],stock:typeof j.stock==='boolean'?j.stock:null};if(typeof j.stock==='boolean')o.stockLive=j.stock;liveDraw()}).catch(()=>{DET[o.url]={images:[],desc:'',specs:[],stock:null};liveDraw()})}
 /* stanje sa stranice dijela, provjereno kad kupac otvori uputstvo */
 function stockHtml(o){const x=DET[o.url];
   if(!x)return '<p class="gstock gs-wait"><span>Provjeravamo stanje kod prodavca…</span></p>';
@@ -341,7 +341,10 @@ const akuLbl=(k,f)=>{if(AKU_T[k]&&AKU_T[k][f])return `<span>${esc(AKU_T[k][f])}<
 function akuBar(){const ks=Object.keys(AK);if(!ks.length)return '';
   return `<div class="lbar akf"><span>Filteri za akumulator:</span>${ks.map(k=>`<button type="button" class="chip" data-akux="${k}" title="Ukloni filter" aria-label="Ukloni filter">${akuLbl(k,AK[k])} ×</button>`).join('')}${ks.length>1?`<button type="button" class="chip" data-akux="*">Poništi sve</button>`:''}</div>`}
 const akuNote=h=>h.replace('<div class="aoh">','<div class="aoh"><span class="badge" style="border:1px dashed var(--line);color:var(--mut)">parametri nisu navedeni</span>');
-function liveHtml(){const ok=k=>{const e=document.querySelector(`[data-s=${k}]`);return !e||e.checked},okF=k=>{const e=document.querySelector(`[data-f=${k}]`);return !e||e.checked};
+function liveHtml(){
+  /* server ne odgovara ni poslije 3 ponavljanja (ZNET u catalog.js): miran tekst, „Pokušaj ponovo“ i čet umjesto „nije dostupna“. Igor/Claude, 11.12. */
+  if(ZD.down&&!LIVE.items.length&&LIVE.total>=0&&LIVE.done>=LIVE.total)return `<section class="blk"><h2 class="grp">Ponude prodavaca</h2>${ZNET.downHtml()}</section>`;
+  const ok=k=>{const e=document.querySelector(`[data-s=${k}]`);return !e||e.checked},okF=k=>{const e=document.querySelector(`[data-f=${k}]`);return !e||e.checked};
   for(const o of LIVE.items){o.eur=ZD.eur(o.price,o.currency);o.cmp=selfShip(o)?doorEur(o):grpOf(o.d)==='me'?o.eur:ourTotal(o)}
   const keep=sameItem(LIVE.items);
   const l=LIVE.items.filter(o=>keep(o)&&ok(grpOf(o.d))&&(isOrig(o)?okF('or'):okF('zm'))&&o.stock!==false&&(!$('#fst').checked||o.stock===true)&&(!$('#fd5').checked||DAYS[grpOf(o.d)]<=5)); /* нет в наличии — не показываем совсем (решение Игоря 10.12) */

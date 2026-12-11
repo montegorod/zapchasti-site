@@ -5,15 +5,19 @@ window.ZD = (() => {
   const base = () => (window.CATALOG_API || '').replace(/\/+$/, '');
   const on = () => !!base();
   let list = null;
-  const donors = () => list || (list = fetch(base() + '/donors').then(r => r.json()).then(j => j.donors || []).catch(() => { list = null; return []; }));
-  const offerRaw = (n, d) => { const u = base() + '/offer?n=' + encodeURIComponent(n) + '&d=' + encodeURIComponent(d); return fetch(u).then(r => r.ok ? r : fetch(u, { cache: 'reload' })); }; /* greška iz keša pregledača: ponovo mimo keša (Igor, 11.12) */
+  /* server ne odgovara (mreža, 5xx, 429): ZNET (catalog.js) ponavlja 3 puta mimo keša; st.down = true kad ni poslije toga nema odgovora
+     (spisak prodavaca ili svi prodavci) — delovi.html tada pokazuje ZNET.downHtml(). Igor/Claude, 11.12. */
+  const st = { down: false };
+  const nget = u => window.ZNET ? ZNET.get(u) : fetch(u);
+  const donors = () => list || (list = nget(base() + '/donors').then(r => r.json()).then(j => { st.down = false; return j.donors || []; }).catch(e => { list = null; if (e && e.down) st.down = true; return []; }));
+  const offerRaw = (n, d) => nget(base() + '/offer?n=' + encodeURIComponent(n) + '&d=' + encodeURIComponent(d));
   const offer = (n, d) => offerRaw(n, d)
-    .then(r => r.json()).catch(() => ({ d, ok: false, items: [] }));
+    .then(r => r.json()).catch(e => ({ d, ok: false, items: [], down: !!(e && e.down) }));
   /* run(n, onEach): pita sve prodavce paralelno, onEach(odgovor, gotovo, ukupno) za svakog */
   async function run(n, onEach) {
-    const ids = await donors(); let done = 0;
+    const ids = await donors(); let done = 0, bad = 0;
     if (!ids.length) onEach(null, 0, 0);
-    await Promise.all(ids.map(d => offer(n, d).then(r => { done++; onEach(r, done, ids.length); })));
+    await Promise.all(ids.map(d => offer(n, d).then(r => { done++; if (r && r.down) bad++; if (done === ids.length && bad === ids.length) st.down = true; onEach(r, done, ids.length); })));
     return ids.length;
   }
   /* kursevi za preračun u evre: open.er-api.com (ažurira se jednom dnevno), rezerva = kursevi od 10.12.2026 */
@@ -49,10 +53,10 @@ window.ZD = (() => {
   async function photo(items) {
     const l = [...(items || [])].sort((a, b) => (b.stock === true) - (a.stock === true)).slice(0, 3);
     for (const o of l) {
-      try { const j = await fetch(base() + '/detail?d=' + encodeURIComponent(o.d) + '&u=' + encodeURIComponent(o.url)).then(r => r.json());
+      try { const j = await nget(base() + '/detail?d=' + encodeURIComponent(o.d) + '&u=' + encodeURIComponent(o.url)).then(r => r.json());
         if (j && j.images && j.images.length) return base() + j.images[0]; } catch (e) {}
     }
     return null;
   }
-  return { on, donors, offer, run, eur, fxReady, landed, from, photo };
+  return { on, get down() { return st.down; }, donors, offer, run, eur, fxReady, landed, from, photo };
 })();
