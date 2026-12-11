@@ -38,7 +38,7 @@ window.DE = Object.assign(window.DE || {
   'Sačuvajte broj narudžbe koji vam prodavac pokaže, pa kliknite dugme ispod: „Platite dostavu i carinu".': 'Notieren Sie die Bestellnummer, die der Verkäufer Ihnen anzeigt, und klicken Sie dann unten auf „Versand und Zoll bezahlen".',
   'Broj dijela:': 'Teilenummer:',
   'Najrelevantnije': 'Passt am besten', 'Najbrža dostava': 'Schnellste Lieferung', 'Najbliže (Crna Gora → Srbija → EU)': 'Nächste zuerst (Montenegro → Serbien → EU)', 'Najbliže': 'Nächste zuerst', 'Redoslijed': 'Sortieren',
-  'U prodavnici u Crnoj Gori': 'Im Laden in Montenegro', 'Iz Srbije: 3–5 dana': 'Aus Serbien: 3–5 Tage', 'Iz EU: 7–10 dana': 'Aus der EU: 7–10 Tage',
+  'U prodavnici u Crnoj Gori': 'Im Laden in Montenegro', 'Iz Srbije poštom: 1–3 sedmice sa carinjenjem': 'Aus Serbien per Post: 1–3 Wochen inkl. Verzollung', 'Iz EU: 7–10 dana': 'Aus der EU: 7–10 Tage',
   'kod prodavca': 'beim Verkäufer', 'cijene u € su približne, po današnjem kursu': 'Preise zum heutigen Kurs in € umgerechnet',
   'KS': 'PS',
   'Platite našu uslugu': 'Versand bezahlen',}, {

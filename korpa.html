@@ -7,13 +7,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css?v=20261211s">
+<link rel="stylesheet" href="site.css?v=20261211t">
 </head>
 <body>
 <main class="pg"><div class="wrap" id="root"></div></main>
-<script src="suppliers.js?v=20261211s"></script>
-<script src="de.js?v=20261211s"></script>
-<script src="common.js?v=20261211s"></script>
+<script src="suppliers.js?v=20261211t"></script>
+<script src="de.js?v=20261211t"></script>
+<script src="common.js?v=20261211t"></script>
 <script>
 {
 const {$,esc,byId,price,eur,cart,T,pkey}=Z;
@@ -52,7 +52,7 @@ function render(){
   <div>
     <div class="box">${ls.map(l=>`<div class="line"><div><a href="deo.html?k=${encodeURIComponent(pkey(l.p))}"><b>${esc(l.p.name)}</b></a><div style="margin:2px 0"><span class="badge ${l.p.or?'b-or':'b-zm'}">${l.p.or?'Original':'Zamjenski'}</span>${Z.srcBadge(l.p)}</div><div class="meta"><span><span>${esc(l.p.brand)}</span> ${esc(l.p.art)}</span><span>${esc(l.p.car)}</span><span>${esc(l.p.sup)}</span></div></div>
       <span class="qty"><button type="button" data-q="${l.id}" data-d="-1" aria-label="−">−</button><input value="${l.q}" readonly aria-label="Količina"><button type="button" data-q="${l.id}" data-d="1" aria-label="+">+</button></span>
-      <b style="white-space:nowrap">${eur(l.pr.total*l.q)}</b><button class="x" type="button" data-rm="${l.id}">Ukloni</button></div>`).join('')}</div>
+      <b style="white-space:nowrap">${eur((l.pr.total??l.pr.part)*l.q)}</b><button class="x" type="button" data-rm="${l.id}">Ukloni</button></div>`).join('')}</div>
     <form id="fo" novalidate>
     <h2 class="sec">Kupac</h2>
     <div class="opts" style="grid-template-columns:1fr 1fr">${opt('who','fiz','Fizičko lice','')}${opt('who','firm','Firma ili servis','Pravna lica imaju posebne cijene.')}</div>

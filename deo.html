@@ -7,13 +7,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css?v=20261211s">
+<link rel="stylesheet" href="site.css?v=20261211t">
 </head>
 <body>
 <main class="pg"><div class="wrap" id="root"></div></main>
-<script src="suppliers.js?v=20261211s"></script>
-<script src="de.js?v=20261211s"></script>
-<script src="common.js?v=20261211s"></script>
+<script src="suppliers.js?v=20261211t"></script>
+<script src="de.js?v=20261211t"></script>
+<script src="common.js?v=20261211t"></script>
 <script>
 {
 const {$,esc,P,byId,price,eur,cart,T,FX,pkey}=Z;
@@ -48,7 +48,7 @@ function offer(p,i,o){const x=price(p),cheap=o.length>1&&i===0,fastD=Math.min(..
    :`<tr><td>Dio (plaćate prodavcu na njegovom sajtu)</td><td>${eur(x.part)}</td></tr><tr><td>Dostava do Crne Gore</td><td>${eur(x.ship)}</td></tr><tr><td>PDV 21% i carina (Crna Gora)</td><td>${eur(x.vat)}</td></tr><tr><td>Naša usluga</td><td>${eur(x.svc)}</td></tr><tr class="tot"><td>Ukupno</td><td>${eur(x.total)}</td></tr>`;
   return `<article class="of${cheap?' of-best':''}${p.id===oid?' of-hl':''}${p.src==='me'?' row-me':''}" id="o-${p.id}">
   <div class="ofh"><b class="ofn">${FX('offerN',i+1)}</b>${cheap?'<span class="badge b-best">Najpovoljnije</span>':''}${fast?'<span class="badge b-fast">Najbrže</span>':''}${Z.srcBadge(p)}<span class="ofs">${esc(p.sup)}</span></div>
-  <div class="ofb"><div><div class="meta" style="margin-bottom:4px"><span><b>${esc(p.brand)}</b> ${esc(p.art)}</span></div>${Z.avail(p)}
+  <div class="ofb"><div><div class="meta" style="margin-bottom:4px"><span><b>${esc(p.brand)}</b> ${esc(p.art)}</span></div>${Z.avail(p)}${p.src==='me'?'':Z.limBadge(x.lim)}
     <table class="brk">${rows}</table></div>
     <div class="ofp"><span class="pz">${eur(x.total)}</span><small>Konačna cijena</small>${Z.goBtn(p)}</div></div>
   <details class="ret"><summary>Povrat i garancija</summary><p>${RET[p.src]}</p><p class="draft">Nacrt teksta — provjerava pravnik</p></details>

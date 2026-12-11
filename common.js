@@ -62,17 +62,20 @@ function supLink(s,n){if(!s)return '#';if(!s.tpl||!n)return s.site;const b=x=>bt
 const offerNo=p=>p.oem[0];
 const offerLink=p=>supLink(supById(p.shop),offerNo(p));
 
-/* --- cijena za kupca (formula primjer): dio + dostava do CG + PDV 21% i carina u CG + naša usluga --- */
+/* --- cijena za kupca: dio + dostava do CG + carinjenje i PDV 21% u CG + naša usluga (10% od svega, najmanje 10 €). Igor, 11.12. --- */
 const r2=x=>Math.round(x*100)/100;
-function price(p){if(p.src==='me')return {me:1,total:p.retail};const part=p.base,ship=p.ship??Math.max(6,part*.07),vat=(part+ship)*.21,total=Math.round(part+ship+vat+Math.max(4,part*.12));
-  return {part:r2(part),ship:r2(ship),vat:r2(vat),svc:r2(total-r2(part)-r2(ship)-r2(vat)),total}}
-const eur=x=>(Math.round(x*100)/100).toLocaleString('de-DE',{minimumFractionDigits:x%1?2:0,maximumFractionDigits:2})+' €';
+function price(p){if(p.src==='me')return {me:1,total:p.retail};
+  if(p.src==='eu'){const z=sizeOf(p.name,p.base);return {part:r2(p.base),ship:null,vat:null,svc:null,total:null,sort:p.base,eu:1,lim:z.lim,size:z.size}}const part=p.base,z=sizeOf(p.name,part),zone=p.src==='rs'?'rs':'eu',x=payCalc(zone,part,z.size==='XL'?'L':z.size,'pak',p.src==='eu'?p.ship:null),
+  total=Math.round(part+x.total),ship=x.ship,vat=r2(x.vat+x.fees);
+  return {part:r2(part),ship,vat,svc:r2(total-r2(part)-ship-vat),total,lim:z.lim,size:z.size}}
+const ptot=p=>{const x=price(p);return x.total??x.sort};
+const eur=x=>x==null||isNaN(x)?'—':(Math.round(x*100)/100).toLocaleString('de-DE',{minimumFractionDigits:x%1?2:0,maximumFractionDigits:2})+' €';
 
 /* --- proizvod = grupa dijela + (original ili marka zamjenskog dijela); ponude različitih dobavljača idu u jedan proizvod --- */
 const pkey=p=>p.g+'~'+(p.or?'OR':p.brand);
 const bname=b=>String(b).replace(/\s*\(.*\)\s*$/,'');
 function products(list){const m=new Map();for(const p of list){const k=pkey(p);if(!m.has(k))m.set(k,[]);m.get(k).push(p)}
-  return [...m].map(([k,o])=>{o=[...o].sort((a,b)=>price(a).total-price(b).total||a.days-b.days);const t=o.map(x=>price(x).total),cnt={rs:0,eu:0,me:0};for(const x of o)cnt[x.src]++;
+  return [...m].map(([k,o])=>{o=[...o].sort((a,b)=>ptot(a)-ptot(b)||a.days-b.days);const t=o.map(ptot),cnt={rs:0,eu:0,me:0};for(const x of o)cnt[x.src]++;
     return {k,g:o[0].g,or:o[0].or,p:o[0],offers:o,name:o[0].name,car:o[0].car,kat:o[0].kat,min:Math.min(...t),max:Math.max(...t),fast:Math.min(...o.map(x=>x.days)),
       brands:[...new Set(o.map(x=>bname(x.brand)))],arts:[...new Set(o.map(x=>x.art))],oem:[...new Set(o.flatMap(x=>x.oem))],cnt,stock:o.some(x=>x.stock>0)}})}
 const product=k=>products(P.filter(p=>pkey(p)===k))[0];
@@ -146,49 +149,109 @@ function allSup(n,onlyLocal){const row=(s,g)=>{const has=!!s.tpl;return `<li cla
   <p class="bsub">Klik vodi na sajt prodavca, pretraga po broju se otvara odmah. Dio naručujete i plaćate kod prodavca. Ako vam treba pomoć, <a href="#" data-chat>pišite nam u četu</a>.</p>
   ${SGRP.filter(([g])=>!onlyLocal||g==='me').map(([g,t,h,f])=>{const l=SUP.filter(f).sort((a,b)=>(b.tpl?1:0)-(a.tpl?1:0)||b.ok-a.ok||a.name.localeCompare(b.name));return l.length?`<details class="spg"${g==='me'?' open':''}><summary><b>${t}</b> · ${l.length}</summary><p class="meta">${h}</p><ul class="spl">${l.map(s=>row(s,g)).join('')}</ul></details>`:''}).join('')}</section>`}
 
-/* --- plaćanje naše usluge: dostava do CG, carina i PDV CG, naša provizija (tarife su primjer) --- */
-const TAR={rs:{S:12,M:20,L:35,XL:70},eu:{S:25,M:40,L:70,XL:140}};
-function payCalc(zone,part,size){const ship=TAR[zone][size],vat=(part+ship)*.21,svc=Math.max(4,part*.12);return {ship:r2(ship),vat:r2(vat),svc:r2(svc),total:r2(ship+vat+svc)}}
+/* --- dostava i plaćanje naše usluge ---
+   Srbija → CG poštom (posta.rs, postacg.me, provjereno 10.12.2026): EMS 2–4 dana ili obični paket 5–10 dana, do 30 kg, najduža strana do 1,5 m.
+   Carinjenje Pošta CG: 4 € predaja carini + 24,20 € deklaracija ako je dio skuplji od 150 €; carina ~1% preko 150 € (procjena).
+   EU: tarife su još primjer. Naša usluga: 10% od cijelog iznosa, najmanje 10 €. */
+const POST={ems:{S:20.3,M:50.4,L:125.6},pak:{S:19.1,M:36.2,L:79}},TAR_EU={S:25,M:40,L:70};
+const CG_PRED=4,CG_DECL=24.2,DUTY=.01,FEE=.10,FEE_MIN=10;
+function payCalc(zone,part,size,how='ems',shipFix=null){if(size==='XL')return null;
+  const ship=shipFix!=null?shipFix:zone==='rs'?POST[how==='pak'?'pak':'ems'][size]:TAR_EU[size],fees=zone==='rs'?CG_PRED+(part>150?CG_DECL:0):0,
+    duty=part>150?(part+ship)*DUTY:0,vat=(part+ship+duty)*.21,svc=Math.max(FEE_MIN,(part+ship+fees+duty+vat)*FEE);
+  return {ship:r2(ship),fees:r2(fees+duty),vat:r2(vat),svc:r2(svc),total:r2(ship+fees+duty+vat+svc)}}
+/* --- ograničenja prevoza: preveliko/preteško za poštu (motor, mjenjač, branik, vrata…) i opasno (akumulator, airbag, zatezač pojasa).
+   Po nazivu dijela, okvirno. Takve dijelove šaljemo posebno: kupac piše menadžeru. Igor, 11.12. */
+const fold=s=>String(s||'').toLowerCase().replace(/đ/g,'dj').normalize('NFD').replace(/[̀-̆̈-ͯ]/g,'');
+const RX_DNG=/akumulator|акумулатор|аккумулятор|starterbatter|\bbatter(y|ie)\b|airbag|zracn\S* jastu|vazdusn\S* jastu|ваздушн\S* јастук|подушк\S* безопасн|zatezac\S* (sigurnosn\S* )?pojas|pirotehn|pretensioner|gurtstraffer|gurtstrammer|пиропатрон|натяжител\S* ремн\S* безопасн|затезач\S* појас/;
+const RX_DNG_NO=/senzor|sensor|датчик|сензор|kabl|kabel|klem|terminal|nosac|drzac|halter|spiral|kontakt|clock|poklopac|cover|kutij|punjac|charger|upravljack|steuerger|control unit|blok/;
+const RX_BIG=/(^|[\s,(])motor(\s+(komplet\S*|bez\S*|\d[\d.,]*)|\s*$)|engine assembly|complete engine|komplettmotor|austauschmotor|motorblock|blok motora|engine block|двигател\S* в сборе|мотор у склопу|m[je]{1,2}njac|мењач|коробк\S* передач|getriebe|gearbox|transmission|branik|браник|бампер|stossstange|stoßstange|bumper|hauba|poklopac motora|motorhaube|bonnet|капот|хауба|(^|\s)vrata|\bdoor\b|(^|\s)tur\b|двер|(^|\s)врата|vjetrobran|vetrobran|windscreen|windshield|frontscheibe|ветробран|лобов\S* стекл|kardan|propshaft|cardan|кардан|diferencijal|differential|differenzial|диференцијал|дифференциал/;
+const RX_BIG_NO=/nosac|drzac|halter|bracket|lajsn|kopc|clip|brav|lock|ruck|rucic|handle|zaptiv|seal|dichtung|podizac|regulator|senzor|sensor|filter|ulj|\boil\b|\bol\b|lezaj|bearing|lager|podlog|pumpa|pump|hladnjak|kuciste|housing|cover|gum|opruga|spring|sajl|cable|kabl|retrovizor|mirror|spiegel|zvucnik|maska|grill|resetk|blende|sarke|hinge|scharnier|mount|lenkgetriebe|semering|crijev|hose|vijak|bolt|schraube|sijalic|lamp|svjetl|svetl|prekidac|switch|прокладк|сальник|датчик|опор|подушк|кронштейн|замок|ручк|уплотн|трос|петл|фильтр|масл|насос/;
+const RX_L=/radilic|радилиц|коленвал|коленчат|crankshaft|kurbelwelle|glava motora|glava cilindr|cylinder head|zylinderkopf|головк\S* блок|zamajac|zamajc|flywheel|schwungrad|маховик|замајац|kvacil|clutch kit|kupplungssatz|сцеплени|квачил|turbo|турб|letva volana|letva upravlj|steering rack|lenkgetriebe|рулев\S* рейк|poluosovin|drive ?shaft|antriebswelle|полуос|kompresor klim|ac compressor|klimakompressor|компрессор кондиц/;
+const RX_M=/pumpa|pump|насос|brizgalj|injektor|injector|форсунк|alternator|lichtmaschine|генератор|anlaser|starter|стартер|amortizer|shock|stossdampfer|stoßdampfer|амортиз|disk|disc|bremsscheibe|диск|hladnjak|radiator|kuhler|радиатор|bregast|camshaft|nockenwelle|распредвал|kais|timing|zahnriemen|ремн|lanac|chain|kette|цеп|(^|\s)far(\s|$)|headlight|scheinwerfer|фар/;
+const RX_SMALL=/senzor|sensor|датчик|сензор|zaptiv|seal|dichtung|semering|прокладк|сальник|crijev|hose|schlauch|vijak|bolt|schraube|lezaj|bearing|filter|фильтр/;
+function sizeOf(name,eur){const n=fold(name);
+  if(RX_DNG.test(n)&&!RX_DNG_NO.test(n))return {size:'M',lim:'danger'};
+  if(RX_BIG.test(n)&&!RX_BIG_NO.test(n))return {size:'XL',lim:'big'};
+  const small=RX_SMALL.test(n);
+  if(!small&&RX_L.test(n))return {size:'L',lim:null};
+  if(!small&&RX_M.test(n))return {size:'M',lim:null};
+  return {size:eur!=null&&eur>60&&!small?'M':'S',lim:null}}
+const LIM_TXT={big:'Dimenzije ili težina ovog dijela prelaze granice pošte (do 30 kg, najduža strana do 1,5 m). Šaljemo ga posebnom pošiljkom (DHL, FedEx ili teretni prevoz). Rok i cijenu dogovorite s našim menadžerom.',
+  danger:'Za ovaj dio postoje ograničenja u prevozu: akumulatori, vazdušni jastuci i zatezači pojaseva ne idu poštom. Javite se našem menadžeru, dogovorićemo prevoz posebno.'};
+const LIM_BADGE={big:'⚠ Velik ili težak: dostava posebno, preko menadžera',danger:'⚠ Ograničen prevoz: preko menadžera'};
+const limBadge=k=>k?`<div class="limb lim-${k}"><span>${LIM_BADGE[k]}</span></div>`:'';
+/* bilježimo koliko često se takvi dijelovi pojavljuju (KV, prefiks fb:, tekst počinje sa [LIMIT]); najviše 6 zapisa po stranici */
+let limN=0;const limSeen=new Set();
+function limLog(kind,where,info){const k=kind+'|'+where+'|'+(info.name||'')+'|'+(info.art||'');if(limSeen.has(k)||limN>=6)return;limSeen.add(k);limN++;
+  try{const ss=JSON.parse(sessionStorage.getItem('zp_lim')||'[]');if(ss.includes(k))return;ss.push(k);sessionStorage.setItem('zp_lim',JSON.stringify(ss.slice(-200)))}catch(e){}
+  const api=(window.CATALOG_API||'https://zapchasti-catalog.monte-gorodnichii.workers.dev').replace(/\/+$/,'');
+  const text=`[LIMIT ${kind}] ${where}: ${info.name||''} | ${info.art||''} | ${info.eur!=null?info.eur+' €':''} | ${info.zone||''} | q=${new URLSearchParams(location.search).get('q')||''}`;
+  try{fetch(api+'/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,page:location.href,lang:L}),keepalive:true}).catch(()=>{})}catch(e){}}
+const SZ_OPT=[['S','S: do 2 kg (filter, senzor, pločice)'],['M','M: do 10 kg (pumpa, brizgaljke, amortizer, set kaiša)'],['L','L: do 30 kg, do 1,5 m (radilica, glava motora, zamajac, turbina)'],['XL','XL: preko 30 kg ili duže od 1,5 m (motor, mjenjač, branik, vrata)']];
+const HOW_OPT=[['pak','Obični poštanski paket','5–10 dana + carinjenje'],['ems','EMS pošta','2–4 dana + carinjenje']];
+function payRows(x){return `<tr><td>Dostava do Crne Gore</td><td>${eur(x.ship)}</td></tr><tr><td>Carinjenje i carina (Crna Gora)</td><td>${eur(x.fees)}</td></tr><tr><td>PDV 21% (Crna Gora)</td><td>${eur(x.vat)}</td></tr><tr><td>Naša usluga (10%, najmanje 10 €)</td><td>${eur(x.svc)}</td></tr><tr class="tot"><td>Plaćate nama</td><td>${eur(x.total)}</td></tr>`}
+/* EU (osim prodavaca koji sami šalju): cijenu dostave još ne znamo, crtice. Igor, 11.12. */
+const EU_ROWS='<tr><td>Dostava do Crne Gore</td><td>—</td></tr><tr><td>Carinjenje i carina (Crna Gora)</td><td>—</td></tr><tr><td>PDV 21% (Crna Gora)</td><td>—</td></tr><tr><td>Naša usluga (10%, najmanje 10 €)</td><td>—</td></tr><tr class="tot"><td>Plaćate nama</td><td>—</td></tr>';
+/* zajednički dio oba prozora: veličina, način dostave (dugmad s cijenom i rokom), tabela ili poruka „pišite menadžeru“ */
+function payBody(zone,size,lim){return `<label>Veličina paketa<select id="pay-z">${SZ_OPT.map(([v,t])=>`<option value="${v}"${v===size?' selected':''}>${t}</option>`).join('')}</select></label>
+  ${zone==='rs'?`<fieldset class="howf" id="pay-hw"><legend>Dostava poštom iz Srbije</legend>${HOW_OPT.map(([v,t,dd],i)=>`<label class="howo"><input type="radio" name="pay-h" value="${v}"${i?'':' checked'}><span class="hown">${t}</span><span class="howd">${dd}</span><b class="howp" data-how="${v}"></b></label>`).join('')}</fieldset>`
+   :`<p class="paylim" style="display:block;margin:0"><span>Cijenu dostave iz EU do Crne Gore još utvrđujemo. Pišite menadžeru u četu, izračunaćemo je za vaš dio.</span></p>`}
+  <div class="paylim" id="pay-lim" hidden><p id="pay-limt"></p><button class="btn" type="button" id="pay-mgr">Pišite menadžeru u četu</button></div>
+  <table class="brk" id="pay-t"></table>${zone==='rs'?'<p class="meta" style="display:block;margin:0">Pošta prevozi dio za navedeni broj dana. Carinjenje u Crnoj Gori traje obično od 1 dana do 2 sedmice: kad vas pošta pozove, ponesite saobraćajnu dozvolu vozila (fotografiju ili kopiju).</p>':''}`}
+function payWire(d,zone,get,lim0,info){const box=d.querySelector('#pay-lim'),tab=d.querySelector('#pay-t'),go=d.querySelector('#pay-go'),hw=d.querySelector('#pay-hw');
+  const calc=()=>{const size=d.querySelector('#pay-z').value,lim=lim0||(size==='XL'?'big':null),part=get();
+    box.hidden=!lim;tab.hidden=!!lim;if(hw)hw.hidden=!!lim;if(go)go.hidden=!!lim||zone!=='rs';
+    if(lim){d.querySelector('#pay-limt').textContent=LIM_TXT[lim];limLog(lim0?lim:'XL','pay',info)}
+    else if(zone!=='rs')tab.innerHTML=EU_ROWS;
+    else{const how=(d.querySelector('input[name="pay-h"]:checked')||{}).value||'pak';
+      for(const b of d.querySelectorAll('.howp'))b.textContent=eur(payCalc(zone,part,size,b.dataset.how).ship);
+      tab.innerHTML=payRows(payCalc(zone,part,size,how))}
+    tr(d)};
+  d.querySelector('#pay-mgr').addEventListener('click',()=>{d.close();chatOpen(true)});
+  return calc}
 function pay(opt={}){let d=document.getElementById('paydlg');if(d)d.remove();
   if(opt.live)return payLive(opt.live);
-  const p=opt.id?byId(opt.id):null,s0=supById(opt.sup||(p&&p.shop)),list=SUP.filter(s=>s.me!=='local');
+  const p=opt.id?byId(opt.id):null,s0=supById(opt.sup||(p&&p.shop)),list=SUP.filter(s=>s.me!=='local'),z=p?sizeOf(p.name,p.base):{size:'M',lim:null};
+  const zoneOf=()=>{const s=supById(d.querySelector('#pay-s').value)||{};return (s.country==='RS'||s.country==='BA')?'rs':'eu'};
+  const zone0=s0&&(s0.country==='RS'||s0.country==='BA')?'rs':p&&p.src==='rs'?'rs':'eu';
   document.body.insertAdjacentHTML('beforeend',`<dialog class="paydlg" id="paydlg" aria-labelledby="payh"><form method="dialog" class="payf">
   <h2 id="payh">Platite dostavu i carinu</h2>
   <p class="meta" style="display:block">Dio ste naručili i platili kod prodavca. Ovdje plaćate nama: dostavu do Crne Gore, carinu i PDV 21% i našu uslugu.</p>
   <label>Prodavac<select id="pay-s">${list.map(s=>`<option value="${esc(s.id)}"${s0&&s.id===s0.id?' selected':''}>${esc(s.name)} · ${esc(s.country)}</option>`).join('')}</select></label>
   <label>Broj narudžbe kod prodavca<input id="pay-o" autocomplete="off" placeholder="npr. ND-100144"></label>
   <label>Cijena dijela kod prodavca, €<input id="pay-p" type="number" min="0" step="0.01" value="${p?price(p).part:100}"></label>
-  <label>Veličina paketa<select id="pay-z"><option value="S">S: do 2 kg (filter, senzor, pločice)</option><option value="M" selected>M: do 10 kg (pumpa, brizgaljke, set zupčastog kaiša)</option><option value="L">L: do 30 kg (pumpa visokog pritiska, turbina, anlaser)</option><option value="XL">XL: preko 30 kg (mjenjač, motor, zamajac)</option></select></label>
+  <div id="pay-body">${payBody(zone0,z.size,z.lim)}</div>
   <label>Ime i telefon<input id="pay-c" autocomplete="name" placeholder="Marko, +382 6x xxx xxx"></label>
-  <table class="brk" id="pay-t"></table>
-  <p class="meta" style="display:block">Tarife su primjer. Adresu za dostavu kod prodavca šaljemo vam u četu nakon plaćanja.</p>
+  <p class="meta" style="display:block" id="pay-note"></p>
   <div class="payb"><button class="btn" type="button" id="pay-go">Platite karticom</button><button class="ghost" value="x">Zatvori</button></div>
   <p class="chatok" id="pay-ok" role="status" hidden>Plaćanje primljeno (maket). Javićemo se u četu.</p></form></dialog>`);
   d=document.getElementById('paydlg');
-  let fromOffer=p&&p.src!=='me'?price(p):null;/* otvoreno iz ponude: isti iznosi kao u ponudi, dok kupac ne promijeni polja */
-  const calc=e=>{if(e)fromOffer=null;const s=supById(d.querySelector('#pay-s').value)||{},zone=(s.country==='RS'||s.country==='BA')?'rs':'eu',x=fromOffer?{ship:fromOffer.ship,vat:fromOffer.vat,svc:fromOffer.svc,total:r2(fromOffer.ship+fromOffer.vat+fromOffer.svc)}:payCalc(zone,+d.querySelector('#pay-p').value||0,d.querySelector('#pay-z').value);
-    d.querySelector('#pay-t').innerHTML=`<tr><td>Dostava do Crne Gore</td><td>${eur(x.ship)}</td></tr><tr><td>PDV 21% i carina (Crna Gora)</td><td>${eur(x.vat)}</td></tr><tr><td>Naša usluga</td><td>${eur(x.svc)}</td></tr><tr class="tot"><td>Plaćate nama</td><td>${eur(x.total)}</td></tr>`;tr(d)};
-  d.addEventListener('input',calc);d.querySelector('#pay-go').addEventListener('click',()=>{d.querySelector('#pay-ok').hidden=false;tr(d)});
+  let zone=zone0,calc;
+  const note=()=>{d.querySelector('#pay-note').textContent=zone==='rs'?'Tarife pošte Srbije i Pošte Crne Gore (decembar 2026), carina je procjena. Adresu za dostavu kod prodavca šaljemo vam u četu nakon plaćanja.':'Tarife za EU su primjer. Adresu za dostavu kod prodavca šaljemo vam u četu nakon plaćanja.'};
+  const wire=()=>{calc=payWire(d,zone,()=>+d.querySelector('#pay-p').value||0,z.lim,{name:p?p.name:'',art:p?p.art:'',eur:p?p.base:null,zone});note()};
+  wire();
+  d.addEventListener('input',e=>{if(e.target.id==='pay-s'){const nz=zoneOf();if(nz!==zone){const sz=d.querySelector('#pay-z').value;zone=nz;d.querySelector('#pay-body').innerHTML=payBody(zone,sz,z.lim);wire()}}calc()});
+  d.querySelector('#pay-go').addEventListener('click',()=>{d.querySelector('#pay-ok').hidden=false;tr(d)});
   d.addEventListener('close',()=>d.remove());calc();tr(d);d.showModal()}
 /* plaćanje prije otvaranja prodavca (Srbija/EU): prodavac se ne imenuje; poslije uspjeha šaljemo događaj zp:paid */
-function payLive(L){let d=document.getElementById('paydlg');if(d)d.remove();
+function payLive(L0){let d=document.getElementById('paydlg');if(d)d.remove();
+  const zone=L0.zone==='rs'?'rs':'eu',z=sizeOf(L0.title||'',L0.part);
   document.body.insertAdjacentHTML('beforeend',`<dialog class="paydlg" id="paydlg" aria-labelledby="payh"><form method="dialog" class="payf">
   <h2 id="payh">Platite dostavu i carinu</h2>
   <p class="meta" style="display:block">Plaćate nama: dostavu do Crne Gore, carinu i PDV 21% i našu uslugu. Poslije plaćanja otvara se stranica dijela kod prodavca.</p>
-  <p style="margin:0"><b>${esc(L.name||'')}</b> · <span>${L.zone==='rs'?'Prodavac iz Srbije':'Prodavac iz EU'}</span></p>
-  <label>Cijena dijela kod prodavca, €<input id="pay-p" type="number" min="0" step="0.01" value="${L.part!=null?L.part:100}"></label>
-  <label>Veličina paketa<select id="pay-z">${[['S','S: do 2 kg (filter, senzor, pločice)'],['M','M: do 10 kg (pumpa, brizgaljke, set zupčastog kaiša)'],['L','L: do 30 kg (pumpa visokog pritiska, turbina, anlaser)'],['XL','XL: preko 30 kg (mjenjač, motor, zamajac)']].map(([v,t])=>`<option value="${v}"${v===(L.size||'M')?' selected':''}>${t}</option>`).join('')}</select></label>
+  <p style="margin:0"><b>${esc(L0.name||'')}</b> · <span>${zone==='rs'?'Prodavac iz Srbije':'Prodavac iz EU'}</span></p>
+  ${L0.title?`<p class="meta" style="display:block;margin:0">${esc(L0.title)}</p>`:''}
+  <label>Cijena dijela kod prodavca, €<input id="pay-p" type="number" min="0" step="0.01" value="${L0.part!=null?L0.part:100}"></label>
+  ${payBody(zone,z.size,z.lim)}
   <label>Ime i telefon<input id="pay-c" autocomplete="name" placeholder="Marko, +382 6x xxx xxx"></label>
-  <table class="brk" id="pay-t"></table>
-  <p class="meta" style="display:block">Tarife su primjer. Plaćanje karticom preko banke (terminal se još povezuje).</p>
+  <p class="meta" style="display:block">${zone==='rs'?'Tarife pošte Srbije i Pošte Crne Gore (decembar 2026), carina je procjena. Plaćanje karticom preko banke (terminal se još povezuje).':'Tarife za EU su primjer. Plaćanje karticom preko banke (terminal se još povezuje).'}</p>
   <div class="payb"><button class="btn" type="button" id="pay-go">Platite karticom</button><button class="ghost" value="x">Zatvori</button></div>
   <p class="chatok" id="pay-ok" role="status" hidden>Plaćanje primljeno (maket). Stranica dijela kod prodavca je otvorena za vas.</p></form></dialog>`);
   d=document.getElementById('paydlg');
-  const calc=()=>{const x=payCalc(L.zone==='rs'?'rs':'eu',+d.querySelector('#pay-p').value||0,d.querySelector('#pay-z').value);
-    d.querySelector('#pay-t').innerHTML=`<tr><td>Dostava do Crne Gore</td><td>${eur(x.ship)}</td></tr><tr><td>PDV 21% i carina (Crna Gora)</td><td>${eur(x.vat)}</td></tr><tr><td>Naša usluga</td><td>${eur(x.svc)}</td></tr><tr class="tot"><td>Plaćate nama</td><td>${eur(x.total)}</td></tr>`;tr(d)};
+  const calc=payWire(d,zone,()=>+d.querySelector('#pay-p').value||0,z.lim,{name:L0.title||'',art:L0.name||'',eur:L0.part,zone});
   d.addEventListener('input',calc);
   /* MAKET: pravi terminal (Lovćen banka) potvrđuje plaćanje serveru, server tek tada daje link prodavca */
-  d.querySelector('#pay-go').addEventListener('click',()=>{d.querySelector('#pay-ok').hidden=false;tr(d);setTimeout(()=>{document.dispatchEvent(new CustomEvent('zp:paid',{detail:{key:L.key}}));d.close()},1200)});
+  d.querySelector('#pay-go').addEventListener('click',()=>{d.querySelector('#pay-ok').hidden=false;tr(d);setTimeout(()=>{document.dispatchEvent(new CustomEvent('zp:paid',{detail:{key:L0.key}}));d.close()},1200)});
   d.addEventListener('close',()=>d.remove());calc();tr(d);d.showModal()}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-pay],[data-pay-sup]');if(!a)return;e.preventDefault();pay({id:a.dataset.pay||'',sup:a.dataset.paySup||''})});
 function offerRow(p,detailsOnly){const pr=price(p),u=`deo.html?k=${encodeURIComponent(pkey(p))}`;return `<div class="row${p.src==='me'?' row-me':''}"><a class="ph" href="${u}" aria-label="${esc(p.name)}">${icDraw}</a><div>
@@ -286,7 +349,7 @@ const rnd=n=>String(Math.floor(Math.random()*9*10**(n-1))+10**(n-1));
 const ORET={rs:'Povrat: po uslovima prodavca, 14 dana od prijema. Slanje nazad u Srbiju plaćate vi.',eu:'Povrat: po uslovima prodavca iz EU. Slanje nazad je sporo i skupo.'};
 const icLock='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
 let O=null;
-function oSums(){const s={part:0,us:0,total:0};for(const l of O.items){s.part+=l.pr.part*l.q;s.us+=(l.pr.total-l.pr.part)*l.q;s.total+=l.pr.total*l.q}
+function oSums(){const s={part:0,us:0,total:0};for(const l of O.items){s.part+=l.pr.part*l.q;s.us+=((l.pr.total??l.pr.part)-l.pr.part)*l.q;s.total+=(l.pr.total??l.pr.part)*l.q}
   s.dl=O.d.dl==='kur'?DLK:0;s.us=r2(s.us+s.dl);s.total=r2(s.total+s.dl);s.part=r2(s.part);return s}
 const oDays=()=>Math.max(...O.items.map(l=>l.p.days))+2;
 const oFoc=()=>[...O.el.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea,[tabindex]:not([tabindex="-1"])')].filter(e=>e.offsetParent!==null);
@@ -530,7 +593,34 @@ Object.assign(D,{
 'Iznos se sada samo rezerviše na kartici. Naplaćuje se tek kad prodavac izda predračun.':['Right now the amount is only put on hold. You’re charged once the seller issues the invoice.','Сейчас сумма только блокируется. Списание будет, когда продавец выставит счёт.'],
 'Prihvatam uslove platnog servisa i rezervaciju iznosa':['I accept the payment service terms and the hold on my card','Принимаю условия платёжного сервиса и блокировку суммы на карте']});
 const SRC_CLS={rs:'b-rs',eu:'b-eu',me:'b-me'},SRC_TXT={rs:'Iz Srbije',eu:'Iz EU',me:'U Crnoj Gori'};
-return {payCalc,TA,trTitle,langUi,bindLang,SRC_CLS,SRC_TXT,goBtn,allSup,pay,offerLink,supLink,SUP,order,offerRow,avail,srcBadge,chips,shopBtn,bindTheme,themeUi,$,esc,norm,isVin,P,byId,price,eur,pkey,bname,products,product,cart,T,F,FX,trX,D,tr,init,chat,chatOpen,openChat:()=>chatOpen(true),icDraw,get L(){return L},setL(x){L=x;trChat()},ui};
+/* prevodi: dostava poštom i ograničenja prevoza (Igor, 11.12) */
+Object.assign(D,{
+'Dimenzije ili težina ovog dijela prelaze granice pošte (do 30 kg, najduža strana do 1,5 m). Šaljemo ga posebnom pošiljkom (DHL, FedEx ili teretni prevoz). Rok i cijenu dogovorite s našim menadžerom.':['This part is too big or too heavy to go by post (the limit is 30 kg and 1.5 m on the longest side). We’ll send it separately with DHL, FedEx or a freight company. Message our manager to agree on the price and delivery time.','Габариты или вес этой детали больше, чем принимает почта (до 30 кг, самая длинная сторона до 1,5 м). Отправим её отдельно: DHL, FedEx или грузовой перевозкой. Сроки и сумму согласуйте с нашим менеджером.'],
+'Za ovaj dio postoje ograničenja u prevozu: akumulatori, vazdušni jastuci i zatezači pojaseva ne idu poštom. Javite se našem menadžeru, dogovorićemo prevoz posebno.':['There are shipping restrictions on this part: batteries, airbags and seat belt pretensioners can’t go by post. Message our manager and we’ll arrange delivery separately.','На перевозку этой детали есть ограничения: аккумуляторы, подушки безопасности и пиропатроны ремней почтой не отправляют. Свяжитесь с нашим менеджером, договоримся о доставке отдельно.'],
+'⚠ Velik ili težak: dostava posebno, preko menadžera':['⚠ Large or heavy item: separate delivery, arranged with our manager','⚠ Крупная или тяжёлая деталь: доставка отдельно, через менеджера'],
+'⚠ Ograničen prevoz: preko menadžera':['⚠ Shipping restrictions: arranged with our manager','⚠ Ограничения на перевозку: через менеджера'],
+'S: do 2 kg (filter, senzor, pločice)':['S: up to 2 kg (filter, sensor, brake pads)','S: до 2 кг (фильтр, датчик, колодки)'],
+'M: do 10 kg (pumpa, brizgaljke, amortizer, set kaiša)':['M: up to 10 kg (pump, injectors, shock absorber, timing belt kit)','M: до 10 кг (насос, форсунки, амортизатор, комплект ремня)'],
+'L: do 30 kg, do 1,5 m (radilica, glava motora, zamajac, turbina)':['L: up to 30 kg and 1.5 m (crankshaft, cylinder head, flywheel, turbo)','L: до 30 кг и 1,5 м (коленвал, головка блока, маховик, турбина)'],
+'XL: preko 30 kg ili duže od 1,5 m (motor, mjenjač, branik, vrata)':['XL: over 30 kg or longer than 1.5 m (engine, gearbox, bumper, door)','XL: больше 30 кг или длиннее 1,5 м (двигатель, коробка, бампер, дверь)'],
+'EMS pošta: 2–4 dana':['Express post (EMS): 2–4 days','Почта EMS: 2–4 дня'],
+'Obični poštanski paket: 5–10 dana':['Standard parcel post: 5–10 days','Обычная посылка почтой: 5–10 дней'],
+'Dostava':['Delivery','Доставка'],
+'Carinjenje i carina (Crna Gora)':['Customs clearance and duty (Montenegro)','Растаможка и пошлина (Черногория)'],
+'PDV 21% (Crna Gora)':['21% VAT (Montenegro)','НДС 21% (Черногория)'],
+'Naša usluga (10%, najmanje 10 €)':['Our fee (10%, at least €10)','Наша услуга (10%, минимум 10 €)'],
+'Pišite menadžeru u četu':['Message our manager','Написать менеджеру в чат'],
+'Tarife pošte Srbije i Pošte Crne Gore (decembar 2026), carina je procjena. Adresu za dostavu kod prodavca šaljemo vam u četu nakon plaćanja.':['Prices are from Serbian Post and Montenegro Post (December 2026); the duty is an estimate. After you pay, we’ll send you the delivery address for the seller in the chat.','Тарифы Почты Сербии и Почты Черногории (декабрь 2026), пошлина ориентировочная. Адрес доставки для продавца пришлём вам в чат после оплаты.'],
+'Tarife za EU su primjer. Adresu za dostavu kod prodavca šaljemo vam u četu nakon plaćanja.':['EU prices are just an example for now. After you pay, we’ll send you the delivery address for the seller in the chat.','Тарифы для ЕС пока примерные. Адрес доставки для продавца пришлём вам в чат после оплаты.'],
+'Tarife pošte Srbije i Pošte Crne Gore (decembar 2026), carina je procjena. Plaćanje karticom preko banke (terminal se još povezuje).':['Prices are from Serbian Post and Montenegro Post (December 2026); the duty is an estimate. You pay by card through the bank (the payment terminal is still being connected).','Тарифы Почты Сербии и Почты Черногории (декабрь 2026), пошлина ориентировочная. Оплата картой через банк (терминал ещё подключается).'],
+'Tarife za EU su primjer. Plaćanje karticom preko banke (terminal se još povezuje).':['EU prices are just an example for now. You pay by card through the bank (the payment terminal is still being connected).','Тарифы для ЕС пока примерные. Оплата картой через банк (терминал ещё подключается).'],
+'Iz Srbije poštom: 1–3 sedmice sa carinjenjem':['From Serbia by post: 1–3 weeks including customs','Из Сербии почтой: 1–3 недели с растаможкой'],'5–10 dana + carinjenje':['5–10 days + customs clearance','5–10 дней + растаможка'],'2–4 dana + carinjenje':['2–4 days + customs clearance','2–4 дня + растаможка'],'Pošta prevozi dio za navedeni broj dana. Carinjenje u Crnoj Gori traje obično od 1 dana do 2 sedmice: kad vas pošta pozove, ponesite saobraćajnu dozvolu vozila (fotografiju ili kopiju).':['The post office delivers within the number of days shown. Customs clearance in Montenegro then usually takes anywhere from a day to two weeks. When the post office contacts you, have your car\u2019s registration document ready (a photo or a copy).','Почта везёт деталь указанное число дней. Растаможка в Черногории обычно занимает от 1 дня до 2 недель. Когда почта с вами свяжется, возьмите техпаспорт машины (фото или копию).'],'EMS pošta':['Express post (EMS)','Почта EMS'],'Obični poštanski paket':['Standard parcel post','Обычная посылка'],'2–4 dana':['2–4 days','2–4 дня'],'5–10 dana':['5–10 days','5–10 дней'],
+'Dostava poštom iz Srbije':['Delivery by post from Serbia','Доставка почтой из Сербии'],
+'Cijenu dostave iz EU do Crne Gore još utvrđujemo. Pišite menadžeru u četu, izračunaćemo je za vaš dio.':['We\u2019re still working out delivery prices from the EU to Montenegro. Message our manager and we\u2019ll work out the cost for your part.','Стоимость доставки из ЕС в Черногорию мы ещё уточняем. Напишите менеджеру в чат, рассчитаем для вашей детали.'],
+'dostava i carina do Crne Gore: —':['delivery and customs to Montenegro: —','доставка и таможня до Черногории: —'],
+'dio kod prodavca':['part from the seller','деталь у продавца'],
+'dostava i carina po dogovoru s menadžerom':['delivery and customs agreed with our manager','доставка и таможня по договорённости с менеджером']});
+return {ptot,payCalc,sizeOf,limBadge,limLog,LIM_TXT,TA,trTitle,langUi,bindLang,SRC_CLS,SRC_TXT,goBtn,allSup,pay,offerLink,supLink,SUP,order,offerRow,avail,srcBadge,chips,shopBtn,bindTheme,themeUi,$,esc,norm,isVin,P,byId,price,eur,pkey,bname,products,product,cart,T,F,FX,trX,D,tr,init,chat,chatOpen,openChat:()=>chatOpen(true),icDraw,get L(){return L},setL(x){L=x;trChat()},ui};
 })();
 
 /* „Prijavite grešku": dugme sa bubom na desnoj ivici ekrana, poruka ide na naš server (/feedback). Igor, 10.12. */

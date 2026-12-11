@@ -438,3 +438,17 @@ footer .wrap.legal{display:block;padding-top:14px;padding-bottom:14px}
 @media(prefers-reduced-motion:no-preference){#brands.pp>:not(.pp-row){animation:ppin .25s ease-out}}
 @keyframes ppin{from{opacity:0;transform:translateY(8px)}}
 @media(max-width:600px){.pp-row .br{width:96px}.pp-row .gen{width:130px}.pp-reset{margin-left:0}}
+/* ograničenja prevoza (preveliko/opasno): pločica u ponudi i poruka u prozoru plaćanja. Igor, 11.12. */
+.limb{margin:6px 0 2px;padding:6px 10px;border-radius:8px;font-size:13px;font-weight:600;line-height:1.35;background:rgba(196,110,0,.12);color:#8a4b00}
+.lim-danger{background:rgba(179,38,30,.10);color:#b3261e}
+.paylim{padding:12px 14px;border-radius:10px;background:rgba(196,110,0,.10);border:1px solid rgba(196,110,0,.35)}
+.paylim p{margin:0 0 10px;line-height:1.45}
+[data-theme=dark] .limb{color:#ffb74d}[data-theme=dark] .lim-danger{color:#ff8a80}
+.howf{border:0;margin:0;padding:0;display:grid;gap:8px}
+.howf legend{font-weight:600;margin-bottom:6px;padding:0}
+.howo{display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto auto;column-gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line,#d6dbe3);border-radius:10px;cursor:pointer}
+.howo input{grid-row:1/3;margin:0}
+.howo .hown{font-weight:600}.howo .howd{grid-column:2;font-size:13px;opacity:.75}
+.howo .howp{grid-column:3;grid-row:1/3;font-size:16px}
+.howo:has(input:checked){border-color:var(--accent,#1f5fd1);box-shadow:0 0 0 2px rgba(31,95,209,.18)}
+.howf[hidden],.paylim[hidden]{display:none}
