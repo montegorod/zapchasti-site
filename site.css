@@ -40,7 +40,7 @@ body.drawbg .hero{background-color:transparent}
 @media(max-width:600px){body.drawbg::before{-webkit-mask-size:880px auto;mask-size:880px auto}}
 /* varijante pozadine iz Gemini crteža (Igor 11.12): ?bg=pencil / ?bg=blueprint */
 body.drawbg.bg-pencil{background-color:light-dark(#c4c8cf,#0b0d10)}
-body.drawbg.bg-pencil::before{-webkit-mask:url(bg-pencil.webp) center/cover no-repeat;mask:url(bg-pencil.webp) center/cover no-repeat;background-color:light-dark(rgba(95,100,110,.15),rgba(150,158,170,.045));opacity:1}
+body.drawbg.bg-pencil::before{-webkit-mask:url(bg-pencil.webp) center/cover no-repeat;mask:url(bg-pencil.webp) center/cover no-repeat;background-color:light-dark(rgba(100,106,116,.23),rgba(150,158,170,.08));opacity:1}
 body.drawbg.bg-bp{background-color:light-dark(#d3ddef,#0c111a)}
 body.drawbg.bg-bp::before{-webkit-mask:url(bg-blueprint.webp) center/cover no-repeat;mask:url(bg-blueprint.webp) center/cover no-repeat;background-color:light-dark(rgba(31,79,216,.26),rgba(91,127,224,.16));opacity:1}
 .hero .wrap{padding-top:clamp(36px,6vw,80px);padding-bottom:clamp(30px,5vw,56px)}
