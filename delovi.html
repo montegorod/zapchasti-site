@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css?v=20261211x">
+<link rel="stylesheet" href="site.css?v=20261211y">
 </head>
 <body>
 <main class="pg"><div class="wrap pick">
@@ -37,13 +37,13 @@
     <div class="msg" id="msg" role="status" style="margin:12px 0 0;max-width:none"></div>
   </div>
 </div></main>
-<script src="suppliers.js?v=20261211x"></script>
-<script src="catalog.js?v=20261211x"></script>
-<script src="carsvg.js?v=20261211x"></script>
-<script src="models/index.js?v=20261211x"></script>
-<script src="donors.js?v=20261211x"></script>
-<script src="de.js?v=20261211x"></script>
-<script src="common.js?v=20261211x"></script>
+<script src="suppliers.js?v=20261211y"></script>
+<script src="catalog.js?v=20261211y"></script>
+<script src="carsvg.js?v=20261211y"></script>
+<script src="models/index.js?v=20261211y"></script>
+<script src="donors.js?v=20261211y"></script>
+<script src="de.js?v=20261211y"></script>
+<script src="common.js?v=20261211y"></script>
 <script>
 {
 const {$,esc,norm,P,eur,T,FX,price,pkey}=Z;
@@ -173,7 +173,9 @@ const selfShip=o=>grpOf(o.d)==='eu'&&SUPX(o.d).me==='yes';
 const doorEur=o=>o.eur==null||o.ship==null?null:Math.round(((o.eur+o.ship)*1.21+CLEAR_FEE)*100)/100;
 /* Srbija/EU preko nas: procjena ukupne cijene do kupca = dio + naša dostava + PDV 21% i carina + naša usluga (tarife iz common.js, veličina paketa po cijeni) */
 const limOf=o=>{const z=Z.sizeOf(o.name,o.eur);if(z.lim&&grpOf(o.d)!=='me'&&!selfShip(o))Z.limLog(z.lim,'list',{name:o.name,art:o.art,eur:o.eur,zone:grpOf(o.d)});return z};
-const ourTotal=o=>{if(o.eur==null)return null;const z=Z.sizeOf(o.name,o.eur),x=z.lim||grpOf(o.d)!=='rs'?null:Z.payCalc('rs',o.eur,z.size,'pak');return x?Math.round((o.eur+x.total)*100)/100:null};
+/* Srbija: dio + dostava prodavca do našeg prijema u Srbiji (procjena, kuriri od ~400 RSD) + naš obračun (pošta, carinjenje, PDV, usluga, banka). Igor, 11.12. */
+const SRB_DOM=4;
+const ourTotal=o=>{if(o.eur==null)return null;const z=Z.sizeOf(o.name,o.eur),x=z.lim||grpOf(o.d)!=='rs'?null:Z.payCalc('rs',o.eur,z.size,'pak');return x?Math.round((o.eur+SRB_DOM+x.total)*100)/100:null};
 const fxDate=(d=>String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+d.getFullYear())(new Date());
 const apx=(o,kind)=>{const t=[];if(o.currency&&o.currency!=='EUR')t.push(T('Približna cijena u eurima po kursu od {d}. Dio plaćate prodavcu u njegovoj valuti, a konačan iznos u eurima određuje vaša banka (kurs i naknada za konverziju).').replace('{d}',fxDate));
   if(kind==='our')t.push(T('Procjena: dio + dostava do Crne Gore + PDV 21% i carina + naša usluga. Tačan iznos naše usluge vidite pri plaćanju.'));
@@ -251,7 +253,7 @@ function sameItem(l){const N=LNORM(qs),ex=l.filter(o=>LNORM(o.art)===N||LNORM(o.
     if(top&&top[1]>=2&&top[1]/tot>=0.6&&k&&k!=='#OE'&&k!==top[0])return false;
     if(med&&o.eur!=null&&o.eur<med*0.25)return false;return true}}
 function liveHtml(){const ok=k=>{const e=document.querySelector(`[data-s=${k}]`);return !e||e.checked};
-  for(const o of LIVE.items){o.eur=ZD.eur(o.price,o.currency);o.cmp=selfShip(o)?doorEur(o):gated(o)?(ourTotal(o)??o.eur):o.eur}
+  for(const o of LIVE.items){o.eur=ZD.eur(o.price,o.currency);o.cmp=selfShip(o)?doorEur(o):grpOf(o.d)==='me'?o.eur:ourTotal(o)}
   const keep=sameItem(LIVE.items);
   const l=LIVE.items.filter(o=>keep(o)&&ok(grpOf(o.d))&&o.stock!==false&&(!$('#fst').checked||o.stock===true)&&(!$('#fd5').checked||DAYS[grpOf(o.d)]<=5)); /* нет в наличии — не показываем совсем (решение Игоря 10.12) */
   const pr=o=>o.cmp==null?1e9:o.cmp,dy=o=>(selfShip(o)?6:DAYS[grpOf(o.d)])+(o.stock===false?20:0),ord={me:0,rs:1,eu:2};
