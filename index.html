@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css?v=20261211zh">
+<link rel="stylesheet" href="site.css?v=20261211zi">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -108,13 +108,14 @@
   <div><b>Kontakt</b><a href="#" id="chatlink">Pišite nam u četu</a><a href="#">Podgorica, adresa skladišta</a><a href="#">Pon–Pet 8–17, Sub 9–14</a></div>
 </div><div class="wrap legal">© Parts Panorama d.o.o., Crna Gora · cijene u eurima sa PDV-om · maket, verzija 4</div></footer>
 
-<script src="suppliers.js?v=20261211zh"></script>
-<script src="catalog.js?v=20261211zh"></script>
-<script src="catnames.js?v=20261211zh"></script>
-<script src="carsvg.js?v=20261211zh"></script>
-<script src="models/index.js?v=20261211zh"></script>
-<script src="de.js?v=20261211zh"></script>
-<script src="common.js?v=20261211zh"></script>
+<script src="suppliers.js?v=20261211zi"></script>
+<script src="catalog.js?v=20261211zi"></script>
+<script src="catnames.js?v=20261211zi"></script>
+<script src="carsvg.js?v=20261211zi"></script>
+<script src="models/index.js?v=20261211zi"></script>
+<script src="de.js?v=20261211zi"></script>
+<script src="common.js?v=20261211zi"></script>
+<script src="stats.js?v=20261211zi"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -202,8 +203,8 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',setBg);
 const ic={store:'<path d="M3 9l2-5h14l2 5"/><path d="M4 9v11h16V9"/><path d="M3 9h18"/><path d="M9 20v-6h6v6"/>',box:'<path d="M4 9l8-5 8 5v7l-8 5-8-5z"/><path d="M4 9l8 5 8-5M12 14v7"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-4 3.4-6 6.5-6s5.7 2 6.5 6"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14c3 0 5 2 5.5 5"/>',truck:'<path d="M2 6h11v10H2zM13 10h4l4 3v3h-8"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5L16 10"/>',disc:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.6"/>',filter:'<path d="M4 4h16l-6 8v6l-4 2v-8z"/>',engine:'<path d="M3 10h3l2-3h7l2 3h3v7h-3l-2 2H8l-2-2H3z"/><path d="M10 7V4h4v3"/>',gearbox:'<circle cx="7" cy="7" r="3"/><circle cx="17" cy="7" r="3"/><circle cx="12" cy="17" r="3"/><path d="M7 10v4h10v-4M12 10v4"/>',spring:'<path d="M8 3h8M8 21h8M8 6l8 3-8 3 8 3-8 3"/>',bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',temp:'<path d="M12 3v11"/><circle cx="12" cy="17" r="3.5"/><path d="M15 6h3M15 10h3"/>',pipe:'<path d="M2 14h9a4 4 0 0 0 4-4V6h7M2 18h9a8 8 0 0 0 8-8"/>',car:'<path d="M3 15l2-6h14l2 6v3H3z"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/>',light:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 11c.6.5 1 1.3 1 2h5c0-.7.4-1.5 1-2A6 6 0 0 0 12 3z"/>',drop:'<path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/>',wiper:'<path d="M3 20L19 6"/><path d="M12 20a9 9 0 0 1 9-9"/>',hook:'<path d="M5 12h8a3 3 0 1 1-3 3"/><path d="M5 9v6"/>',bat:'<rect x="3" y="7" width="18" height="12" rx="2"/><path d="M7 4v3M17 4v3M7 13h4M15 11v4M13 13h4"/>',wrench:'<path d="M14 4a5 5 0 0 0-4.5 7L3 17.5 6.5 21l6.5-6.5A5 5 0 0 0 20 10l-3 1-2-2 1-3z"/>'};
 const svg=(k,extra='')=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ${extra}>${ic[k]}</svg>`;
 
-/* 2.500.000+: NoviDelovi ~2,27 mil. (sitemap 10.12), Deloovi 219 hilj., Imperija 12,7 hilj., oglasi; kupci i rok su privremeni; garancija nije potvrđena (Igor, 10.12) */
-$('#stats').innerHTML=[['box','2.500.000+','djelova u pretrazi'],['users','1.235+','zadovoljnih kupaca'],['truck','3–5 dana','dostava iz Srbije'],['store','19','prodavnica: Srbija, EU, Crna Gora']].map(([i,b,s,q])=>`<div class="st${q?' st-q':''}">${svg(i)}<div><b>${b}${q?'<span class="qm" title="Za provjeru: garancija vjerovatno zavisi od prodavca i vrste dijela">?</span>':''}</b><span>${s}</span></div></div>`).join('');
+/* #stats: brojke se računaju (stats.js): prodavnice i djelovi iz liste pretrage (/donors), rok iz Z.DLV (common.js), posjete sa servera. Igor, 11.12. */
+HOME_STATS.start($('#stats'),()=>L,svg);
 
 /* tip vozila */
 const vt=[['Auto i kombi','<path d="M2 14l2-5h16l2 5v3H2z"/><circle cx="6.5" cy="17" r="1.8"/><circle cx="17.5" cy="17" r="1.8"/>'],['Kamion','<path d="M1 5h13v11H1zM14 9h5l4 4v3h-9"/><circle cx="5" cy="17" r="1.8"/><circle cx="18" cy="17" r="1.8"/>'],['Motocikl','<circle cx="5" cy="15" r="3.5"/><circle cx="19" cy="15" r="3.5"/><path d="M5 15l5-6h4l5 6M13 9l-2-3h-3"/>'],['Traktor','<circle cx="6" cy="15" r="4"/><circle cx="19" cy="17" r="2.5"/><path d="M6 11V5h6l2 6h6v5"/>']];

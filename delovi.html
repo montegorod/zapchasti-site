@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css?v=20261211zh">
+<link rel="stylesheet" href="site.css?v=20261211zi">
 </head>
 <body>
 <main class="pg"><div class="wrap pick">
@@ -37,13 +37,13 @@
     <div class="msg" id="msg" role="status" style="margin:12px 0 0;max-width:none"></div>
   </div>
 </div></main>
-<script src="suppliers.js?v=20261211zh"></script>
-<script src="catalog.js?v=20261211zh"></script>
-<script src="carsvg.js?v=20261211zh"></script>
-<script src="models/index.js?v=20261211zh"></script>
-<script src="donors.js?v=20261211zh"></script>
-<script src="de.js?v=20261211zh"></script>
-<script src="common.js?v=20261211zh"></script>
+<script src="suppliers.js?v=20261211zi"></script>
+<script src="catalog.js?v=20261211zi"></script>
+<script src="carsvg.js?v=20261211zi"></script>
+<script src="models/index.js?v=20261211zi"></script>
+<script src="donors.js?v=20261211zi"></script>
+<script src="de.js?v=20261211zi"></script>
+<script src="common.js?v=20261211zi"></script>
 <script>
 {
 const {$,esc,norm,P,eur,T,FX,price,pkey}=Z;
@@ -56,13 +56,18 @@ const KATS=[['Kočioni sistem','<circle cx="12" cy="12" r="9"/><circle cx="12" c
 const KMAP={'Mali servis':'Filteri','Veliki servis':'Motor'};
 const katN=KMAP[kat]||kat;
 const brandSel=new Set();
+/* filter akumulatora iz universal.html?k=aku (Igor/Claude 11.12): ah, cca, pol, dim, teh, kl, v u adresi.
+   Ponude prodavaca filtriramo po nazivu; parametar koji se iz naziva ne vidi = ponuda ide ispod, sa oznakom „parametri nisu navedeni". */
+const AKU_K=['ah','cca','pol','dim','teh','kl','v'];
+const AK={};for(const k of AKU_K){const v=(q.get(k)||'').trim();if(v)AK[k]=v}
+const AKU_ON=Object.keys(AK).length>0;
 
 /* koje ponude ulaze u stranicu */
 let base,mode;
 if(Z.isVin(c)){mode='vin';base=[]}
 else if(qs){mode='q';const ql=qs.toLowerCase();
   /* broj dijela (ima cifru): pravi prodavci uživo (ZD), bez primjera iz maketa */
-  if(/\d/.test(qs)&&window.ZD&&ZD.on()){mode='live';base=[]}else{
+  if((/\d/.test(qs)||AKU_ON)&&window.ZD&&ZD.on()){mode='live';base=[]}else{
   const hit=P.filter(p=>norm(p.art)===c||p.oem.some(o=>norm(o)===c));
   const grp=new Set(hit.map(p=>p.g));
   base=hit.length?P.filter(p=>grp.has(p.g)):P.filter(p=>p.name.toLowerCase().includes(ql)||T(p.name).toLowerCase().includes(ql)||p.brand.toLowerCase().includes(ql));
@@ -116,6 +121,31 @@ const D2={
 'Na pravom sajtu robot provjerava cijenu i stanje kod dobavljača u trenutku pretrage. Ako dio ne pronađe, pišite nam u četu: javimo cijenu i rok, obično isti dan.':['On the real site, prices and stock are checked with suppliers the moment you search. If nothing comes up, message us in the chat and we\u2019ll get back to you with a price and delivery time, usually the same day.','На настоящем сайте цена и наличие проверяются у поставщиков в момент поиска. Если ничего не нашлось, напишите нам в чат: сообщим цену и срок, обычно в тот же день.'],
 'Probajte:':['Try:','Попробуйте:'],'Pišite nam u četu':['Message us in the chat','Напишите нам в чат'],
 'Nijedan dio ne odgovara filterima.':['Nothing matches these filters.','Под эти фильтры ничего нет.'],'Poništi filtere':['Clear filters','Сбросить фильтры'],'Promijeni vozilo':['Change car','Сменить машину'],'Kategorija':['Category','Категория'],'Otvaramo katalog po VIN-u…':['Opening the catalogue for your VIN…','Открываем каталог по VIN…'],
+/* cijena i dostava u karticama (zadaci Mihaila 10.12) */
+'Dostava nije uračunata u cijenu. Cijenu dostave računa prodavnica po svojim uslovima.':['Delivery isn’t included in this price. The shop charges for it under its own terms.','Доставка не включена в цену. Стоимость рассчитывается по условиям магазина.'],
+'Cijena na sajtu prodavnice':['Price on the shop’s website','Цена на сайте магазина'],
+'Način preuzimanja:':['How you get it:','Способ получения:'],
+'Dostava na adresu ili preuzimanje u prodavnici':['Delivery to your address, or pick it up at the shop','Адресная доставка или самовывоз'],
+'Samo dostava na adresu':['Delivery to your address only','Только адресная доставка'],
+'Cijena dijela kod prodavca:':['Seller’s price for the part:','Цена детали у продавца:'],
+'Dostavu po Srbiji prodavnica naplaćuje posebno, po svojim uslovima.':['The shop charges separately for delivery within Serbia, under its own terms.','Доставка магазина по Сербии рассчитывается отдельно, по его условиям.'],
+'U ukupnoj cijeni je naša procjena te dostave.':['The total above includes our estimate of that cost.','В итоговой цене учтена наша оценка этой доставки.'],
+'U Srbiji (od prodavnice do našeg prijema):':['In Serbia (from the shop to our receiving point):','В Сербии (от магазина до нашего пункта приёма):'],
+'Kurir na adresu po Srbiji ili preuzimanje u Paraćinu (Kosovska 34), po dogovoru':['Courier to an address in Serbia, or pick-up in Paraćin (Kosovska 34) by arrangement','Курьер на адрес по Сербии или самовывоз в Парачине (Kosovska 34) по договорённости'],
+'Kurir AKS na adresu po Srbiji ili preuzimanje u Dobanovcima (Maršala Tita 220)':['AKS courier to an address in Serbia, or pick-up in Dobanovci (Maršala Tita 220)','Курьер AKS на адрес по Сербии или самовывоз в Добановцах (Maršala Tita 220)'],
+'Kurir BEX na adresu po Srbiji':['BEX courier to an address in Serbia','Курьер BEX на адрес по Сербии'],
+'Kurir na adresu po Srbiji ili preuzimanje u radnji KIT':['Courier to an address in Serbia, or pick-up at a KIT store','Курьер на адрес по Сербии или самовывоз в магазине KIT'],
+'Kurir na adresu po Srbiji ili besplatno preuzimanje u Beogradu (Bulevar JNA 33a)':['Courier to an address in Serbia, or free pick-up in Belgrade (Bulevar JNA 33a)','Курьер на адрес по Сербии или бесплатный самовывоз в Белграде (Bulevar JNA 33a)'],
+'Kurir na adresu po Srbiji. Preuzimanje u Beogradu uz rezervaciju telefonom':['Courier to an address in Serbia. Pick-up in Belgrade if you book it by phone first','Курьер на адрес по Сербии. Самовывоз в Белграде после брони по телефону'],
+'Kurir na adresu po Srbiji ili preuzimanje na Novom Beogradu':['Courier to an address in Serbia, or pick-up in New Belgrade','Курьер на адрес по Сербии или самовывоз в Новом Белграде'],
+'Kurir na adresu po Srbiji ili preuzimanje u Šapcu (Kralja Milutina 159). Dostava njihovim vozilom po dogovoru':['Courier to an address in Serbia, or pick-up in Šabac (Kralja Milutina 159). Delivery in their own van can be arranged','Курьер на адрес по Сербии или самовывоз в Шабаце (Kralja Milutina 159). Доставка их транспортом по договорённости'],
+/* filter akumulatora (11.12) */
+'Akumulatori':['Car batteries','Аккумуляторы'],'Tražimo kod prodavaca:':['Searching sellers for:','Ищем у продавцов:'],
+'Filteri za akumulator:':['Battery filters:','Фильтры аккумулятора:'],'Ukloni filter':['Remove this filter','Убрать фильтр'],'Poništi sve':['Clear all','Сбросить все'],
+'parametri nisu navedeni':['details not listed','параметры не указаны'],
+'Mogu odgovarati, ali prodavac u nazivu nije naveo sve parametre. Provjerite na stranici prodavca.':['These might fit, but the seller didn’t list every detail in the name. Check on the seller’s page.','Могут подойти, но продавец указал в названии не все параметры. Проверьте на странице продавца.'],
+'plus desno (D+)':['positive on the right (D+)','плюс справа (D+)'],'plus lijevo (L+)':['positive on the left (L+)','плюс слева (L+)'],'Standardni':['Standard','Стандартный'],
+'Standardni polovi (EU)':['Standard terminals (EU)','Стандартные клеммы (EU)'],'Tanki polovi (Azija)':['Thin terminals (Asian cars)','Тонкие клеммы (Азия)'],'Azijsko kućište (JIS)':['Asian size (JIS)','Азиатский корпус (JIS)'],
 [PICKUP0]:['RECIG d.o.o. (parcel receiving): our courier partner\u2019s address in Belgrade, coming soon','RECIG d.o.o. (приём посылок): адрес партнёра-перевозчика в Белграде, появится позже']};
 
 function card(pr){const u=`deo.html?k=${encodeURIComponent(pr.k)}`,one=pr.min===pr.max;
@@ -194,16 +224,32 @@ const PAID=new Set((()=>{try{return JSON.parse(localStorage.getItem('zp_paid')||
 const savePaid=()=>{try{localStorage.setItem('zp_paid',JSON.stringify([...PAID].slice(-50)))}catch(e){}};
 /* naziv prodavca prikazujemo za sve zemlje (Igor, 11.12) */
 const selName=o=>SUPX(o.d).name||(grpOf(o.d)==='rs'?'Prodavac iz Srbije':grpOf(o.d)==='eu'?'Prodavac iz EU':'');
+/* način preuzimanja po prodavnici (zadaci Mihaila 10.12, mikhail/claude-site-tasks.md; odobrio Igor).
+   Crna Gora: kako kupac dobija dio od prodavnice. Srbija: kako prodavnica predaje dio u Srbiji (do našeg prijema), ne do Crne Gore.
+   Prodavnice bez potvrđenog načina: ne pišemo ništa. Delko, TurboX, Auto Delovi RM (Igor 10.12) i KupujemProdajem (Igor 11.12) su isključeni iz pretrage, zato ih nema. */
+const ME_GET={'me-01':'Dostava na adresu ili preuzimanje u prodavnici','me-04':'Samo dostava na adresu','me-05':'Samo dostava na adresu'};
+const RS_GET={
+ 'rs-02':'Kurir na adresu po Srbiji ili preuzimanje u Paraćinu (Kosovska 34), po dogovoru',
+ 'rs-04':'Kurir AKS na adresu po Srbiji ili preuzimanje u Dobanovcima (Maršala Tita 220)',
+ 'rs-05':'Kurir BEX na adresu po Srbiji',
+ 'rs-06':'Kurir na adresu po Srbiji ili preuzimanje u radnji KIT',
+ 'rs-07':'Kurir na adresu po Srbiji ili besplatno preuzimanje u Beogradu (Bulevar JNA 33a)',
+ 'rs-12':'Kurir na adresu po Srbiji. Preuzimanje u Beogradu uz rezervaciju telefonom',
+ 'rs-13':'Kurir na adresu po Srbiji ili preuzimanje na Novom Beogradu',
+ 'rs-14':'Kurir na adresu po Srbiji ili preuzimanje u Šapcu (Kralja Milutina 159). Dostava njihovim vozilom po dogovoru'};
+const getHtml=(o,g)=>g==='me'&&ME_GET[o.d]?`<div class="meta"><span>Način preuzimanja:</span> <span>${ME_GET[o.d]}</span></div>`
+  :g==='rs'&&RS_GET[o.d]?`<div class="meta"><span>U Srbiji (od prodavnice do našeg prijema):</span> <span>${RS_GET[o.d]}</span></div>`:'';
 function liveRow(o,best,fast){const g=grpOf(o.d),me=g==='me',self=selfShip(o),door=self?doorEur(o):null,hid=hiddenSel(o),lim=!me&&!self?limOf(o).lim:null;
   const open=GUIDE.has(o.url);
   return `<article class="ao${me?' row-me':''}${best?' ao-best':''}${open?' ao-open':''}"><div class="aoi"><div class="aoh">${best?'<span class="badge b-best">Najpovoljnije</span>':''}${fast?'<span class="badge b-fast">Najbrže</span>':''}<span class="badge ${isOrig(o)?'b-or':'b-zm'}">${isOrig(o)?'Original':'Zamjenski'}</span><span class="badge ${Z.SRC_CLS[g]}">${Z.SRC_TXT[g]}</span><span class="aos">${esc(selName(o))}</span></div>
     <h3>${o.brand?`<b>${esc(o.brand)}</b> `:''}<span class="aoa">${esc(o.art||'')}</span> ${Z.favBtn({key:o.url,name:o.name||'',brand:o.brand||'',art:o.art||'',eur:o.eur,q:qs,g})}</h3>
     <div class="meta"><span>${esc(o.name)}</span></div>${Z.limBadge(lim)}
-    <div class="meta">${(o.stockLive??o.stock)===true?'<span class="ok">Na stanju kod prodavca</span> · ':(o.stockLive??o.stock)===false?'<span class="wait">Nema na stanju</span> · ':''}<span>${self?'Prodavac šalje sam u Crnu Goru: 5–7 dana':DTXT[g]}</span></div></div>
+    <div class="meta">${(o.stockLive??o.stock)===true?'<span class="ok">Na stanju kod prodavca</span> · ':(o.stockLive??o.stock)===false?'<span class="wait">Nema na stanju</span> · ':''}<span>${self?'Prodavac šalje sam u Crnu Goru: 5–7 dana':DTXT[g]}</span></div>${self?'':getHtml(o,g)}</div>
   <div class="aop">${self&&door!=null?`<span class="pz">${apx(o,'self')}${money(door,'EUR')}</span><small><span>do vrata, sa dostavom i PDV-om</span><br>${money(o.eur,'EUR')} + <span>dostava</span> ${money(o.ship,'EUR')} + <span>PDV 21% i carinjenje</span></small>`
   :!me&&!self&&!lim&&g==='eu'&&o.eur!=null?`<span class="pz">${money(o.eur,'EUR')}</span><small><span>dio kod prodavca</span><br><span>dostava i carina do Crne Gore: —</span></small>`
   :lim&&o.eur!=null?`<span class="pz">${money(o.eur,'EUR')}</span><small><span>dio kod prodavca</span><br><span>dostava i carina po dogovoru s menadžerom</span></small>`
-  :!me&&!self&&o.eur!=null?`<span class="pz">${apx(o,'our')}${money(ourTotal(o),'EUR')}</span><small><span>sa dostavom i carinom do vas</span><br><span>dio kod prodavca:</span> ${money(o.price,o.currency||'EUR')}${g==='rs'?(()=>{const d=domShip(o);return d==null?'':d===0?' · <span>dostava po Srbiji besplatna</span>':` · <span>dostava po Srbiji</span> ${money(d,'EUR')}`})():''}</small>`
+  :!me&&!self&&o.eur!=null?`<span class="pz">${apx(o,'our')}${money(ourTotal(o),'EUR')}</span><small><span>sa dostavom i carinom do vas</span><span class="aon"><span>Cijena dijela kod prodavca:</span> ${money(o.price,o.currency||'EUR')}${g==='rs'?(()=>{const d=domShip(o);return (d==null?'':d===0?' · <span>dostava po Srbiji besplatna</span>':` · <span>dostava po Srbiji</span> ${money(d,'EUR')}`)+'<span class="aon"><span>Dostavu po Srbiji prodavnica naplaćuje posebno, po svojim uslovima.</span>'+(d?' <span>U ukupnoj cijeni je naša procjena te dostave.</span>':'')+'</span>'})():''}</span></small>`
+  :me?`<span class="pz">${o.eur==null?'—':'≈ '+money(o.eur,'EUR')}</span><small>${o.eur==null?'<span>Cijena na sajtu prodavnice</span><br>':''}<span class="aon">Dostava nije uračunata u cijenu. Cijenu dostave računa prodavnica po svojim uslovima.</span></small>`
   :`<span class="pz">${o.eur==null?'—':apx(o,'')+money(o.eur,'EUR')}</span><small>${o.eur==null?'Cijena na sajtu prodavca':me?'cijena u prodavnici':o.currency!=='EUR'?`<span>${money(o.price,o.currency)}</span> <span>kod prodavca</span>`:'Cijena kod prodavca'}</small>`}
     <a class="btn go-sup" href="${hid?'#':esc(o.url)}" ${hid?'':'target="_blank" rel="noopener"'} data-go="${esc(o.url)}">Kupi kod prodavca${hid?'':' ↗'}</a>${me||self?'<span class="free">Bez naše provizije</span>':''}</div>${open?guideHtml(o,me,self):''}</article>`}
 /* uputstvo poslije „Kupi kod prodavca": kartica se otvara ovdje, sajt prodavca u novoj kartici */
@@ -258,6 +304,43 @@ function sameItem(l){const N=LNORM(qs),ex=l.filter(o=>LNORM(o.art)===N||LNORM(o.
   return o=>{if(!ex.includes(o))return true;const k=bkey(o);
     if(top&&top[1]>=2&&top[1]/tot>=0.6&&k&&k!=='#OE'&&k!==top[0])return false;
     if(med&&o.eur!=null&&o.eur<med*0.25)return false;return true}}
+/* akumulator: parametri iz naziva („12V 60Ah 540A D+ 242×175×190", „AGM", „desno", ETN 560901068, JIS 55B24L) */
+const AKU_LEN=[['L0',175],['L1',207],['L2',242],['L3',278],['L4',315],['L5',353],['L6',393]];
+function akuParse(s){const u=' '+String(s||'').toUpperCase().replace(/\s+/g,' ')+' ',r={};let m;
+  if(m=/(\d{2,3})(?:[.,]\d)?\s?(?:AH|АЧ)(?![A-ZА-Я])/.exec(u))r.ah=+m[1];
+  if(m=/\bEN\s?:?\s?(\d{3,4})\b/.exec(u)||/\b(\d{3,4})\s?A\b(?!\s?H\b)/.exec(u)||/\bCCA\s?:?\s?(\d{3,4})\b/.exec(u))if(+m[1]>=150&&+m[1]<=1500)r.cca=+m[1];
+  /* ETN (npr. 560 901 068): prva cifra 5 = do 99 Ah, 6 = 100–199 Ah; zadnje tri × 10 = startna struja */
+  if((r.ah==null||r.cca==null)&&(m=/\b([56])(\d{2})\s?(\d{3})\s?(\d{3})\b/.exec(u))){const a=(m[1]==='6'?100:0)+ +m[2],c=+m[4]*10;
+    if(r.ah==null&&a>=30)r.ah=a;if(r.cca==null&&c>=150&&c<=1500)r.cca=c}
+  if(m=/\b(6|12|24)\s?V\b/.exec(u))r.v=m[1];
+  const pd=/\bD\s?\+|\+\s?D\b|\bR\s?\+|\+\s?R\b|\bDESN[OIA]?\b|\bRIGHT\b|СПРАВА|(?:^|[\s(,])ДЕСН/.test(u),pl=/\bL\s?\+|\+\s?L\b|\bLEV[OIA]?\b|\bLIJEV[OIA]?\b|\bLEFT\b|СЛЕВА|(?:^|[\s(,])(?:ЛЕВ|ЛИЈЕВ)/.test(u);
+  if(pd!==pl)r.pol=pd?'D+':'L+';
+  else if(m=/\b(?:POLARITET|POLARNOST|POLARITY|POLOVI|RASPORED|POL\.?)\s?[:\-]?\s?([01])\b/.exec(u))r.pol=m[1]==='0'?'D+':'L+';
+  const asia=/\b\d{2,3}\s?[BD](?:19|20|23|24|26|31)[LR]?\b|\b[BD](?:19|20|23|24|26|31)[LR]\b|\bJIS\b|\bASIA\b|\bAZIJ|\bJAPAN|TANKI POL|TANKE KLEM/.test(u);
+  let dim=(m=/\b(LB[1-5]|L[0-6])\b/.exec(u))?m[1]:null;
+  if(!dim&&(m=/(\d{3})\s?(?:MM)?\s?[X×*\/]\s?(\d{3})\s?(?:MM)?\s?[X×*\/]\s?(\d{3})/.exec(u))){const L=+m[1],W=+m[2],H=+m[3];
+    if(W>=168&&W<=182&&H>=168&&H<=196){const lb=H<=181,b=AKU_LEN.find(([,l])=>Math.abs(l-L)<=8);if(b&&!(lb&&b[0]==='L0'))dim=lb?'LB'+b[0].slice(1):b[0]}
+    else if(H>=200&&H<=235&&(W>=120&&W<=135||W>=168&&W<=182))dim='ASIA'}
+  if(!dim&&asia)dim='ASIA';if(dim)r.dim=dim;
+  r.kl=asia||dim==='ASIA'?'ASIA':dim?'EU':null;
+  r.teh=/\bAGM\b/.test(u)?'AGM':/\bEFB\b/.test(u)?'EFB':/\bGEL\b/.test(u)?'GEL':null;
+  return r}
+const akuRng=(s,x)=>{const [a,b]=s.split('-');return x>=(+a||0)&&(b===''||b==null||x<=+b)};
+/* true = sve odgovara, false = nešto ne odgovara (ne prikazujemo), null = nešto se iz naziva ne vidi */
+function akuMatch(o){const p=akuParse([o.name,o.brand,o.art].filter(Boolean).join(' '));let unk=false;
+  for(const [k,f] of Object.entries(AK)){let v=p[k];
+    if(k==='teh'&&f==='STD'){if(v)return false;continue}
+    if(k==='v'&&v==null&&f==='12')continue;
+    if(v==null){unk=true;continue}
+    if(k==='ah'||k==='cca'?!akuRng(f,v):v!==f)return false}
+  return unk?null:true}
+const AKU_T={pol:{'D+':'plus desno (D+)','L+':'plus lijevo (L+)'},teh:{STD:'Standardni'},kl:{EU:'Standardni polovi (EU)',ASIA:'Tanki polovi (Azija)'},dim:{ASIA:'Azijsko kućište (JIS)'}};
+const akuLbl=(k,f)=>{if(AKU_T[k]&&AKU_T[k][f])return `<span>${esc(AKU_T[k][f])}</span>`;
+  if(k==='ah'||k==='cca'){const u=k==='ah'?' Ah':' A (EN)',[a,b]=f.split('-');return esc(!b?'≥ '+a+u:!+a?'≤ '+b+u:a+'–'+b+u)}
+  if(k==='v')return esc(f+' V');return esc(f)};
+function akuBar(){const ks=Object.keys(AK);if(!ks.length)return '';
+  return `<div class="lbar akf"><span>Filteri za akumulator:</span>${ks.map(k=>`<button type="button" class="chip" data-akux="${k}" title="Ukloni filter" aria-label="Ukloni filter">${akuLbl(k,AK[k])} ×</button>`).join('')}${ks.length>1?`<button type="button" class="chip" data-akux="*">Poništi sve</button>`:''}</div>`}
+const akuNote=h=>h.replace('<div class="aoh">','<div class="aoh"><span class="badge" style="border:1px dashed var(--line);color:var(--mut)">parametri nisu navedeni</span>');
 function liveHtml(){const ok=k=>{const e=document.querySelector(`[data-s=${k}]`);return !e||e.checked},okF=k=>{const e=document.querySelector(`[data-f=${k}]`);return !e||e.checked};
   for(const o of LIVE.items){o.eur=ZD.eur(o.price,o.currency);o.cmp=selfShip(o)?doorEur(o):grpOf(o.d)==='me'?o.eur:ourTotal(o)}
   const keep=sameItem(LIVE.items);
@@ -266,20 +349,25 @@ function liveHtml(){const ok=k=>{const e=document.querySelector(`[data-s=${k}]`)
   const srt=$('#srt').value;
   const cmp={rec:(a,b)=>rel(b)-rel(a)||pr(a)-pr(b),pa:(a,b)=>pr(a)-pr(b)||rel(b)-rel(a),dy:(a,b)=>dy(a)-dy(b)||pr(a)-pr(b)}[srt]||((a,b)=>rel(b)-rel(a));
   l.sort(cmp);
+  /* akumulator: ne odgovara = van liste; ne vidi se iz naziva = ispod odgovarajućih (sort je stabilan) */
+  const AKR=new Map();
+  if(AKU_ON){for(const o of l)AKR.set(o,akuMatch(o));for(let i=l.length-1;i>=0;i--)if(AKR.get(l[i])===false)l.splice(i,1);l.sort((a,b)=>(AKR.get(a)===true?0:1)-(AKR.get(b)===true?0:1))}
+  const lm=AKU_ON?l.filter(o=>AKR.get(o)===true):l,lu=AKU_ON?l.filter(o=>AKR.get(o)!==true):[],lb=lm.length?lm:l;
   /* značke samo za tačan broj (ne za analoge) i bez sumnjivo jeftinih (isti broj, drugi proizvod): ispod 30% medijane */
-  const ex0=l.filter(o=>o.cmp!=null&&o.stock!==false&&LNORM(o.art).includes(LNORM(qs))),ex=ex0.length>1?ex0:l.filter(o=>o.cmp!=null&&o.stock!==false),med=ex.length?[...ex].sort((a,b)=>pr(a)-pr(b))[ex.length>>1].cmp:0,
+  const ex0=lb.filter(o=>o.cmp!=null&&o.stock!==false&&LNORM(o.art).includes(LNORM(qs))),ex=ex0.length>1?ex0:lb.filter(o=>o.cmp!=null&&o.stock!==false),med=ex.length?[...ex].sort((a,b)=>pr(a)-pr(b))[ex.length>>1].cmp:0,
     good=ex.filter(o=>o.cmp>=med*0.3),best=good.length>1?[...good].sort((a,b)=>pr(a)-pr(b))[0]:null,fast=good.length>1?[...good].sort((a,b)=>dy(a)-dy(b)||pr(a)-pr(b))[0]:null;
   const st=LIVE.total<0?'Provjeravamo prodavce…':LIVE.total===0?'Pretraga kod prodavaca trenutno nije dostupna.':LIVE.done<LIVE.total?FX('liveRun',LIVE.done,LIVE.total,l.length):FX('liveDone',LIVE.total,l.length);
   const bar=`<div class="lbar"><label class="lsort"><span>Redoslijed</span><select id="lsrt">${Object.entries(LSORT).map(([k,t])=>`<option value="${k}"${k===srt?' selected':''}>${t}</option>`).join('')}</select></label></div>`;
   /* traka pretrage dok prodavci još odgovaraju (Igor, 11.12): krug i traka teku bez prekida i kad se lista ponovo crta */
   const busy=LIVE.total<0||LIVE.done<LIVE.total,pct=LIVE.total>0?Math.round(LIVE.done/LIVE.total*100):3,ph=t=>`animation-delay:-${(Date.now()%t)/1000}s`;
   const prog=busy?`<div class="lprog" role="status" aria-live="polite"><div class="lpic" aria-hidden="true"><span class="lpspin" style="${ph(800)}"></span></div><div class="lpt"><b>Pretraga u toku…</b><span class="lps">Tražimo vaš dio kod prodavaca. Ponude se pojavljuju ispod čim ih nađemo.</span><div class="lpbar"><i style="width:${Math.max(3,pct)}%"><em style="${ph(1400)}"></em></i></div><small>${LIVE.total>0?FX('liveProg',LIVE.done,LIVE.total,pct):'<span>Povezujemo se s prodavcima…</span>'}</small></div></div>`:'';
-  return `<section class="blk"><h2 class="grp">Ponude prodavaca</h2>${prog}${bar}<p class="meta" style="margin:0 0 12px">${st} · <span>cijene u € su približne, po današnjem kursu</span></p>${l.length?`<div class="aol">${l.map(o=>liveRow(o,o===best,o===fast)).join('')}</div>`:LIVE.done===LIVE.total&&LIVE.total>0?'<div class="empty">Kod prodavaca koje pretražujemo ovaj broj nije pronađen. Probajte drugo pisanje broja ili nam pišite u čet: potražićemo ga za vas.</div>':''}</section>`}
+  return `<section class="blk"><h2 class="grp">Ponude prodavaca</h2>${prog}${akuBar()}${bar}<p class="meta" style="margin:0 0 12px">${st} · <span>cijene u € su približne, po današnjem kursu</span></p>${l.length?(AKU_ON?(lm.length?`<div class="aol">${lm.map(o=>liveRow(o,o===best,o===fast)).join('')}</div>`:'')+(lu.length?`<p class="bsub" style="margin:16px 0 10px">Mogu odgovarati, ali prodavac u nazivu nije naveo sve parametre. Provjerite na stranici prodavca.</p><div class="aol">${lu.map(o=>akuNote(liveRow(o,o===best,o===fast))).join('')}</div>`:''):`<div class="aol">${l.map(o=>liveRow(o,o===best,o===fast)).join('')}</div>`):LIVE.done===LIVE.total&&LIVE.total>0?'<div class="empty">Kod prodavaca koje pretražujemo ovaj broj nije pronađen. Probajte drugo pisanje broja ili nam pišite u čet: potražićemo ga za vas.</div>':''}</section>`}
 function liveDraw(){const b=$('#live');if(!b)return;b.innerHTML=liveHtml();Z.tr(b);Z.trX(b)}
 
 function render(){
   $('#crumbs').innerHTML=`<a href="index.html">Početna</a> › ${mode==='car'?`<span>Djelovi za vaše vozilo</span>`:`<span>Rezultati pretrage</span>`}`;
-  if((mode==='q'||mode==='live')&&pt)$('#h').innerHTML=`<span>${esc(pt)}</span>${pcar?` <span class="hcar">· ${esc(pcar)}</span>`:''}<span class="hsub"><span>Originalni broj</span> ${esc(qs)} · <span>svi odgovarajući artikli raznih proizvođača</span></span>`;
+  if(mode==='live'&&AKU_ON)$('#h').innerHTML=`<span>${esc(pt||'Akumulatori')}</span>${pcar?` <span class="hcar">· ${esc(pcar)}</span>`:''}<span class="hsub"><span>Tražimo kod prodavaca:</span> ${esc(qs)}</span>`;
+  else if((mode==='q'||mode==='live')&&pt)$('#h').innerHTML=`<span>${esc(pt)}</span>${pcar?` <span class="hcar">· ${esc(pcar)}</span>`:''}<span class="hsub"><span>Originalni broj</span> ${esc(qs)} · <span>svi odgovarajući artikli raznih proizvođača</span></span>`;
   else if(mode==='q'||mode==='live')$('#h').innerHTML=`<span class="hlab">Broj dijela:</span> ${esc(qs)}`;else $('#h').textContent=mode==='vin'?`VIN ${c}`:(mk?[mk,md,mt].filter(Boolean).join(' '):katN?T(katN):T('Svi djelovi'));
   $('#lead').textContent='Original ima jednu karticu sa svim ponudama, zamjenski djelovi su u listi ispod. Dio naručujete i plaćate kod prodavca na njegovom sajtu, a dostavu i carinu do Crne Gore plaćate nama posebno. Cijene su konačne: dostava, carina i PDV su uračunati.';
   $('#car').innerHTML=mode==='car'&&mk?`<span class="carchip">${esc([mk,md,mt].filter(Boolean).join(' · '))} <a href="index.html#marke" style="font-weight:400">Promijeni vozilo</a></span>`:'';
@@ -320,6 +408,10 @@ document.addEventListener('click',e=>{
   const x=e.target.closest('[data-gclose]');if(x){GUIDE.delete(x.dataset.gclose);liveDraw();return}
   const c=e.target.closest('[data-copy]');if(c){navigator.clipboard&&navigator.clipboard.writeText(c.dataset.copy);const t=c.innerHTML;c.textContent='✓';setTimeout(()=>{c.innerHTML=t},1500)}});
 document.addEventListener('change',e=>{if(e.target.id==='lsrt'){$('#srt').value=e.target.value;liveDraw()}});
+/* ukloni filter akumulatora: samo prikaz (bez nove pretrage), adresa se ažurira */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-akux]');if(!b)return;const k=b.dataset.akux;
+  for(const x of k==='*'?Object.keys(AK):[k]){delete AK[x];q.delete(x)}
+  try{history.replaceState(null,'','?'+q.toString())}catch(_){}liveDraw()});
 if(mode==='live')ZD.fxReady.then(()=>liveDraw());
 document.addEventListener('zp:paid',e=>{PAID.add(e.detail.key);savePaid();liveDraw()});
 Z.init(D2,render);

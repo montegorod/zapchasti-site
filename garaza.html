@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css?v=20261211zh">
+<link rel="stylesheet" href="site.css?v=20261211zi">
 <style>
 /* Moja garaža = lični nalog: profil (fizičko lice ili firma), auta, izabrani djelovi. Maket: podaci u localStorage. Igor/Claude, 11.12. */
 .gz{max-width:1000px}
@@ -49,6 +49,7 @@
       <label>Motor<input id="c-mt" autocomplete="off" placeholder="npr. 1.6 TDI 77 kW"></label>
       <label>VIN (nije obavezno)<input id="c-vin" autocomplete="off" maxlength="17" placeholder="17 znakova"></label>
     </div>
+    <div data-vinhelp></div>
     <button class="btn" type="button" id="c-add">Dodaj auto</button>
     <div class="lst" id="cars" style="margin-top:16px"></div>
   </section>
@@ -58,9 +59,10 @@
     <div class="lst" id="favs"></div>
   </section>
 </div></main>
-<script src="suppliers.js?v=20261211zh"></script>
-<script src="de.js?v=20261211zh"></script>
-<script src="common.js?v=20261211zh"></script>
+<script src="suppliers.js?v=20261211zi"></script>
+<script src="de.js?v=20261211zi"></script>
+<script src="common.js?v=20261211zi"></script>
+<script src="vinhelp.js?v=20261211zi"></script>
 <script>
 {
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

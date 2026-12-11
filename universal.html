@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css?v=20261211zh">
+<link rel="stylesheet" href="site.css?v=20261211zi">
 <style>
 /* Kategorije bez vezivanja za auto: ulja, akumulatori, kuke, sijalice, univerzalni djelovi, alati. Filteri po uzoru na ProdajaDelova.rs. Igor/Claude, 11.12. */
 .un{max-width:1100px}
@@ -27,6 +27,16 @@
 .un .chips button[aria-pressed=true]{border-color:var(--acc);background:var(--acc2);color:var(--acc);font-weight:600}
 .un .act{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .un .q{color:var(--mut);font-size:14px}
+/* akumulatori: pozicija plusa slikom (D+ / L+) i „Još filtera“ (napon), 11.12 */
+.un .flt .fld{display:grid;gap:5px;font-weight:600;font-size:14px;align-content:start}
+.un .flt label{align-content:start}
+.un .pol{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.un .pol button{display:grid;justify-items:center;gap:2px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 4px;font:inherit;font-size:13px;cursor:pointer;color:var(--ink)}
+.un .pol button svg{width:72px;height:auto;color:var(--mut)}
+.un .pol button b{font-size:15px}.un .pol button span{font-weight:400;color:var(--mut);font-size:12px}
+.un .pol button[aria-pressed=true]{border-color:var(--acc);background:var(--acc2);color:var(--acc)}
+.un .more{margin:0 0 16px}.un .more summary{cursor:pointer;font-weight:600;font-size:14px;margin:0 0 12px;color:var(--acc)}
+.un .box>.q{margin:0 0 16px}
 </style>
 </head>
 <body>
@@ -36,9 +46,9 @@
   <nav class="tabs" id="tabs" aria-label="Kategorije"></nav>
   <section class="box" id="box"></section>
 </div></main>
-<script src="suppliers.js?v=20261211zh"></script>
-<script src="de.js?v=20261211zh"></script>
-<script src="common.js?v=20261211zh"></script>
+<script src="suppliers.js?v=20261211zi"></script>
+<script src="de.js?v=20261211zi"></script>
+<script src="common.js?v=20261211zi"></script>
 <script>
 {
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -53,15 +63,19 @@ const C={
      ['br','Proizvođač',OILB],
      ['vol','Pakovanje',['1 l','4 l','5 l','20 l','60 l','208 l']]],
   q:v=>[v.br,v.vis,v.vr&&!v.vis?v.vr:''].filter(Boolean).join(' ')},
- aku:{img:'cat-aku',n:'Akumulatori',lead:'Akumulator se bira po napunu, kapacitetu, polaritetu i dimenzijama. Sve to piše na naljepnici starog akumulatora.',
-  f:[['v','Napon',['12 V','24 V (kamioni)'],'Za putničke automobile 12 V.'],
-     ['ah','Kapacitet (Ah)',['35–45 Ah','50–55 Ah','60–65 Ah','70–74 Ah','77–80 Ah','88–95 Ah','100–110 Ah','140–180 Ah','225 Ah'],'Broj sa „Ah“ na naljepnici. Može isti ili malo veći.'],
-     ['en','Startna struja (EN, A)',['do 400 A','400–540 A','540–680 A','680–800 A','preko 800 A'],'Broj sa „A“ ili „EN“. Veći je bolji zimi.'],
-     ['pol','Polaritet',['Plus desno (0)','Plus lijevo (1)'],'Okrenite akumulator polovima prema sebi: na kojoj strani je „+“.'],
-     ['dim','Dimenzije (D×Š×V, mm)',['207×175×175 (L1)','242×175×175 (L2)','278×175×175 (L3)','315×175×175 (L4)','353×175×175 (L5)','207×175×190 (LB1)','242×175×190 (LB2)','278×175×190 (LB3)','315×175×190 (LB4)','238×129×227 (Azija)','260×173×225 (Azija)'],'Izmjerite stari akumulator ili pogledajte oznaku L1–L5.'],
-     ['teh','Tehnologija',['Standardni (olovni)','EFB (start-stop)','AGM (start-stop)','Gel'],'Ako auto ima start-stop, uzmite EFB ili AGM.'],
-     ['br','Proizvođač',['Varta','Bosch','Exide','Banner','Yuasa','Topla','Moll','Rombat']]],
-  q:v=>['akumulator',v.br,v.ah?(v.ah.match(/\d+/)||[''])[0]+'Ah':'',v.teh&&/EFB|AGM/.test(v.teh)?v.teh.split(' ')[0]:''].filter(Boolean).join(' ')},
+ /* Akumulatori po resercu research/home-filters-2026-12-11.md (11.12): opcije su [kod, natpis]; kod ide u URL za delovi.html (ah, cca, pol, dim, teh, kl, v) */
+ aku:{img:'cat-aku',n:'Akumulatori',lead:'Akumulator se bira po naponu, kapacitetu, poziciji plusa i dimenzijama. Sve to piše na naljepnici starog akumulatora.',
+  f:[['ah','Kapacitet (Ah)',[['0-45','do 45 Ah'],['46-55','46–55 Ah'],['56-65','56–65 Ah'],['66-75','66–75 Ah'],['76-85','76–85 Ah'],['86-100','86–100 Ah'],['101-','preko 100 Ah']],'Broj sa „Ah“ na naljepnici. Može isti ili malo veći.'],
+     ['pol','Pozicija plusa','pol','Okrenite akumulator tako da su polovi bliže vama. Plus (+, obično crvena kapica) desno = D+, lijevo = L+. Ako pogriješite, kablovi neće dosegnuti.'],
+     ['dim','Tip kućišta (D×Š×V, mm)',[['L0','L0 · 175×175×190'],['L1','L1 · 207×175×190'],['L2','L2 · 242×175×190'],['L3','L3 · 278×175×190'],['L4','L4 · 315×175×190'],['L5','L5 · 353×175×190'],['L6','L6 · ≈393×175×190'],['LB1','LB1 · 207×175×175'],['LB2','LB2 · 242×175×175'],['LB3','LB3 · 278×175×175'],['LB4','LB4 · 315×175×175'],['LB5','LB5 · 353×175×175'],['ASIA','Azija (B19, B24, D23, D26, D31)']],'Izmjerite stari akumulator: dužina × širina × visina. Novi ne smije biti veći od mjesta pod haubom.'],
+     ['cca','Startna struja (EN, A)',[['0-400','do 400 A'],['400-500','400–500 A'],['500-600','500–600 A'],['600-700','600–700 A'],['700-800','700–800 A'],['800-','preko 800 A']],'Snaga za paljenje na hladnom. Broj „A (EN)“ na naljepnici: ne manji nego na starom.'],
+     ['teh','Tehnologija',[['STD','Standardni'],['EFB','EFB'],['AGM','AGM'],['GEL','GEL']],'Ima Start-Stop: EFB ili AGM (ako je bio AGM, samo AGM). Nema Start-Stop: odgovara standardni.'],
+     ['kl','Polovi',[['EU','Standardni (EU)'],['ASIA','Tanki (Azija)']],'Skoro svi evropski automobili imaju standardne debele polove. Tanke imaju neki japanski i korejski.'],
+     ['br','Proizvođač',['Varta','Bosch','Exide','Banner','Yuasa','Topla','Mustang','Energizer','Berga','Firecell','Moll','Rombat']],
+     ['v','Napon',[['12','12 V'],['24','24 V (kamioni)']],'Za putničke automobile 12 V.',{more:1,def:'12'}]],
+  note:1,
+  q:v=>['akumulator',v.br,v.teh&&v.teh!=='STD'?v.teh:''].filter(Boolean).join(' '),
+  p:v=>Object.fromEntries(['ah','cca','pol','dim','teh','kl','v'].filter(x=>v[x]).map(x=>[x,v[x]]))},
  kuke:{img:'cat-kuke',n:'Kuke za vuču',lead:'Kuke i elektro-setovi za prikolicu. Tačan model zavisi od auta: upišite marku i model, pomoći ćemo da izaberete.',
   f:[['tip','Tip kuke',['Fiksna','Skidajuća','Vertikalno skidajuća','Sklopiva (električna)']],
      ['el','Elektro set',['7 pinova','13 pinova','Bez elektro seta'],'13 pinova treba za kamp prikolice.'],
@@ -86,16 +100,25 @@ let V={};
 function render(){const c=Z.$('#crumbs');if(c)c.innerHTML='<a href="index.html">Početna</a> › <span>Kategorije bez vezivanja za auto</span>';
   $('#tabs').innerHTML=K.map(x=>`<a href="universal.html?k=${x}"${x===k?' aria-current="page"':''}><img src="cats/${C[x].img}.jpg" alt="" onerror="this.remove()">${C[x].n}</a>`).join('');
   const c0=C[k];
+  const fld=([id,n,o,h,x])=>o==='pol'?`<div class="fld" role="group" aria-label="${esc(n)}"><span>${n}</span><div class="pol">${[['D+','plus desno',1],['L+','plus lijevo',0]].map(([c,t,r])=>`<button type="button" data-pol="${c}" aria-pressed="false">${polSvg(r)}<b>${c}</b><span>${t}</span></button>`).join('')}</div><small>${h}</small></div>`
+   :`<label>${n}${o==='text'?`<input data-f="${id}" autocomplete="off" placeholder="${esc(h||'')}">`:`<select data-f="${id}"><option value="">Svejedno</option>${o.map(y=>Array.isArray(y)?`<option value="${esc(y[0])}"${x&&x.def===y[0]?' selected':''}>${esc(y[1])}</option>`:`<option>${esc(y)}</option>`).join('')}</select>`}${h&&o!=='text'?`<small>${h}</small>`:''}</label>`;
+  const main=c0.f?c0.f.filter(f=>!(f[4]&&f[4].more)):[],more=c0.f?c0.f.filter(f=>f[4]&&f[4].more):[];
   $('#box').innerHTML=`<h2>${c0.n}</h2><p class="lead">${c0.lead}</p>
-   ${c0.f?`<div class="flt">${c0.f.map(([id,n,o,h])=>`<label>${n}${o==='text'?`<input data-f="${id}" autocomplete="off" placeholder="${esc(h||'')}">`:`<select data-f="${id}"><option value="">Svejedno</option>${o.map(x=>`<option>${esc(x)}</option>`).join('')}</select>`}${h&&o!=='text'?`<small>${h}</small>`:''}</label>`).join('')}</div>`:''}
+   ${c0.f?`<div class="flt">${main.map(fld).join('')}</div>`:''}
+   ${more.length?`<details class="more"><summary>Još filtera</summary><div class="flt">${more.map(fld).join('')}</div></details>`:''}
+   ${c0.note?`<p class="q">Niste sigurni? Slikajte naljepnicu starog akumulatora i <a href="#" data-chatopen>pošaljite nam u četu</a>.</p>`:''}
    ${c0.chips?`<div class="chips">${c0.chips.map(x=>`<button type="button" data-chip="${esc(x)}" aria-pressed="false">${x}</button>`).join('')}</div>`:''}
    <div class="act"><button class="btn" type="button" id="go">Traži kod prodavaca</button><span class="q" id="qv"></span></div>`;
-  V={};upd();Z.tr($('#box'));Z.tr($('#tabs'))}
+  V={};if(c0.f)for(const f of c0.f)if(f[4]&&f[4].def)V[f[0]]=f[4].def;upd();Z.tr($('#box'));Z.tr($('#tabs'))}
+/* akumulator odozgo, polovi prema kupcu; r=1: plus desno (D+), r=0: plus lijevo (L+) */
+function polSvg(r){const p=r?66:22,m=r?22:66;return `<svg viewBox="0 0 96 60" width="96" height="60" aria-hidden="true"><rect x="4" y="6" width="88" height="48" rx="5" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="${m+4}" cy="40" r="8" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M${m} 40h8" stroke="currentColor" stroke-width="2.5"/><circle cx="${p+4}" cy="40" r="8" fill="#a3242c"/><path d="M${p} 40h8M${p+4} 36v8" stroke="#fff" stroke-width="2.5"/></svg>`}
 function upd(){const q=C[k].q(V).trim();$('#go').disabled=!q;$('#qv').textContent=q?'Upit: '+q:'Izaberite bar jednu osobinu.';Z.tr($('#qv'))}
 document.addEventListener('change',e=>{const f=e.target.closest('[data-f]');if(f){V[f.dataset.f]=f.value;upd()}});
 document.addEventListener('input',e=>{const f=e.target.closest('input[data-f]');if(f){V[f.dataset.f]=f.value.trim();upd()}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-chip]');if(b){for(const x of document.querySelectorAll('[data-chip]'))x.setAttribute('aria-pressed',x===b);V.chip=b.dataset.chip;upd();return}
-  if(e.target.closest('#go')){const q=C[k].q(V).trim();if(q)location.href='delovi.html?'+new URLSearchParams({q,t:C[k].n})}});
+  const pb=e.target.closest('[data-pol]');if(pb){const on=pb.getAttribute('aria-pressed')!=='true';for(const x of document.querySelectorAll('[data-pol]'))x.setAttribute('aria-pressed',on&&x===pb);V.pol=on?pb.dataset.pol:'';upd();return}
+  if(e.target.closest('[data-chatopen]')){e.preventDefault();Z.openChat();return}
+  if(e.target.closest('#go')){const q=C[k].q(V).trim();if(q)location.href='delovi.html?'+new URLSearchParams({q,t:C[k].n,...(C[k].p?C[k].p(V):{})})}});
 const D2={
 'Kategorije bez vezivanja za auto':['Parts that fit any car','Категории без привязки к авто'],
 'Ulja, akumulatori, sijalice, alat i oprema: izaberite osobine, a mi tražimo kod svih naših prodavaca.':['Oils, batteries, bulbs, tools and gear. Pick what you need and we’ll check all our sellers for you.','Масла, аккумуляторы, лампы, инструмент и оборудование: выберите характеристики, а мы поищем у всех наших продавцов.'],
@@ -105,14 +128,41 @@ const D2={
 'Piše na čepu ili u knjižici auta, na primjer 5W-30.':['It’s on the oil cap or in the owner’s manual, for example 5W-30.','Указана на крышке или в инструкции к авто, например 5W-30.'],
 'Za putničke automobile 12 V.':['Cars use 12 V.','Для легковых авто 12 В.'],
 'Broj sa „Ah“ na naljepnici. Može isti ili malo veći.':['The number with “Ah” on the label. The same or slightly higher is fine.','Число с «Ah» на наклейке. Можно такую же или чуть больше.'],
-'Broj sa „A“ ili „EN“. Veći je bolji zimi.':['The number with “A” or “EN”. Higher is better in winter.','Число с «A» или «EN». Чем больше, тем лучше зимой.'],
-'Okrenite akumulator polovima prema sebi: na kojoj strani je „+“.':['Turn the battery so the terminals face you: which side is the “+” on?','Поверните аккумулятор клеммами к себе: с какой стороны «+».'],
-'Izmjerite stari akumulator ili pogledajte oznaku L1–L5.':['Measure your old battery or check its L1–L5 size code.','Измерьте старый аккумулятор или посмотрите маркировку L1–L5.'],
-'Ako auto ima start-stop, uzmite EFB ili AGM.':['If your car has start-stop, get EFB or AGM.','Если в авто есть старт-стоп, берите EFB или AGM.'],
 '13 pinova treba za kamp prikolice.':['Caravans need 13 pins.','Для кемперов нужно 13 пинов.'],
 'Oznaka na podnožju stare sijalice.':['It’s printed on the base of the old bulb.','Маркировка на цоколе старой лампы.'],
-'Plus desno (0)':['Plus on the right (0)','Плюс справа (0)'],'Plus lijevo (1)':['Plus on the left (1)','Плюс слева (1)'],
+/* akumulatori (11.12, po resercu home-filters-2026-12-11.md) */
+'Akumulator se bira po naponu, kapacitetu, poziciji plusa i dimenzijama. Sve to piše na naljepnici starog akumulatora.':['Pick a battery by voltage, capacity, which side the + is on, and size. You’ll find all of this on the label of your old battery.','Аккумулятор подбирают по напряжению, ёмкости, положению плюса и размерам. Всё это написано на наклейке старого аккумулятора.'],
+'Pozicija plusa':['Where the + terminal is','Где плюс'],'plus desno':['plus on the right','плюс справа'],'plus lijevo':['plus on the left','плюс слева'],
+'Okrenite akumulator tako da su polovi bliže vama. Plus (+, obično crvena kapica) desno = D+, lijevo = L+. Ako pogriješite, kablovi neće dosegnuti.':['Stand so the terminals are on the side nearest you. If the + (usually under a red cap) is on the right, it’s D+. On the left, it’s L+. Get it wrong and the cables won’t reach.','Встаньте к аккумулятору так, чтобы клеммы были ближе к вам. Плюс (+, обычно красная крышка) справа = D+, слева = L+. Перепутаете — провода не дотянутся.'],
+'Tip kućišta (D×Š×V, mm)':['Case size (L×W×H, mm)','Типоразмер (Д×Ш×В, мм)'],'Azija (B19, B24, D23, D26, D31)':['Asian (B19, B24, D23, D26, D31)','Азия (B19, B24, D23, D26, D31)'],
+'Izmjerite stari akumulator: dužina × širina × visina. Novi ne smije biti veći od mjesta pod haubom.':['Measure your old battery: length × width × height. The new one can’t be bigger than the space under the hood.','Измерьте старый аккумулятор: длина × ширина × высота. Новый не должен быть больше места под капотом.'],
+'Snaga za paljenje na hladnom. Broj „A (EN)“ na naljepnici: ne manji nego na starom.':['How much power it has to start the car in the cold. Look for the “A (EN)” number on the label and get the same or higher than your old one.','Сила для запуска в холод. Цифра «A (EN)» на этикетке — не меньше, чем у старого.'],
+'do 45 Ah':['up to 45 Ah','до 45 А·ч'],'preko 100 Ah':['over 100 Ah','более 100 А·ч'],'do 400 A':['up to 400 A','до 400 А'],'preko 800 A':['over 800 A','более 800 А'],
+'Standardni':['Standard','Обычный'],
+'Ima Start-Stop: EFB ili AGM (ako je bio AGM, samo AGM). Nema Start-Stop: odgovara standardni.':['If your car has Start-Stop, you need EFB or AGM (if it came with AGM, stick with AGM). No Start-Stop? A standard battery is fine.','Есть кнопка Start-Stop — нужен EFB или AGM (если стоял AGM — только AGM). Нет Start-Stop — подойдёт обычный.'],
+'Polovi':['Terminals','Клеммы'],'Standardni (EU)':['Standard (Europe)','Стандартные (Европа)'],'Tanki (Azija)':['Thin (Asian cars)','Тонкие (Азия)'],
+'Skoro svi evropski automobili imaju standardne debele polove. Tanke imaju neki japanski i korejski.':['Almost all European cars have the standard thick terminals. Some Japanese and Korean cars have thin ones.','Почти у всех европейских машин стандартные толстые клеммы. Тонкие — у части японских и корейских.'],
+'24 V (kamioni)':['24 V (trucks)','24 В (грузовики)'],'Još filtera':['More filters','Ещё фильтры'],
+'Niste sigurni? Slikajte naljepnicu starog akumulatora i':['Not sure? Take a photo of the label on your old battery and','Не уверены? Сфотографируйте этикетку старого аккумулятора и'],'pošaljite nam u četu':['send it to us in the chat','пришлите нам в чат'],
 'Upit: ':['Search: ','Запрос: '],'Početna':['Home','Главная']};
+/* DE za filtere ove stranice (11.12); ostaje ovdje da ne diramo de.js dok ga mijenjaju drugi */
+Object.assign(window.DE=window.DE||{},{
+'Svejedno':'Egal','Traži kod prodavaca':'Bei Verkäufern suchen','Izaberite bar jednu osobinu.':'Wählen Sie mindestens eine Eigenschaft.',
+'Kapacitet (Ah)':'Kapazität (Ah)','Broj sa „Ah“ na naljepnici. Može isti ili malo veći.':'Die Zahl mit „Ah“ auf dem Etikett. Gleich oder etwas höher ist in Ordnung.',
+'Akumulator se bira po naponu, kapacitetu, poziciji plusa i dimenzijama. Sve to piše na naljepnici starog akumulatora.':'Eine Batterie wählt man nach Spannung, Kapazität, Lage des Pluspols und Größe. All das steht auf dem Etikett der alten Batterie.',
+'Pozicija plusa':'Lage des Pluspols','plus desno':'Plus rechts','plus lijevo':'Plus links',
+'Okrenite akumulator tako da su polovi bliže vama. Plus (+, obično crvena kapica) desno = D+, lijevo = L+. Ako pogriješite, kablovi neće dosegnuti.':'Stellen Sie sich so vor die Batterie, dass die Pole zu Ihnen zeigen. Plus (+, meist rote Kappe) rechts = D+, links = L+. Bei der falschen Seite reichen die Kabel nicht.',
+'Tip kućišta (D×Š×V, mm)':'Gehäusegröße (L×B×H, mm)','Azija (B19, B24, D23, D26, D31)':'Asiatisch (B19, B24, D23, D26, D31)',
+'Izmjerite stari akumulator: dužina × širina × visina. Novi ne smije biti veći od mjesta pod haubom.':'Messen Sie die alte Batterie: Länge × Breite × Höhe. Die neue darf nicht größer sein als der Platz unter der Motorhaube.',
+'Startna struja (EN, A)':'Kaltstartstrom (EN, A)',
+'Snaga za paljenje na hladnom. Broj „A (EN)“ na naljepnici: ne manji nego na starom.':'So viel Kraft hat die Batterie beim Start in der Kälte. Die Zahl „A (EN)“ auf dem Etikett sollte nicht kleiner sein als bei der alten.',
+'do 45 Ah':'bis 45 Ah','preko 100 Ah':'über 100 Ah','do 400 A':'bis 400 A','preko 800 A':'über 800 A',
+'Tehnologija':'Technologie','Standardni':'Standard',
+'Ima Start-Stop: EFB ili AGM (ako je bio AGM, samo AGM). Nema Start-Stop: odgovara standardni.':'Mit Start-Stopp brauchen Sie EFB oder AGM (war AGM verbaut, dann wieder AGM). Ohne Start-Stopp reicht eine Standardbatterie.',
+'Polovi':'Batteriepole','Standardni (EU)':'Standard (Europa)','Tanki (Azija)':'Dünn (Asien)',
+'Skoro svi evropski automobili imaju standardne debele polove. Tanke imaju neki japanski i korejski.':'Fast alle europäischen Autos haben die dicken Standardpole. Dünne Pole haben manche japanische und koreanische Autos.',
+'Proizvođač':'Marke','Napon':'Spannung','24 V (kamioni)':'24 V (Lkw)','Za putničke automobile 12 V.':'Pkw haben 12 V.','Još filtera':'Weitere Filter',
+'Niste sigurni? Slikajte naljepnicu starog akumulatora i':'Nicht sicher? Fotografieren Sie das Etikett der alten Batterie und','pošaljite nam u četu':'schicken Sie es uns im Chat'});
 Z.init(D2,render);
 }
 </script>

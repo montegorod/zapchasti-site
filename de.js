@@ -629,5 +629,33 @@ Object.assign(window.DE, {
 'Model A (primjer)':'Modell A (Beispiel)','Model B (primjer)':'Modell B (Beispiel)','Motor 1':'Motor 1',
 'RECIG d.o.o. (prijem pošiljki), adresa partnera-prevoznika u Beogradu, biće upisana':'RECIG d.o.o. (Paketannahme): Adresse unseres Versandpartners in Belgrad, folgt in Kürze',
 'Katalog trenutno ne odgovara.':'Der Katalog antwortet gerade nicht.','Pišite nam u četu.':'Schreiben Sie uns im Chat.',
-'Ili izaberite konkretan dio: tražimo taj broj kod svih dobavljača.':'Oder wählen Sie ein bestimmtes Teil: Wir suchen diese Nummer bei allen Lieferanten.'
+'Ili izaberite konkretan dio: tražimo taj broj kod svih dobavljača.':'Oder wählen Sie ein bestimmtes Teil: Wir suchen diese Nummer bei allen Lieferanten.',
+/* Preis und Versand in den Angebotskarten (Aufgaben von Mikhail, 10.12) */
+'Dostava nije uračunata u cijenu. Cijenu dostave računa prodavnica po svojim uslovima.':'Versand ist nicht im Preis enthalten. Die Versandkosten berechnet der Laden nach seinen eigenen Bedingungen.',
+'Cijena na sajtu prodavnice':'Preis auf der Website des Ladens',
+'Način preuzimanja:':'So erhalten Sie das Teil:',
+'Dostava na adresu ili preuzimanje u prodavnici':'Lieferung an Ihre Adresse oder Abholung im Laden',
+'Samo dostava na adresu':'Nur Lieferung an Ihre Adresse',
+'Cijena dijela kod prodavca:':'Preis des Teils beim Verkäufer:',
+'Dostavu po Srbiji prodavnica naplaćuje posebno, po svojim uslovima.':'Den Versand innerhalb Serbiens berechnet der Laden separat nach seinen eigenen Bedingungen.',
+'U ukupnoj cijeni je naša procjena te dostave.':'Im Gesamtpreis oben ist unsere Schätzung dafür enthalten.',
+'U Srbiji (od prodavnice do našeg prijema):':'In Serbien (vom Laden bis zu unserer Annahmestelle):',
+'Kurir na adresu po Srbiji ili preuzimanje u Paraćinu (Kosovska 34), po dogovoru':'Kurier an eine Adresse in Serbien oder Abholung in Paraćin (Kosovska 34) nach Absprache',
+'Kurir AKS na adresu po Srbiji ili preuzimanje u Dobanovcima (Maršala Tita 220)':'Kurier AKS an eine Adresse in Serbien oder Abholung in Dobanovci (Maršala Tita 220)',
+'Kurir BEX na adresu po Srbiji':'Kurier BEX an eine Adresse in Serbien',
+'Kurir na adresu po Srbiji ili preuzimanje u radnji KIT':'Kurier an eine Adresse in Serbien oder Abholung in einer KIT-Filiale',
+'Kurir na adresu po Srbiji ili besplatno preuzimanje u Beogradu (Bulevar JNA 33a)':'Kurier an eine Adresse in Serbien oder kostenlose Abholung in Belgrad (Bulevar JNA 33a)',
+'Kurir na adresu po Srbiji. Preuzimanje u Beogradu uz rezervaciju telefonom':'Kurier an eine Adresse in Serbien. Abholung in Belgrad nach telefonischer Reservierung',
+'Kurir na adresu po Srbiji ili preuzimanje na Novom Beogradu':'Kurier an eine Adresse in Serbien oder Abholung in Neu-Belgrad',
+'Kurir na adresu po Srbiji ili preuzimanje u Šapcu (Kralja Milutina 159). Dostava njihovim vozilom po dogovoru':'Kurier an eine Adresse in Serbien oder Abholung in Šabac (Kralja Milutina 159). Lieferung mit eigenem Fahrzeug nach Absprache'
+});
+
+/* Filter für Autobatterien in delovi.html (11.12). */
+Object.assign(window.DE, {
+'Tražimo kod prodavaca:':'Suche bei Verkäufern:',
+'Filteri za akumulator:':'Filter für die Batterie:','Ukloni filter':'Filter entfernen','Poništi sve':'Alle zurücksetzen',
+'parametri nisu navedeni':'Angaben fehlen',
+'Mogu odgovarati, ali prodavac u nazivu nije naveo sve parametre. Provjerite na stranici prodavca.':'Diese könnten passen, aber der Verkäufer nennt im Namen nicht alle Angaben. Bitte auf der Seite des Verkäufers prüfen.',
+'plus desno (D+)':'Plus rechts (D+)','plus lijevo (L+)':'Plus links (L+)','Standardni':'Standard',
+'Standardni polovi (EU)':'Standardpole (EU)','Tanki polovi (Azija)':'Dünne Pole (asiatische Autos)','Azijsko kućište (JIS)':'Asiatisches Format (JIS)'
 });

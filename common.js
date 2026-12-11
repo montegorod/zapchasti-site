@@ -224,7 +224,14 @@ function limLog(kind,where,info){const k=kind+'|'+where+'|'+(info.name||'')+'|'+
   const text=`[LIMIT ${kind}] ${where}: ${info.name||''} | ${info.art||''} | ${info.eur!=null?info.eur+' €':''} | ${info.zone||''} | q=${new URLSearchParams(location.search).get('q')||''}`;
   try{fetch(api+'/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,page:location.href,lang:L}),keepalive:true}).catch(()=>{})}catch(e){}}
 const SZ_OPT=[['S','S: do 2 kg (filter, senzor, pločice)'],['M','M: do 10 kg (pumpa, brizgaljke, amortizer, set kaiša)'],['L','L: do 30 kg, do 1,5 m (radilica, glava motora, zamajac, turbina)'],['XL','XL: preko 30 kg ili duže od 1,5 m (motor, mjenjač, branik, vrata)']];
-const HOW_OPT=[['pak','Obični poštanski paket','5–10 dana + carinjenje'],['ems','EMS pošta','2–4 dana + carinjenje']];
+/* --- rokovi dostave, JEDNO mjesto (dani, bez carinjenja). Čitaju ih prozor plaćanja (HOW_OPT ispod) i blok #stats na početnoj (Z.DLV).
+   Promijenite broj ovdje → mijenja se i u prozoru plaćanja i na početnoj. Igor, 11.12.
+   rs:   po Srbiji, od prodavca do našeg prijema u Beogradu: kurir (BEX, AKS, D Express), 1–5 radnih dana (research/serbia-domestic-delivery-2026-12-11.md)
+   rsme: iz Srbije u Crnu Goru poštom (posta.rs, postacg.me, 10.12.2026): EMS 2–4 dana, obični paket 5–10 dana; carinjenje u CG posebno (1 dan – 2 sedmice) */
+const DLV={rs:{kur:[1,5]},rsme:{ems:[2,4],pak:[5,10]}};
+const dlvRange=o=>{const v=Object.values(o);return [Math.min(...v.map(x=>x[0])),Math.max(...v.map(x=>x[1]))]};
+const HOW_OPT=[['pak','Obični poštanski paket',`${DLV.rsme.pak[0]}–${DLV.rsme.pak[1]} dana + carinjenje`],['ems','EMS pošta',`${DLV.rsme.ems[0]}–${DLV.rsme.ems[1]} dana + carinjenje`]];
+for(const [a,b] of Object.values(DLV.rsme))D[`${a}–${b} dana + carinjenje`]=[`${a}–${b} days + customs clearance`,`${a}–${b} ${pl(b,'день','дня','дней')} + растаможка`];
 function payRows(x){return `<tr><td>Dostava do Crne Gore</td><td>${eur(x.ship)}</td></tr><tr><td>Carinjenje i carina (Crna Gora)</td><td>${eur(x.fees)}</td></tr><tr><td>PDV 21% (Crna Gora)</td><td>${eur(x.vat)}</td></tr><tr><td>Naša usluga (10%, najmanje 10 €)</td><td>${eur(x.svc)}</td></tr><tr><td>Provizija banke za plaćanje karticom (4,5%)</td><td>${eur(x.acq)}</td></tr><tr class="tot"><td>Plaćate nama</td><td>${eur(x.total)}</td></tr>`}
 /* EU (osim prodavaca koji sami šalju): cijenu dostave još ne znamo, crtice. Igor, 11.12. */
 const EU_ROWS='<tr><td>Dostava do Crne Gore</td><td>—</td></tr><tr><td>Carinjenje i carina (Crna Gora)</td><td>—</td></tr><tr><td>PDV 21% (Crna Gora)</td><td>—</td></tr><tr><td>Naša usluga (10%, najmanje 10 €)</td><td>—</td></tr><tr><td>Provizija banke za plaćanje karticom (4,5%)</td><td>—</td></tr><tr class="tot"><td>Plaćate nama</td><td>—</td></tr>';
@@ -659,7 +666,7 @@ Object.assign(D,{
 'Povezujemo se s prodavcima…':['Connecting to the sellers…','Подключаемся к продавцам…'],
 'dio kod prodavca':['part from the seller','деталь у продавца'],
 'dostava i carina po dogovoru s menadžerom':['delivery and customs agreed with our manager','доставка и таможня по договорённости с менеджером']});
-return {garage,favBtn,srbShip,RSD,ptot,payCalc,sizeOf,limBadge,limLog,LIM_TXT,TA,trTitle,langUi,bindLang,SRC_CLS,SRC_TXT,goBtn,allSup,pay,offerLink,supLink,SUP,order,offerRow,avail,srcBadge,chips,shopBtn,bindTheme,themeUi,$,esc,norm,isVin,P,byId,price,eur,pkey,bname,products,product,cart,T,F,FX,trX,D,tr,init,chat,chatOpen,openChat:()=>chatOpen(true),icDraw,get L(){return L},setL(x){L=x;trChat()},ui};
+return {DLV,dlvRange,garage,favBtn,srbShip,RSD,ptot,payCalc,sizeOf,limBadge,limLog,LIM_TXT,TA,trTitle,langUi,bindLang,SRC_CLS,SRC_TXT,goBtn,allSup,pay,offerLink,supLink,SUP,order,offerRow,avail,srcBadge,chips,shopBtn,bindTheme,themeUi,$,esc,norm,isVin,P,byId,price,eur,pkey,bname,products,product,cart,T,F,FX,trX,D,tr,init,chat,chatOpen,openChat:()=>chatOpen(true),icDraw,get L(){return L},setL(x){L=x;trChat()},ui};
 })();
 
 /* „Prijavite grešku": dugme sa bubom na desnoj ivici ekrana, poruka ide na naš server (/feedback). Igor, 10.12. */
@@ -684,3 +691,13 @@ return {garage,favBtn,srbShip,RSD,ptot,payCalc,sizeOf,limBadge,limLog,LIM_TXT,TA
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',add);else add();
   document.addEventListener('click',e=>{if(e.target.closest('#lang [data-l]'))setTimeout(()=>{const b=document.getElementById('bugbtn');if(b&&window.Z&&Z.tr)Z.tr(b)},50)});
 })();
+
+/* Brojač posjeta sajtu (blok #stats na početnoj). Igor/Claude, 11.12.
+   Posjeta = ulaz u sesiju s bilo koje stranice. Sesija traje dok ima aktivnosti; poslije 30 min bez otvaranja stranica sljedeći ulaz je nova posjeta.
+   Reload i prelazi unutar sajta u istoj sesiji (i u drugim karticama) se ne broje ponovo. Broji server: POST /visit, čita se GET /visits (site/catalog-proxy/worker.js).
+   window.ZVISIT: Promise sa ukupnim brojem posjeta odmah poslije brojanja ili null (onda početna čita /visits). */
+window.ZVISIT=(()=>{const K='zp_vt',GAP=30*60*1000,now=Date.now();let last=0;
+  try{last=+localStorage.getItem(K)||0;localStorage.setItem(K,String(now))}catch(e){return Promise.resolve(null)}
+  if(last&&now-last<GAP)return Promise.resolve(null);
+  const api=(window.CATALOG_API||'https://zapchasti-catalog.monte-gorodnichii.workers.dev').replace(/\/+$/,'');
+  return fetch(api+'/visit',{method:'POST',keepalive:true}).then(r=>r.ok?r.json():null).then(j=>{if(!j||typeof j.visits!=='number'){try{localStorage.setItem(K,String(last))}catch(e){}return null}return j.visits}).catch(()=>{try{localStorage.setItem(K,String(last))}catch(e){}return null})})();
