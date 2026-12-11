@@ -706,3 +706,11 @@ window.ZVISIT=(()=>{const K='zp_vt',GAP=30*60*1000,now=Date.now();let last=0;
   if(last&&now-last<GAP)return Promise.resolve(null);
   const api=(window.CATALOG_API||'https://zapchasti-catalog.monte-gorodnichii.workers.dev').replace(/\/+$/,'');
   return fetch(api+'/visit',{method:'POST',keepalive:true}).then(r=>r.ok?r.json():null).then(j=>{if(!j||typeof j.visits!=='number'){try{localStorage.setItem(K,String(last))}catch(e){}return null}return j.visits}).catch(()=>{try{localStorage.setItem(K,String(last))}catch(e){}return null})})();
+
+/* Samoažuriranje (Igor 11.12): GitHub Pages drži HTML 10 min u pregledaču. Pitamo version.json mimo keša
+   pri otvaranju i svake minute; ako je verzija novija — jednom tiho učitamo stranicu ponovo. */
+(function(){var s=document.querySelector('script[src*="common.js?v="]');if(!s||location.protocol==='file:')return;var cur=(s.getAttribute('src').split('?v=')[1]||'').split('&')[0];
+function chk(){fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===cur)return;
+var k='zp_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}
+var u=new URL(location.href);u.searchParams.set('u',j.v);location.replace(u.toString())}).catch(function(){})}
+chk();setInterval(function(){if(!document.hidden)chk()},60000)})();
