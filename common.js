@@ -304,7 +304,7 @@ ${avail(p)}</div>
 <div class="buy"><span class="pz">${eur(pr.total)}</span>${p.src==='me'?shopBtn(p):detailsOnly?`<a class="ghost" style="display:grid;place-items:center;text-decoration:none" href="${u}">Detalji</a>`:goBtn(p)}</div></div>`}
 
 const HDR=`<header class="top"><div class="wrap">
- <a class="logo" href="index.html"><img class="brand-logo" src="logo-header.webp" width="480" height="113" alt="Parts Panorama"></a>
+ <a class="logo" href="index.html"><img class="pp-mark" src="logo-mark.webp" width="219" height="108" alt=""><span class="lw">Parts<b>Panorama</b></span></a>
  <nav class="nav" aria-label="Glavni meni"><a href="index.html#kategorije">Kategorije</a><a href="index.html#marke">Marke</a><a href="index.html#servisi">Za servise</a><a href="#kontakt">Kontakt</a></nav>
  <div class="tl"><div class="lang" id="lang"><button type="button" class="lcur" aria-haspopup="true" aria-expanded="false" aria-label="Jezik"><span id="lcur">ME</span><svg viewBox="0 0 12 8" width="10" height="7" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><div class="lmenu" hidden><button type="button" data-l="me"><b>ME</b>Crnogorski</button><button type="button" data-l="en"><b>EN</b>English</button><button type="button" data-l="de"><b>DE</b>Deutsch</button><button type="button" data-l="ru"><b>RU</b>Русский</button></div></div><button type="button" class="thm" id="theme"></button><button type="button">EUR €</button><a href="garaza.html">Moja garaža</a><a href="garaza.html#prijava">Prijava</a></div>
 </div></header>
