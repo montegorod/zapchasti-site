@@ -464,3 +464,14 @@ footer .wrap.legal{display:block;padding-top:14px;padding-bottom:14px}
 .lpbar em{position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:lpsh 1.4s linear infinite;transform:translateX(-100%)}
 @keyframes lpsh{to{transform:translateX(100%)}}
 @media (prefers-reduced-motion:reduce){.lpspin{animation-duration:2.4s}.lpbar em{animation:none}}
+/* izabrano (srce) */
+.favb{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line,#d6dbe3);background:transparent;border-radius:99px;padding:5px 10px;font-size:13px;cursor:pointer;color:inherit}
+.favb span[aria-hidden]{color:#9aa3b2;font-size:15px;line-height:1}
+.favb.on{border-color:#e0457b}.favb.on span[aria-hidden]{color:#e0457b}
+/* kategorije sa slikama (Igor, 11.12) */
+.cat .cimg{flex:none;width:64px;height:44px;display:grid;place-items:center;border-radius:8px;overflow:hidden;background:#fff}
+.cat .cimg img{width:100%;height:100%;object-fit:contain}
+.cat .cimg svg{width:30px;height:30px}
+button.cat{font:inherit;text-align:left;cursor:pointer;color:inherit}
+.cat-need{margin-top:14px;padding:14px 16px;border-radius:12px;background:var(--acc2);border-left:4px solid var(--acc);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.cat .cimg{position:relative}.cat .cimg img{position:absolute;inset:0;background:#fff}

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="sr-Latn-ME">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parts Panorama · Moja garaža</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css?v=20261211zd">
+<style>
+/* Moja garaža = lični nalog: profil (fizičko lice ili firma), auta, izabrani djelovi. Maket: podaci u localStorage. Igor/Claude, 11.12. */
+.gz{max-width:1000px}
+.gz .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:0 0 16px;scroll-margin-top:130px}
+.gz .box h2{margin:0 0 10px}
+.gz .note{background:var(--acc2);border-left:4px solid var(--acc);border-radius:0 8px 8px 0;padding:10px 14px;margin:0 0 16px;font-size:14px}
+.gz .seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:0 0 14px}
+.gz .seg button{border:0;background:transparent;padding:9px 16px;font:inherit;cursor:pointer;color:var(--ink)}
+.gz .seg button[aria-pressed=true]{background:var(--acc);color:#fff}
+.gz .frm{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px 16px;margin:0 0 14px}
+.gz .frm label{display:grid;gap:5px;font-weight:600;font-size:14px}
+.gz .frm input,.gz .frm select{height:42px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg);color:var(--ink);font:inherit}
+.gz .lst{display:grid;gap:10px}
+.gz .it{display:flex;gap:12px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.gz .it b{display:block}.gz .it small{color:var(--mut)}
+.gz .it .acts{display:flex;gap:8px;flex-wrap:wrap}
+.gz .empty{color:var(--mut)}
+.gz .gmut{color:var(--mut);margin:0 0 12px}
+.gz .who{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<main class="pg"><div class="wrap gz">
+  <h1>Moja garaža</h1>
+  <p class="note">Maket: podaci se čuvaju samo u ovom pregledaču. Pravi nalog sa prijavom preko e-pošte uključujemo uskoro.</p>
+
+  <section class="box" id="prijava">
+    <h2>Moj nalog</h2>
+    <div id="acc"></div>
+  </section>
+
+  <section class="box" id="auta">
+    <h2>Moji automobili</h2>
+    <p class="gmut">Dodajte svoje auto: kad tražite dio, odmah vidite šta mu odgovara.</p>
+    <div class="frm">
+      <label>Marka<input id="c-mk" autocomplete="off" placeholder="npr. Volkswagen"></label>
+      <label>Model<input id="c-md" autocomplete="off" placeholder="npr. Golf 7"></label>
+      <label>Godina<input id="c-y" inputmode="numeric" autocomplete="off" placeholder="npr. 2016"></label>
+      <label>Motor<input id="c-mt" autocomplete="off" placeholder="npr. 1.6 TDI 77 kW"></label>
+      <label>VIN (nije obavezno)<input id="c-vin" autocomplete="off" maxlength="17" placeholder="17 znakova"></label>
+    </div>
+    <button class="btn" type="button" id="c-add">Dodaj auto</button>
+    <div class="lst" id="cars" style="margin-top:16px"></div>
+  </section>
+
+  <section class="box" id="izabrano">
+    <h2>Izabrani djelovi</h2>
+    <div class="lst" id="favs"></div>
+  </section>
+</div></main>
+<script src="suppliers.js?v=20261211zd"></script>
+<script src="de.js?v=20261211zd"></script>
+<script src="common.js?v=20261211zd"></script>
+<script>
+{
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let typ=new URLSearchParams(location.search).get('firma')?'firma':'fiz';
+function accHtml(){const g=Z.garage.get(),u=g.user;
+  if(u)return `<div class="who"><span><b>${esc(u.firma||u.ime)}</b> · ${esc(u.email)}${u.tel?' · '+esc(u.tel):''}</span><span class="badge">${u.typ==='firma'?'Nalog za firmu':'Lični nalog'}</span>${u.pib?`<span class="badge">PIB ${esc(u.pib)}</span>`:''}<button class="ghost" type="button" id="logout">Odjava</button></div>`;
+  return `<div class="seg" role="group"><button type="button" data-typ="fiz" aria-pressed="${typ==='fiz'}">Fizičko lice</button><button type="button" data-typ="firma" aria-pressed="${typ==='firma'}">Firma ili auto servis</button></div>
+   <div class="frm">${typ==='firma'?`<label>Naziv firme<input id="u-firma" autocomplete="organization"></label><label>PIB<input id="u-pib" inputmode="numeric" autocomplete="off"></label><label>Adresa firme<input id="u-adr" autocomplete="street-address"></label>`:''}
+    <label>Ime i prezime<input id="u-ime" autocomplete="name"></label><label>E-pošta<input id="u-email" type="email" autocomplete="email"></label><label>Telefon<input id="u-tel" type="tel" autocomplete="tel"></label></div>
+   ${typ==='firma'?'<p class="gmut">Za firme i servise: cijene za servise, plaćanje na fakturu, istorija narudžbi i sedmična zajednička dostava.</p>':''}
+   <button class="btn" type="button" id="u-save">${typ==='firma'?'Otvori nalog za firmu':'Otvori nalog'}</button>`}
+function carsHtml(){const c=Z.garage.get().cars;return c.length?c.map((x,i)=>`<div class="it"><span><b>${esc([x.mk,x.md].filter(Boolean).join(' '))}</b><small>${esc([x.y,x.mt,x.vin&&('VIN '+x.vin)].filter(Boolean).join(' · '))}</small></span><span class="acts">${x.vin?`<a class="ghost" href="vin.html?vin=${encodeURIComponent(x.vin)}">Katalog po VIN-u</a>`:`<a class="ghost" href="index.html#marke">Izaberi djelove</a>`}<button class="ghost" type="button" data-cdel="${i}">Ukloni</button></span></div>`).join(''):'<p class="empty">Još niste dodali auto.</p>'}
+function favsHtml(){const f=Z.garage.get().fav;return f.length?f.map((x,i)=>`<div class="it"><span><b>${esc([x.brand,x.art].filter(Boolean).join(' '))}</b><small>${esc(x.name||'')}${x.eur!=null?' · ≈ '+Z.eur(x.eur):''}</small></span><span class="acts"><a class="btn" href="delovi.html?q=${encodeURIComponent(x.art||x.q||'')}">Pogledaj ponude</a><button class="ghost" type="button" data-fdel="${i}">Ukloni</button></span></div>`).join(''):'<p class="empty">Ovdje će biti djelovi koje sačuvate srcem ♥ u pretrazi.</p>'}
+function render(){const c=Z.$('#crumbs');if(c)c.innerHTML='<a href="index.html">Početna</a> › <span>Moja garaža</span>';
+  $('#acc').innerHTML=accHtml();$('#cars').innerHTML=carsHtml();$('#favs').innerHTML=favsHtml();Z.tr(document.querySelector('main'))}
+document.addEventListener('click',e=>{const g=Z.garage.get(),t=e.target;
+  const ty=t.closest('[data-typ]');if(ty){typ=ty.dataset.typ;render();return}
+  if(t.closest('#u-save')){const v=id=>(($('#'+id)||{}).value||'').trim();const u={typ:typ==='firma'?'firma':'fiz',ime:v('u-ime'),email:v('u-email'),tel:v('u-tel'),firma:v('u-firma'),pib:v('u-pib'),adr:v('u-adr')};
+    if(!u.email||!(u.ime||u.firma)){alert(Z.T('Upišite ime i e-poštu.'));return}g.user=u;Z.garage.set(g);render();return}
+  if(t.closest('#logout')){g.user=null;Z.garage.set(g);render();return}
+  if(t.closest('#c-add')){const v=id=>$('#'+id).value.trim(),x={mk:v('c-mk'),md:v('c-md'),y:v('c-y'),mt:v('c-mt'),vin:v('c-vin').toUpperCase()};if(!x.mk&&!x.vin)return;g.cars.push(x);Z.garage.set(g);for(const id of ['c-mk','c-md','c-y','c-mt','c-vin'])$('#'+id).value='';render();return}
+  const cd=t.closest('[data-cdel]');if(cd){g.cars.splice(+cd.dataset.cdel,1);Z.garage.set(g);render();return}
+  const fd=t.closest('[data-fdel]');if(fd){g.fav.splice(+fd.dataset.fdel,1);Z.garage.set(g);render();return}});
+const D2={'Moja garaža':['My garage','Мой гараж'],
+'Maket: podaci se čuvaju samo u ovom pregledaču. Pravi nalog sa prijavom preko e-pošte uključujemo uskoro.':['Preview: your details are only stored in this browser. Proper accounts with email sign-in are coming soon.','Макет: данные хранятся только в этом браузере. Настоящий вход по e-mail подключим скоро.'],
+'Moj nalog':['My account','Мой аккаунт'],'Fizičko lice':['Personal','Частное лицо'],'Firma ili auto servis':['Business or garage','Компания или автосервис'],
+'Naziv firme':['Company name','Название компании'],'Adresa firme':['Company address','Адрес компании'],'Ime i prezime':['Full name','Имя и фамилия'],'E-pošta':['Email','E-mail'],'Telefon':['Phone','Телефон'],
+'Za firme i servise: cijene za servise, plaćanje na fakturu, istorija narudžbi i sedmična zajednička dostava.':['For businesses and garages: trade prices, pay by invoice, order history and one combined delivery a week.','Для компаний и сервисов: цены для сервисов, оплата по счёту, история заказов и общая доставка раз в неделю.'],
+'Otvori nalog za firmu':['Open a business account','Открыть аккаунт компании'],'Otvori nalog':['Create account','Создать аккаунт'],'Odjava':['Sign out','Выйти'],'Nalog za firmu':['Business account','Аккаунт компании'],'Lični nalog':['Personal account','Личный аккаунт'],
+'Moji automobili':['My cars','Мои машины'],'Dodajte svoje auto: kad tražite dio, odmah vidite šta mu odgovara.':['Add your car, and when you look for a part you’ll see straight away what fits it.','Добавьте свою машину: при поиске детали сразу увидите, что к ней подходит.'],
+'Marka':['Make','Марка'],'Model':['Model','Модель'],'Godina':['Year','Год'],'Motor':['Engine','Двигатель'],'VIN (nije obavezno)':['VIN (optional)','VIN (необязательно)'],'Dodaj auto':['Add car','Добавить машину'],
+'Katalog po VIN-u':['Catalogue by VIN','Каталог по VIN'],'Izaberi djelove':['Find parts','Подобрать детали'],'Ukloni':['Remove','Удалить'],'Još niste dodali auto.':['You haven’t added a car yet.','Вы ещё не добавили машину.'],
+'Izabrani djelovi':['Saved parts','Избранные детали'],'Pogledaj ponude':['See offers','Смотреть предложения'],
+'Ovdje će biti djelovi koje sačuvate srcem ♥ u pretrazi.':['Parts you save with the ♥ in search results will show up here.','Здесь будут детали, которые вы сохранили сердечком ♥ в поиске.'],
+'Upišite ime i e-poštu.':['Please enter your name and email.','Укажите имя и e-mail.'],'Početna':['Home','Главная']};
+Z.init(D2,render);
+if(location.hash){const t=document.querySelector(location.hash);if(t)setTimeout(()=>t.scrollIntoView(),50)}
+}
+</script>
+</body>
+</html>
