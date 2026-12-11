@@ -304,7 +304,7 @@ ${avail(p)}</div>
 <div class="buy"><span class="pz">${eur(pr.total)}</span>${p.src==='me'?shopBtn(p):detailsOnly?`<a class="ghost" style="display:grid;place-items:center;text-decoration:none" href="${u}">Detalji</a>`:goBtn(p)}</div></div>`}
 
 const HDR=`<header class="top"><div class="wrap">
- <a class="logo" href="index.html"><img class="brand-logo dk" src="logo-simple-dark.webp" width="1235" height="162" alt="Parts Panorama"><img class="brand-logo lt" src="logo-simple-light.webp" width="1235" height="162" alt="Parts Panorama"></a>
+ <a class="logo" href="index.html"><img class="brand-mark" src="logo-header.webp?v=3" width="192" height="95" alt=""><span class="brand-name">Parts <b>Panorama</b></span></a>
  <nav class="nav" aria-label="Glavni meni"><a href="index.html#kategorije">Kategorije</a><a href="index.html#marke">Marke</a><a href="index.html#servisi">Za servise</a><a href="#kontakt">Kontakt</a></nav>
  <div class="tl"><div class="lang" id="lang"><button type="button" class="lcur" aria-haspopup="true" aria-expanded="false" aria-label="Jezik"><span id="lcur">ME</span><svg viewBox="0 0 12 8" width="10" height="7" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><div class="lmenu" hidden><button type="button" data-l="me"><b>ME</b>Crnogorski</button><button type="button" data-l="en"><b>EN</b>English</button><button type="button" data-l="de"><b>DE</b>Deutsch</button><button type="button" data-l="ru"><b>RU</b>Русский</button></div></div><button type="button" class="thm" id="theme"></button><button type="button">EUR €</button><a href="garaza.html">Moja garaža</a><a href="garaza.html#prijava">Prijava</a></div>
 </div></header>
@@ -706,14 +706,3 @@ window.ZVISIT=(()=>{const K='zp_vt',GAP=30*60*1000,now=Date.now();let last=0;
   if(last&&now-last<GAP)return Promise.resolve(null);
   const api=(window.CATALOG_API||'https://zapchasti-catalog.monte-gorodnichii.workers.dev').replace(/\/+$/,'');
   return fetch(api+'/visit',{method:'POST',keepalive:true}).then(r=>r.ok?r.json():null).then(j=>{if(!j||typeof j.visits!=='number'){try{localStorage.setItem(K,String(last))}catch(e){}return null}return j.visits}).catch(()=>{try{localStorage.setItem(K,String(last))}catch(e){}return null})})();
-
-/* Samoažuriranje (Igor 11.12): GitHub Pages drži HTML 10 min u pregledaču. Pitamo version.json mimo keša
-   pri otvaranju i svake minute; ako je verzija novija — jednom tiho učitamo stranicu ponovo. */
-(function(){var s=document.querySelector('script[src*="common.js?v="]');if(!s||location.protocol==='file:')return;var cur=(s.getAttribute('src').split('?v=')[1]||'').split('&')[0];
-function chk(){fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===cur)return;
-var k='zp_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}
-var u=new URL(location.href);u.searchParams.set('u',j.v);location.replace(u.toString())}).catch(function(){})}
-chk();setInterval(function(){if(!document.hidden)chk()},60000)})();
-
-/* Dva loga za poređenje (Igor 11.12): ?logo=old — stari detaljni znak, inače novi jednostavni. Bira se samo na toj stranici. */
-(function(){if(new URLSearchParams(location.search).get('logo')!=='old')return;var go=function(){document.querySelectorAll('img.brand-logo').forEach(function(i){i.src=i.classList.contains('lt')?'logo-header-line-light.webp':'logo-header-line.webp'})};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();
