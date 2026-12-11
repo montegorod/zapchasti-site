@@ -6,7 +6,8 @@ window.ZD = (() => {
   const on = () => !!base();
   let list = null;
   const donors = () => list || (list = fetch(base() + '/donors').then(r => r.json()).then(j => j.donors || []).catch(() => { list = null; return []; }));
-  const offer = (n, d) => fetch(base() + '/offer?n=' + encodeURIComponent(n) + '&d=' + encodeURIComponent(d))
+  const offerRaw = (n, d) => { const u = base() + '/offer?n=' + encodeURIComponent(n) + '&d=' + encodeURIComponent(d); return fetch(u).then(r => r.ok ? r : fetch(u, { cache: 'reload' })); }; /* greška iz keša pregledača: ponovo mimo keša (Igor, 11.12) */
+  const offer = (n, d) => offerRaw(n, d)
     .then(r => r.json()).catch(() => ({ d, ok: false, items: [] }));
   /* run(n, onEach): pita sve prodavce paralelno, onEach(odgovor, gotovo, ukupno) za svakog */
   async function run(n, onEach) {

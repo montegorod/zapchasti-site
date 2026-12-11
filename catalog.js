@@ -14,7 +14,8 @@ window.ZC = (() => {
     if (!on()) throw new Error('off');
     if (TYPE !== '1' && !/^\/(search|oem|vin)\?/.test(path)) path += (path.includes('?') ? '&' : '?') + 'type=' + TYPE;
     if (mem.has(path)) return mem.get(path);
-    const p = fetch(base() + path).then(async r => { const j = await r.json().catch(() => null); if (!r.ok) throw new Error((j && j.error) || ('HTTP ' + r.status)); return j; });
+    /* ako je odgovor greška (npr. 429 dok je katalog bio preopterećen), pregledač ga je mogao zapamtiti: pitamo ponovo mimo keša pregledača. Igor, 11.12. */
+    const p = fetch(base() + path).then(r => r.ok ? r : fetch(base() + path, { cache: 'reload' })).then(async r => { const j = await r.json().catch(() => null); if (!r.ok) throw new Error((j && j.error) || ('HTTP ' + r.status)); return j; });
     mem.set(path, p); p.catch(() => mem.delete(path)); return p;
   }
   /* odgovori kataloga imaju različite oblike: tražimo listu i polja po imenu, bez krutog šablona */
