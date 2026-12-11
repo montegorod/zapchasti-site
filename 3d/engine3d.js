@@ -389,6 +389,16 @@ export default async function engine(canvas, { reduce = matchMedia('(prefers-red
     if (!go && running) { running = false; if (raf) cancelAnimationFrame(raf); raf = 0; }
   };
   new IntersectionObserver((en) => { visible = en.some((x) => x.isIntersecting); update(); }).observe(canvas);
+  // мало памяти / браузер отобрал видеокарту: не оставляем пустое место — показываем картинку, при возврате снова живой двигатель (Игорь 11.12)
+  let lostImg = null;
+  canvas.addEventListener('webglcontextlost', (e) => {
+    e.preventDefault(); running = false; if (raf) cancelAnimationFrame(raf); raf = 0;
+    if (!lostImg) { lostImg = new Image(); lostImg.src = '3d/engine-poster.webp'; lostImg.alt = ''; lostImg.className = canvas.className + ' ready'; lostImg.setAttribute('aria-hidden', 'true'); canvas.after(lostImg); canvas.style.display = 'none'; }
+  });
+  canvas.addEventListener('webglcontextrestored', () => {
+    if (lostImg) { lostImg.remove(); lostImg = null; canvas.style.display = ''; }
+    W = H = 0; draw(T, REST); update();
+  });
   document.addEventListener('visibilitychange', update);
   new ResizeObserver(() => { if (!running) draw(T, REST); }).observe(canvas);
 

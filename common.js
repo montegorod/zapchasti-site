@@ -711,8 +711,11 @@ window.ZVISIT=(()=>{const K='zp_vt',GAP=30*60*1000,now=Date.now();let last=0;
    pri otvaranju i svake minute; ako je verzija novija — jednom tiho učitamo stranicu ponovo. */
 (function(){var s=document.querySelector('script[src*="common.js?v="]');if(!s||location.protocol==='file:')return;var cur=(s.getAttribute('src').split('?v=')[1]||'').split('&')[0];
 function chk(){fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===cur)return;
-var k='zp_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}
-var u=new URL(location.href);u.searchParams.set('u',j.v);location.replace(u.toString())}).catch(function(){})}
+try{if(sessionStorage.getItem('zp_upd_'+j.v))return}catch(e){}
+pend=j.v;if(document.hidden)go()}).catch(function(){})}
+var pend=null;function go(){if(!pend)return;try{sessionStorage.setItem('zp_upd_'+pend,1)}catch(e){}var u=new URL(location.href);u.searchParams.set('u',pend);location.replace(u.toString())}
+/* ne prekidamo ono što čovjek gleda: nova verzija se učitava tek kad je kartica skrivena (prebacio se na drugu) — Igor 11.12 */
+document.addEventListener('visibilitychange',function(){if(document.hidden)go()});
 chk();setInterval(function(){if(!document.hidden)chk()},60000)})();
 
 /* Dva loga za poređenje (Igor 11.12): ?logo=old — stari detaljni znak, inače novi jednostavni. Bira se samo na toj stranici. */
