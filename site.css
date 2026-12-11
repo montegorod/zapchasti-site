@@ -14,21 +14,21 @@ h2{font-size:clamp(24px,3vw,32px);margin-bottom:18px}
 button,select,input{font:inherit}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 /* traka */
-.top{background:var(--blk);color:#e9ebef;position:sticky;top:0;z-index:5}
+.top{background:light-dark(#fff,var(--blk));color:light-dark(#16181c,#e9ebef);border-bottom:1px solid light-dark(#dfe2e7,transparent);position:sticky;top:0;z-index:5}
 .top .wrap{display:flex;align-items:center;gap:14px;min-height:60px;flex-wrap:nowrap}
 .logo{white-space:nowrap;flex-shrink:0;display:flex;align-items:center;gap:9px;color:#fff;text-decoration:none}
 .logo .brand-logo{display:block;width:auto;height:52px;flex-shrink:0}
 .nav{display:flex;gap:2px;flex-wrap:nowrap;margin-right:auto;white-space:nowrap}
-.nav a,.tl a,.tl button{color:#c8ccd3;text-decoration:none;padding:8px 10px;border-radius:6px;font-size:14px;background:none;border:0;cursor:pointer;min-height:40px}
-.nav a:hover,.tl a:hover,.tl button:hover{background:#23262b;color:#fff}
+.nav a,.tl a,.tl button{color:light-dark(#3b4048,#c8ccd3);text-decoration:none;padding:8px 10px;border-radius:6px;font-size:14px;background:none;border:0;cursor:pointer;min-height:40px}
+.nav a:hover,.tl a:hover,.tl button:hover{background:light-dark(#eef0f3,#23262b);color:light-dark(#000,#fff)}
 .tl{display:flex;gap:2px;align-items:center;flex-wrap:nowrap;white-space:nowrap}
 .lang{position:relative;margin-right:2px}
-.lang .lcur{display:flex;align-items:center;gap:6px;font-weight:700;border:1px solid #33373e!important}
-.lmenu{position:absolute;right:0;top:calc(100% + 6px);min-width:170px;background:#181a1e;border:1px solid #33373e;border-radius:8px;padding:4px;display:grid;box-shadow:0 10px 30px rgba(0,0,0,.4);z-index:20}
+.lang .lcur{display:flex;align-items:center;gap:6px;font-weight:700;border:1px solid light-dark(#d5d8de,#33373e)!important}
+.lmenu{position:absolute;right:0;top:calc(100% + 6px);min-width:170px;background:light-dark(#fff,#181a1e);border:1px solid light-dark(#dfe2e7,#33373e);border-radius:8px;padding:4px;display:grid;box-shadow:0 10px 30px light-dark(rgba(0,0,0,.12),rgba(0,0,0,.4));z-index:20}
 .lmenu[hidden]{display:none}
 .lmenu button{display:flex!important;gap:10px;align-items:center;text-align:left;width:100%;min-height:38px!important}
-.lmenu button b{min-width:24px;color:#fff}
-.lmenu button[aria-pressed=true]{background:#2a2e35!important;color:#fff!important}
+.lmenu button b{min-width:24px;color:light-dark(#16181c,#fff)}
+.lmenu button[aria-pressed=true]{background:light-dark(#eef0f3,#2a2e35)!important;color:light-dark(#000,#fff)!important}
 .cart{background:var(--acc)!important;color:#fff!important}
 /* hero */
 .hero{position:relative;border-bottom:1px solid var(--line);background-color:var(--bg);background-size:560px 560px}
@@ -496,3 +496,8 @@ body.dark .hero-top .h1b,:root[data-theme=dark] .hero-top .h1b{color:#7fa2ff}
 .hero-top canvas.windshield{flex:0 0 auto;width:clamp(200px,28vw,370px);height:auto;aspect-ratio:1247/552;opacity:0;transition:opacity .8s}
 .hero-top canvas.windshield.ready{opacity:1}
 @media (max-width:760px){.hero-top{flex-direction:column-reverse;gap:10px}.hero-top h1{text-align:center}.hero-top canvas.windshield{width:min(92vw,440px)}}
+
+/* logo po temi (Igor 11.12): svijetla tema — bijela traka i tamni PARTS */
+.brand-logo.lt{display:none}
+@media(prefers-color-scheme:light){:root:not([data-theme=dark]) .brand-logo.dk{display:none}:root:not([data-theme=dark]) .brand-logo.lt{display:block}}
+:root[data-theme=light] .brand-logo.dk{display:none}:root[data-theme=light] .brand-logo.lt{display:block}
