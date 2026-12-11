@@ -39,7 +39,7 @@ body.drawbg::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:
 body.drawbg .hero{background-color:transparent}
 @media(max-width:600px){body.drawbg::before{-webkit-mask-size:880px auto;mask-size:880px auto}}
 /* varijante pozadine iz Gemini crteža (Igor 11.12): ?bg=pencil / ?bg=blueprint */
-body.drawbg.bg-pencil{background-color:light-dark(#e4e6ea,#121417)}
+body.drawbg.bg-pencil{background-color:light-dark(#d5d8de,#0e1013)}
 body.drawbg.bg-pencil::before{-webkit-mask:url(bg-pencil.webp) center/cover no-repeat;mask:url(bg-pencil.webp) center/cover no-repeat;background-color:light-dark(rgba(110,116,126,.3),rgba(150,158,170,.12));opacity:1}
 body.drawbg.bg-bp{background-color:light-dark(#d3ddef,#0c111a)}
 body.drawbg.bg-bp::before{-webkit-mask:url(bg-blueprint.webp) center/cover no-repeat;mask:url(bg-blueprint.webp) center/cover no-repeat;background-color:light-dark(rgba(31,79,216,.26),rgba(91,127,224,.16));opacity:1}
@@ -485,3 +485,10 @@ footer .wrap.legal{display:block;padding-top:14px;padding-bottom:14px}
 button.cat{font:inherit;text-align:left;cursor:pointer;color:inherit}
 .cat-need{margin-top:14px;padding:14px 16px;border-radius:12px;background:var(--acc2);border-left:4px solid var(--acc);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .cat .cimg{position:relative}.cat .cimg img{position:absolute;inset:0;background:#fff}
+
+/* Анимация «лобовое стекло» справа от заголовка (Игорь, 11.12) */
+.hero-top{display:flex;align-items:center;justify-content:center;gap:clamp(16px,3vw,44px);max-width:1120px;margin:0 auto 22px}
+.hero-top h1{margin:0;text-align:left;max-width:600px;flex:1 1 auto}
+.hero-top canvas.windshield{flex:0 0 auto;width:clamp(240px,36vw,480px);height:auto;aspect-ratio:1247/552;opacity:0;transition:opacity .8s}
+.hero-top canvas.windshield.ready{opacity:1}
+@media (max-width:760px){.hero-top{flex-direction:column-reverse;gap:10px}.hero-top h1{text-align:center}.hero-top canvas.windshield{width:min(92vw,440px)}}
