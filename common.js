@@ -161,6 +161,32 @@ function payCalc(zone,part,size,how='ems',shipFix=null){if(size==='XL')return nu
     duty=part>150?(part+ship)*DUTY:0,vat=(part+ship+duty)*.21,svc=Math.max(FEE_MIN,(part+ship+fees+duty+vat)*FEE),
     base=ship+fees+duty+vat+svc,acq=base*ACQ/(1-ACQ);/* banka uzima 4,5% od iznosa koji kupac plati nama: dodajemo ga tako da nama ostane cijeli iznos (Igor, 11.12) */
   return {ship:r2(ship),fees:r2(fees+duty),vat:r2(vat),svc:r2(svc),acq:r2(acq),total:r2(base+acq)}}
+/* --- dostava prodavca po Srbiji do našeg prijema u Beogradu (research/serbia-domestic-delivery-2026-12-11.md, 11.12).
+   Po prodavcu: prag besplatne dostave (RSD, po cijeni dijela), fiksna cijena ili tabela po težini [do kg, RSD].
+   Ako prodavac ne objavljuje cijenu: BEX javni cjenovnik + 66 RSD za beogradske opštine. Težina po veličini paketa (S/M/L). --- */
+const RSD=117;
+const BEXT=[[0.5,495],[1,550],[2,660],[5,808],[10,1067],[15,1372],[20,1525],[30,1900]].map(([k,r])=>[k,r+66]);
+const SRB_SHIP={
+ 'rs-01':{free:7000,flat:550},
+ 'rs-02':{tab:[[5,600],[10,800],[15,1200],[20,1500],[30,1800],[50,2500]]},
+ 'rs-03':{free:9000,flat:450},
+ 'rs-04':{free:7000,flat:499,body:650},
+ 'rs-05':{tab:[[0.5,550],[1,590],[2,650],[5,750],[10,1050],[15,1450],[20,1650],[30,1850],[50,2500]]},
+ 'rs-06':{free:5000},
+ 'rs-07':{free:6000.01,tab:[[0.5,360],[1,400],[2,450],[5,510],[10,560],[15,770],[20,800],[30,1160]]},
+ 'rs-12':{free:15000},
+ 'rs-13':{free:12000.01},
+ 'rs-14':{free:3000.01},
+ 'rs-15':{free:10000.01},
+ 'rs-16':{free:15000,freeKg:20,tab:[[1,650],[5,980],[20,1700]]},
+ 'rs-19':{free:3000.01,body:650}};
+const KG={S:1.5,M:6,L:20,XL:40};
+const RX_BODY=/blatobran|krilo|prag\b|branik|hauba|vrata|блатобран|крило|праг/;
+/* vraća € koje kupac plati prodavcu za dostavu po Srbiji, ili null ako se dogovara (preko 30 kg) */
+function srbShip(sup,partRsd,size,name){const r=SRB_SHIP[sup]||{},kg=KG[size]||KG.M,body=r.body&&RX_BODY.test(fold(name))?r.body:0;
+  if(r.free!=null&&partRsd>=r.free&&(!r.freeKg||kg<=r.freeKg))return r2(body/RSD);
+  if(r.flat!=null)return r2((r.flat+body)/RSD);
+  const t=r.tab||BEXT,row=t.find(([k])=>kg<=k);return row?r2((row[1]+body)/RSD):null}
 /* --- ograničenja prevoza: preveliko/preteško za poštu (motor, mjenjač, branik, vrata…) i opasno (akumulator, airbag, zatezač pojasa).
    Po nazivu dijela, okvirno. Takve dijelove šaljemo posebno: kupac piše menadžeru. Igor, 11.12. */
 const fold=s=>String(s||'').toLowerCase().replace(/đ/g,'dj').normalize('NFD').replace(/[̀-̆̈-ͯ]/g,'');
@@ -620,12 +646,12 @@ Object.assign(D,{
 'Dostava poštom iz Srbije':['Delivery by post from Serbia','Доставка почтой из Сербии'],
 'Cijenu dostave iz EU do Crne Gore još utvrđujemo. Pišite menadžeru u četu, izračunaćemo je za vaš dio.':['We\u2019re still working out delivery prices from the EU to Montenegro. Message our manager and we\u2019ll work out the cost for your part.','Стоимость доставки из ЕС в Черногорию мы ещё уточняем. Напишите менеджеру в чат, рассчитаем для вашей детали.'],
 'dostava i carina do Crne Gore: —':['delivery and customs to Montenegro: —','доставка и таможня до Черногории: —'],
-'Pretraga u toku…':['Searching…','Идёт поиск…'],'Kod prodavaca koje pretražujemo ovaj broj nije pronađen. Probajte drugo pisanje broja ili nam pišite u čet: potražićemo ga za vas.':['None of the sellers we search have this number. Try writing it a different way, or message us in the chat and we\u2019ll look for it for you.','У продавцов, которых мы проверяем, этот номер не найден. Попробуйте написать номер иначе или напишите нам в чат: поищем за вас.'],'Provizija banke za plaćanje karticom (4,5%)':['Card payment fee charged by the bank (4.5%)','Комиссия банка за оплату картой (4,5%)'],'Tražimo vaš dio kod prodavaca. Ponude se pojavljuju ispod čim ih nađemo.':['We\u2019re looking for your part at the sellers. Offers show up below as soon as we find them.','Ищем вашу деталь у продавцов. Предложения появляются ниже, как только находим.'],
+'Pretraga u toku…':['Searching…','Идёт поиск…'],'dostava po Srbiji besplatna':['free delivery within Serbia','доставка по Сербии бесплатно'],'dostava po Srbiji':['delivery within Serbia','доставка по Сербии'],'Kod prodavaca koje pretražujemo ovaj broj nije pronađen. Probajte drugo pisanje broja ili nam pišite u čet: potražićemo ga za vas.':['None of the sellers we search have this number. Try writing it a different way, or message us in the chat and we\u2019ll look for it for you.','У продавцов, которых мы проверяем, этот номер не найден. Попробуйте написать номер иначе или напишите нам в чат: поищем за вас.'],'Provizija banke za plaćanje karticom (4,5%)':['Card payment fee charged by the bank (4.5%)','Комиссия банка за оплату картой (4,5%)'],'Tražimo vaš dio kod prodavaca. Ponude se pojavljuju ispod čim ih nađemo.':['We\u2019re looking for your part at the sellers. Offers show up below as soon as we find them.','Ищем вашу деталь у продавцов. Предложения появляются ниже, как только находим.'],
 'Provjeravamo prodavce jednog po jednog i skupljamo najbolje ponude za vas. Nove ponude se pojavljuju odmah ispod.':['We\u2019re checking the sellers one by one and pulling together the best offers for you. New offers show up right below as we find them.','Проверяем продавцов одного за другим и собираем для вас лучшие предложения. Новые предложения появляются ниже сразу.'],
 'Povezujemo se s prodavcima…':['Connecting to the sellers…','Подключаемся к продавцам…'],
 'dio kod prodavca':['part from the seller','деталь у продавца'],
 'dostava i carina po dogovoru s menadžerom':['delivery and customs agreed with our manager','доставка и таможня по договорённости с менеджером']});
-return {ptot,payCalc,sizeOf,limBadge,limLog,LIM_TXT,TA,trTitle,langUi,bindLang,SRC_CLS,SRC_TXT,goBtn,allSup,pay,offerLink,supLink,SUP,order,offerRow,avail,srcBadge,chips,shopBtn,bindTheme,themeUi,$,esc,norm,isVin,P,byId,price,eur,pkey,bname,products,product,cart,T,F,FX,trX,D,tr,init,chat,chatOpen,openChat:()=>chatOpen(true),icDraw,get L(){return L},setL(x){L=x;trChat()},ui};
+return {srbShip,RSD,ptot,payCalc,sizeOf,limBadge,limLog,LIM_TXT,TA,trTitle,langUi,bindLang,SRC_CLS,SRC_TXT,goBtn,allSup,pay,offerLink,supLink,SUP,order,offerRow,avail,srcBadge,chips,shopBtn,bindTheme,themeUi,$,esc,norm,isVin,P,byId,price,eur,pkey,bname,products,product,cart,T,F,FX,trX,D,tr,init,chat,chatOpen,openChat:()=>chatOpen(true),icDraw,get L(){return L},setL(x){L=x;trChat()},ui};
 })();
 
 /* „Prijavite grešku": dugme sa bubom na desnoj ivici ekrana, poruka ide na naš server (/feedback). Igor, 10.12. */
