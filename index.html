@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css?v=20261212h">
+<link rel="stylesheet" href="site.css?v=20261212i">
 </head>
 <body class="drawbg">
 <script>(function(){var b=new URLSearchParams(location.search).get('bg');try{localStorage.removeItem('zp_bg')}catch(e){}if(b==='blueprint')document.body.classList.add('bg-bp');else if(b!=='old')document.body.classList.add('bg-pencil')})()</script>
@@ -95,14 +95,14 @@
   <div><b>Kontakt</b><a href="#" id="chatlink">Pišite nam u četu</a><a href="#">Podgorica, adresa skladišta</a><a href="#">Pon–Pet 8–17, Sub 9–14</a></div>
 </div><div class="wrap legal">© Parts Panorama d.o.o., Crna Gora · cijene u eurima sa PDV-om · maket, verzija 4</div></footer>
 
-<script src="suppliers.js?v=20261212h"></script>
-<script src="catalog.js?v=20261212h"></script>
-<script src="catnames.js?v=20261212h"></script>
-<script src="carsvg.js?v=20261212h"></script>
-<script src="models/index.js?v=20261212h"></script>
-<script src="de.js?v=20261212h"></script>
-<script src="common.js?v=20261212h"></script>
-<script src="stats.js?v=20261212h"></script>
+<script src="suppliers.js?v=20261212i"></script>
+<script src="catalog.js?v=20261212i"></script>
+<script src="catnames.js?v=20261212i"></script>
+<script src="carsvg.js?v=20261212i"></script>
+<script src="models/index.js?v=20261212i"></script>
+<script src="de.js?v=20261212i"></script>
+<script src="common.js?v=20261212i"></script>
+<script src="stats.js?v=20261212i"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -327,6 +327,43 @@ Z.bindTheme();
 drawBrands();
 I18N();
 Z.chat&&Z.chat();
+}
+</script>
+<!-- прототип 3D-двигателя: только с ?anim=engine -->
+<script type="importmap">{"imports":{"three":"./3d/three/three.module.min.js"}}</script>
+<script type="module">
+if (new URLSearchParams(location.search).get('anim') === 'engine') {
+  const top = document.querySelector('.hero-top');
+  const st = document.createElement('style');
+  st.textContent = `.hero-top .engine3d{flex:0 0 auto;width:clamp(200px,28vw,370px);aspect-ratio:5/4;height:auto;display:block;opacity:0;transition:opacity .8s;filter:drop-shadow(0 0 1.5px rgba(31,79,216,.35))}
+.hero-top .engine3d.ready{opacity:1}.hero-top .engine3d.dk{filter:drop-shadow(0 0 3px rgba(91,140,255,.65))}
+.hero-top img.engine3d{filter:none}:root[data-theme=dark] .hero-top img.engine3d{filter:brightness(1.7) drop-shadow(0 0 3px rgba(91,140,255,.6))}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .hero-top img.engine3d{filter:brightness(1.7) drop-shadow(0 0 3px rgba(91,140,255,.6))}}
+@media (max-width:760px){.hero-top .engine3d{display:none}}`;
+  document.head.append(st);
+  const c = document.createElement('canvas');
+  c.className = 'engine3d'; c.setAttribute('aria-hidden', 'true');
+  top.append(c);
+  const posterImg = () => {
+    const i = new Image(); i.className = 'engine3d ready'; i.alt = ''; i.src = '3d/engine-poster.webp'; c.replaceWith(i);
+  };
+  const fast = () => {
+    const g = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true });
+    if (!g) return false;
+    const d = g.getExtension('WEBGL_debug_renderer_info'), name = d ? g.getParameter(d.UNMASKED_RENDERER_WEBGL) : '';
+    g.getExtension('WEBGL_lose_context')?.loseContext();
+    return !/swiftshader|llvmpipe|softpipe|basic render/i.test(name);
+  };
+  // на телефоне (≤760px) анимация скрыта и three.js не грузим
+  if (matchMedia('(min-width:761px)').matches || new URLSearchParams(location.search).has('force3d')) {
+    const o = new IntersectionObserver(async (e) => {
+      if (!e.some((x) => x.isIntersecting)) return;
+      o.disconnect();
+      if (!fast() && !new URLSearchParams(location.search).has('force3d')) { posterImg(); return; }
+      try { await (await import('./3d/engine3d.js')).default(c); } catch (err) { console.warn('engine3d', err); posterImg(); }
+    }, { rootMargin: '200px' });
+    o.observe(c);
+  }
 }
 </script>
 </body>
