@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css?v=20261211zd">
+<link rel="stylesheet" href="site.css?v=20261211ze">
 </head>
 <body>
 <main class="pg"><div class="wrap pick">
@@ -37,13 +37,13 @@
     <div class="msg" id="msg" role="status" style="margin:12px 0 0;max-width:none"></div>
   </div>
 </div></main>
-<script src="suppliers.js?v=20261211zd"></script>
-<script src="catalog.js?v=20261211zd"></script>
-<script src="carsvg.js?v=20261211zd"></script>
-<script src="models/index.js?v=20261211zd"></script>
-<script src="donors.js?v=20261211zd"></script>
-<script src="de.js?v=20261211zd"></script>
-<script src="common.js?v=20261211zd"></script>
+<script src="suppliers.js?v=20261211ze"></script>
+<script src="catalog.js?v=20261211ze"></script>
+<script src="carsvg.js?v=20261211ze"></script>
+<script src="models/index.js?v=20261211ze"></script>
+<script src="donors.js?v=20261211ze"></script>
+<script src="de.js?v=20261211ze"></script>
+<script src="common.js?v=20261211ze"></script>
 <script>
 {
 const {$,esc,norm,P,eur,T,FX,price,pkey}=Z;
@@ -192,7 +192,8 @@ const gated=o=>hiddenSel(o)&&!selfShip(o);
 const TEST_UNLOCK=true;
 const PAID=new Set((()=>{try{return JSON.parse(localStorage.getItem('zp_paid')||'[]')}catch(e){return []}})());
 const savePaid=()=>{try{localStorage.setItem('zp_paid',JSON.stringify([...PAID].slice(-50)))}catch(e){}};
-const selName=o=>{const g=grpOf(o.d);return g==='me'?SUPX(o.d).name:g==='rs'?'Prodavac iz Srbije':'Prodavac iz EU'};
+/* naziv prodavca prikazujemo za sve zemlje (Igor, 11.12) */
+const selName=o=>SUPX(o.d).name||(grpOf(o.d)==='rs'?'Prodavac iz Srbije':grpOf(o.d)==='eu'?'Prodavac iz EU':'');
 function liveRow(o,best,fast){const g=grpOf(o.d),me=g==='me',self=selfShip(o),door=self?doorEur(o):null,hid=hiddenSel(o),lim=!me&&!self?limOf(o).lim:null;
   const open=GUIDE.has(o.url);
   return `<article class="ao${me?' row-me':''}${best?' ao-best':''}${open?' ao-open':''}"><div class="aoi"><div class="aoh">${best?'<span class="badge b-best">Najpovoljnije</span>':''}${fast?'<span class="badge b-fast">Najbrže</span>':''}<span class="badge ${isOrig(o)?'b-or':'b-zm'}">${isOrig(o)?'Original':'Zamjenski'}</span><span class="badge ${Z.SRC_CLS[g]}">${Z.SRC_TXT[g]}</span><span class="aos">${esc(selName(o))}</span></div>
@@ -314,7 +315,7 @@ document.addEventListener('click',e=>{
     const it=LIVE.items.find(x=>x.url===u);if(it&&gated(it)&&!PAID.has(u)&&!TEST_UNLOCK){const a=[...document.querySelectorAll('#live .ao-open')].find(x=>x.querySelector('[data-gclose]').dataset.gclose===u);if(a)a.scrollIntoView({block:'nearest',behavior:'smooth'});return}
     /* svaki sljedeći klik: ista kartica prodavca (po imenu), uvijek opet na stranici ovog dijela */
     WIN[u]=window.open(u,'zp_'+btoa(unescape(encodeURIComponent(u))).replace(/[^A-Za-z0-9]/g,'').slice(-24));return}
-  const pl=e.target.closest('[data-pay-live]');if(pl){const it=LIVE.items.find(x=>x.url===pl.dataset.payLive);if(it)Z.pay({live:{key:it.url,part:it.eur,title:it.name||'',zone:grpOf(it.d),name:[it.brand,it.art].filter(Boolean).join(' ')}});return}
+  const pl=e.target.closest('[data-pay-live]');if(pl){const it=LIVE.items.find(x=>x.url===pl.dataset.payLive);if(it)Z.pay({live:{key:it.url,part:it.eur,title:it.name||'',sname:selName(it),zone:grpOf(it.d),name:[it.brand,it.art].filter(Boolean).join(' ')}});return}
   const gi=e.target.closest('[data-gimg]');if(gi){const g=gi.closest('.gal2');g.querySelector('.gmain').src=gi.dataset.gimg;for(const b of g.querySelectorAll('.gth'))b.classList.toggle('on',b===gi);return}
   const x=e.target.closest('[data-gclose]');if(x){GUIDE.delete(x.dataset.gclose);liveDraw();return}
   const c=e.target.closest('[data-copy]');if(c){navigator.clipboard&&navigator.clipboard.writeText(c.dataset.copy);const t=c.innerHTML;c.textContent='✓';setTimeout(()=>{c.innerHTML=t},1500)}});

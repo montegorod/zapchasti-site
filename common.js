@@ -275,7 +275,7 @@ function payLive(L0){let d=document.getElementById('paydlg');if(d)d.remove();
   document.body.insertAdjacentHTML('beforeend',`<dialog class="paydlg" id="paydlg" aria-labelledby="payh"><form method="dialog" class="payf">
   <h2 id="payh">Platite dostavu i carinu</h2>
   <p class="meta" style="display:block">Plaćate nama: dostavu do Crne Gore, carinu i PDV 21% i našu uslugu. Poslije plaćanja otvara se stranica dijela kod prodavca.</p>
-  <p style="margin:0"><b>${esc(L0.name||'')}</b> · <span>${zone==='rs'?'Prodavac iz Srbije':'Prodavac iz EU'}</span></p>
+  <p style="margin:0"><b>${esc(L0.name||'')}</b> · ${L0.sname?`<span>${esc(L0.sname)}</span> · `:''}<span>${zone==='rs'?'Prodavac iz Srbije':'Prodavac iz EU'}</span></p>
   ${L0.title?`<p class="meta" style="display:block;margin:0">${esc(L0.title)}</p>`:''}
   <label>Cijena dijela kod prodavca, €<input id="pay-p" type="number" min="0" step="0.01" value="${L0.part!=null?L0.part:100}"></label>
   ${payBody(zone,z.size,z.lim)}
