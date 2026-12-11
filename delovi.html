@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css?v=20261211z">
+<link rel="stylesheet" href="site.css?v=20261211za">
 </head>
 <body>
 <main class="pg"><div class="wrap pick">
@@ -37,13 +37,13 @@
     <div class="msg" id="msg" role="status" style="margin:12px 0 0;max-width:none"></div>
   </div>
 </div></main>
-<script src="suppliers.js?v=20261211z"></script>
-<script src="catalog.js?v=20261211z"></script>
-<script src="carsvg.js?v=20261211z"></script>
-<script src="models/index.js?v=20261211z"></script>
-<script src="donors.js?v=20261211z"></script>
-<script src="de.js?v=20261211z"></script>
-<script src="common.js?v=20261211z"></script>
+<script src="suppliers.js?v=20261211za"></script>
+<script src="catalog.js?v=20261211za"></script>
+<script src="carsvg.js?v=20261211za"></script>
+<script src="models/index.js?v=20261211za"></script>
+<script src="donors.js?v=20261211za"></script>
+<script src="de.js?v=20261211za"></script>
+<script src="common.js?v=20261211za"></script>
 <script>
 {
 const {$,esc,norm,P,eur,T,FX,price,pkey}=Z;
@@ -111,7 +111,7 @@ const D2={
 'Kupi kod prodavca ↗':['Buy from the seller ↗','Купить у продавца ↗'],'Cijena kod prodavca':['Seller’s price','Цена продавца'],'Cijena na sajtu prodavca':['Price on the seller’s site','Цена на сайте продавца'],
 'Na stanju kod prodavca':['In stock at the seller','В наличии у продавца'],'Provjeravamo stanje kod prodavca…':['Checking whether the seller has it in stock…','Проверяем наличие у продавца…'],'Upravo provjereno: dio je na stanju kod prodavca.':['Just checked: the seller has this part in stock.','Только что проверили: деталь есть у продавца.'],'Upravo provjereno: prodavac trenutno nema ovaj dio. Ne plaćajte ga, nego nam pišite u čet: naći ćemo vam drugi.':["Just checked: the seller doesn\u2019t have this part right now. Please don\u2019t pay for it. Message us in the chat and we\u2019ll find you another one.",'Только что проверили: сейчас этой детали у продавца нет. Не оплачивайте её, напишите нам в чат, подберём другую.'],'Prodavac ne prikazuje stanje na svom sajtu.':["The seller doesn\u2019t show on their website whether it\u2019s in stock.",'Продавец не показывает наличие на своём сайте.'],'Nema na stanju':['Out of stock','Нет в наличии'],'Bez naše provizije':['No fee from us','Без нашей комиссии'],
 'Tražimo ovaj broj kod prodavaca uživo. „Kupi kod prodavca“ vodi pravo na stranicu tog dijela: tamo ga kupujete po cijeni prodavca. Dostavu i carinu do Crne Gore plaćate nama posebno.':['We look this number up at each seller in real time. “Buy from the seller” takes you straight to that part’s page, where you buy it at the seller’s price. You pay us separately for shipping and customs to Montenegro.','Ищем этот номер у продавцов прямо сейчас. «Купить у продавца» ведёт прямо на страницу этой детали: там вы покупаете её по цене продавца. Доставку и растаможку до Черногории оплачиваете нам отдельно.'],
-'Kod prodavaca koje pretražujemo automatski ovaj broj nije pronađen. Probajte drugo pisanje broja ili ga potražite ručno kod svih prodavaca ispod.':['None of the sellers we search automatically has this number. Try writing it differently, or look it up yourself at any of the sellers below.','У продавцов, которых мы проверяем автоматически, этого номера нет. Попробуйте написать номер иначе или поищите его сами у любого продавца ниже.'],'Djelovi za vaše vozilo':['Parts for your car','Детали для вашей машины'],'Svi djelovi':['All parts','Все детали'],
+'Kod prodavaca koje pretražujemo ovaj broj nije pronađen. Probajte drugo pisanje broja ili nam pišite u čet: potražićemo ga za vas.':['None of the sellers we search automatically has this number. Try writing it differently, or look it up yourself at any of the sellers below.','У продавцов, которых мы проверяем автоматически, этого номера нет. Попробуйте написать номер иначе или поищите его сами у любого продавца ниже.'],'Djelovi za vaše vozilo':['Parts for your car','Детали для вашей машины'],'Svi djelovi':['All parts','Все детали'],
 'U bazi maketa nema ovog broja.':['This number isn\u2019t in the mockup database.','Этого номера нет в базе макета.'],
 'Na pravom sajtu robot provjerava cijenu i stanje kod dobavljača u trenutku pretrage. Ako dio ne pronađe, pišite nam u četu: javimo cijenu i rok, obično isti dan.':['On the real site, prices and stock are checked with suppliers the moment you search. If nothing comes up, message us in the chat and we\u2019ll get back to you with a price and delivery time, usually the same day.','На настоящем сайте цена и наличие проверяются у поставщиков в момент поиска. Если ничего не нашлось, напишите нам в чат: сообщим цену и срок, обычно в тот же день.'],
 'Probajte:':['Try:','Попробуйте:'],'Pišite nam u četu':['Message us in the chat','Напишите нам в чат'],
@@ -271,7 +271,7 @@ function liveHtml(){const ok=k=>{const e=document.querySelector(`[data-s=${k}]`)
   /* traka pretrage dok prodavci još odgovaraju (Igor, 11.12): krug i traka teku bez prekida i kad se lista ponovo crta */
   const busy=LIVE.total<0||LIVE.done<LIVE.total,pct=LIVE.total>0?Math.round(LIVE.done/LIVE.total*100):3,ph=t=>`animation-delay:-${(Date.now()%t)/1000}s`;
   const prog=busy?`<div class="lprog" role="status" aria-live="polite"><div class="lpic" aria-hidden="true"><span class="lpspin" style="${ph(800)}"></span></div><div class="lpt"><b>Pretraga u toku…</b><span class="lps">Tražimo vaš dio kod prodavaca. Ponude se pojavljuju ispod čim ih nađemo.</span><div class="lpbar"><i style="width:${Math.max(3,pct)}%"><em style="${ph(1400)}"></em></i></div><small>${LIVE.total>0?FX('liveProg',LIVE.done,LIVE.total,pct):'<span>Povezujemo se s prodavcima…</span>'}</small></div></div>`:'';
-  return `<section class="blk"><h2 class="grp">Ponude prodavaca</h2>${prog}${bar}<p class="meta" style="margin:0 0 12px">${st} · <span>cijene u € su približne, po današnjem kursu</span></p>${l.length?`<div class="aol">${l.map(o=>liveRow(o,o===best,o===fast)).join('')}</div>`:LIVE.done===LIVE.total&&LIVE.total>0?'<div class="empty">Kod prodavaca koje pretražujemo automatski ovaj broj nije pronađen. Probajte drugo pisanje broja ili ga potražite ručno kod svih prodavaca ispod.</div>':''}</section>`}
+  return `<section class="blk"><h2 class="grp">Ponude prodavaca</h2>${prog}${bar}<p class="meta" style="margin:0 0 12px">${st} · <span>cijene u € su približne, po današnjem kursu</span></p>${l.length?`<div class="aol">${l.map(o=>liveRow(o,o===best,o===fast)).join('')}</div>`:LIVE.done===LIVE.total&&LIVE.total>0?'<div class="empty">Kod prodavaca koje pretražujemo ovaj broj nije pronađen. Probajte drugo pisanje broja ili nam pišite u čet: potražićemo ga za vas.</div>':''}</section>`}
 function liveDraw(){const b=$('#live');if(!b)return;b.innerHTML=liveHtml();Z.tr(b);Z.trX(b)}
 
 function render(){
@@ -285,12 +285,12 @@ function render(){
   $('#fbr').innerHTML=brands.map(b=>`<label class="ck"><input type="checkbox" data-b="${esc(b)}" ${brandSel.has(b)?'checked':''}>${esc(b)}</label>`).join('')||'<span class="meta">—</span>';
   if(mode==='vin'){$('#list').innerHTML=`<div class="empty">Otvaramo katalog po VIN-u…</div>`;return}
   if(mode==='live'){$('#lead').textContent='Tražimo ovaj broj kod prodavaca uživo. Kod prodavaca iz Srbije i EU prvo plaćate nama dostavu i carinu do Crne Gore, zatim se otvara stranica dijela kod prodavca i kupujete ga po njegovoj cijeni. U Crnoj Gori kupujete direktno.';
-    $('#list').innerHTML=`<div id="live">${liveHtml()}</div>`+Z.allSup(qs,true);return}
-  if(!base.length){$('#list').innerHTML=mode==='q'?Z.allSup(qs):`<div class="empty">Nijedan dio ne odgovara filterima.</div>`;return}
+    $('#list').innerHTML=`<div id="live">${liveHtml()}</div>`;return}
+  if(!base.length){$('#list').innerHTML=`<div class="empty">Nijedan dio ne odgovara filterima.</div>`;return}
   const l=filtered();
   if(!l.length){$('#list').innerHTML=`<div class="empty">Nijedan dio ne odgovara filterima. <button class="ghost" type="button" id="reset">Poništi filtere</button></div>`;return}
   const prods=Z.products(l),gs=[...new Set(prods.map(p=>p.g))];
-  if(gs.length===1)$('#list').innerHTML=`<p class="meta" style="margin:0 0 12px">${FX('found',l.length)}</p>`+blocks(prods,false)+(mode==='q'?Z.allSup(qs):'');
+  if(gs.length===1)$('#list').innerHTML=`<p class="meta" style="margin:0 0 12px">${FX('found',l.length)}</p>`+blocks(prods,false);
   else{/* više dijelova (pretraga po autu ili kategoriji): svaki dio svoj odjeljak, redom po najnižoj cijeni */
     const sect=gs.map(g=>{const ps=prods.filter(p=>p.g===g);return {g,ps,min:Math.min(...ps.map(p=>p.min)),fast:Math.min(...ps.map(p=>p.fast))}});
     const s=$('#srt').value;sect.sort(s==='dy'?(a,b)=>a.fast-b.fast||a.min-b.min:(a,b)=>a.min-b.min);

@@ -456,6 +456,7 @@ window.DE = Object.assign(window.DE || {
 'Nema na stanju':'Nicht auf Lager',
 'Tražimo ovaj broj kod prodavaca uživo. „Kupi kod prodavca“ vodi pravo na stranicu tog dijela: tamo ga kupujete po cijeni prodavca. Dostavu i carinu do Crne Gore plaćate nama posebno.':'Wir suchen diese Nummer live bei den Verkäufern. „Beim Verkäufer kaufen“ führt Sie direkt zur Seite des Teils, wo Sie es zum Preis des Verkäufers kaufen. Versand und Zoll nach Montenegro bezahlen Sie getrennt bei uns.',
 'Kod prodavaca koje pretražujemo automatski ovaj broj nije pronađen. Probajte drugo pisanje broja ili ga potražite ručno kod svih prodavaca ispod.':'Bei den Verkäufern, die wir automatisch durchsuchen, gibt es diese Nummer nicht. Schreiben Sie die Nummer etwas anders oder suchen Sie selbst bei den Verkäufern unten.',
+  'Kod prodavaca koje pretražujemo ovaj broj nije pronađen. Probajte drugo pisanje broja ili nam pišite u čet: potražićemo ga za vas.': 'Bei den Verkäufern, die wir durchsuchen, wurde diese Nummer nicht gefunden. Versuchen Sie eine andere Schreibweise oder schreiben Sie uns im Chat, wir suchen für Sie.',
 'Djelovi za vaše vozilo':'Teile für Ihr Auto',
 'Svi djelovi':'Alle Teile',
 'U bazi maketa nema ovog broja.':'Diese Nummer gibt es in der Demo-Datenbank nicht.',

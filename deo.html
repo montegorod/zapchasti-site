@@ -7,13 +7,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css?v=20261211z">
+<link rel="stylesheet" href="site.css?v=20261211za">
 </head>
 <body>
 <main class="pg"><div class="wrap" id="root"></div></main>
-<script src="suppliers.js?v=20261211z"></script>
-<script src="de.js?v=20261211z"></script>
-<script src="common.js?v=20261211z"></script>
+<script src="suppliers.js?v=20261211za"></script>
+<script src="de.js?v=20261211za"></script>
+<script src="common.js?v=20261211za"></script>
 <script>
 {
 const {$,esc,P,byId,price,eur,cart,T,FX,pkey}=Z;
@@ -86,7 +86,6 @@ function render(){
     ${o.map(offer).join('')}
     <p class="meta" style="display:block">Cijena je primjer: dio bez PDV-a zemlje odakle dolazi, dostava do Crne Gore, PDV 21% i carina u Crnoj Gori i naša usluga 12% (najmanje 4 €).</p>
     <p class="meta" style="display:block">Za ponude iz Crne Gore kupujete direktno u prodavnici, po njihovoj cijeni.</p>
-    ${Z.allSup(pr.or?pr.oem[0]:pr.arts[0])}
   </section></div>`;
   document.querySelectorAll('details.ret').forEach((d,i)=>d.open=!!op[i]);
   document.title=T(pr.name)+' · '+pr.brands.join(', ');
