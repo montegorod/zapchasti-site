@@ -452,3 +452,15 @@ footer .wrap.legal{display:block;padding-top:14px;padding-bottom:14px}
 .howo .howp{grid-column:3;grid-row:1/3;font-size:16px}
 .howo:has(input:checked){border-color:var(--accent,#1f5fd1);box-shadow:0 0 0 2px rgba(31,95,209,.18)}
 .howf[hidden],.paylim[hidden]{display:none}
+/* traka pretrage kod prodavaca: naš znak-brzinomjer, strelica ide od 0 do kraja kako se prodavci provjeravaju. Igor, 11.12. */
+.lprog{display:flex;gap:14px;align-items:center;margin:6px 0 14px;padding:14px 16px;border-radius:14px;border:1px solid rgba(31,79,216,.25);background:linear-gradient(90deg,rgba(31,79,216,.07),rgba(255,165,58,.07))}
+.lpic{flex:none;line-height:0}
+.lpspin{display:block;width:44px;height:44px;border-radius:50%;border:5px solid rgba(31,79,216,.18);border-top-color:#1f4fd8;border-right-color:#ffa53a;animation:lpspin .8s linear infinite}
+@keyframes lpspin{to{transform:rotate(360deg)}}
+.lpt{flex:1;min-width:0;display:grid;gap:4px}
+.lpt b{font-size:16px}.lpt .lps{font-size:13px;opacity:.8;line-height:1.4}.lpt small{font-size:12px;opacity:.75}
+.lpbar{height:8px;border-radius:99px;background:rgba(31,79,216,.12);overflow:hidden;margin-top:4px}
+.lpbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#1f4fd8,#ffa53a);position:relative;overflow:hidden}
+.lpbar em{position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:lpsh 1.4s linear infinite;transform:translateX(-100%)}
+@keyframes lpsh{to{transform:translateX(100%)}}
+@media (prefers-reduced-motion:reduce){.lpspin{animation-duration:2.4s}.lpbar em{animation:none}}

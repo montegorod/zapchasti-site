@@ -107,6 +107,7 @@ const TITLE0=document.title;
 const trTitle=()=>{document.title=TA(TITLE0)};
 const pl=(n,a,b,c)=>{const m10=n%10,m100=n%100;return m10===1&&m100!==11?a:m10>=2&&m10<=4&&(m100<12||m100>14)?b:c};
 const X={
+ liveProg:{me:(d,t,p)=>`Provjereno ${d} od ${t} prodavaca · ${p}%`,en:(d,t,p)=>`Checked ${d} of ${t} sellers · ${p}%`,ru:(d,t,p)=>`Проверено ${d} из ${t} продавцов · ${p}%`},
  liveRun:{me:(d,t,n)=>`Provjereno ${d} od ${t} prodavaca · pronađeno ponuda: ${n}`,en:(d,t,n)=>`Checked ${d} of ${t} sellers · ${n} offers found so far`,ru:(d,t,n)=>`Проверено продавцов: ${d} из ${t} · найдено предложений: ${n}`},
  liveDone:{me:(t,n)=>`Provjereno prodavaca: ${t} · pronađeno ponuda: ${n}`,en:(t,n)=>`Checked ${t} sellers · ${n} offers found`,ru:(t,n)=>`Проверено продавцов: ${t} · найдено предложений: ${n}`},
  cart:{me:n=>`Korpa · ${n}`,en:n=>`Cart · ${n}`,ru:n=>`Корзина · ${n}`},
@@ -618,6 +619,9 @@ Object.assign(D,{
 'Dostava poštom iz Srbije':['Delivery by post from Serbia','Доставка почтой из Сербии'],
 'Cijenu dostave iz EU do Crne Gore još utvrđujemo. Pišite menadžeru u četu, izračunaćemo je za vaš dio.':['We\u2019re still working out delivery prices from the EU to Montenegro. Message our manager and we\u2019ll work out the cost for your part.','Стоимость доставки из ЕС в Черногорию мы ещё уточняем. Напишите менеджеру в чат, рассчитаем для вашей детали.'],
 'dostava i carina do Crne Gore: —':['delivery and customs to Montenegro: —','доставка и таможня до Черногории: —'],
+'Pretraga u toku…':['Searching…','Идёт поиск…'],'Tražimo vaš dio kod prodavaca. Ponude se pojavljuju ispod čim ih nađemo.':['We\u2019re looking for your part at the sellers. Offers show up below as soon as we find them.','Ищем вашу деталь у продавцов. Предложения появляются ниже, как только находим.'],
+'Provjeravamo prodavce jednog po jednog i skupljamo najbolje ponude za vas. Nove ponude se pojavljuju odmah ispod.':['We\u2019re checking the sellers one by one and pulling together the best offers for you. New offers show up right below as we find them.','Проверяем продавцов одного за другим и собираем для вас лучшие предложения. Новые предложения появляются ниже сразу.'],
+'Povezujemo se s prodavcima…':['Connecting to the sellers…','Подключаемся к продавцам…'],
 'dio kod prodavca':['part from the seller','деталь у продавца'],
 'dostava i carina po dogovoru s menadžerom':['delivery and customs agreed with our manager','доставка и таможня по договорённости с менеджером']});
 return {ptot,payCalc,sizeOf,limBadge,limLog,LIM_TXT,TA,trTitle,langUi,bindLang,SRC_CLS,SRC_TXT,goBtn,allSup,pay,offerLink,supLink,SUP,order,offerRow,avail,srcBadge,chips,shopBtn,bindTheme,themeUi,$,esc,norm,isVin,P,byId,price,eur,pkey,bname,products,product,cart,T,F,FX,trX,D,tr,init,chat,chatOpen,openChat:()=>chatOpen(true),icDraw,get L(){return L},setL(x){L=x;trChat()},ui};
