@@ -38,6 +38,10 @@ body.drawbg::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:
  -webkit-mask:url(bg-drawing.svg) center top/1240px auto repeat;mask:url(bg-drawing.svg) center top/1240px auto repeat}
 body.drawbg .hero{background-color:transparent}
 @media(max-width:600px){body.drawbg::before{-webkit-mask-size:880px auto;mask-size:880px auto}}
+/* varijante pozadine iz Gemini crteža (Igor 11.12): ?bg=pencil / ?bg=blueprint */
+body.drawbg.bg-pencil::before{-webkit-mask:url(bg-pencil.webp) center/cover no-repeat;mask:url(bg-pencil.webp) center/cover no-repeat;background-color:light-dark(rgba(110,116,126,.42),rgba(150,158,170,.16));opacity:1}
+body.drawbg.bg-bp{background-color:light-dark(#eaf0fb,#0f141d)}
+body.drawbg.bg-bp::before{-webkit-mask:url(bg-blueprint.webp) center/cover no-repeat;mask:url(bg-blueprint.webp) center/cover no-repeat;background-color:light-dark(rgba(31,79,216,.32),rgba(91,127,224,.2));opacity:1}
 .hero .wrap{padding-top:clamp(36px,6vw,80px);padding-bottom:clamp(30px,5vw,56px)}
 .hero h1{font-size:clamp(30px,4.2vw,48px);max-width:760px;margin:0 auto 22px;text-align:center}
 .srch{max-width:860px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;gap:8px;box-shadow:0 10px 30px rgba(10,20,40,.08)}
