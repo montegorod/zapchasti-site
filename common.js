@@ -66,8 +66,8 @@ const offerLink=p=>supLink(supById(p.shop),offerNo(p));
 const r2=x=>Math.round(x*100)/100;
 function price(p){if(p.src==='me')return {me:1,total:p.retail};
   if(p.src==='eu'){const z=sizeOf(p.name,p.base);return {part:r2(p.base),ship:null,vat:null,svc:null,total:null,sort:p.base,eu:1,lim:z.lim,size:z.size}}const part=p.base,z=sizeOf(p.name,part),zone=p.src==='rs'?'rs':'eu',x=payCalc(zone,part,z.size==='XL'?'L':z.size,'pak',p.src==='eu'?p.ship:null),
-  total=Math.round(part+x.total),ship=x.ship,vat=r2(x.vat+x.fees);
-  return {part:r2(part),ship,vat,svc:r2(total-r2(part)-ship-vat),total,lim:z.lim,size:z.size}}
+  total=Math.round(part+x.total),ship=x.ship,vat=r2(x.vat+x.fees),acq=x.acq;
+  return {part:r2(part),ship,vat,acq,svc:r2(total-r2(part)-ship-vat-acq),total,lim:z.lim,size:z.size}}
 const ptot=p=>{const x=price(p);return x.total??x.sort};
 const eur=x=>x==null||isNaN(x)?'—':(Math.round(x*100)/100).toLocaleString('de-DE',{minimumFractionDigits:x%1?2:0,maximumFractionDigits:2})+' €';
 
@@ -155,11 +155,12 @@ function allSup(n,onlyLocal){const row=(s,g)=>{const has=!!s.tpl;return `<li cla
    Carinjenje Pošta CG: 4 € predaja carini + 24,20 € deklaracija ako je dio skuplji od 150 €; carina ~1% preko 150 € (procjena).
    EU: tarife su još primjer. Naša usluga: 10% od cijelog iznosa, najmanje 10 €. */
 const POST={ems:{S:20.3,M:50.4,L:125.6},pak:{S:19.1,M:36.2,L:79}},TAR_EU={S:25,M:40,L:70};
-const CG_PRED=4,CG_DECL=24.2,DUTY=.01,FEE=.10,FEE_MIN=10;
+const CG_PRED=4,CG_DECL=24.2,DUTY=.01,FEE=.10,FEE_MIN=10,ACQ=.045;
 function payCalc(zone,part,size,how='ems',shipFix=null){if(size==='XL')return null;
   const ship=shipFix!=null?shipFix:zone==='rs'?POST[how==='pak'?'pak':'ems'][size]:TAR_EU[size],fees=zone==='rs'?CG_PRED+(part>150?CG_DECL:0):0,
-    duty=part>150?(part+ship)*DUTY:0,vat=(part+ship+duty)*.21,svc=Math.max(FEE_MIN,(part+ship+fees+duty+vat)*FEE);
-  return {ship:r2(ship),fees:r2(fees+duty),vat:r2(vat),svc:r2(svc),total:r2(ship+fees+duty+vat+svc)}}
+    duty=part>150?(part+ship)*DUTY:0,vat=(part+ship+duty)*.21,svc=Math.max(FEE_MIN,(part+ship+fees+duty+vat)*FEE),
+    base=ship+fees+duty+vat+svc,acq=base*ACQ/(1-ACQ);/* banka uzima 4,5% od iznosa koji kupac plati nama: dodajemo ga tako da nama ostane cijeli iznos (Igor, 11.12) */
+  return {ship:r2(ship),fees:r2(fees+duty),vat:r2(vat),svc:r2(svc),acq:r2(acq),total:r2(base+acq)}}
 /* --- ograničenja prevoza: preveliko/preteško za poštu (motor, mjenjač, branik, vrata…) i opasno (akumulator, airbag, zatezač pojasa).
    Po nazivu dijela, okvirno. Takve dijelove šaljemo posebno: kupac piše menadžeru. Igor, 11.12. */
 const fold=s=>String(s||'').toLowerCase().replace(/đ/g,'dj').normalize('NFD').replace(/[̀-̆̈-ͯ]/g,'');
@@ -190,9 +191,9 @@ function limLog(kind,where,info){const k=kind+'|'+where+'|'+(info.name||'')+'|'+
   try{fetch(api+'/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,page:location.href,lang:L}),keepalive:true}).catch(()=>{})}catch(e){}}
 const SZ_OPT=[['S','S: do 2 kg (filter, senzor, pločice)'],['M','M: do 10 kg (pumpa, brizgaljke, amortizer, set kaiša)'],['L','L: do 30 kg, do 1,5 m (radilica, glava motora, zamajac, turbina)'],['XL','XL: preko 30 kg ili duže od 1,5 m (motor, mjenjač, branik, vrata)']];
 const HOW_OPT=[['pak','Obični poštanski paket','5–10 dana + carinjenje'],['ems','EMS pošta','2–4 dana + carinjenje']];
-function payRows(x){return `<tr><td>Dostava do Crne Gore</td><td>${eur(x.ship)}</td></tr><tr><td>Carinjenje i carina (Crna Gora)</td><td>${eur(x.fees)}</td></tr><tr><td>PDV 21% (Crna Gora)</td><td>${eur(x.vat)}</td></tr><tr><td>Naša usluga (10%, najmanje 10 €)</td><td>${eur(x.svc)}</td></tr><tr class="tot"><td>Plaćate nama</td><td>${eur(x.total)}</td></tr>`}
+function payRows(x){return `<tr><td>Dostava do Crne Gore</td><td>${eur(x.ship)}</td></tr><tr><td>Carinjenje i carina (Crna Gora)</td><td>${eur(x.fees)}</td></tr><tr><td>PDV 21% (Crna Gora)</td><td>${eur(x.vat)}</td></tr><tr><td>Naša usluga (10%, najmanje 10 €)</td><td>${eur(x.svc)}</td></tr><tr><td>Provizija banke za plaćanje karticom (4,5%)</td><td>${eur(x.acq)}</td></tr><tr class="tot"><td>Plaćate nama</td><td>${eur(x.total)}</td></tr>`}
 /* EU (osim prodavaca koji sami šalju): cijenu dostave još ne znamo, crtice. Igor, 11.12. */
-const EU_ROWS='<tr><td>Dostava do Crne Gore</td><td>—</td></tr><tr><td>Carinjenje i carina (Crna Gora)</td><td>—</td></tr><tr><td>PDV 21% (Crna Gora)</td><td>—</td></tr><tr><td>Naša usluga (10%, najmanje 10 €)</td><td>—</td></tr><tr class="tot"><td>Plaćate nama</td><td>—</td></tr>';
+const EU_ROWS='<tr><td>Dostava do Crne Gore</td><td>—</td></tr><tr><td>Carinjenje i carina (Crna Gora)</td><td>—</td></tr><tr><td>PDV 21% (Crna Gora)</td><td>—</td></tr><tr><td>Naša usluga (10%, najmanje 10 €)</td><td>—</td></tr><tr><td>Provizija banke za plaćanje karticom (4,5%)</td><td>—</td></tr><tr class="tot"><td>Plaćate nama</td><td>—</td></tr>';
 /* zajednički dio oba prozora: veličina, način dostave (dugmad s cijenom i rokom), tabela ili poruka „pišite menadžeru“ */
 function payBody(zone,size,lim){return `<label>Veličina paketa<select id="pay-z">${SZ_OPT.map(([v,t])=>`<option value="${v}"${v===size?' selected':''}>${t}</option>`).join('')}</select></label>
   ${zone==='rs'?`<fieldset class="howf" id="pay-hw"><legend>Dostava poštom iz Srbije</legend>${HOW_OPT.map(([v,t,dd],i)=>`<label class="howo"><input type="radio" name="pay-h" value="${v}"${i?'':' checked'}><span class="hown">${t}</span><span class="howd">${dd}</span><b class="howp" data-how="${v}"></b></label>`).join('')}</fieldset>`
@@ -619,7 +620,7 @@ Object.assign(D,{
 'Dostava poštom iz Srbije':['Delivery by post from Serbia','Доставка почтой из Сербии'],
 'Cijenu dostave iz EU do Crne Gore još utvrđujemo. Pišite menadžeru u četu, izračunaćemo je za vaš dio.':['We\u2019re still working out delivery prices from the EU to Montenegro. Message our manager and we\u2019ll work out the cost for your part.','Стоимость доставки из ЕС в Черногорию мы ещё уточняем. Напишите менеджеру в чат, рассчитаем для вашей детали.'],
 'dostava i carina do Crne Gore: —':['delivery and customs to Montenegro: —','доставка и таможня до Черногории: —'],
-'Pretraga u toku…':['Searching…','Идёт поиск…'],'Tražimo vaš dio kod prodavaca. Ponude se pojavljuju ispod čim ih nađemo.':['We\u2019re looking for your part at the sellers. Offers show up below as soon as we find them.','Ищем вашу деталь у продавцов. Предложения появляются ниже, как только находим.'],
+'Pretraga u toku…':['Searching…','Идёт поиск…'],'Provizija banke za plaćanje karticom (4,5%)':['Card payment fee charged by the bank (4.5%)','Комиссия банка за оплату картой (4,5%)'],'Tražimo vaš dio kod prodavaca. Ponude se pojavljuju ispod čim ih nađemo.':['We\u2019re looking for your part at the sellers. Offers show up below as soon as we find them.','Ищем вашу деталь у продавцов. Предложения появляются ниже, как только находим.'],
 'Provjeravamo prodavce jednog po jednog i skupljamo najbolje ponude za vas. Nove ponude se pojavljuju odmah ispod.':['We\u2019re checking the sellers one by one and pulling together the best offers for you. New offers show up right below as we find them.','Проверяем продавцов одного за другим и собираем для вас лучшие предложения. Новые предложения появляются ниже сразу.'],
 'Povezujemo se s prodavcima…':['Connecting to the sellers…','Подключаемся к продавцам…'],
 'dio kod prodavca':['part from the seller','деталь у продавца'],
