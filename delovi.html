@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css?v=20261211y">
+<link rel="stylesheet" href="site.css?v=20261211z">
 </head>
 <body>
 <main class="pg"><div class="wrap pick">
@@ -37,13 +37,13 @@
     <div class="msg" id="msg" role="status" style="margin:12px 0 0;max-width:none"></div>
   </div>
 </div></main>
-<script src="suppliers.js?v=20261211y"></script>
-<script src="catalog.js?v=20261211y"></script>
-<script src="carsvg.js?v=20261211y"></script>
-<script src="models/index.js?v=20261211y"></script>
-<script src="donors.js?v=20261211y"></script>
-<script src="de.js?v=20261211y"></script>
-<script src="common.js?v=20261211y"></script>
+<script src="suppliers.js?v=20261211z"></script>
+<script src="catalog.js?v=20261211z"></script>
+<script src="carsvg.js?v=20261211z"></script>
+<script src="models/index.js?v=20261211z"></script>
+<script src="donors.js?v=20261211z"></script>
+<script src="de.js?v=20261211z"></script>
+<script src="common.js?v=20261211z"></script>
 <script>
 {
 const {$,esc,norm,P,eur,T,FX,price,pkey}=Z;
@@ -193,7 +193,7 @@ const savePaid=()=>{try{localStorage.setItem('zp_paid',JSON.stringify([...PAID].
 const selName=o=>{const g=grpOf(o.d);return g==='me'?SUPX(o.d).name:g==='rs'?'Prodavac iz Srbije':'Prodavac iz EU'};
 function liveRow(o,best,fast){const g=grpOf(o.d),me=g==='me',self=selfShip(o),door=self?doorEur(o):null,hid=hiddenSel(o),lim=!me&&!self?limOf(o).lim:null;
   const open=GUIDE.has(o.url);
-  return `<article class="ao${me?' row-me':''}${best?' ao-best':''}${open?' ao-open':''}"><div class="aoi"><div class="aoh">${best?'<span class="badge b-best">Najpovoljnije</span>':''}${fast?'<span class="badge b-fast">Najbrže</span>':''}<span class="badge ${Z.SRC_CLS[g]}">${Z.SRC_TXT[g]}</span><span class="aos">${esc(selName(o))}</span></div>
+  return `<article class="ao${me?' row-me':''}${best?' ao-best':''}${open?' ao-open':''}"><div class="aoi"><div class="aoh">${best?'<span class="badge b-best">Najpovoljnije</span>':''}${fast?'<span class="badge b-fast">Najbrže</span>':''}<span class="badge ${isOrig(o)?'b-or':'b-zm'}">${isOrig(o)?'Original':'Zamjenski'}</span><span class="badge ${Z.SRC_CLS[g]}">${Z.SRC_TXT[g]}</span><span class="aos">${esc(selName(o))}</span></div>
     <h3>${o.brand?`<b>${esc(o.brand)}</b> `:''}<span class="aoa">${esc(o.art||'')}</span></h3>
     <div class="meta"><span>${esc(o.name)}</span></div>${Z.limBadge(lim)}
     <div class="meta">${(o.stockLive??o.stock)===true?'<span class="ok">Na stanju kod prodavca</span> · ':(o.stockLive??o.stock)===false?'<span class="wait">Nema na stanju</span> · ':''}<span>${self?'Prodavac šalje sam u Crnu Goru: 5–7 dana':DTXT[g]}</span></div></div>
@@ -244,7 +244,10 @@ const LSORT={rec:'Najrelevantnije',pa:'Najniža cijena',dy:'Najbrža dostava'};
 /* isti broj, drugi proizvod (npr. zaptivni prsten ELRING 826.715 uz kvačilo VALEO 826715): među tačnim pogocima
    gledamo koja marka je u većini i izbacujemo tačne pogotke druge marke. Originale (marke auta, OE) ne diramo. */
 const OEM_MK=/^(VW|VAG|VOLKSWAGEN|AUDI|SKODA|SEAT|CUPRA|OE|OEM|ORIGINAL|ORIGINALNI|BMW|MINI|MERCEDES|DAIMLER|OPEL|GM|FORD|RENAULT|DACIA|PEUGEOT|CITROEN|PSA|STELLANTIS|FIAT|ALFA|LANCIA|TOYOTA|LEXUS|NISSAN|MAZDA|HONDA|HYUNDAI|KIA|VOLVO|MITSUBISHI|SUBARU|SUZUKI|JAGUAR|LAND|PORSCHE|MOPAR|MOTORCRAFT)$/;
-const bkey=o=>{const k=String(o.brand||'').toUpperCase().normalize('NFD').replace(/[^A-Z0-9 ]/g,' ').trim().split(/\s+/)[0]||'';return OEM_MK.test(k)||/\bOE\b|ORIGINAL/i.test(o.brand+' '+o.name)?'#OE':k};
+/* original = marka auta ili „Original/OE“ u nazivu MARKE (ne u nazivu dijela: zamjenski često pišu „(OE 04E115561H)“). Igor, 11.12. */
+const bword=o=>String(o.brand||'').toUpperCase().normalize('NFD').replace(/[^A-Z0-9 ]/g,' ').trim().split(/\s+/)[0]||'';
+const isOrig=o=>{const k=bword(o);return OEM_MK.test(k)||/\bOE\b|ORIGINAL/i.test(o.brand||'')||(!k&&/^\s*(original|oe)\b/i.test(o.name||''))};
+const bkey=o=>isOrig(o)?'#OE':bword(o);
 function sameItem(l){const N=LNORM(qs),ex=l.filter(o=>LNORM(o.art)===N||LNORM(o.art).includes(N)&&N.length>=5);
   const cnt={};for(const o of ex){const k=bkey(o);if(k&&k!=='#OE')cnt[k]=(cnt[k]||0)+1}
   const tot=Object.values(cnt).reduce((a,b)=>a+b,0),top=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];
@@ -252,10 +255,10 @@ function sameItem(l){const N=LNORM(qs),ex=l.filter(o=>LNORM(o.art)===N||LNORM(o.
   return o=>{if(!ex.includes(o))return true;const k=bkey(o);
     if(top&&top[1]>=2&&top[1]/tot>=0.6&&k&&k!=='#OE'&&k!==top[0])return false;
     if(med&&o.eur!=null&&o.eur<med*0.25)return false;return true}}
-function liveHtml(){const ok=k=>{const e=document.querySelector(`[data-s=${k}]`);return !e||e.checked};
+function liveHtml(){const ok=k=>{const e=document.querySelector(`[data-s=${k}]`);return !e||e.checked},okF=k=>{const e=document.querySelector(`[data-f=${k}]`);return !e||e.checked};
   for(const o of LIVE.items){o.eur=ZD.eur(o.price,o.currency);o.cmp=selfShip(o)?doorEur(o):grpOf(o.d)==='me'?o.eur:ourTotal(o)}
   const keep=sameItem(LIVE.items);
-  const l=LIVE.items.filter(o=>keep(o)&&ok(grpOf(o.d))&&o.stock!==false&&(!$('#fst').checked||o.stock===true)&&(!$('#fd5').checked||DAYS[grpOf(o.d)]<=5)); /* нет в наличии — не показываем совсем (решение Игоря 10.12) */
+  const l=LIVE.items.filter(o=>keep(o)&&ok(grpOf(o.d))&&(isOrig(o)?okF('or'):okF('zm'))&&o.stock!==false&&(!$('#fst').checked||o.stock===true)&&(!$('#fd5').checked||DAYS[grpOf(o.d)]<=5)); /* нет в наличии — не показываем совсем (решение Игоря 10.12) */
   const pr=o=>o.cmp==null?1e9:o.cmp,dy=o=>(selfShip(o)?6:DAYS[grpOf(o.d)])+(o.stock===false?20:0),ord={me:0,rs:1,eu:2};
   const srt=$('#srt').value;
   const cmp={rec:(a,b)=>rel(b)-rel(a)||pr(a)-pr(b),pa:(a,b)=>pr(a)-pr(b)||rel(b)-rel(a),dy:(a,b)=>dy(a)-dy(b)||pr(a)-pr(b)}[srt]||((a,b)=>rel(b)-rel(a));
