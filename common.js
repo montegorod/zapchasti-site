@@ -714,3 +714,6 @@ function chk(){fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(funct
 var k='zp_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}
 var u=new URL(location.href);u.searchParams.set('u',j.v);location.replace(u.toString())}).catch(function(){})}
 chk();setInterval(function(){if(!document.hidden)chk()},60000)})();
+
+/* Dva loga za poređenje (Igor 11.12): ?logo=old — stari detaljni znak, inače novi jednostavni. Bira se samo na toj stranici. */
+(function(){if(new URLSearchParams(location.search).get('logo')!=='old')return;var go=function(){document.querySelectorAll('img.brand-logo').forEach(function(i){i.src=i.classList.contains('lt')?'logo-header-line-light.webp':'logo-header-line.webp'})};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();
