@@ -14,26 +14,35 @@ h2{font-size:clamp(24px,3vw,32px);margin-bottom:18px}
 button,select,input{font:inherit}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 /* traka */
-.top{background:var(--blk);color:#e9ebef;position:sticky;top:0;z-index:5}
+.top{background:light-dark(#fff,var(--blk));color:light-dark(#16181c,#e9ebef);border-bottom:1px solid light-dark(#dfe2e7,transparent);position:sticky;top:0;z-index:5}
 .top .wrap{display:flex;align-items:center;gap:14px;min-height:60px;flex-wrap:nowrap}
-.logo{flex-shrink:0;display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none}
-.logo .brand-mark{display:block;width:54px;height:auto;flex-shrink:0}
-.logo .brand-name{font:800 20px/1 Archivo,sans-serif;white-space:nowrap}
-.logo .brand-name b{font-weight:600;color:#8fb0ff}
+.logo{white-space:nowrap;flex-shrink:0;display:flex;align-items:center;gap:9px;color:#fff;text-decoration:none}
+.logo .brand-logo{display:block;width:auto;height:52px;flex-shrink:0}
 .nav{display:flex;gap:2px;flex-wrap:nowrap;margin-right:auto;white-space:nowrap}
-.nav a,.tl a,.tl button{color:#c8ccd3;text-decoration:none;padding:8px 10px;border-radius:6px;font-size:14px;background:none;border:0;cursor:pointer;min-height:40px}
-.nav a:hover,.tl a:hover,.tl button:hover{background:#23262b;color:#fff}
+.nav a,.tl a,.tl button{color:light-dark(#3b4048,#c8ccd3);text-decoration:none;padding:8px 10px;border-radius:6px;font-size:14px;background:none;border:0;cursor:pointer;min-height:40px}
+.nav a:hover,.tl a:hover,.tl button:hover{background:light-dark(#eef0f3,#23262b);color:light-dark(#000,#fff)}
 .tl{display:flex;gap:2px;align-items:center;flex-wrap:nowrap;white-space:nowrap}
 .lang{position:relative;margin-right:2px}
-.lang .lcur{display:flex;align-items:center;gap:6px;font-weight:700;border:1px solid #33373e!important}
-.lmenu{position:absolute;right:0;top:calc(100% + 6px);min-width:170px;background:#181a1e;border:1px solid #33373e;border-radius:8px;padding:4px;display:grid;box-shadow:0 10px 30px rgba(0,0,0,.4);z-index:20}
+.lang .lcur{display:flex;align-items:center;gap:6px;font-weight:700;border:1px solid light-dark(#d5d8de,#33373e)!important}
+.lmenu{position:absolute;right:0;top:calc(100% + 6px);min-width:170px;background:light-dark(#fff,#181a1e);border:1px solid light-dark(#dfe2e7,#33373e);border-radius:8px;padding:4px;display:grid;box-shadow:0 10px 30px light-dark(rgba(0,0,0,.12),rgba(0,0,0,.4));z-index:20}
 .lmenu[hidden]{display:none}
 .lmenu button{display:flex!important;gap:10px;align-items:center;text-align:left;width:100%;min-height:38px!important}
-.lmenu button b{min-width:24px;color:#fff}
-.lmenu button[aria-pressed=true]{background:#2a2e35!important;color:#fff!important}
+.lmenu button b{min-width:24px;color:light-dark(#16181c,#fff)}
+.lmenu button[aria-pressed=true]{background:light-dark(#eef0f3,#2a2e35)!important;color:light-dark(#000,#fff)!important}
 .cart{background:var(--acc)!important;color:#fff!important}
 /* hero */
 .hero{position:relative;border-bottom:1px solid var(--line);background-color:var(--bg);background-size:560px 560px}
+/* glavna: tehnički crtež kao nepomična pozadina cijele strane (fiksni sloj — radi i na iOS Safari, gdje background-attachment:fixed ne radi) */
+body.drawbg{isolation:isolate}
+body.drawbg::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-color:var(--draw);opacity:.75;
+ -webkit-mask:url(bg-drawing.svg) center top/1240px auto repeat;mask:url(bg-drawing.svg) center top/1240px auto repeat}
+body.drawbg .hero{background-color:transparent;border-bottom:0}
+@media(max-width:600px){body.drawbg::before{-webkit-mask-size:880px auto;mask-size:880px auto}}
+/* varijante pozadine iz Gemini crteža (Igor 11.12): ?bg=pencil / ?bg=blueprint */
+body.drawbg.bg-pencil{background-color:light-dark(#e4e6ea,#121417)}
+body.drawbg.bg-pencil::before{-webkit-mask:url(bg-pencil.webp) center/cover no-repeat;mask:url(bg-pencil.webp) center/cover no-repeat;background-color:light-dark(rgba(110,116,126,.3),rgba(120,128,140,.07));opacity:1}
+body.drawbg.bg-bp{background-color:light-dark(#d3ddef,#0c111a)}
+body.drawbg.bg-bp::before{-webkit-mask:url(bg-blueprint.webp) center/cover no-repeat;mask:url(bg-blueprint.webp) center/cover no-repeat;background-color:light-dark(rgba(31,79,216,.26),rgba(91,127,224,.16));opacity:1}
 .hero .wrap{padding-top:clamp(36px,6vw,80px);padding-bottom:clamp(30px,5vw,56px)}
 .hero h1{font-size:clamp(30px,4.2vw,48px);max-width:760px;margin:0 auto 22px;text-align:center}
 .srch{max-width:860px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;gap:8px;box-shadow:0 10px 30px rgba(10,20,40,.08)}
@@ -44,7 +53,8 @@ button,select,input{font:inherit}
 .hcar{font-weight:500;color:var(--mut)}.hsub{display:block;font-size:15px;font-weight:400;color:var(--mut);margin-top:6px}
 .ex .exn{font-size:12px;color:var(--mut);text-decoration:none;display:inline-block}
 .ex button{background:none;border:0;color:var(--acc);cursor:pointer;padding:2px 0;text-decoration:underline;text-underline-offset:3px}
-.ex .vin{margin-left:auto}
+.ex .vin{margin-left:6px}
+.ex{justify-content:center;align-items:baseline}.ex b{color:var(--ink);font-weight:600;letter-spacing:.02em}
 .msg{max-width:860px;margin:12px auto 0;background:var(--acc2);border-radius:8px;padding:10px 14px;font-size:15px;display:none}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:980px;margin:34px auto 0}
 .st{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:flex;gap:14px;align-items:center}
@@ -357,8 +367,9 @@ footer .wrap.legal{display:block;padding-top:14px;padding-bottom:14px}
 .br .em img{width:100%;height:100%;object-fit:contain}
 
 /* jedna linija zaglavlja na užim ekranima: sitniji razmaci, na telefonu meni se sakriva (v. 600px) */
-@media(max-width:1320px){.nav a,.tl a,.tl button{padding:7px 6px;font-size:13px}.top .wrap{gap:6px}.logo .brand-mark{width:46px}.logo .brand-name{font-size:18px}.tl .cart{padding:7px 10px!important}}
+@media(max-width:1320px){.nav a,.tl a,.tl button{padding:7px 6px;font-size:13px}.top .wrap{gap:6px}.logo .brand-logo{height:44px}.tl .cart{padding:7px 10px!important}}
 @media(max-width:1180px){.top .wrap{flex-wrap:wrap;padding-top:6px;padding-bottom:6px}.tl{margin-left:auto}}
+@media(max-width:600px){.logo .brand-logo{height:34px}}
 .st-q{outline:2px dashed #e8a33d;outline-offset:-2px}
 .qm{display:inline-grid;place-items:center;width:20px;height:20px;margin-left:6px;border-radius:50%;background:#e8a33d;color:#111;font-size:13px;font-weight:800;vertical-align:middle;cursor:help}
 /* ponude uživo: traka za redoslijed i zemlje */
@@ -475,3 +486,18 @@ footer .wrap.legal{display:block;padding-top:14px;padding-bottom:14px}
 button.cat{font:inherit;text-align:left;cursor:pointer;color:inherit}
 .cat-need{margin-top:14px;padding:14px 16px;border-radius:12px;background:var(--acc2);border-left:4px solid var(--acc);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .cat .cimg{position:relative}.cat .cimg img{position:absolute;inset:0;background:#fff}
+
+/* Анимация «лобовое стекло» справа от заголовка (Игорь, 11.12) */
+.hero-top{display:flex;align-items:center;justify-content:center;gap:clamp(16px,3vw,40px);max-width:1040px;margin:0 auto 26px}
+.hero-top h1{margin:0;text-align:center;max-width:none;flex:1 1 auto;line-height:1.08;text-wrap:balance}
+.hero-top .h1a{display:block}
+.hero-top .h1b{display:block;margin-top:.45em;font-size:.5em;font-weight:600;letter-spacing:.01em;color:var(--acc);text-wrap:balance}
+body.dark .hero-top .h1b,:root[data-theme=dark] .hero-top .h1b{color:#7fa2ff}
+.hero-top canvas.windshield{flex:0 0 auto;width:clamp(200px,28vw,370px);height:auto;aspect-ratio:1247/552;opacity:0;transition:opacity .8s}
+.hero-top canvas.windshield.ready{opacity:1}
+@media (max-width:760px){.hero-top{flex-direction:column-reverse;gap:10px}.hero-top h1{text-align:center}.hero-top canvas.windshield{width:min(92vw,440px)}}
+
+/* logo po temi (Igor 11.12): svijetla tema — bijela traka i tamni PARTS */
+.brand-logo.lt{display:none}
+@media(prefers-color-scheme:light){:root:not([data-theme=dark]) .brand-logo.dk{display:none}:root:not([data-theme=dark]) .brand-logo.lt{display:block}}
+:root[data-theme=light] .brand-logo.dk{display:none}:root[data-theme=light] .brand-logo.lt{display:block}
