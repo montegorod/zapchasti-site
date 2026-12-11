@@ -17,8 +17,7 @@ button,select,input{font:inherit}
 .top{background:var(--blk);color:#e9ebef;position:sticky;top:0;z-index:5}
 .top .wrap{display:flex;align-items:center;gap:14px;min-height:60px;flex-wrap:nowrap}
 .logo{white-space:nowrap;flex-shrink:0;display:flex;align-items:center;gap:9px;color:#fff;text-decoration:none}
-.logo .pp-mark{display:block;width:auto;height:34px;flex-shrink:0}
-.logo .lw{font:800 21px/1 Archivo,sans-serif;letter-spacing:.1px}.logo .lw b{font-weight:600;color:#8fb0ff;margin-left:6px}
+.logo .brand-logo{display:block;width:auto;height:52px;flex-shrink:0}
 .nav{display:flex;gap:2px;flex-wrap:nowrap;margin-right:auto;white-space:nowrap}
 .nav a,.tl a,.tl button{color:#c8ccd3;text-decoration:none;padding:8px 10px;border-radius:6px;font-size:14px;background:none;border:0;cursor:pointer;min-height:40px}
 .nav a:hover,.tl a:hover,.tl button:hover{background:#23262b;color:#fff}
@@ -362,8 +361,9 @@ footer .wrap.legal{display:block;padding-top:14px;padding-bottom:14px}
 .br .em img{width:100%;height:100%;object-fit:contain}
 
 /* jedna linija zaglavlja na užim ekranima: sitniji razmaci, na telefonu meni se sakriva (v. 600px) */
-@media(max-width:1320px){.nav a,.tl a,.tl button{padding:7px 6px;font-size:13px}.top .wrap{gap:6px}.logo .lw{font-size:18px}.logo .pp-mark{height:30px}.logo{gap:7px}.tl .cart{padding:7px 10px!important}}
+@media(max-width:1320px){.nav a,.tl a,.tl button{padding:7px 6px;font-size:13px}.top .wrap{gap:6px}.logo .brand-logo{height:44px}.tl .cart{padding:7px 10px!important}}
 @media(max-width:1180px){.top .wrap{flex-wrap:wrap;padding-top:6px;padding-bottom:6px}.tl{margin-left:auto}}
+@media(max-width:600px){.logo .brand-logo{height:34px}}
 .st-q{outline:2px dashed #e8a33d;outline-offset:-2px}
 .qm{display:inline-grid;place-items:center;width:20px;height:20px;margin-left:6px;border-radius:50%;background:#e8a33d;color:#111;font-size:13px;font-weight:800;vertical-align:middle;cursor:help}
 /* ponude uživo: traka za redoslijed i zemlje */
