@@ -273,9 +273,9 @@ const isDark = () => {
   return matchMedia('(prefers-color-scheme: dark)').matches;
 };
 
-export default async function engine(canvas, { reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, poster = false } = {}) {
-  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, preserveDrawingBuffer: reduce || poster });
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+export default async function engine(canvas, { reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, poster = false, maxDpr = 2 } = {}) {
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, preserveDrawingBuffer: reduce || poster, powerPreference: 'low-power' });
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, maxDpr)); // телефон: maxDpr 1.5
   renderer.setClearColor(0x000000, 0);
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(30, 1, 0.1, 200);
   const root = new THREE.Group(); scene.add(root);

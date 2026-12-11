@@ -501,3 +501,57 @@ body.dark .hero-top .h1b,:root[data-theme=dark] .hero-top .h1b{color:#7fa2ff}
 .brand-logo.lt{display:none}
 @media(prefers-color-scheme:light){:root:not([data-theme=dark]) .brand-logo.dk{display:none}:root:not([data-theme=dark]) .brand-logo.lt{display:block}}
 :root[data-theme=light] .brand-logo.dk{display:none}:root[data-theme=light] .brand-logo.lt{display:block}
+
+/* 3D-двигатель у заголовка (Игорь, 11.12). Место стоит в HTML (canvas.engine3d), стили здесь. */
+.hero-top .engine3d{flex:0 0 auto;width:clamp(200px,28vw,370px);aspect-ratio:5/4;height:auto;display:block;opacity:0;transition:opacity .8s;pointer-events:none;filter:drop-shadow(0 0 1.5px rgba(31,79,216,.35))}
+.hero-top .engine3d.ready{opacity:1}.hero-top .engine3d.dk{filter:drop-shadow(0 0 3px rgba(91,140,255,.65))}
+.hero-top img.engine3d{filter:none;object-fit:contain}
+:root[data-theme=dark] .hero-top img.engine3d{filter:brightness(1.7) drop-shadow(0 0 3px rgba(91,140,255,.6))}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .hero-top img.engine3d{filter:brightness(1.7) drop-shadow(0 0 3px rgba(91,140,255,.6))}}
+/* ===== Телефон и планшет (≤760px): мобильная главная (Игорь, 11.12) =====
+   Порядок первого экрана: шапка → заголовок → двигатель 3:2 → поиск с кнопкой (виден без прокрутки на 360×740 и 390×844). */
+@media (max-width:760px){
+ /* шапка: логотип строкой, под ним кнопки на всю ширину, высота касания 44px */
+ .top .wrap{flex-wrap:wrap;gap:0 4px;padding-top:4px;padding-bottom:2px;min-height:0}
+ .logo{min-height:44px}
+ .tl{width:100%;margin-left:0;justify-content:flex-end;gap:2px}
+ .tl a,.tl button,.lang .lcur{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 8px;font-size:14px}
+ .thm{min-width:44px}
+ /* заголовок + двигатель */
+ .hero .wrap{padding-top:14px;padding-bottom:28px}
+ .hero-top{flex-direction:column;gap:0;margin-bottom:8px}
+ .hero-top h1{font-size:clamp(26px,7.4vw,40px)}
+ .hero-top .h1b{font-size:max(.5em,15px)}
+ .hero-top .engine3d{width:min(100%,400px);aspect-ratio:3/2;max-height:250px;margin:-2px auto -6px}
+ /* примеры под поиском: по центру, аккуратные переносы */
+ .ex{font-size:13.5px;gap:4px 12px;text-align:center}
+ .exl{text-align:center;width:100%;text-wrap:balance}
+ .ex b{overflow-wrap:anywhere}
+ .ex .vin{margin-left:0;min-height:32px;display:inline-flex;align-items:center}
+ /* поиск: 16px, чтобы iOS не увеличивал страницу; подсказка мельче и с многоточием */
+ .srch{padding:8px;gap:8px}
+ .srch input{font-size:16px;min-height:48px;padding:10px 12px;text-overflow:ellipsis}
+ .srch input::placeholder{font-size:14px;text-overflow:ellipsis}
+ /* блок выбора машины: без «липкости», ровные отступы */
+ .pick{gap:18px}
+ .flt{padding:16px}
+ .flags{gap:6px}
+ .flags button{min-height:44px}
+ .more{justify-content:center;text-align:center}
+}
+@media (max-width:600px){
+ .tl{justify-content:space-between}
+ .hero-top .engine3d{width:min(100%,330px);max-height:210px}
+ .srch{flex-direction:column}
+ .srch .btn{min-height:48px;font-size:16px}
+ /* 4 показателя 2×2: значок сверху, текст под ним на всю ширину плашки */
+ .stats{gap:8px;margin-top:20px}
+ .st{flex-direction:column;align-items:flex-start;gap:6px;padding:12px;min-height:0}
+ .st svg{width:28px;height:28px}
+ .st b{font-size:18px;white-space:normal;line-height:1.15}
+ .st span{font-size:12.5px;overflow-wrap:anywhere}
+}
+@media (max-width:360px){
+ .tl a,.tl button,.lang .lcur{padding:0 6px;font-size:13px}
+ .srch input::placeholder{font-size:13px}
+}
