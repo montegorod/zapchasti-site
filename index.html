@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css?v=20261211ze">
+<link rel="stylesheet" href="site.css?v=20261211zf">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -108,13 +108,13 @@
   <div><b>Kontakt</b><a href="#" id="chatlink">Pišite nam u četu</a><a href="#">Podgorica, adresa skladišta</a><a href="#">Pon–Pet 8–17, Sub 9–14</a></div>
 </div><div class="wrap legal">© Parts Panorama d.o.o., Crna Gora · cijene u eurima sa PDV-om · maket, verzija 4</div></footer>
 
-<script src="suppliers.js?v=20261211ze"></script>
-<script src="catalog.js?v=20261211ze"></script>
-<script src="catnames.js?v=20261211ze"></script>
-<script src="carsvg.js?v=20261211ze"></script>
-<script src="models/index.js?v=20261211ze"></script>
-<script src="de.js?v=20261211ze"></script>
-<script src="common.js?v=20261211ze"></script>
+<script src="suppliers.js?v=20261211zf"></script>
+<script src="catalog.js?v=20261211zf"></script>
+<script src="catnames.js?v=20261211zf"></script>
+<script src="carsvg.js?v=20261211zf"></script>
+<script src="models/index.js?v=20261211zf"></script>
+<script src="de.js?v=20261211zf"></script>
+<script src="common.js?v=20261211zf"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -323,12 +323,12 @@ $('#chatlink').addEventListener('click',e=>{e.preventDefault();if(Z.openChat)ret
 document.querySelector('.ex').addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(!b)return;if(b.dataset.t)return location.href='delovi.html?'+new URLSearchParams({q:b.dataset.q,t:b.dataset.t,car:b.dataset.car});$('#q').value=b.dataset.q;$('#srch').requestSubmit()});
 
 /* blokovi kao NoviDelovi */
-$('#top').innerHTML=[['drop','ulja','Ulja i tečnosti','viskozitet, proizvođač, pakovanje'],['bat','aku','Akumulatori','Ah, polaritet, dimenzije'],['hook','kuke','Kuke za vuču','fiksne i skidajuće'],['light','sij','Sijalice','halogene, LED, ksenon · H4, H7…'],['box','uni','Univerzalni djelovi','oprema za svaki auto'],['wrench','alat','Alati i oprema','ručni i električni alat']].map(([i,k,n,s])=>`<a class="cat" href="universal.html?k=${k}"><span class="cimg">${svg(i)}<img src="cats/cat-${k}.jpg" alt="" loading="lazy" onerror="this.remove()"></span><div>${n}<small>${s}</small></div></a>`).join('');
+$('#top').innerHTML=[['drop','ulja','Ulja i tečnosti','viskozitet, proizvođač, pakovanje'],['bat','aku','Akumulatori','Ah, polaritet, dimenzije'],['hook','kuke','Kuke za vuču','fiksne i skidajuće'],['light','sij','Sijalice','halogene, LED, ksenon · H4, H7…'],['box','uni','Univerzalni djelovi','oprema za svaki auto'],['wrench','alat','Alati i oprema','ručni i električni alat']].map(([i,k,n,s])=>`<a class="cat" href="universal.html?k=${k}">${svg(i)}<div>${n}<small>${s}</small></div></a>`).join('');
 /* grupe djelova = gornji nivo stabla kategorija kataloga (TecDoc), nazivi iz catnames.js. Klik: prvo izaberite auto. Igor, 11.12. */
 const GRP=[['Maintenance Service Parts','filter'],['Braking System','disc'],['Filters','filter'],['Engine','engine'],['Suspension/Damping','spring'],['Axle Mounting/ Steering/ Wheels','car'],['Clutch/Attachment Parts','gearbox'],['Transmission','gearbox'],['Belt Drive','wrench'],['Cooling System','temp'],['Exhaust System','pipe'],['Fuel Mixture Formation','drop'],['Fuel Supply System','drop'],['Spark/Glow Ignition','bolt'],['Electrics','bolt'],['Steering','car'],['Wheel Drive','gearbox'],['Axle Drive','gearbox'],['Body','car'],['Air Conditioning','temp'],['Heating/Ventilation','temp'],['Window Cleaning','wiper'],['Headlight Cleaning','light'],['Interior Equipment','car'],['Locking System','shield'],['Security Systems','shield'],['Comfort Systems','users'],['Information/ Communication Systems','store'],['Hybrid/Electric Drive','bat'],['Compressed-air System','pipe'],['Towbar/Attachment Parts','hook'],['Carrier Equipment','box'],['Wheels/Tyres','disc'],['Accessories','box'],['Special Tools','wrench']];
 const gname=en=>{const c=window.CATN||{},l=L==='me'?'me':L;return (c[l]&&c[l][en])||(c.me&&c.me[en])||en};
 const gslug=en=>en.toLowerCase().replace(/[^a-z]+/g,'-').replace(/^-|-$/g,'');
-const drawCats=()=>{$('#cats').innerHTML=GRP.map(([en,i])=>`<button type="button" class="cat" data-grp="${esc(en)}"><span class="cimg">${svg(i)}<img src="cats/grp-${gslug(en)}.jpg" alt="" loading="lazy" onerror="this.remove()"></span><div>${esc(gname(en))}</div></button>`).join('')};
+const drawCats=()=>{$('#cats').innerHTML=GRP.map(([en,i])=>`<button type="button" class="cat" data-grp="${esc(en)}">${svg(i)}<div>${esc(gname(en))}</div></button>`).join('')};
 drawCats();
 $('#cats').addEventListener('click',e=>{const b=e.target.closest('[data-grp]');if(!b)return;const n=$('#catneed');n.hidden=false;
   n.innerHTML=`<b>${esc(gname(b.dataset.grp))}</b> <span>Da bismo pokazali tačne djelove, izaberite marku, model i motor vašeg auta ili upišite VIN.</span> <a href="#marke" class="btn" style="display:inline-grid;place-items:center;text-decoration:none">Izaberi auto</a>`;tr(n);
