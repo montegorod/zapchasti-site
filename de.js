@@ -278,6 +278,7 @@ window.DE = Object.assign(window.DE || {
 /* --- početna (index.html) --- */
 'Korpa · 0':'Warenkorb · 0',
 'Auto djelovi iz Srbije, EU i Crne Gore — uporedite cijene na jednom mjestu':'Autoteile aus Serbien, der EU und Montenegro: alle Preise auf einen Blick',
+'Auto djelovi iz Srbije, EU i Crne Gore':'Autoteile aus Serbien, der EU und Montenegro','Uporedite cijene na jednom mjestu':'Alle Preise auf einen Blick',
 'Primjer:':'Beispiel:',
 'Gdje je VIN broj?':'Wo finde ich die VIN?',
 'djelova u pretrazi':'Teile in der Suche',

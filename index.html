@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css?v=20261211zw">
+<link rel="stylesheet" href="site.css?v=20261211zx">
 </head>
 <body class="drawbg">
 <script>(function(){var b=new URLSearchParams(location.search).get('bg');try{localStorage.removeItem('zp_bg')}catch(e){}if(b==='blueprint')document.body.classList.add('bg-bp');else if(b!=='old')document.body.classList.add('bg-pencil')})()</script>
@@ -18,28 +18,14 @@
 </div></header>
 
 <section class="hero" id="hero"><div class="wrap">
-  <div class="hero-top"><h1>Auto djelovi iz Srbije, EU i Crne Gore — uporedite cijene na jednom mjestu</h1><canvas class="windshield" width="1247" height="552" aria-hidden="true"></canvas></div>
+  <div class="hero-top"><h1><span class="h1a">Auto djelovi iz Srbije, EU i Crne Gore</span> <span class="h1b">Uporedite cijene na jednom mjestu</span></h1><canvas class="windshield" width="1247" height="552" aria-hidden="true"></canvas></div>
   <form class="srch" id="srch" role="search">
     <input id="q" aria-label="Pretraga" placeholder="Broj dijela, OEM broj ili VIN (17 znakova)" autocomplete="off">
     <button class="btn" type="submit">Pretraži</button>
   </form>
-  <div class="ex">Primjer:
-    <!-- primjeri: originalni broj dijela (naziv i auto sitno) → pretraga po originalnom broju, prikazuju se svi artikli raznih proizvođača (Igor, 10.12) -->
-    <button type="button" data-q="03L115562" data-t="Filter ulja" data-car="VW Golf 6 / Passat 2.0 TDI" title="Filter ulja · VW Golf 6 / Passat 2.0 TDI"><b>03L115562</b> <small class="exn">(<span>Filter ulja</span> · VW Golf 6 / Passat 2.0 TDI)</small></button>
-    <button type="button" data-q="1K0615301AA" data-t="Prednji kočioni disk" data-car="VW Golf 5/6, Škoda Octavia 2" title="Prednji kočioni disk · VW Golf 5/6, Škoda Octavia 2"><b>1K0615301AA</b> <small class="exn">(<span>Prednji kočioni disk</span> · VW Golf 5/6, Škoda Octavia 2)</small></button>
-    <button type="button" data-q="1K0698151A" data-t="Prednje kočione pločice" data-car="VW Golf 5/6, Škoda Octavia 2" title="Prednje kočione pločice · VW Golf 5/6, Škoda Octavia 2"><b>1K0698151A</b> <small class="exn">(<span>Prednje kočione pločice</span> · VW Golf 5/6, Škoda Octavia 2)</small></button>
-    <button type="button" data-q="5Q0698151" data-t="Prednje kočione pločice" data-car="VW Golf 7, Škoda Octavia 3" title="Prednje kočione pločice · VW Golf 7, Škoda Octavia 3"><b>5Q0698151</b> <small class="exn">(<span>Prednje kočione pločice</span> · VW Golf 7, Škoda Octavia 3)</small></button>
-    <button type="button" data-q="04E115561H" data-t="Filter ulja" data-car="VW Golf 7 1.4 TSI" title="Filter ulja · VW Golf 7 1.4 TSI"><b>04E115561H</b> <small class="exn">(<span>Filter ulja</span> · VW Golf 7 1.4 TSI)</small></button>
-    <button type="button" data-q="11427953125" data-t="Filter ulja" data-car="BMW 320d / 520d" title="Filter ulja · BMW 320d / 520d"><b>11427953125</b> <small class="exn">(<span>Filter ulja</span> · BMW 320d / 520d)</small></button>
-    <button type="button" data-q="5650359" data-t="Filter ulja" data-car="Opel Astra J 1.6" title="Filter ulja · Opel Astra J 1.6"><b>5650359</b> <small class="exn">(<span>Filter ulja</span> · Opel Astra J 1.6)</small></button>
-    <button type="button" data-q="1109CK" data-t="Filter ulja" data-car="Peugeot / Citroën 1.6 HDi" title="Filter ulja · Peugeot / Citroën 1.6 HDi"><b>1109CK</b> <small class="exn">(<span>Filter ulja</span> · Peugeot / Citroën 1.6 HDi)</small></button>
-    <button type="button" data-q="90915YZZE1" data-t="Filter ulja" data-car="Toyota Corolla / Auris" title="Filter ulja · Toyota Corolla / Auris"><b>90915YZZE1</b> <small class="exn">(<span>Filter ulja</span> · Toyota Corolla / Auris)</small></button>
-    <button type="button" data-q="6R0129607E" data-t="Kućište filtera vazduha" data-car="VW Polo / Škoda Fabia" title="Kućište filtera vazduha · VW Polo / Škoda Fabia"><b>6R0129607E</b> <small class="exn">(<span>Kućište filtera vazduha</span> · VW Polo / Škoda Fabia)</small></button>
-    <button type="button" data-q="WVWZZZ1KZAW000000">WVWZZZ1KZAW000000</button>
-    <a class="vin" href="#vin">Gdje je VIN broj?</a></div>
+  <div class="ex"><span class="exl"><span>Primjer:</span> <b>DF4823</b>, <b>1K0615301AA</b>, <b>WVWZZZ1KZAW000000</b></span> <a class="vin" href="#vin">Gdje je VIN broj?</a></div>
   <div class="msg" id="msg" role="status"></div>
   <div class="stats" id="stats"></div>
-  <p class="note">Brojke su primjer za maket, prave dolaze iz baze i od dobavljača.</p>
 </div></section>
 
 <section class="band" id="marke"><div class="wrap pick">
@@ -109,15 +95,15 @@
   <div><b>Kontakt</b><a href="#" id="chatlink">Pišite nam u četu</a><a href="#">Podgorica, adresa skladišta</a><a href="#">Pon–Pet 8–17, Sub 9–14</a></div>
 </div><div class="wrap legal">© Parts Panorama d.o.o., Crna Gora · cijene u eurima sa PDV-om · maket, verzija 4</div></footer>
 
-<script src="suppliers.js?v=20261211zw"></script>
-<script src="catalog.js?v=20261211zw"></script>
-<script src="catnames.js?v=20261211zw"></script>
-<script src="carsvg.js?v=20261211zw"></script>
-<script src="models/index.js?v=20261211zw"></script>
-<script src="de.js?v=20261211zw"></script>
-<script src="common.js?v=20261211zw"></script>
-<script src="stats.js?v=20261211zw"></script>
-<script src="anim/windshield.js?v=20261211zw" defer></script>
+<script src="suppliers.js?v=20261211zx"></script>
+<script src="catalog.js?v=20261211zx"></script>
+<script src="catnames.js?v=20261211zx"></script>
+<script src="carsvg.js?v=20261211zx"></script>
+<script src="models/index.js?v=20261211zx"></script>
+<script src="de.js?v=20261211zx"></script>
+<script src="common.js?v=20261211zx"></script>
+<script src="stats.js?v=20261211zx"></script>
+<script src="anim/windshield.js?v=20261211zx" defer></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -127,6 +113,7 @@ const D={
 'Kategorije':['Categories','Категории'],'Marke':['Car makes','Марки'],'Za servise':['For garages','Для автосервисов'],'Kontakt':['Contact','Контакты'],
 'Moja garaža':['My garage','Мой гараж'],'Prijava':['Sign in','Войти'],'Korpa · 0':['Cart · 0','Корзина · 0'],
 'Auto djelovi iz Srbije, EU i Crne Gore — uporedite cijene na jednom mjestu':['Car parts from Serbia, the EU and Montenegro. Compare prices in one place.','Автозапчасти из Сербии, ЕС и Черногории: сравните цены в одном месте'],
+'Auto djelovi iz Srbije, EU i Crne Gore':['Car parts from Serbia, the EU and Montenegro','Автозапчасти из Сербии, ЕС и Черногории'],'Uporedite cijene na jednom mjestu':['Compare prices in one place','Сравните цены в одном месте'],
 'Broj dijela, OEM broj ili VIN (17 znakova)':['Part number, OEM number or VIN (17 characters)','Номер детали, OEM-номер или VIN (17 символов)'],
 'Pretraži':['Search','Найти'],'Primjer:':['Try:','Например:'],'Gdje je VIN broj?':['Where do I find my VIN?','Где найти VIN?'],
 'djelova u pretrazi':['parts to search','деталей в поиске'],'zadovoljnih kupaca':['happy customers','довольных клиентов'],'3–5 dana':['3–5 days','3–5 дней'],'dostava iz Srbije':['delivery from Serbia','доставка из Сербии'],'12 mjeseci':['12 months','12 месяцев'],'garancija na djelove':['warranty on parts','гарантия на детали'],'prodavnica: Srbija, EU, Crna Gora':['shops in Serbia, the EU and Montenegro','магазинов в Сербии, ЕС и Черногории'],
