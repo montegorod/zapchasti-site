@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css?v=20261212zf">
+<link rel="stylesheet" href="site.css?v=20261212zg">
 <style>
 .vf{display:flex;gap:8px;max-width:640px;margin:0 0 8px}
 .vf input{flex:1;min-height:48px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);padding:0 14px;font-size:18px;letter-spacing:1px;text-transform:uppercase;font-family:ui-monospace,Consolas,monospace}
@@ -43,7 +43,7 @@
 .ctree button[aria-pressed=true]{border-color:var(--acc);background:var(--acc2);color:var(--acc)}
 .alist{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .alist a{display:grid;grid-template-columns:64px minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
-.alist a:hover{background:var(--acc2)}.alist .num{font-family:ui-monospace,Consolas,monospace;font-weight:600;color:var(--acc)}
+.alist a.dg{cursor:default}.alist a:not(.dg):hover{background:var(--acc2)}.alist .num{font-family:ui-monospace,Consolas,monospace;font-weight:600;color:var(--acc)}
 .alist .oem{display:block;font-size:12px;color:var(--mut)}
 .alist .ph{width:64px;height:64px;border-radius:8px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
 .alist .ph:not(.on)::before{content:'';width:26px;height:26px;border-radius:50%;border:3px solid var(--line)}
@@ -79,15 +79,15 @@
   <div id="car"></div>
   <div id="cat"></div>
 </div></main>
-<script src="suppliers.js?v=20261212zf"></script>
-<script src="catalog.js?v=20261212zf"></script>
-<script src="carsvg.js?v=20261212zf"></script>
-<script src="models/index.js?v=20261212zf"></script>
-<script src="donors.js?v=20261212zf"></script>
-<script src="catnames.js?v=20261212zf"></script>
-<script src="de.js?v=20261212zf"></script>
-<script src="common.js?v=20261212zf"></script>
-<script src="vinhelp.js?v=20261212zf"></script>
+<script src="suppliers.js?v=20261212zg"></script>
+<script src="catalog.js?v=20261212zg"></script>
+<script src="carsvg.js?v=20261212zg"></script>
+<script src="models/index.js?v=20261212zg"></script>
+<script src="donors.js?v=20261212zg"></script>
+<script src="catnames.js?v=20261212zg"></script>
+<script src="de.js?v=20261212zg"></script>
+<script src="common.js?v=20261212zg"></script>
+<script src="vinhelp.js?v=20261212zg"></script>
 <script>
 {
 const {$,esc,T}=Z;
@@ -246,7 +246,8 @@ async function liveArts(n,btn){$('#lv-cat').querySelectorAll('[data-k]').forEach
   const rank=b=>{const k=TOP.indexOf(String(b).toUpperCase());return k<0?999:k};
   const OEM_MK=/^(VW|VAG|VOLKSWAGEN|AUDI|SKODA|SEAT|CUPRA|OE|OEM|ORIGINAL|BMW|MINI|MERCEDES|DAIMLER|OPEL|GM|FORD|RENAULT|DACIA|PEUGEOT|CITROEN|PSA|STELLANTIS|FIAT|ALFA|LANCIA|TOYOTA|LEXUS|NISSAN|MAZDA|HONDA|HYUNDAI|KIA|VOLVO|MITSUBISHI|SUBARU|SUZUKI|JAGUAR|LAND|PORSCHE|MOPAR|MOTORCRAFT)$/;
   const isOE=b=>OEM_MK.test(String(b||'').toUpperCase().normalize('NFD').replace(/[^A-Z0-9 ]/g,' ').trim().split(/\s+/)[0]||'');
-  const row=(no,brand,name,id)=>`<a href="delovi.html?q=${encodeURIComponent(no)}"${id?` data-id="${esc(id)}"`:''} data-no="${esc(no)}"><span class="ph" aria-hidden="true"></span><span><b>${esc(brand)}</b> <span class="num">${esc(no)}</span>${name?'<br>'+cnS(name):''}<span class="oem"></span></span><span class="pzc"><span class="wait">…</span><span class="lk">Sve ponude →</span></span></a>`;
+  /* opasna roba (akumulatori, airbag, zatezači pojaseva…): bez ponuda, „Dostava zabranjena" — Igor, 12.12 */
+  const row=(no,brand,name,id)=>Z.dg(name,n.name)?`<a class="dg" aria-disabled="true" data-no="${esc(no)}"><span class="ph" aria-hidden="true"></span><span><b>${esc(brand)}</b> <span class="num">${esc(no)}</span>${name?'<br>'+cnS(name):''}</span><span class="pzc">${Z.dgBan()}</span></a>`:`<a href="delovi.html?q=${encodeURIComponent(no)}"${id?` data-id="${esc(id)}"`:''} data-no="${esc(no)}"><span class="ph" aria-hidden="true"></span><span><b>${esc(brand)}</b> <span class="num">${esc(no)}</span>${name?'<br>'+cnS(name):''}<span class="oem"></span></span><span class="pzc"><span class="wait">…</span><span class="lk">Sve ponude →</span></span></a>`;
   try{const l=(await ZC.articles(LV.car.vehicle,n.id)).sort((a,b)=>rank(a.brand)-rank(b.brand)||a.brand.localeCompare(b.brand));
     if(!l.length){A.innerHTML='<div class="empty">U ovoj grupi katalog nema djelova za vaše vozilo.</div>';Z.tr(A);return}
     const oe=l.filter(a=>isOE(a.brand)),an=l.filter(a=>!isOE(a.brand));
@@ -272,7 +273,7 @@ const pump=()=>{while(PRUN<3&&PQ.length){const a=PQ.shift();PRUN++;ZD.from(a.dat
   c.firstElementChild.outerHTML=r.min!=null?`<span class="pz"><small>od</small>${Z.eur(r.min)}</span>`:`<span class="na">Nema na stanju</span>`;Z.tr(c);
   ZD.photo(r.items).then(u=>{const ph=a.querySelector('.ph');if(ph&&!u){ph.classList.add('none');ph.textContent=window.Z&&Z.T?Z.T('Nema fotografije'):'Nema fotografije'}if(u&&ph){const i=new Image();i.alt='';i.onload=()=>{ph.replaceChildren(i);ph.classList.add('on')};i.src=u}})}).finally(()=>{PRUN--;pump()})}};
 const PIO='IntersectionObserver' in window?new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){PIO.unobserve(e.target);if(e.target.closest('#lv-orig'))PQ.unshift(e.target);else PQ.push(e.target);pump()}},{rootMargin:'200px'}):null;
-function prices(root){if(!window.ZD||!ZD.on())return;let k=0;root.querySelectorAll('a[data-no]:not([data-pq])').forEach(a=>{a.dataset.pq=1;const o=a.closest('#lv-orig');if(o)PQ.unshift(a);else if(k++<6||!PIO)PQ.push(a);else PIO.observe(a)});pump()}
+function prices(root){if(!window.ZD||!ZD.on())return;let k=0;root.querySelectorAll('a[data-no]:not([data-pq]):not(.dg)').forEach(a=>{a.dataset.pq=1;const o=a.closest('#lv-orig');if(o)PQ.unshift(a);else if(k++<6||!PIO)PQ.push(a);else PIO.observe(a)});pump()}
 Z.init(D2,render);
 liveInit().then(isLive=>{const q=new URLSearchParams(location.search).get('vin');
   const sp=new URLSearchParams(location.search);

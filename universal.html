@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css?v=20261212zf">
+<link rel="stylesheet" href="site.css?v=20261212zg">
 <style>
 /* Kategorije bez vezivanja za auto: ulja, akumulatori, kuke, sijalice, univerzalni djelovi, alati. Filteri po uzoru na ProdajaDelova.rs. Igor/Claude, 11.12. */
 .un{max-width:1100px}
@@ -42,13 +42,13 @@
 <body>
 <main class="pg"><div class="wrap un">
   <h1>Kategorije bez vezivanja za auto</h1>
-  <p class="lead">Ulja, akumulatori, sijalice, alat i oprema: izaberite osobine, a mi tražimo kod svih naših prodavaca.</p>
+  <p class="lead">Ulja, sijalice, kuke, alat i oprema: izaberite osobine, a mi tražimo kod svih naših prodavaca.</p>
   <nav class="tabs" id="tabs" aria-label="Kategorije"></nav>
   <section class="box" id="box"></section>
 </div></main>
-<script src="suppliers.js?v=20261212zf"></script>
-<script src="de.js?v=20261212zf"></script>
-<script src="common.js?v=20261212zf"></script>
+<script src="suppliers.js?v=20261212zg"></script>
+<script src="de.js?v=20261212zg"></script>
+<script src="common.js?v=20261212zg"></script>
 <script>
 {
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -64,18 +64,7 @@ const C={
      ['vol','Pakovanje',['1 l','4 l','5 l','20 l','60 l','208 l']]],
   q:v=>[v.br,v.vis,v.vr&&!v.vis?v.vr:''].filter(Boolean).join(' ')},
  /* Akumulatori po resercu research/home-filters-2026-12-11.md (11.12): opcije su [kod, natpis]; kod ide u URL za delovi.html (ah, cca, pol, dim, teh, kl, v) */
- aku:{img:'cat-aku',n:'Akumulatori',lead:'Akumulator se bira po naponu, kapacitetu, poziciji plusa i dimenzijama. Sve to piše na naljepnici starog akumulatora.',
-  f:[['ah','Kapacitet (Ah)',[['0-45','do 45 Ah'],['46-55','46–55 Ah'],['56-65','56–65 Ah'],['66-75','66–75 Ah'],['76-85','76–85 Ah'],['86-100','86–100 Ah'],['101-','preko 100 Ah']],'Broj sa „Ah“ na naljepnici. Može isti ili malo veći.'],
-     ['pol','Pozicija plusa','pol','Okrenite akumulator tako da su polovi bliže vama. Plus (+, obično crvena kapica) desno = D+, lijevo = L+. Ako pogriješite, kablovi neće dosegnuti.'],
-     ['dim','Tip kućišta (D×Š×V, mm)',[['L0','L0 · 175×175×190'],['L1','L1 · 207×175×190'],['L2','L2 · 242×175×190'],['L3','L3 · 278×175×190'],['L4','L4 · 315×175×190'],['L5','L5 · 353×175×190'],['L6','L6 · ≈393×175×190'],['LB1','LB1 · 207×175×175'],['LB2','LB2 · 242×175×175'],['LB3','LB3 · 278×175×175'],['LB4','LB4 · 315×175×175'],['LB5','LB5 · 353×175×175'],['ASIA','Azija (B19, B24, D23, D26, D31)']],'Izmjerite stari akumulator: dužina × širina × visina. Novi ne smije biti veći od mjesta pod haubom.'],
-     ['cca','Startna struja (EN, A)',[['0-400','do 400 A'],['400-500','400–500 A'],['500-600','500–600 A'],['600-700','600–700 A'],['700-800','700–800 A'],['800-','preko 800 A']],'Snaga za paljenje na hladnom. Broj „A (EN)“ na naljepnici: ne manji nego na starom.'],
-     ['teh','Tehnologija',[['STD','Standardni'],['EFB','EFB'],['AGM','AGM'],['GEL','GEL']],'Ima Start-Stop: EFB ili AGM (ako je bio AGM, samo AGM). Nema Start-Stop: odgovara standardni.'],
-     ['kl','Polovi',[['EU','Standardni (EU)'],['ASIA','Tanki (Azija)']],'Skoro svi evropski automobili imaju standardne debele polove. Tanke imaju neki japanski i korejski.'],
-     ['br','Proizvođač',['Varta','Bosch','Exide','Banner','Yuasa','Topla','Mustang','Energizer','Berga','Firecell','Moll','Rombat']],
-     ['v','Napon',[['12','12 V'],['24','24 V (kamioni)']],'Za putničke automobile 12 V.',{more:1,def:'12'}]],
-  note:1,
-  q:v=>['akumulator',v.br,v.teh&&v.teh!=='STD'?v.teh:''].filter(Boolean).join(' '),
-  p:v=>Object.fromEntries(['ah','cca','pol','dim','teh','kl','v'].filter(x=>v[x]).map(x=>[x,v[x]]))},
+ /* akumulatori uklonjeni 12.12 (Igor): opasna roba, prevoznici je ne primaju za Crnu Goru */
  kuke:{img:'cat-kuke',n:'Kuke za vuču',lead:'Kuke i elektro-setovi za prikolicu. Tačan model zavisi od auta: upišite marku i model, pomoći ćemo da izaberete.',
   f:[['tip','Tip kuke',['Fiksna','Skidajuća','Vertikalno skidajuća','Sklopiva (električna)']],
      ['el','Elektro set',['7 pinova','13 pinova','Bez elektro seta'],'13 pinova treba za kamp prikolice.'],
@@ -93,7 +82,7 @@ const C={
   chips:['Auto kozmetika','Zimska oprema','Ljetnja oprema','Felne','Šrafovi i matice točka','Krovne kutije i korpe','Krovni nosači','Nosači bicikla','Obavezna oprema za auto','Sredstva za pranje karoserije','Unutrašnja galanterija','Navlake za volan','Šelne za crijeva','Audio uređaji','Elektro oprema','Boje i korektori','Brisači','Tečnost za pranje stakala','Rashladne tečnosti','Alarm za rikverc'],
   q:v=>v.chip||''},
  alat:{img:'cat-alat',n:'Alati i oprema',lead:'Ručni i električni alat, oprema za garažu i radionicu.',
-  chips:['Ručni alat','Alat i garažna oprema','Sredstva za radionice','Auto oprema','Rezanje, bušenje i brušenje','Elektro instalacije','Električne i akumulatorske mašine','Pneumatski alat','Tehnička hemija','Zaštita na radu'],
+  chips:['Ručni alat','Alat i garažna oprema','Sredstva za radionice','Auto oprema','Rezanje, bušenje i brušenje','Elektro instalacije','Pneumatski alat','Tehnička hemija','Zaštita na radu'],
   q:v=>v.chip||''}};
 const K=Object.keys(C),k0=new URLSearchParams(location.search).get('k'),k=C[k0]?k0:'ulja';
 let V={};
@@ -121,7 +110,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-chip]');if
   if(e.target.closest('#go')){const q=C[k].q(V).trim();if(q)location.href='delovi.html?'+new URLSearchParams({q,t:C[k].n,...(C[k].p?C[k].p(V):{})})}});
 const D2={
 'Kategorije bez vezivanja za auto':['Parts that fit any car','Категории без привязки к авто'],
-'Ulja, akumulatori, sijalice, alat i oprema: izaberite osobine, a mi tražimo kod svih naših prodavaca.':['Oils, batteries, bulbs, tools and gear. Pick what you need and we’ll check all our sellers for you.','Масла, аккумуляторы, лампы, инструмент и оборудование: выберите характеристики, а мы поищем у всех наших продавцов.'],
+'Ulja, sijalice, kuke, alat i oprema: izaberite osobine, a mi tražimo kod svih naših prodavaca.':['Oils, bulbs, tow bars, tools and gear. Pick what you need and we’ll check all our sellers for you.','Масла, лампы, фаркопы, инструмент и оборудование: выберите характеристики, а мы поищем у всех наших продавцов.'],
 'Ulja i tečnosti':['Oils and fluids','Масла и жидкости'],'Akumulatori':['Car batteries','Аккумуляторы'],'Kuke za vuču':['Tow bars','Фаркопы'],'Sijalice':['Bulbs','Лампы'],'Univerzalni djelovi':['Universal parts','Универсальные детали'],'Alati i oprema':['Tools and equipment','Инструменты и оборудование'],
 'Svejedno':['Any','Любой'],'Traži kod prodavaca':['Search our sellers','Искать у продавцов'],'Izaberite bar jednu osobinu.':['Pick at least one option.','Выберите хотя бы одну характеристику.'],
 'Vrsta':['Type','Вид'],'Viskozitet':['Viscosity','Вязкость'],'Proizvođač':['Brand','Производитель'],'Pakovanje':['Pack size','Объём'],'Napon':['Voltage','Напряжение'],'Kapacitet (Ah)':['Capacity (Ah)','Ёмкость (А·ч)'],'Startna struja (EN, A)':['Cold cranking amps (EN, A)','Пусковой ток (EN, А)'],'Polaritet':['Polarity','Полярность'],'Dimenzije (D×Š×V, mm)':['Size (L×W×H, mm)','Размеры (Д×Ш×В, мм)'],'Tehnologija':['Type','Технология'],'Tip kuke':['Tow bar type','Тип фаркопа'],'Elektro set':['Wiring kit','Электрика'],'Marka i model auta':['Car make and model','Марка и модель авто'],'Grlo':['Base / socket','Цоколь'],'Namjena':['Where it goes','Назначение'],

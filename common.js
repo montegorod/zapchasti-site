@@ -301,7 +301,7 @@ function offerRow(p,detailsOnly){const pr=price(p),u=`deo.html?k=${encodeURIComp
 <h3><span class="badge ${p.or?'b-or':'b-zm'}">${p.or?'Original':'Zamjenski'}</span>${srcBadge(p)}<a href="${u}">${esc(p.name)}</a></h3>
 <div class="meta"><span><b>${esc(p.brand)}</b> ${esc(p.art)}</span><span>${esc(p.car)}</span><span>${esc(p.sup)}</span></div>
 ${avail(p)}</div>
-<div class="buy"><span class="pz">${eur(pr.total)}</span>${p.src==='me'?shopBtn(p):detailsOnly?`<a class="ghost" style="display:grid;place-items:center;text-decoration:none" href="${u}">Detalji</a>`:goBtn(p)}</div></div>`}
+<div class="buy"><span class="pz">${eur(pr.total)}</span>${dg(p.name,p.g)?dgBan():p.src==='me'?shopBtn(p):detailsOnly?`<a class="ghost" style="display:grid;place-items:center;text-decoration:none" href="${u}">Detalji</a>`:goBtn(p)}</div></div>`}
 
 const HDR=`<header class="top"><div class="wrap">
  <a class="logo" href="index.html"><img class="brand-logo dk" src="logo-simple-dark.webp" width="1235" height="162" alt="Parts Panorama"><img class="brand-logo lt" src="logo-simple-light.webp" width="1235" height="162" alt="Parts Panorama"></a>
@@ -735,7 +735,23 @@ Object.assign(D,{
 'Izaberite marku i model ili upišite VIN.':['Choose a make and model, or enter your VIN.','Выберите марку и модель или введите VIN.'],
 'Možete sačuvati do 20 auta.':['You can save up to 20 cars.','Можно сохранить до 20 машин.'],'Auto je dodat.':['Car added.','Машина добавлена.']
 });
-return {DLV,dlvRange,garage,favBtn,srbShip,RSD,ptot,payCalc,sizeOf,limBadge,limLog,LIM_TXT,TA,trTitle,langUi,bindLang,SRC_CLS,SRC_TXT,goBtn,allSup,pay,offerLink,supLink,SUP,order,offerRow,avail,srcBadge,chips,shopBtn,bindTheme,themeUi,$,esc,norm,isVin,P,byId,price,eur,pkey,bname,products,product,cart,T,F,FX,trX,D,tr,init,chat,chatOpen,openChat:()=>chatOpen(true),icDraw,get L(){return L},setL(x){L=x;trChat()},ui};
+/* Opasna roba: prevoznici (FedEx/Nelt, DHL, Pošta Srbije, Pošta CG) je ne primaju za Crnu Goru — na sajtu se ne može naručiti.
+   Igor, 12.12.2026 (research/restricted-goods-SUMMARY-2026-12-12.md). Akumulatori i sve baterije (i litijumske), vazdušni jastuci,
+   zatezači sigurnosnih pojaseva, aparati za gašenje, sprejevi (aerosoli), boce sa gasom. Ulja, kočiona tečnost, antifriz, AdBlue i gasne opruge — DOZVOLJENI.
+   dg(tekst…) → razlog ili ''. Pribor (kablovi, klema, punjač, nosač, senzor, mlaznica) NIJE opasna roba. */
+const DG_RULES=[
+  ['bat',/akumulat|акумулат|аккумулят|\bbatter(y|ie)|starterbatt|baterij|батаре|батери|li-?ion|litij|lithium|литий|\bcr\s?20(16|25|32)\b/i],
+  ['air',/air\s?-?bag|vazdušn\w*\s+jastuk|zračn\w*\s+jastuk|подушк\w*\s+безопас|gasgenerator|gas generator|inflator/i],
+  ['belt',/zatezač\w*\s+(sigurnosn\w*\s+)?pojas|pretenzion|pretension|gurtstraff|gurtstraffer|преднатяж|натяжител\w*\s+(ремн\w*|пояс\w*)\s+безопас|seat\s?belt\s+tension/i],
+  ['fire',/protivpožar|aparat\w*\s+za\s+gašenj|fire\s?extinguish|feuerlösch|огнетуш|ватрогас|vatrogasn/i],
+  ['aero',/\bsprej|\bspray\b|aerosol|аэрозол|спрей|sprühdose/i],
+  ['gas',/boc\w*\s+(za\s+)?(plin|gas)|freon|\br-?134a\b|\br-?1234yf\b|gas\s+cylinder|gasflasche|баллон/i]];
+const DG_OK=/kabl|kabel|cable|klem|clamp|terminal|stezalj|punjač|charger|ladeger|nosač|holder|halter|tray|tester|senzor|sensor|poklop|cover|mlaznic|nozzle|düse|jet\b|kontrolna lampica|warning lamp|релe|relay|relej|prekidač|switch|osigurač|fuse|ugradn|mounting|bracket/i;
+function dg(...a){const t=a.filter(Boolean).join(' ');if(!t)return '';for(const [k,re] of DG_RULES)if(re.test(t)){if(k==='bat'&&DG_OK.test(t))continue;if(k==='aero'&&DG_OK.test(t))continue;return k}return ''}
+const DG_TIP='Opasna roba: prevoznici je ne primaju za Crnu Goru, zato je ne prodajemo.';
+const dgBan=()=>`<span class="dgban" title="${DG_TIP}"><span>Dostava zabranjena</span></span>`;
+Object.assign(D,{'Dostava zabranjena':['Delivery not allowed','Доставка запрещена'],[DG_TIP]:['Hazardous goods: carriers won\u2019t ship this to Montenegro, so we don\u2019t sell it.','Опасный груз: перевозчики не везут его в Черногорию, поэтому мы его не продаём.']});
+return {dg,dgBan,DG_TIP,DLV,dlvRange,garage,favBtn,srbShip,RSD,ptot,payCalc,sizeOf,limBadge,limLog,LIM_TXT,TA,trTitle,langUi,bindLang,SRC_CLS,SRC_TXT,goBtn,allSup,pay,offerLink,supLink,SUP,order,offerRow,avail,srcBadge,chips,shopBtn,bindTheme,themeUi,$,esc,norm,isVin,P,byId,price,eur,pkey,bname,products,product,cart,T,F,FX,trX,D,tr,init,chat,chatOpen,openChat:()=>chatOpen(true),icDraw,get L(){return L},setL(x){L=x;trChat()},ui};
 })();
 
 /* „Prijavite grešku": dugme sa bubom na desnoj ivici ekrana, poruka ide na naš server (/feedback). Igor, 10.12. */

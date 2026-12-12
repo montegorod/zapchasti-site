@@ -556,3 +556,6 @@ body.dark .hero-top .h1b,:root[data-theme=dark] .hero-top .h1b{color:#7fa2ff}
  .tl a,.tl button,.lang .lcur{padding:0 6px;font-size:13px}
  .srch input::placeholder{font-size:13px}
 }
+
+/* opasna roba: ne može se naručiti (Igor, 12.12) */
+.dgban{display:inline-grid;place-items:center;min-height:40px;padding:6px 12px;border-radius:8px;border:1.5px solid #c62828;color:#c62828;background:light-dark(#fdecea,#2a1515);font-weight:700;font-size:14px;text-align:center;cursor:help}

@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css?v=20261212zf">
+<link rel="stylesheet" href="site.css?v=20261212zg">
 </head>
 <body>
 <main class="pg"><div class="wrap pick">
@@ -37,13 +37,13 @@
     <div class="msg" id="msg" role="status" style="margin:12px 0 0;max-width:none"></div>
   </div>
 </div></main>
-<script src="suppliers.js?v=20261212zf"></script>
-<script src="catalog.js?v=20261212zf"></script>
-<script src="carsvg.js?v=20261212zf"></script>
-<script src="models/index.js?v=20261212zf"></script>
-<script src="donors.js?v=20261212zf"></script>
-<script src="de.js?v=20261212zf"></script>
-<script src="common.js?v=20261212zf"></script>
+<script src="suppliers.js?v=20261212zg"></script>
+<script src="catalog.js?v=20261212zg"></script>
+<script src="carsvg.js?v=20261212zg"></script>
+<script src="models/index.js?v=20261212zg"></script>
+<script src="donors.js?v=20261212zg"></script>
+<script src="de.js?v=20261212zg"></script>
+<script src="common.js?v=20261212zg"></script>
 <script>
 {
 const {$,esc,norm,P,eur,T,FX,price,pkey}=Z;
@@ -251,7 +251,7 @@ function liveRow(o,best,fast){const g=grpOf(o.d),me=g==='me',self=selfShip(o),do
   :!me&&!self&&o.eur!=null?`<span class="pz">${apx(o,'our')}${money(ourTotal(o),'EUR')}</span><small><span>sa dostavom i carinom do vas</span><span class="aon"><span>Cijena dijela kod prodavca:</span> ${money(o.price,o.currency||'EUR')}${g==='rs'?(()=>{const d=domShip(o);return (d==null?'':d===0?' · <span>dostava po Srbiji besplatna</span>':` · <span>dostava po Srbiji</span> ${money(d,'EUR')}`)+'<span class="aon"><span>Dostavu po Srbiji prodavnica naplaćuje posebno, po svojim uslovima.</span>'+(d?' <span>U ukupnoj cijeni je naša procjena te dostave.</span>':'')+'</span>'})():''}</span></small>`
   :me?`<span class="pz">${o.eur==null?'—':'≈ '+money(o.eur,'EUR')}</span><small>${o.eur==null?'<span>Cijena na sajtu prodavnice</span><br>':''}<span class="aon">Dostava nije uračunata u cijenu. Cijenu dostave računa prodavnica po svojim uslovima.</span></small>`
   :`<span class="pz">${o.eur==null?'—':apx(o,'')+money(o.eur,'EUR')}</span><small>${o.eur==null?'Cijena na sajtu prodavca':me?'cijena u prodavnici':o.currency!=='EUR'?`<span>${money(o.price,o.currency)}</span> <span>kod prodavca</span>`:'Cijena kod prodavca'}</small>`}
-    <a class="btn go-sup" href="${hid?'#':esc(o.url)}" ${hid?'':'target="_blank" rel="noopener"'} data-go="${esc(o.url)}">Kupi kod prodavca${hid?'':' ↗'}</a>${me||self?'<span class="free">Bez naše provizije</span>':''}</div>${open?guideHtml(o,me,self):''}</article>`}
+    ${Z.dg(o.name)?Z.dgBan():`<a class="btn go-sup" href="${hid?'#':esc(o.url)}" ${hid?'':'target="_blank" rel="noopener"'} data-go="${esc(o.url)}">Kupi kod prodavca${hid?'':' ↗'}</a>${me||self?'<span class="free">Bez naše provizije</span>':''}`}</div>${open&&!Z.dg(o.name)?guideHtml(o,me,self):''}</article>`}
 /* uputstvo poslije „Kupi kod prodavca": kartica se otvara ovdje, sajt prodavca u novoj kartici */
 const GUIDE=new Set(),WIN={},DET={};
 /* adresa prijema (jedan prevoznik za sve prodavce; prava adresa kad potpišemo ugovor) */
