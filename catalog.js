@@ -82,9 +82,9 @@ window.ZC = (() => {
     get type() { return TYPE; }, setType(t) { TYPE = ['1', '2', '3', '4', '10'].includes(String(t)) ? String(t) : '1'; },
     makes: () => get('/makes').then(j => list(j).map(o => ({ id: String(idOf(o, 'manufacturer') || idOf(o, 'manu')), name: String(nameOf(o, 'manufacturer')) })).filter(o => o.id && o.name).sort((a, b) => a.name.localeCompare(b.name))),
     models: mf => get('/models?mf=' + mf).then(j => list(j).map(o => ({ id: String(idOf(o, 'model')), name: String(nameOf(o, 'model')), from: pick(o, /yearOf|from|start/i), to: pick(o, /yearTo|to$|end/i) })).filter(o => o.id)
-      /* porodica po abecedi, a unutar porodice po godini početka (GOLF I 1974, GOLF I Cabrio 1979, GOLF II…) — Igor, 10.12 */
+      /* porodica po abecedi, a unutar porodice od najnovije ka najstarijoj (GOLF VIII 2019, GOLF VII 2012 … GOLF I 1974) — Igor, 12.12; bez godine na kraj */
       .filter((o, i, a) => a.findIndex(y => y.name === o.name && y.from === o.from) === i)   /* katalog ponekad ponavlja isti model */
-      .sort((a, b) => { const fa = a.name.split(/[\s(]/)[0], fb = b.name.split(/[\s(]/)[0]; return fa.localeCompare(fb, 'en', { numeric: true }) || String(a.from || '9999').localeCompare(String(b.from || '9999')) || a.name.localeCompare(b.name, 'en', { numeric: true }); })),
+      .sort((a, b) => { const fa = a.name.split(/[\s(]/)[0], fb = b.name.split(/[\s(]/)[0]; return fa.localeCompare(fb, 'en', { numeric: true }) || String(b.from || '0000').localeCompare(String(a.from || '0000')) || a.name.localeCompare(b.name, 'en', { numeric: true }); })),
     /* <option> grupisani po porodici modela (prva riječ: OCTAVIA, FABIA…) */
     modelOptions: (l, label) => { const g = new Map(); for (const m of l) { const f = m.name.split(/[\s(]/)[0] || m.name; if (!g.has(f)) g.set(f, []); g.get(f).push(m); }
       const e = x => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));

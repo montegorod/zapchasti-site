@@ -352,7 +352,7 @@ function init(dict,fn){Object.assign(D,dict||{});render=fn||render;
   bindTheme();apply()}
 /* zajednički rječnik (EN i RU napisani za čitaoca, ne prevedeni od riječi do riječi) */
 Object.assign(D,{
-'Prijavite grešku':['Report a problem','Сообщить об ошибке'],'Prijavite grešku na stranici':['Report a problem on this page','Сообщить об ошибке на странице'],
+'Nema fotografije':['No photo','Нет фото'],'Prijavite grešku':['Report a problem','Сообщить об ошибке'],'Prijavite grešku na stranici':['Report a problem on this page','Сообщить об ошибке на странице'],
 'Šta ne radi ili nije tačno? Netačan opis, pogrešna cijena, spora stranica, bilo šta.':['What\u2019s wrong or not working? A wrong description, a wrong price, a slow page \u2014 anything.','Что не работает или неверно? Неточное описание, неправильная цена, тормозит страница — что угодно.'],
 'Opišite problem':['Describe the problem','Опишите проблему'],'Kontakt (nije obavezno)':['Your contact (optional)','Контакт (необязательно)'],'Pošalji':['Send','Отправить'],
 'Hvala! Poruka je poslata.':['Thanks! Your message has been sent.','Спасибо! Сообщение отправлено.'],'Nije poslato. Pokušajte ponovo.':['Couldn\u2019t send it. Please try again.','Не отправилось. Попробуйте ещё раз.'],

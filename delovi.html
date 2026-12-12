@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css?v=20261212zb">
+<link rel="stylesheet" href="site.css?v=20261212zc">
 </head>
 <body>
 <main class="pg"><div class="wrap pick">
@@ -37,13 +37,13 @@
     <div class="msg" id="msg" role="status" style="margin:12px 0 0;max-width:none"></div>
   </div>
 </div></main>
-<script src="suppliers.js?v=20261212zb"></script>
-<script src="catalog.js?v=20261212zb"></script>
-<script src="carsvg.js?v=20261212zb"></script>
-<script src="models/index.js?v=20261212zb"></script>
-<script src="donors.js?v=20261212zb"></script>
-<script src="de.js?v=20261212zb"></script>
-<script src="common.js?v=20261212zb"></script>
+<script src="suppliers.js?v=20261212zc"></script>
+<script src="catalog.js?v=20261212zc"></script>
+<script src="carsvg.js?v=20261212zc"></script>
+<script src="models/index.js?v=20261212zc"></script>
+<script src="donors.js?v=20261212zc"></script>
+<script src="de.js?v=20261212zc"></script>
+<script src="common.js?v=20261212zc"></script>
 <script>
 {
 const {$,esc,norm,P,eur,T,FX,price,pkey}=Z;
@@ -262,11 +262,13 @@ function detHtml(o){const x=DET[o.url];
   if(!x)return '<p class="meta">Učitavamo fotografije i opis dijela…</p>';
   if(!x.images.length&&!x.desc&&!(x.specs&&x.specs.length))return '<p class="meta">Prodavac nije objavio fotografije ni opis.</p>';
   const api=(window.CATALOG_API||'').replace(/\/+$/,''),im=x.images.map(u=>api+u);
-  return `${im.length?`<div class="gal2"><img class="gmain" src="${esc(im[0])}" alt="${esc(o.name)}" loading="lazy">${im.length>1?`<div class="gthumbs">${im.map((u,i)=>`<button type="button" class="gth${i?'':' on'}" data-gimg="${esc(u)}"><img src="${esc(u)}" alt="" loading="lazy"></button>`).join('')}</div>`:''}</div>`:''}
+  return `${im.length?`<div class="gal2"><img class="gmain" src="${esc(im[0])}" alt="${esc(o.name)}" loading="lazy">${im.length>1?`<div class="gthumbs">${im.map((u,i)=>`<button type="button" class="gth${i?'':' on'}" data-gimg="${esc(u)}"><img src="${esc(u)}" alt="" loading="lazy"></button>`).join('')}</div>`:''}</div>`:'<p class="nofoto">Nema fotografije</p>'}
   ${x.specs&&x.specs.length?`<table class="gspec">${x.specs.map(([k,v])=>`<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</table>`:''}
   ${x.desc?`<p class="gdesc">${esc(x.desc)}</p>`:''}`}
 function loadDet(o){if(DET[o.url]||!window.CATALOG_API)return;DET[o.url]=null;
-  ZNET.get(CATALOG_API.replace(/\/+$/,'')+'/detail?d='+encodeURIComponent(o.d)+'&u='+encodeURIComponent(o.url)).then(r=>r.json()).then(j=>{DET[o.url]={images:j.images||[],desc:j.desc||'',specs:j.specs||[],stock:typeof j.stock==='boolean'?j.stock:null};if(typeof j.stock==='boolean')o.stockLive=j.stock;liveDraw()}).catch(()=>{DET[o.url]={images:[],desc:'',specs:[],stock:null};liveDraw()})}
+  ZNET.get(CATALOG_API.replace(/\/+$/,'')+'/detail?d='+encodeURIComponent(o.d)+'&u='+encodeURIComponent(o.url)).then(r=>r.json()).then(async j=>{const api=CATALOG_API.replace(/\/+$/,''),ims=j.images||[],ok=window.ZD&&ZD.goodImages?await ZD.goodImages(ims.map(u=>api+u)):ims.map(u=>api+u);
+    /* prazne/bijele slike prodavca ne pokazujemo (Igor, 12.12) */
+    DET[o.url]={images:ims.filter(u=>ok.includes(api+u)),desc:j.desc||'',specs:j.specs||[],stock:typeof j.stock==='boolean'?j.stock:null};if(typeof j.stock==='boolean')o.stockLive=j.stock;liveDraw()}).catch(()=>{DET[o.url]={images:[],desc:'',specs:[],stock:null};liveDraw()})}
 /* stanje sa stranice dijela, provjereno kad kupac otvori uputstvo */
 function stockHtml(o){const x=DET[o.url];
   if(!x)return '<p class="gstock gs-wait"><span>Provjeravamo stanje kod prodavca…</span></p>';

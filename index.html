@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css?v=20261212zb">
+<link rel="stylesheet" href="site.css?v=20261212zc">
 </head>
 <body class="drawbg">
 <script>(function(){var b=new URLSearchParams(location.search).get('bg');try{localStorage.removeItem('zp_bg')}catch(e){}if(b==='blueprint')document.body.classList.add('bg-bp');else if(b!=='old')document.body.classList.add('bg-pencil')})()</script>
@@ -95,14 +95,14 @@
   <div><b>Kontakt</b><a href="#" id="chatlink">Pišite nam u četu</a><a href="#">Podgorica, adresa skladišta</a><a href="#">Pon–Pet 8–17, Sub 9–14</a></div>
 </div><div class="wrap legal">© Parts Panorama d.o.o., Crna Gora · cijene u eurima sa PDV-om · maket, verzija 4</div></footer>
 
-<script src="suppliers.js?v=20261212zb"></script>
-<script src="catalog.js?v=20261212zb"></script>
-<script src="catnames.js?v=20261212zb"></script>
-<script src="carsvg.js?v=20261212zb"></script>
-<script src="models/index.js?v=20261212zb"></script>
-<script src="de.js?v=20261212zb"></script>
-<script src="common.js?v=20261212zb"></script>
-<script src="stats.js?v=20261212zb"></script>
+<script src="suppliers.js?v=20261212zc"></script>
+<script src="catalog.js?v=20261212zc"></script>
+<script src="catnames.js?v=20261212zc"></script>
+<script src="carsvg.js?v=20261212zc"></script>
+<script src="models/index.js?v=20261212zc"></script>
+<script src="de.js?v=20261212zc"></script>
+<script src="common.js?v=20261212zc"></script>
+<script src="stats.js?v=20261212zc"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -255,7 +255,7 @@ if(window.ZC&&ZC.on()){
   const yy=(f,t)=>f?String(f).slice(0,4)+'–'+(t?String(t).slice(0,4):''):'';
   const logo=n=>`<span class="em"><img src="logos/${logoSlug(n)}.png?v=2" alt="" onerror="this.replaceWith(document.createTextNode('${esc(mono(n))}'))"></span>`;
   const famList=()=>{const g=new Map();for(const m of MODELS){const f=ZC.family(m);if(!g.has(f))g.set(f,[]);g.get(f).push(m)}
-    return [...g].map(([f,l])=>({f,img:ZC.img(l[l.length-1].id),y:yy(l.map(m=>String(m.from||'')).filter(Boolean).sort()[0],l.some(m=>!m.to)?'':l.map(m=>String(m.to)).sort().pop())}))};
+    return [...g].map(([f,l])=>({f,img:ZC.img(l[0].id),y:yy(l.map(m=>String(m.from||'')).filter(Boolean).sort()[0],l.some(m=>!m.to)?'':l.map(m=>String(m.to)).sort().pop())}))};
   const tile=(attr,img,name,y)=>`<button type="button" class="gen" ${attr}><img loading="lazy" alt="" src="${esc(img)}" data-n="${esc(name)}" data-y="${esc(String(y).slice(0,4))}" onerror="ZCAR.fb(this)"><b>${esc(name)}</b><small>${y}</small></button>`;
   PP.draw=()=>{if(!PP.mk)return;const Bx=$('#brands');Bx.classList.add('pp');$('#flags').style.display='none';$('#all').hidden=true;
     const fam=$('#md').disabled?'':$('#md').value,g=$('#gen .gen[aria-pressed=true]'),mid=g?g.dataset.model:'',mtOk=!$('#mt').disabled,vid=mtOk?$('#mt').value:'';
