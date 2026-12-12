@@ -7,49 +7,98 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css?v=20261212ze">
+<link rel="stylesheet" href="site.css?v=20261212zf">
 <style>
-/* Moja garaža = lični nalog: profil (fizičko lice ili firma), auta, izabrani djelovi. Maket: podaci u localStorage. Igor/Claude, 11.12. */
+/* Moja garaža = lični nalog. Od 12.12: pravi nalozi na serveru (catalog-proxy, /acct/*), prijava lozinkom ili ključem za pristup
+   (otisak prsta / Face ID), firme po PIB-u, auta iz kataloga ili po VIN-u. Igor/Claude. Opis servera: site/catalog-proxy/ACCOUNTS.md */
 .gz{max-width:1000px}
 .gz .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:0 0 16px;scroll-margin-top:130px}
 .gz .box h2{margin:0 0 10px}
-.gz .note{background:var(--acc2);border-left:4px solid var(--acc);border-radius:0 8px 8px 0;padding:10px 14px;margin:0 0 16px;font-size:14px}
-.gz .seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:0 0 14px}
-.gz .seg button{border:0;background:transparent;padding:9px 16px;font:inherit;cursor:pointer;color:var(--ink)}
+.gz .seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:0 0 14px;max-width:100%}
+.gz .seg button{border:0;background:transparent;padding:9px 16px;font:inherit;cursor:pointer;color:var(--ink);min-height:42px}
 .gz .seg button[aria-pressed=true]{background:var(--acc);color:#fff}
-.gz .frm{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px 16px;margin:0 0 14px}
-.gz .frm label{display:grid;gap:5px;font-weight:600;font-size:14px}
-.gz .frm input,.gz .frm select{height:42px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg);color:var(--ink);font:inherit}
+.gz .tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:0 0 16px}
+.gz .tabs button{border:0;background:none;font:inherit;font-weight:600;color:var(--mut);padding:10px 14px;min-height:44px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}
+.gz .tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--acc)}
+.gz .frm{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px 16px;margin:0 0 14px}
+.gz .frm.one{grid-template-columns:minmax(0,420px)}
+.gz .frm label{display:grid;gap:5px;font-weight:600;font-size:14px;align-content:start}
+.gz .frm input,.gz .frm select{height:44px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg);color:var(--ink);font:inherit;font-weight:400;width:100%;min-width:0}
+.gz .frm input:focus-visible,.gz .frm select:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.gz .frm input[aria-invalid=true]{border-color:light-dark(#b3261e,#ff8a80)}
+.gz .frm select:disabled{opacity:.55}
+.gz .fe{font-weight:400;font-size:13px;min-height:0}
+.gz .fe.bad{color:light-dark(#b3261e,#ff8a80)}.gz .fe.good{color:light-dark(#1b7f3b,#7ddc9a)}.gz .fe.info{color:var(--mut)}
+.gz .hint{font-weight:400;font-size:13px;color:var(--mut)}
+.gz .pw,.gz .tel,.gz .vinrow{display:flex;gap:6px}
+.gz .pw input{flex:1}
+.gz .pwt{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:0 10px;font:inherit;font-size:13px;cursor:pointer;min-width:74px}
+.gz .tel select{flex:0 0 190px;width:190px}.gz .tel input{flex:1}
+.gz .frm label.telf{grid-column:span 2}
+.gz .vinrow input{flex:1;text-transform:uppercase}.gz .vinrow .ghost{white-space:nowrap}
+.gz .ferr{color:light-dark(#b3261e,#ff8a80);font-weight:600;margin:0 0 10px}.gz .ferr:empty{display:none}
+.gz .acts2{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.gz .or{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:13px;margin:16px 0 12px}.gz .or::before,.gz .or::after{content:"";flex:1;border-top:1px solid var(--line)}
+.gz details.fg{margin:14px 0 0;font-size:14px}.gz details.fg summary{cursor:pointer;color:var(--acc);font-weight:600;width:max-content;max-width:100%}
+.gz details.fg p{margin:8px 0 0;padding:10px 14px;background:var(--acc2);border-radius:10px}
+.gz .sub{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);margin:6px 0 10px}
+.gz .colist{display:grid;gap:6px;margin:-4px 0 14px}
+.gz .colist button{display:grid;gap:2px;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:10px 12px;font:inherit;cursor:pointer}
+.gz .colist button:hover,.gz .colist button:focus-visible{border-color:var(--acc)}
+.gz .colist small{color:var(--mut)}
 .gz .lst{display:grid;gap:10px}
 .gz .it{display:flex;gap:12px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .gz .it b{display:block}.gz .it small{color:var(--mut)}
 .gz .it .acts{display:flex;gap:8px;flex-wrap:wrap}
 .gz .empty{color:var(--mut)}
 .gz .gmut{color:var(--mut);margin:0 0 12px}
-.gz .who{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.gz .who{display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap}
+.gz .who .wn{display:grid;gap:2px;flex:1;min-width:220px}.gz .who .wn small{color:var(--mut)}
+.gz .b-acc{background:var(--acc2);color:light-dark(#1d3f9e,#9fb6f5)}
+.gz .pkb{margin:16px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.gz .pkb.hot{border-color:var(--acc);background:var(--acc2)}
+.gz .pkb p{margin:0 0 8px}
+.gz .pkon{margin:14px 0 0;color:light-dark(#1b7f3b,#7ddc9a);font-weight:600}
+.gz .btn[disabled],.gz .ghost[disabled]{opacity:.6;cursor:progress}
+@media (max-width:600px){
+ .gz .box{padding:16px 14px;border-radius:12px}
+ .gz .frm{grid-template-columns:1fr}
+ .gz .frm label.telf{grid-column:auto}
+ .gz .tel{flex-wrap:wrap}.gz .tel select{flex:1 1 100%;width:100%}
+ .gz .seg{display:flex}.gz .seg button{flex:1;padding:9px 8px}
+ .gz .tabs button{flex:1}
+ .gz .it{flex-direction:column;align-items:stretch}
+ .gz .btn{width:100%}
+ .gz .vinrow{flex-wrap:wrap}.gz .vinrow input{flex:1 1 100%}.gz .vinrow .ghost{flex:1}
+ .gz .who .ghost{width:100%}
+}
 </style>
 </head>
 <body>
 <main class="pg"><div class="wrap gz">
   <h1>Moja garaža</h1>
-  <p class="note">Maket: podaci se čuvaju samo u ovom pregledaču. Pravi nalog sa prijavom preko e-pošte uključujemo uskoro.</p>
 
-  <section class="box" id="prijava">
-    <h2>Moj nalog</h2>
-    <div id="acc"></div>
+  <section class="box" id="prijava" aria-live="polite">
+    <div id="acc"><p class="gmut">Učitavanje…</p></div>
   </section>
 
   <section class="box" id="auta">
     <h2>Moji automobili</h2>
     <p class="gmut">Dodajte svoje auto: kad tražite dio, odmah vidite šta mu odgovara.</p>
+    <p class="gmut" id="c-guest" hidden>Niste prijavljeni: auta čuvamo samo u ovom pregledaču. Kad se prijavite, prebacićemo ih u vaš nalog.</p>
+    <div class="sub">Izaberite auto iz kataloga</div>
     <div class="frm">
-      <label>Marka<input id="c-mk" autocomplete="off" placeholder="npr. Volkswagen"></label>
-      <label>Model<input id="c-md" autocomplete="off" placeholder="npr. Golf 7"></label>
-      <label>Godina<input id="c-y" inputmode="numeric" autocomplete="off" placeholder="npr. 2016"></label>
-      <label>Motor<input id="c-mt" autocomplete="off" placeholder="npr. 1.6 TDI 77 kW"></label>
-      <label>VIN (nije obavezno)<input id="c-vin" autocomplete="off" maxlength="17" placeholder="17 znakova"></label>
+      <label for="c-mk"><span>Marka</span><select id="c-mk" disabled><option value="">Izaberite marku…</option></select></label>
+      <label for="c-md"><span>Model</span><select id="c-md" disabled><option value="">Izaberite model…</option></select></label>
+      <label for="c-y"><span>Godina</span><select id="c-y" disabled><option value="">Izaberite godinu…</option></select></label>
+      <label for="c-mt"><span>Motor</span><select id="c-mt" disabled><option value="">Izaberite motor…</option></select></label>
+    </div>
+    <div class="or"><span>ili upišite VIN</span></div>
+    <div class="frm one">
+      <label for="c-vin"><span>VIN (broj šasije)</span><span class="vinrow"><input id="c-vin" autocomplete="off" maxlength="17" spellcheck="false" placeholder="17 znakova" aria-describedby="e-c-vin"><button class="ghost" type="button" id="c-vgo">Popuni po VIN-u</button></span><small class="fe" id="e-c-vin" aria-live="polite"></small></label>
     </div>
     <div data-vinhelp></div>
+    <div id="c-st" aria-live="polite"></div>
     <button class="btn" type="button" id="c-add">Dodaj auto</button>
     <div class="lst" id="cars" style="margin-top:16px"></div>
   </section>
@@ -59,47 +108,260 @@
     <div class="lst" id="favs"></div>
   </section>
 </div></main>
-<script src="suppliers.js?v=20261212ze"></script>
-<script src="de.js?v=20261212ze"></script>
-<script src="common.js?v=20261212ze"></script>
-<script src="vinhelp.js?v=20261212ze"></script>
+<script src="suppliers.js?v=20261212zf"></script>
+<script src="catalog.js?v=20261212zf"></script>
+<script src="de.js?v=20261212zf"></script>
+<script src="common.js?v=20261212zf"></script>
+<script src="vinhelp.js?v=20261212zf"></script>
 <script>
 {
+/* za lokalnu provjeru: localStorage.zpDevApi = 'http://localhost:8772' → nalozi i katalog idu na lokalni server (site/catalog-proxy/dev-server.mjs) */
+try{const o=localStorage.getItem('zpDevApi');if(o)window.CATALOG_API=o}catch(e){}
+const API=()=>(window.CATALOG_API||'https://zapchasti-catalog.monte-gorodnichii.workers.dev').replace(/\/+$/,'');
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let typ=new URLSearchParams(location.search).get('firma')?'firma':'fiz';
-function accHtml(){const g=Z.garage.get(),u=g.user;
-  if(u)return `<div class="who"><span><b>${esc(u.firma||u.ime)}</b> · ${esc(u.email)}${u.tel?' · '+esc(u.tel):''}</span><span class="badge">${u.typ==='firma'?'Nalog za firmu':'Lični nalog'}</span>${u.pib?`<span class="badge">PIB ${esc(u.pib)}</span>`:''}<button class="ghost" type="button" id="logout">Odjava</button></div>`;
-  return `<div class="seg" role="group"><button type="button" data-typ="fiz" aria-pressed="${typ==='fiz'}">Fizičko lice</button><button type="button" data-typ="firma" aria-pressed="${typ==='firma'}">Firma ili auto servis</button></div>
-   <div class="frm">${typ==='firma'?`<label>Naziv firme<input id="u-firma" autocomplete="organization"></label><label>PIB<input id="u-pib" inputmode="numeric" autocomplete="off"></label><label>Adresa firme<input id="u-adr" autocomplete="street-address"></label>`:''}
-    <label>Ime i prezime<input id="u-ime" autocomplete="name"></label><label>E-pošta<input id="u-email" type="email" autocomplete="email"></label><label>Telefon<input id="u-tel" type="tel" autocomplete="tel"></label></div>
-   ${typ==='firma'?'<p class="gmut">Za firme i servise: cijene za servise, plaćanje na fakturu, istorija narudžbi i sedmična zajednička dostava.</p>':''}
-   <button class="btn" type="button" id="u-save">${typ==='firma'?'Otvori nalog za firmu':'Otvori nalog'}</button>`}
-function carsHtml(){const c=Z.garage.get().cars;return c.length?c.map((x,i)=>`<div class="it"><span><b>${esc([x.mk,x.md].filter(Boolean).join(' '))}</b><small>${esc([x.y,x.mt,x.vin&&('VIN '+x.vin)].filter(Boolean).join(' · '))}</small></span><span class="acts">${x.vin?`<a class="ghost" href="vin.html?vin=${encodeURIComponent(x.vin)}">Katalog po VIN-u</a>`:`<a class="ghost" href="index.html#marke">Izaberi djelove</a>`}<button class="ghost" type="button" data-cdel="${i}">Ukloni</button></span></div>`).join(''):'<p class="empty">Još niste dodali auto.</p>'}
+const T=k=>Z.T(k);
+const ls={get:k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}},set:(k,v)=>{try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}};
+
+/* ---------- stanje ---------- */
+let TOK=ls.get('zp_sess'),ME=null,STATE=TOK?'loading':'out',JUST=false;
+let VIEW=/registr|nalog-nov/.test(location.hash)?'reg':'login',TYP=new URLSearchParams(location.search).get('firma')?'firma':'fiz';
+const PK=!!(window.PublicKeyCredential&&navigator.credentials&&window.isSecureContext);let PK_PLATFORM=false;
+if(PK&&PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable)PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable().then(v=>{PK_PLATFORM=!!v;if(ME)drawAcc()}).catch(()=>{});
+
+async function api(path,body,method){const h={};if(body)h['Content-Type']='application/json';if(TOK)h.Authorization='Bearer '+TOK;
+  let r;try{r=await fetch(API()+path,{method:method||(body?'POST':'GET'),headers:h,body:body?JSON.stringify(body):undefined,cache:'no-store'})}catch(e){return {ok:false,error:'network',status:0}}
+  let j=null;try{j=await r.json()}catch(e){}if(!j||typeof j!=='object')j={};j.status=r.status;if(!r.ok)j.ok=false;if(!j.ok&&!j.error)j.error=r.status>=500?'network':'bad';return j}
+
+/* ---------- poruke (crnogorski ključ, prevod u rječniku common.js) ---------- */
+const MSG={required:'Obavezno polje.',name:'Upišite ime slovima.',email:'Provjerite e-mail (npr. ime@gmail.com).',phone:'Provjerite broj telefona.',
+ pass_short:'Lozinka mora imati najmanje 8 znakova.',pass_match:'Lozinke se ne poklapaju.',pib:'PIB ima 8 cifara (Crna Gora) ili 9 cifara (Srbija). Provjerite broj.',
+ email_taken:'Ovaj e-mail već ima nalog. Prijavite se.',tel_taken:'Ovaj broj telefona već ima nalog. Prijavite se.',pib_taken:'Firma sa ovim PIB-om već ima nalog. Prijavite se ili nam pišite u čet.',
+ bad_login:'Pogrešan e-mail, telefon ili lozinka.',too_many:'Previše pokušaja. Sačekajte 15 minuta pa pokušajte ponovo.',network:'Server trenutno ne odgovara. Pokušajte ponovo za minut.',
+ storage:'Server trenutno ne odgovara. Pokušajte ponovo za minut.',bad:'Nešto nije u redu. Pokušajte ponovo ili nam pišite u čet.',auth:'Sesija je istekla. Prijavite se ponovo.',
+ pk_failed:'Prijava otiskom prsta ili licem nije uspjela. Prijavite se lozinkom.',pk_cancel:'Prijava otiskom prsta ili licem je otkazana.',
+ pk_exists:'Ovaj uređaj je već dodat.',pk_many:'Već imate 10 uređaja. Pišite nam u čet ako treba još.',invalid:'Provjerite označena polja.'};
+const msg=c=>MSG[c]||MSG.bad;
+function fe(id,code,kind){const el=$('#e-'+id),inp=$('#'+id);if(el){el.textContent=code?(kind?code:msg(code)):'';el.className='fe'+(code?' '+(kind||'bad'):'');Z.tr(el)}
+  if(inp&&!kind)inp.setAttribute('aria-invalid',code?'true':'false')}
+function ferr(id,code){const el=$('#'+id);if(!el)return;el.textContent=code?msg(code):'';Z.tr(el)}
+function busy(b,on){if(!b)return;b.disabled=on;b.setAttribute('aria-busy',on)}
+
+/* ---------- provjere (iste kao na serveru) ---------- */
+const clean=s=>String(s??'').replace(/\s+/g,' ').trim();
+const normEmail=s=>{const e=String(s||'').trim().toLowerCase();return e.length<=200&&/^[^\s@<>"]{1,64}@[^\s@<>"]+\.[^\s@<>".]{2,}$/.test(e)?e:''};
+function normPhone(cc,num){let n=String(num||'').replace(/[\s().\-\/]/g,'');if(!n)return '';if(/^00/.test(n))n='+'+n.slice(2);
+  if(!n.startsWith('+')){const c=String(cc||'').replace(/\D/g,'');if(!c)return '';n='+'+c+n.replace(/^0+/,'')}return /^\+[1-9]\d{7,14}$/.test(n)?n:''}
+const okName=s=>s.length>=1&&s.length<=50&&/\p{L}/u.test(s);
+function pibRsOk(p){if(!/^\d{9}$/.test(p))return false;let k=10;for(let i=0;i<8;i++){let s=(k+ +p[i])%10;if(s===0)s=10;k=(2*s)%11}return (11-k)%10===+p[8]}
+const pibOk=p=>/^\d{8}$/.test(p)||pibRsOk(p);
+
+/* ---------- šablon polja ---------- */
+const FLD=(id,lab,attrs='',hint='')=>`<label for="${id}"><span>${lab}</span><input id="${id}" ${attrs} aria-describedby="e-${id}">${hint?`<span class="hint">${hint}</span>`:''}<small class="fe" id="e-${id}" aria-live="polite"></small></label>`;
+const PWF=(id,lab,ac)=>`<label for="${id}"><span>${lab}</span><span class="pw"><input id="${id}" type="password" autocomplete="${ac}" aria-describedby="e-${id}"><button type="button" class="pwt" data-pwt="${id}" aria-pressed="false">Prikaži</button></span><small class="fe" id="e-${id}" aria-live="polite"></small></label>`;
+const CC=[['+382','Crna Gora'],['+381','Srbija'],['+387','BiH'],['+385','Hrvatska'],['+389','Sjeverna Makedonija'],['+386','Slovenija'],['+383','Kosovo'],['+355','Albanija'],['+49','Njemačka'],['+43','Austrija'],['+41','Švajcarska'],['+39','Italija'],['+33','Francuska'],['+44','Velika Britanija'],['+90','Turska'],['+7','Rusija'],['+380','Ukrajina'],['+1','SAD i Kanada'],['','Drugi kod']];
+const ccOpts=v=>CC.map(([c,n])=>`<option value="${c}"${c===v?' selected':''}>${c?c+' · ':''}${esc(T(n))}</option>`).join('');
+const TELF=(lab)=>`<label for="r-tel" class="telf"><span>${lab}</span><span class="tel"><select id="r-cc" aria-label="Pozivni broj države">${ccOpts('+382')}</select><input id="r-tel" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="67 123 456" aria-describedby="e-r-tel"></span><small class="fe" id="e-r-tel" aria-live="polite"></small></label>`;
+
+/* ---------- prikaz naloga ---------- */
+function loginHtml(){return `<form id="f-login" novalidate>
+  <div class="frm one">${FLD('l-id','E-mail ili telefon','autocomplete="username webauthn" autocapitalize="off" spellcheck="false" inputmode="email"')}${PWF('l-pw','Lozinka','current-password')}</div>
+  <p class="ferr" id="l-err" role="alert"></p>
+  <div class="acts2"><button class="btn" type="submit" id="l-go">Prijavi se</button>${PK?`<button class="ghost" type="button" id="pk-login">Prijava otiskom prsta / Face ID</button>`:''}</div>
+  <details class="fg"><summary>Zaboravili ste lozinku?</summary><p><span>Za sada lozinku mijenjamo ručno. Pišite nam u čet ili na e-mail i navedite e-mail ili telefon naloga. Odgovaramo u toku dana.</span> <a href="#" data-chat>Otvori čet</a></p></details>
+  <p class="gmut" style="margin:14px 0 0"><span>Nemate nalog?</span> <a href="#registracija" data-view="reg">Napravite nalog</a></p></form>`}
+function regHtml(){const f=TYP==='firma';return `<div class="seg" role="group" aria-label="Vrsta naloga"><button type="button" data-typ="fiz" aria-pressed="${!f}">Fizičko lice</button><button type="button" data-typ="firma" aria-pressed="${f}">Firma ili auto servis</button></div>
+ <form id="f-reg" novalidate>
+ ${f?`<div class="sub">Firma</div><div class="frm">${FLD('r-pib','PIB','inputmode="numeric" autocomplete="off" maxlength="9"','Crna Gora: 8 cifara · Srbija: 9 cifara')}
+   ${FLD('r-fname','Naziv firme','autocomplete="organization"','Upišite naziv: pokazaćemo firme koje odgovaraju.')}</div>
+   <div class="colist" id="r-colist" role="list"></div>
+   <div class="frm">${FLD('r-fadr','Adresa','autocomplete="street-address"')}${FLD('r-fcity','Grad','autocomplete="address-level2"')}</div>
+   <div class="sub">Odgovorno lice</div>`:''}
+ <div class="frm">${FLD('r-ime',f?'Ime odgovornog lica':'Ime','autocomplete="given-name"')}${FLD('r-prezime',f?'Prezime odgovornog lica':'Prezime','autocomplete="family-name"')}
+  ${FLD('r-email','E-mail','type="email" autocomplete="email" autocapitalize="off" spellcheck="false"')}${TELF(f?'Kontakt telefon':'Telefon')}</div>
+ <div class="frm">${PWF('r-pass','Lozinka','new-password')}${PWF('r-pass2','Ponovite lozinku','new-password')}</div>
+ <p class="ferr" id="r-err" role="alert"></p>
+ <button class="btn" type="submit" id="r-go">${f?'Napravi nalog za firmu':'Napravi nalog'}</button>
+ <p class="gmut" style="margin:14px 0 0"><span>Već imate nalog?</span> <a href="#prijava" data-view="login">Prijavite se</a></p></form>`}
+function outHtml(){return `<h2>Moj nalog</h2><div class="tabs" role="tablist"><button type="button" role="tab" id="t-login" aria-controls="p-acc" aria-selected="${VIEW==='login'}" data-view="login">Prijava</button><button type="button" role="tab" id="t-reg" aria-controls="p-acc" aria-selected="${VIEW==='reg'}" data-view="reg">Napravi nalog</button></div>
+  <div role="tabpanel" id="p-acc" aria-labelledby="${VIEW==='login'?'t-login':'t-reg'}">${VIEW==='login'?loginHtml():regHtml()}</div>`}
+/* +38267123456 → +382 67 123 456 */
+function fmtTel(t){const c=CC.map(x=>x[0]).filter(Boolean).sort((a,b)=>b.length-a.length).find(c=>String(t).startsWith(c));if(!c)return t;const r=t.slice(c.length);return c+' '+(r.length>=8?r.slice(0,2)+' '+r.slice(2,r.length-3)+' '+r.slice(-3):r)}
+const pkHere=()=>ME&&ls.get('zp_pk_'+ME.id);
+function meHtml(){const a=ME,f=a.firma,nm=f?f.name:[a.ime,a.prezime].join(' ');
+  const pk=!PK?'':pkHere()?`<p class="pkon">✓ <span>Prijava otiskom prsta / Face ID je uključena na ovom uređaju.</span></p>`
+   :`<div class="pkb${JUST?' hot':''}"><p><b>Ulazite brže, bez lozinke</b></p><p>Uključite prijavu otiskom prsta ili licem (Touch ID, Face ID, Windows Hello). Otisak i lice ostaju na vašem uređaju, mi ih ne vidimo.</p>
+     <button class="btn" type="button" id="pk-add">Uključi prijavu otiskom prsta / Face ID</button> <small class="fe" id="e-pk" aria-live="polite"></small></div>`;
+  return `<h2>Moj nalog</h2><div class="who"><div class="wn"><b>${esc(nm)}</b>${f?`<small>${esc([a.ime,a.prezime].join(' '))}</small>`:''}<small>${esc(a.email)} · ${esc(fmtTel(a.tel))}</small>${f?`<small>PIB ${esc(f.pib)}${f.address||f.city?' · '+esc([f.address,f.city].filter(Boolean).join(', ')):''}</small>`:''}</div>
+   <span class="badge b-acc">${f?'Nalog za firmu':'Lični nalog'}</span><button class="ghost" type="button" id="logout">Odjava</button></div>${pk}`}
+function drawAcc(){const el=$('#acc');
+  el.innerHTML=STATE==='loading'?'<p class="gmut">Učitavanje…</p>':STATE==='down'?`<h2>Moj nalog</h2><p class="ferr">${esc(msg('network'))}</p><button class="ghost" type="button" id="retry">Pokušaj ponovo</button>`:ME?meHtml():outHtml();
+  Z.tr(el);$('#c-guest').hidden=!!ME||STATE==='loading'}
+
+/* ---------- prijava / registracija ---------- */
+async function loadMe(){if(!TOK){STATE='out';drawAcc();drawCars();return}
+  STATE='loading';drawAcc();const j=await api('/acct/me');
+  if(j.ok){ME=j.acct;STATE='in'}else if(j.status===401){TOK='';ls.set('zp_sess','');STATE='out'}else STATE='down';
+  drawAcc();drawCars()}
+async function loggedIn(j,offer){TOK=j.token;ls.set('zp_sess',TOK);ME=j.acct;STATE='in';JUST=offer&&PK;
+  /* auta iz pregledača prebacujemo u nalog (jednom) */
+  const g=Z.garage.get();if(g.cars&&g.cars.length){const key=c=>[c.vin,c.mkId||c.mk,c.mdId||c.md,c.y,c.vh||c.mt].join('|');const have=new Set((ME.cars||[]).map(key));
+    const add=g.cars.filter(c=>!have.has(key(c)));if(add.length){const r=await api('/acct/update',{cars:(ME.cars||[]).concat(add).slice(0,20)});if(r.ok){ME=r.acct;g.cars=[];Z.garage.set(g)}}else{g.cars=[];Z.garage.set(g)}}
+  drawAcc();drawCars();const h=$('#prijava');if(h)h.scrollIntoView({block:'start'})}
+async function doLogin(e){e.preventDefault();const id=$('#l-id').value.trim(),pw=$('#l-pw').value;ferr('l-err','');
+  fe('l-id',id?'':'required');fe('l-pw',pw?'':'required');if(!id){$('#l-id').focus();return}if(!pw){$('#l-pw').focus();return}
+  const b=$('#l-go');busy(b,true);const j=await api('/acct/login',{login:id,pass:pw});busy(b,false);
+  if(!j.ok){ferr('l-err',j.error==='too_many'||j.error==='network'||j.error==='storage'?j.error:'bad_login');return}
+  loggedIn(j,true)}
+function regData(){const v=id=>($('#'+id)||{}).value||'';const f=TYP==='firma';
+  return {typ:TYP,ime:clean(v('r-ime')),prezime:clean(v('r-prezime')),email:v('r-email').trim(),cc:v('r-cc'),tel:v('r-tel').trim(),pass:v('r-pass'),pass2:v('r-pass2'),
+    firma:f?{pib:v('r-pib').replace(/\D/g,''),name:clean(v('r-fname')),address:clean(v('r-fadr')),city:clean(v('r-fcity')),mb:($('#r-pib')||{}).dataset?.mb||''}:undefined}}
+function regCheck(d,only){const e={};const chk=(k,c)=>{if(!only||only===k)e[k]=c};
+  chk('ime',!d.ime?'required':okName(d.ime)?'':'name');chk('prezime',!d.prezime?'required':okName(d.prezime)?'':'name');
+  chk('email',!d.email?'required':normEmail(d.email)?'':'email');chk('tel',!d.tel?'required':normPhone(d.cc,d.tel)?'':'phone');
+  chk('pass',!d.pass?'required':d.pass.length<8?'pass_short':'');chk('pass2',!d.pass2?'required':d.pass2!==d.pass?'pass_match':'');
+  if(d.firma){chk('pib',!d.firma.pib?'required':pibOk(d.firma.pib)?'':'pib');chk('fname',d.firma.name?'':'required')}return e}
+const FID={ime:'r-ime',prezime:'r-prezime',email:'r-email',tel:'r-tel',pass:'r-pass',pass2:'r-pass2',pib:'r-pib',fname:'r-fname'};
+const TAKEN={email:'email_taken',tel:'tel_taken',pib:'pib_taken'};
+function showErrs(e,srv){let first=null;for(const [k,id] of Object.entries(FID)){if(!(k in e)&&!srv)continue;if(!$('#'+id))continue;const c=e[k]||'';fe(id,c==='taken'?TAKEN[k]:c);if(c&&!first)first=id}
+  if(first){$('#'+first).focus()}return first}
+async function doReg(ev){ev.preventDefault();ferr('r-err','');const d=regData(),e=regCheck(d);
+  if(Object.values(e).some(Boolean)){showErrs(e,true);ferr('r-err','invalid');return}
+  const b=$('#r-go');busy(b,true);const j=await api('/acct/register',d);busy(b,false);
+  if(!j.ok){if(j.errors){showErrs(j.errors,false)}ferr('r-err',j.error==='invalid'?'invalid':j.error);return}
+  loggedIn(j,true)}
+/* lozinke: provjera dok kucate */
+function livePass(){const p=$('#r-pass'),q=$('#r-pass2');if(!p)return;
+  if(p.value)fe('r-pass',p.value.length<8?'pass_short':'');else fe('r-pass','');
+  if(q.value){if(q.value===p.value){fe('r-pass2','');fe('r-pass2','Lozinke se poklapaju ✓','good')}else fe('r-pass2','pass_match')}else fe('r-pass2','')}
+
+/* ---------- firma: PIB i naziv ---------- */
+let coT=0,coSeq=0,coPicked='',coLast=null;
+const coLine=c=>[c.pib&&'PIB '+c.pib,[c.address,c.city].filter(Boolean).join(', '),c.country==='RS'?'Srbija':c.country==='ME'?'Crna Gora':''].filter(Boolean).join(' · ');
+function coFill(c){const s=(id,v)=>{const el=$('#'+id);if(el&&v!=null&&v!=='')el.value=v};s('r-pib',c.pib);s('r-fname',c.name);s('r-fadr',c.address);s('r-fcity',c.city);
+  $('#r-pib').dataset.mb=c.mb||'';coPicked=c.name;coLast={...c};$('#r-colist').innerHTML='';fe('r-pib','');fe('r-fname','');fe('r-pib',T('Pronašli smo firmu')+': '+c.name,'good')}
+async function pibLook(){const el=$('#r-pib');if(!el)return;const p=el.value.replace(/\D/g,'');if(el.value!==p)el.value=p;
+  /* novi PIB: brišemo podatke koje smo sami popunili za prethodni (ono što je čovjek mijenjao ostaje) */
+  if(coLast&&coLast.pib!==p){for(const [id,k] of [['r-fname','name'],['r-fadr','address'],['r-fcity','city']]){const e=$('#'+id);if(e&&e.value===(coLast[k]||''))e.value=''}el.dataset.mb='';coLast=null;coPicked=''}
+  if(p.length<8){fe('r-pib','');return}if(!pibOk(p)){if(p.length===9||document.activeElement!==el)fe('r-pib','pib');return}
+  fe('r-pib','Tražimo firmu po PIB-u…','info');const my=++coSeq,j=await api('/company?pib='+p);if(my!==coSeq)return;
+  if(j.ok&&j.found&&j.list[0])coFill(j.list[0]);
+  else if(j.ok)fe('r-pib','Nismo našli firmu po PIB-u. Upišite naziv i adresu ručno.','info');
+  else fe('r-pib','Pretraga firmi trenutno ne radi. Upišite podatke ručno.','info')}
+async function nameLook(){const el=$('#r-fname'),box=$('#r-colist');if(!el||!box)return;const q=el.value.trim();
+  if(q.length<3||q===coPicked){box.innerHTML='';return}
+  const my=++coSeq,j=await api('/company?q='+encodeURIComponent(q));if(my!==coSeq)return;
+  box.innerHTML=j.ok&&j.list&&j.list.length?`<small class="hint">Izaberite svoju firmu:</small>`+j.list.map(c=>`<button type="button" role="listitem" data-co="${esc(JSON.stringify(c))}"><b>${esc(c.name)}</b><small>${esc(coLine(c))}</small></button>`).join(''):'';Z.tr(box)}
+
+/* ---------- ključ za pristup (passkey): otisak prsta / Face ID ---------- */
+const b2u=b=>{const u=new Uint8Array(b);let s='';for(const x of u)s+=String.fromCharCode(x);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const u2b=s=>{s=String(s).replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const t=atob(s),u=new Uint8Array(t.length);for(let i=0;i<t.length;i++)u[i]=t.charCodeAt(i);return u.buffer};
+const devName=()=>{const u=navigator.userAgent;return /iPhone/.test(u)?'iPhone':/iPad/.test(u)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':'Uređaj'};
+async function pkAdd(){const b=$('#pk-add');fe('pk','');busy(b,true);
+  try{const o=await api('/acct/pk/reg-options',{});if(!o.ok)throw {code:o.error};const pk=o.publicKey;
+    pk.challenge=u2b(pk.challenge);pk.user.id=u2b(pk.user.id);pk.excludeCredentials=(pk.excludeCredentials||[]).map(c=>({...c,id:u2b(c.id)}));
+    const c=await navigator.credentials.create({publicKey:pk});
+    const j=await api('/acct/pk/reg-verify',{id:c.id,rawId:b2u(c.rawId),type:c.type,response:{clientDataJSON:b2u(c.response.clientDataJSON),attestationObject:b2u(c.response.attestationObject)},name:devName()});
+    if(!j.ok)throw {code:j.error};ME=j.acct;ls.set('zp_pk_'+ME.id,'1');JUST=false;drawAcc()}
+  catch(e){busy(b,false);fe('pk',e&&e.name==='InvalidStateError'?'pk_exists':e&&e.name==='NotAllowedError'?'pk_cancel':(e&&e.code)||'pk_failed');if(e&&e.name==='InvalidStateError'&&ME){ls.set('zp_pk_'+ME.id,'1');setTimeout(drawAcc,1500)}}}
+async function pkLogin(){const b=$('#pk-login');ferr('l-err','');busy(b,true);
+  try{const o=await api('/acct/pk/login-options',{});if(!o.ok)throw {code:o.error};const pk=o.publicKey;pk.challenge=u2b(pk.challenge);pk.allowCredentials=[];
+    const c=await navigator.credentials.get({publicKey:pk});
+    const j=await api('/acct/pk/login-verify',{id:c.id,rawId:b2u(c.rawId),type:c.type,response:{clientDataJSON:b2u(c.response.clientDataJSON),authenticatorData:b2u(c.response.authenticatorData),signature:b2u(c.response.signature),userHandle:c.response.userHandle?b2u(c.response.userHandle):''}});
+    if(!j.ok)throw {code:j.error==='too_many'?'too_many':'pk_failed'};ls.set('zp_pk_'+j.acct.id,'1');loggedIn(j,false)}
+  catch(e){busy(b,false);ferr('l-err',e&&e.name==='NotAllowedError'?'pk_cancel':(e&&e.code)==='network'?'network':(e&&e.code)||'pk_failed')}}
+
+/* ---------- auta: katalog (marka → model → godina → motor) ili VIN ---------- */
+const yr=s=>parseInt(String(s||'').slice(0,4))||0,NOW=new Date().getFullYear();
+const CP={models:[],engines:[],ready:false};
+const ph={'c-mk':'Izaberite marku…','c-md':'Izaberite model…','c-y':'Izaberite godinu…','c-mt':'Izaberite motor…'};
+function sel(id,opts,dis){const el=$('#'+id);el.innerHTML=`<option value="">${ph[id]}</option>`+(opts||'');el.disabled=dis??!opts;Z.tr(el)}
+function cst(txt,kind,down){const el=$('#c-st');el.innerHTML=down?ZNET.downHtml(down):txt?`<p class="fe ${kind||'info'}" style="margin:0 0 12px">${esc(txt)}</p>`:'';Z.tr(el)}
+const cerr=(e,re)=>cst(e&&e.down?'':'Katalog trenutno ne odgovara. Pokušajte ponovo za minut.','bad',e&&e.down?re:null);
+async function carInit(){if(!window.ZC||!ZC.on()){cst('Katalog trenutno ne odgovara. Pokušajte ponovo za minut.','bad');return}
+  try{const l=await ZC.makes();sel('c-mk',l.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join(''));CP.ready=true;cst('')}catch(e){cerr(e,carInit)}}
+async function onMk(){sel('c-md');sel('c-y');sel('c-mt');CP.models=[];CP.engines=[];const v=$('#c-mk').value;if(!v)return;
+  sel('c-md','',true);try{CP.models=await ZC.models(v);sel('c-md',ZC.modelOptions(CP.models,m=>m.name+(m.from?` (${yr(m.from)}–${m.to?yr(m.to):''})`:'')));cst('')}catch(e){cerr(e,onMk)}}
+async function onMd(){sel('c-y');sel('c-mt');CP.engines=[];const id=$('#c-md').value,m=CP.models.find(x=>x.id===id);if(!m)return;
+  const a=yr(m.from)||NOW-30,b=Math.min(yr(m.to)||NOW,NOW),ys=[];for(let y=b;y>=a;y--)ys.push(y);
+  sel('c-y',ys.map(y=>`<option>${y}</option>`).join(''));sel('c-mt','',true);
+  try{CP.engines=await ZC.vehicles(id);fillMt();cst('')}catch(e){cerr(e,onMd)}}
+function fillMt(){const y=+$('#c-y').value||0,l=CP.engines.filter(e=>!y||((yr(e.from)||0)<=y&&y<=(yr(e.to)||9999)));
+  sel('c-mt',l.map(e=>`<option value="${esc(e.id)}">${esc(ZC.engineLabel(e))}</option>`).join(''));if(l.length===1)$('#c-mt').value=l[0].id}
+const RXV=/^[A-HJ-NPR-Z0-9]{17}$/,cleanVin=s=>String(s||'').replace(/[\s.\-]/g,'').toUpperCase();
+const up=x=>String(x||'').toUpperCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+async function vinFill(){const v=cleanVin($('#c-vin').value);$('#c-vin').value=v;
+  if(!RXV.test(v)){fe('c-vin',v.length!==17?'VIN ima tačno 17 znakova (slova i brojevi, bez I, O i Q).':'VIN ne smije sadržati slova I, O i Q.','bad');return}fe('c-vin','');
+  const b=$('#c-vgo');busy(b,true);cst('Tražimo auto po VIN-u…');
+  try{const t0=Date.now();while(!CP.ready&&Date.now()-t0<15000)await new Promise(r=>setTimeout(r,200));
+    const i=ZC.vinInfo(await ZC.vin(v)),y=parseInt(i.year)||0,label=[i.make,i.model,i.engine,i.year].filter(Boolean).join(' · ');
+    const mk=$('#c-mk'),AL={VOLKSWAGEN:'VW',MERCEDES:'MERCEDES-BENZ','MERCEDES BENZ':'MERCEDES-BENZ',CITROEN:'CITROEN'},want=AL[up(i.make)]||up(i.make);
+    const o=(i.mf&&[...mk.options].find(x=>x.value===String(i.mf)))||(want&&([...mk.options].find(x=>x.value&&up(x.text)===want)||[...mk.options].find(x=>x.value&&up(x.text).startsWith(want))));
+    if(!o){cst(label?T('Katalog je prepoznao')+': '+label+'. '+T('Izaberite marku i model ručno, VIN ćemo sačuvati.'):'Katalog nije prepoznao ovaj VIN. Izaberite auto ručno, VIN ćemo sačuvati.','info');return}
+    mk.value=o.value;await onMk();
+    let m=i.modelId&&CP.models.find(x=>x.id===String(i.modelId));
+    /* model: isti naziv → naziv počinje tako → porodica (prva riječ) + godina + sve riječi iz VIN-a (GOLF VI ≠ GOLF VII) */
+    if(!m&&i.model){const want=up(i.model),toks=want.split(/[\s()]+/).filter(Boolean),w=toks[0];
+      m=CP.models.find(x=>up(x.name)===want)||null;
+      if(!m){let l=CP.models.filter(x=>up(x.name).startsWith(want));if(l.length===1)m=l[0]}
+      if(!m){let l=CP.models.filter(x=>up(x.name).startsWith(w));
+        if(y){const f=l.filter(x=>(!yr(x.from)||yr(x.from)<=y)&&(!yr(x.to)||yr(x.to)>=y));if(f.length)l=f}
+        if(l.length>1){const f=l.filter(x=>{const t=up(x.name).split(/[\s()]+/);return toks.every(k=>t.includes(k))});if(f.length)l=f}
+        if(l.length===1)m=l[0]}}
+    if(m){$('#c-md').value=m.id;await onMd();if(y&&[...$('#c-y').options].some(x=>+x.value===y)){$('#c-y').value=String(y);fillMt()}
+      const mo=[...$('#c-mt').options].filter(x=>x.value);
+      if(i.vehicle&&mo.some(x=>x.value===String(i.vehicle)))$('#c-mt').value=String(i.vehicle);
+      else if(i.engine){const e=mo.filter(x=>up(x.text).startsWith(up(i.engine)+' '));if(e.length===1)$('#c-mt').value=e[0].value}}
+    const done=m&&$('#c-mt').value;
+    cst((label?T('Prepoznali smo')+': '+label+'. ':'')+T(done?'Provjerite podatke i kliknite „Dodaj auto“.':m?'Izaberite tačan motor.':'Izaberite tačan model, godinu i motor.'),done?'good':'info')}
+  catch(e){cerr(e,vinFill)}finally{busy(b,false)}}
+const carText=x=>[x.mk,x.md].filter(Boolean).join(' ')||('VIN '+x.vin);
+function myCars(){return ME?(ME.cars||[]):(Z.garage.get().cars||[])}
+async function saveCars(list,okMsg){if(ME){const j=await api('/acct/update',{cars:list});if(!j.ok){cst(msg(j.error),'bad');if(j.status===401){TOK='';ls.set('zp_sess','');ME=null;STATE='out';drawAcc()}return false}ME=j.acct}
+  else{const g=Z.garage.get();g.cars=list;Z.garage.set(g)}drawCars();if(okMsg)cst(okMsg,'good');return true}
+async function addCar(){const s=id=>$('#'+id),opt=id=>{const e=s(id);return e.value?e.selectedOptions[0].text:''};
+  const vin=cleanVin(s('c-vin').value);if(vin&&!RXV.test(vin)){fe('c-vin','VIN ima tačno 17 znakova (slova i brojevi, bez I, O i Q).','bad');s('c-vin').focus();return}
+  const m=CP.models.find(x=>x.id===s('c-md').value);
+  const c={mk:opt('c-mk'),mkId:s('c-mk').value,md:m?m.name:'',mdId:s('c-md').value,y:s('c-y').value,mt:opt('c-mt'),vh:s('c-mt').value,vin};
+  if(!(c.mkId&&c.mdId)&&!c.vin){cst('Izaberite marku i model ili upišite VIN.','bad');(c.mkId?s('c-md'):s('c-mk')).focus();return}
+  const l=myCars().slice();if(l.length>=20){cst('Možete sačuvati do 20 auta.','bad');return}
+  const b=$('#c-add');busy(b,true);const ok=await saveCars(l.concat(c),'Auto je dodat.');busy(b,false);
+  if(ok){s('c-vin').value='';s('c-mk').value='';sel('c-md');sel('c-y');sel('c-mt');fe('c-vin','')}}
+function drawCars(){const c=myCars();
+  $('#cars').innerHTML=c.length?c.map((x,i)=>`<div class="it"><span><b>${esc(carText(x))}</b><small>${esc([x.y,x.mt,x.vin&&('VIN '+x.vin)].filter(Boolean).join(' · '))}</small></span><span class="acts">${x.vin?`<a class="ghost" href="vin.html?vin=${encodeURIComponent(x.vin)}">Katalog po VIN-u</a>`:`<a class="ghost" href="vin.html">Izaberi djelove</a>`}<button class="ghost" type="button" data-cdel="${i}">Ukloni</button></span></div>`).join(''):'<p class="empty">Još niste dodali auto.</p>';
+  Z.tr($('#cars'));$('#c-guest').hidden=!!ME||STATE==='loading'}
 function favsHtml(){const f=Z.garage.get().fav;return f.length?f.map((x,i)=>`<div class="it"><span><b>${esc([x.brand,x.art].filter(Boolean).join(' '))}</b><small>${esc(x.name||'')}${x.eur!=null?' · ≈ '+Z.eur(x.eur):''}</small></span><span class="acts"><a class="btn" href="delovi.html?q=${encodeURIComponent(x.art||x.q||'')}">Pogledaj ponude</a><button class="ghost" type="button" data-fdel="${i}">Ukloni</button></span></div>`).join(''):'<p class="empty">Ovdje će biti djelovi koje sačuvate srcem ♥ u pretrazi.</p>'}
+
+/* ---------- crtanje i događaji ---------- */
+let built=false;
 function render(){const c=Z.$('#crumbs');if(c)c.innerHTML='<a href="index.html">Početna</a> › <span>Moja garaža</span>';
-  $('#acc').innerHTML=accHtml();$('#cars').innerHTML=carsHtml();$('#favs').innerHTML=favsHtml();Z.tr(document.querySelector('main'))}
-document.addEventListener('click',e=>{const g=Z.garage.get(),t=e.target;
-  const ty=t.closest('[data-typ]');if(ty){typ=ty.dataset.typ;render();return}
-  if(t.closest('#u-save')){const v=id=>(($('#'+id)||{}).value||'').trim();const u={typ:typ==='firma'?'firma':'fiz',ime:v('u-ime'),email:v('u-email'),tel:v('u-tel'),firma:v('u-firma'),pib:v('u-pib'),adr:v('u-adr')};
-    if(!u.email||!(u.ime||u.firma)){alert(Z.T('Upišite ime i e-poštu.'));return}g.user=u;Z.garage.set(g);render();return}
-  if(t.closest('#logout')){g.user=null;Z.garage.set(g);render();return}
-  if(t.closest('#c-add')){const v=id=>$('#'+id).value.trim(),x={mk:v('c-mk'),md:v('c-md'),y:v('c-y'),mt:v('c-mt'),vin:v('c-vin').toUpperCase()};if(!x.mk&&!x.vin)return;g.cars.push(x);Z.garage.set(g);for(const id of ['c-mk','c-md','c-y','c-mt','c-vin'])$('#'+id).value='';render();return}
-  const cd=t.closest('[data-cdel]');if(cd){g.cars.splice(+cd.dataset.cdel,1);Z.garage.set(g);render();return}
-  const fd=t.closest('[data-fdel]');if(fd){g.fav.splice(+fd.dataset.fdel,1);Z.garage.set(g);render();return}});
-const D2={'Moja garaža':['My garage','Мой гараж'],
-'Maket: podaci se čuvaju samo u ovom pregledaču. Pravi nalog sa prijavom preko e-pošte uključujemo uskoro.':['Preview: your details are only stored in this browser. Proper accounts with email sign-in are coming soon.','Макет: данные хранятся только в этом браузере. Настоящий вход по e-mail подключим скоро.'],
-'Moj nalog':['My account','Мой аккаунт'],'Fizičko lice':['Personal','Частное лицо'],'Firma ili auto servis':['Business or garage','Компания или автосервис'],
-'Naziv firme':['Company name','Название компании'],'Adresa firme':['Company address','Адрес компании'],'Ime i prezime':['Full name','Имя и фамилия'],'E-pošta':['Email','E-mail'],'Telefon':['Phone','Телефон'],
-'Za firme i servise: cijene za servise, plaćanje na fakturu, istorija narudžbi i sedmična zajednička dostava.':['For businesses and garages: trade prices, pay by invoice, order history and one combined delivery a week.','Для компаний и сервисов: цены для сервисов, оплата по счёту, история заказов и общая доставка раз в неделю.'],
-'Otvori nalog za firmu':['Open a business account','Открыть аккаунт компании'],'Otvori nalog':['Create account','Создать аккаунт'],'Odjava':['Sign out','Выйти'],'Nalog za firmu':['Business account','Аккаунт компании'],'Lični nalog':['Personal account','Личный аккаунт'],
-'Moji automobili':['My cars','Мои машины'],'Dodajte svoje auto: kad tražite dio, odmah vidite šta mu odgovara.':['Add your car, and when you look for a part you’ll see straight away what fits it.','Добавьте свою машину: при поиске детали сразу увидите, что к ней подходит.'],
-'Marka':['Make','Марка'],'Model':['Model','Модель'],'Godina':['Year','Год'],'Motor':['Engine','Двигатель'],'VIN (nije obavezno)':['VIN (optional)','VIN (необязательно)'],'Dodaj auto':['Add car','Добавить машину'],
-'Katalog po VIN-u':['Catalogue by VIN','Каталог по VIN'],'Izaberi djelove':['Find parts','Подобрать детали'],'Ukloni':['Remove','Удалить'],'Još niste dodali auto.':['You haven’t added a car yet.','Вы ещё не добавили машину.'],
-'Izabrani djelovi':['Saved parts','Избранные детали'],'Pogledaj ponude':['See offers','Смотреть предложения'],
-'Ovdje će biti djelovi koje sačuvate srcem ♥ u pretrazi.':['Parts you save with the ♥ in search results will show up here.','Здесь будут детали, которые вы сохранили сердечком ♥ в поиске.'],
-'Upišite ime i e-poštu.':['Please enter your name and email.','Укажите имя и e-mail.'],'Početna':['Home','Главная']};
-Z.init(D2,render);
-if(location.hash){const t=document.querySelector(location.hash);if(t)setTimeout(()=>t.scrollIntoView(),50)}
+  if(!built){built=true;drawAcc();drawCars()}
+  else{const cc=$('#r-cc');if(cc){const v=cc.value;cc.innerHTML=ccOpts(v)}}   /* promjena jezika: ne crtamo forme ponovo (ostaje upisano), samo nazive država */
+  $('#favs').innerHTML=favsHtml();Z.tr(document.querySelector('main'))}
+document.addEventListener('click',async e=>{const t=e.target;
+  const v=t.closest('[data-view]');if(v&&!ME){e.preventDefault();VIEW=v.dataset.view;history.replaceState(null,'',VIEW==='reg'?'#registracija':'#prijava');drawAcc();const f=$(VIEW==='reg'?'#r-ime,#r-pib':'#l-id');if(f&&v.closest('.tabs')===null)f.focus();return}
+  const ty=t.closest('[data-typ]');if(ty){TYP=ty.dataset.typ;drawAcc();return}
+  const pt=t.closest('[data-pwt]');if(pt){const i=$('#'+pt.dataset.pwt),show=i.type==='password';i.type=show?'text':'password';pt.textContent=show?'Sakrij':'Prikaži';pt.setAttribute('aria-pressed',show);Z.tr(pt);return}
+  const co=t.closest('[data-co]');if(co){coFill(JSON.parse(co.dataset.co));return}
+  if(t.closest('#logout')){api('/acct/logout',{});TOK='';ls.set('zp_sess','');ME=null;STATE='out';VIEW='login';drawAcc();drawCars();return}
+  if(t.closest('#retry')){loadMe();return}
+  if(t.closest('#pk-add')){pkAdd();return}
+  if(t.closest('#pk-login')){pkLogin();return}
+  if(t.closest('#c-vgo')){vinFill();return}
+  if(t.closest('#c-add')){addCar();return}
+  const cd=t.closest('[data-cdel]');if(cd){const l=myCars().slice();l.splice(+cd.dataset.cdel,1);saveCars(l);return}
+  const fd=t.closest('[data-fdel]');if(fd){const g=Z.garage.get();g.fav.splice(+fd.dataset.fdel,1);Z.garage.set(g);$('#favs').innerHTML=favsHtml();Z.tr($('#favs'));return}});
+document.addEventListener('submit',e=>{if(e.target.id==='f-login')doLogin(e);else if(e.target.id==='f-reg')doReg(e)});
+document.addEventListener('input',e=>{const id=e.target.id;
+  if(id==='r-pass'||id==='r-pass2')livePass();
+  else if(id==='r-pib'){clearTimeout(coT);coT=setTimeout(pibLook,350)}
+  else if(id==='r-fname'){coPicked='';clearTimeout(coT);coT=setTimeout(nameLook,450)}
+  else if(/^r-|^l-/.test(id)&&e.target.getAttribute('aria-invalid')==='true')fe(id,'')});
+document.addEventListener('focusout',e=>{const id=e.target.id,k=Object.keys(FID).find(k=>FID[k]===id);if(!k||!e.target.value||k==='pass2'||k==='pib')return;
+  const err=regCheck(regData(),k)[k];if(k==='pass'){livePass();return}fe(id,err||'')});
+document.addEventListener('change',e=>{const id=e.target.id;if(id==='c-mk')onMk();else if(id==='c-md')onMd();else if(id==='c-y')fillMt();else if(id==='r-cc'&&$('#r-tel').value)fe('r-tel',regCheck(regData(),'tel').tel||'')});
+Z.init({},render);
+loadMe();carInit();
+if(location.hash){const t=document.querySelector(location.hash==='#registracija'?'#prijava':location.hash);if(t)setTimeout(()=>t.scrollIntoView(),50)}
 }
 </script>
 </body>
