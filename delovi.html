@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css?v=20261215x">
+<link rel="stylesheet" href="site.css?v=20261215y">
 </head>
 <body>
 <main class="pg"><div class="wrap pick">
@@ -37,13 +37,13 @@
     <div class="msg" id="msg" role="status" style="margin:12px 0 0;max-width:none"></div>
   </div>
 </div></main>
-<script src="suppliers.js?v=20261215x"></script>
-<script src="catalog.js?v=20261215x"></script>
-<script src="carsvg.js?v=20261215x"></script>
-<script src="models/index.js?v=20261215x"></script>
-<script src="donors.js?v=20261215x"></script>
-<script src="de.js?v=20261215x"></script>
-<script src="common.js?v=20261215x"></script>
+<script src="suppliers.js?v=20261215y"></script>
+<script src="catalog.js?v=20261215y"></script>
+<script src="carsvg.js?v=20261215y"></script>
+<script src="models/index.js?v=20261215y"></script>
+<script src="donors.js?v=20261215y"></script>
+<script src="de.js?v=20261215y"></script>
+<script src="common.js?v=20261215y"></script>
 <script>
 {
 const {$,esc,norm,P,eur,T,FX,price,pkey}=Z;
@@ -372,7 +372,9 @@ function liveHtml(){
   const pr=o=>o.cmp==null?1e9:o.cmp,dy=o=>(dkn(o)??99)+(o.stock===false?20:0),ord={me:0,rs:1,eu:2};
   /* „Najrelevantnije“ (Igor 15.12): 0 = dostava u CG poznata (CG sa podacima o dostavi, EU koji šalju sami); 1 = CG bez podataka o dostavi; 2 = ne šalje u CG.
      Unutar grupe: original prvi (bez obzira na cijenu), pa najjeftinije, pa najbrže. */
-  const tier=o=>{const g=grpOf(o.d);if(g==='me')return MESHIP[o.d]?0:1;return selfShip(o)||Z.OUR_SVC?0:2};
+  /* Mišini provjereni prodavci (kartica u suppliers.js, Igor 15.12): sa cijenom dostave u CG (o.ship) idu u redoslijed (0),
+     bez nje ispod crte, ali iznad onih koji ne šalju u CG (1.5). */
+  const tier=o=>{const g=grpOf(o.d);if(g==='me')return MESHIP[o.d]?0:1;if(SUPX(o.d).card&&o.ship==null)return 1.5;return selfShip(o)||Z.OUR_SVC?0:2};
   const srt=$('#srt').value;
   const cmp={rec:(a,b)=>tier(a)-tier(b)||(isOrig(b)?1:0)-(isOrig(a)?1:0)||pr(a)-pr(b)||dy(a)-dy(b)||(a.eur??1e9)-(b.eur??1e9),pa:(a,b)=>pr(a)-pr(b)||rel(b)-rel(a),dy:(a,b)=>dy(a)-dy(b)||pr(a)-pr(b)}[srt]||((a,b)=>rel(b)-rel(a));
   /* Igor 15.12: u redoslijedu učestvuju samo ponude s gotovom cijenom do vrata (tier 0). Ostale idu ispod crte, uvijek istim redom:
