@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="sr-Latn-ME">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parts Panorama · Dobavljači</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css?v=20261215h">
+</head>
+<body>
+<main class="pg"><div class="wrap" id="root"></div></main>
+<script src="suppliers.js?v=20261215h"></script>
+<script src="de.js?v=20261215h"></script>
+<script src="common.js?v=20261215h"></script>
+<script>
+{
+/* Svi dobavljači sa karticama (plaćanje, dostava u CG, ponuda). Autor: Igor/Claude, 2026-12-15. */
+const {$}=Z;
+const D2={
+'Početna':['Home','Главная'],
+'Svi dobavljači':['All suppliers','Все поставщики'],
+'Prodavnice i sajtovi kod kojih tražimo dijelove. Dio naručujete i plaćate direktno kod prodavca, a kod svakog piše kako se plaća i kako stiže u Crnu Goru.':['Shops and websites where we look for parts. You order and pay the seller directly; each card shows how to pay and how the part gets to Montenegro.','Магазины и сайты, где мы ищем детали. Деталь вы заказываете и оплачиваете прямо у продавца, в карточке написано, как платить и как она доедет до Черногории.'],
+'Polovne dijelove ne prodajemo preko našeg sajta: stanje polovnog dijela provjerite kod prodavca.':['We don\'t sell used parts through our site: check the condition of a used part with the seller.','Б/у детали через наш сайт не продаём: состояние б/у детали уточняйте у продавца.']};
+function render(){
+  $('#crumbs').innerHTML=`<a href="index.html">Početna</a> › <span>Dobavljači</span>`;
+  $('#root').innerHTML=`<h1>Svi dobavljači</h1>
+  <p class="bsub">Prodavnice i sajtovi kod kojih tražimo dijelove. Dio naručujete i plaćate direktno kod prodavca, a kod svakog piše kako se plaća i kako stiže u Crnu Goru.</p>
+  <p class="meta">Polovne dijelove ne prodajemo preko našeg sajta: stanje polovnog dijela provjerite kod prodavca.</p>
+  ${Z.allSup('',false,true)}`;
+}
+Z.init(D2,render);
+}
+</script>
+</body>
+</html>

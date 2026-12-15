@@ -344,6 +344,13 @@ footer .wrap.legal{display:block;padding-top:14px;padding-bottom:14px}
 .spc,.spk{font-size:12px;padding:1px 7px;border-radius:999px;background:light-dark(#eef1f5,#2a2f37)}
 .spa{display:flex;gap:6px;flex-wrap:wrap}
 .spa .btn,.spa .ghost{min-height:36px;padding:0 12px;font-size:13px;display:inline-grid;place-items:center;text-decoration:none}
+.spk-u{background:light-dark(#fdecc8,#4a3a14)}
+.spx{flex-basis:100%;font-size:13px}
+.spx summary{cursor:pointer;color:var(--muted,#667);font-size:13px;width:max-content}
+.spx-dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 12px;margin:8px 0 4px}
+.spx-dl dt{font-weight:600}.spx-dl dd{margin:0}
+.spx-no{margin:4px 0 0;color:var(--muted,#667);font-size:12px}
+@media(max-width:600px){.spx-dl{grid-template-columns:1fr}.spx-dl dd{margin-bottom:6px}}
 .paydlg{border:0;border-radius:14px;padding:0;width:min(520px,94vw);background:var(--card);color:var(--ink)}
 .paydlg::backdrop{background:rgba(0,0,0,.45)}
 .payf{padding:20px;display:grid;gap:10px}
