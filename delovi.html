@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css?v=20261215j">
+<link rel="stylesheet" href="site.css?v=20261215k">
 </head>
 <body>
 <main class="pg"><div class="wrap pick">
@@ -37,13 +37,13 @@
     <div class="msg" id="msg" role="status" style="margin:12px 0 0;max-width:none"></div>
   </div>
 </div></main>
-<script src="suppliers.js?v=20261215j"></script>
-<script src="catalog.js?v=20261215j"></script>
-<script src="carsvg.js?v=20261215j"></script>
-<script src="models/index.js?v=20261215j"></script>
-<script src="donors.js?v=20261215j"></script>
-<script src="de.js?v=20261215j"></script>
-<script src="common.js?v=20261215j"></script>
+<script src="suppliers.js?v=20261215k"></script>
+<script src="catalog.js?v=20261215k"></script>
+<script src="carsvg.js?v=20261215k"></script>
+<script src="models/index.js?v=20261215k"></script>
+<script src="donors.js?v=20261215k"></script>
+<script src="de.js?v=20261215k"></script>
+<script src="common.js?v=20261215k"></script>
 <script>
 {
 const {$,esc,norm,P,eur,T,FX,price,pkey}=Z;
@@ -91,7 +91,7 @@ const D2={
 'Rezultati pretrage':['Search results','Результаты поиска'],
 'Broj dijela:':['Part number:','Артикул:'],'Prodavac šalje sam u Crnu Goru: 5–7 dana':['The seller ships to Montenegro directly: 5–7 days','Продавец сам везёт в Черногорию: 5–7 дней'],
 '+ dostava i carina (plaćate nama)':['+ shipping and customs (paid to us)','+ доставка и растаможка (оплачиваете нам)'],
-'do vrata, sa dostavom i PDV-om':['to your door, with shipping and VAT','до двери, с доставкой и НДС'],'dostava':['shipping','доставка'],'PDV 21% i carinjenje':['21% VAT and customs fees','НДС 21% и оформление'],
+'do vrata, sa dostavom i PDV-om':['to your door, with shipping and VAT','до двери, с доставкой и НДС'],'ukupno do vrata':['total to your door','всего до двери'],'prodavcu na sajtu:':['to the seller online:','продавцу на сайте:'],'dio':['part','деталь'],'kuriru pri preuzimanju:':['to the courier on delivery:','курьеру при получении:'],'PDV 21%':['21% VAT','НДС 21%'],'carinjenje oko':['customs fee approx.','оформление около'],'dostava':['shipping','доставка'],'PDV 21% i carinjenje':['21% VAT and customs fees','НДС 21% и оформление'],
 'Pređite na plaćanje, izaberite dostavu u Crnu Goru i upišite svoju adresu.':['Go to checkout, choose delivery to Montenegro and enter your own address.','Перейдите к оформлению, выберите доставку в Черногорию и укажите свой адрес.'],
 'Platite narudžbu kod prodavca. PDV 21% i carinjenje plaćate kuriru kad vam donese paket.':['Pay the seller. You pay the 21% VAT and customs fees to the courier when your parcel arrives.','Оплатите заказ продавцу. НДС 21% и оформление оплатите курьеру, когда он привезёт посылку.'],
 'Prodavac iz Srbije':['Seller in Serbia','Продавец из Сербии'],'Prodavac iz EU':['Seller in the EU','Продавец из ЕС'],'Kupi kod prodavca':['Buy from the seller','Купить у продавца'],
@@ -250,7 +250,7 @@ function liveRow(o,best,fast){const g=grpOf(o.d),me=g==='me',self=selfShip(o),do
     <h3>${o.brand?`<b>${esc(o.brand)}</b> `:''}<span class="aoa">${esc(o.art||'')}</span> ${Z.favBtn({key:o.url,name:o.name||'',brand:o.brand||'',art:o.art||'',eur:o.eur,q:qs,g})}</h3>
     <div class="meta"><span>${esc(o.name)}</span></div>${Z.limBadge(lim)}
     <div class="meta">${(o.stockLive??o.stock)===true?'<span class="ok">Na stanju kod prodavca</span> · ':(o.stockLive??o.stock)===false?'<span class="wait">Nema na stanju</span> · ':''}<span>${self?'Prodavac šalje sam u Crnu Goru: 5–7 dana':noCg?'Prodavac ne šalje u Crnu Goru':DTXT[g]}</span></div>${self||noCg?'':getHtml(o,g)}</div>
-  <div class="aop">${self&&door!=null?`<span class="pz">${apx(o,'self')}${money(door,'EUR')}</span><small><span>do vrata, sa dostavom i PDV-om</span><br>${money(o.eur,'EUR')} + <span>dostava</span> ${money(o.ship,'EUR')} + <span>PDV 21% i carinjenje</span></small>`
+  <div class="aop">${self&&door!=null?`<span class="pz">${apx(o,'self')}${money(door,'EUR')}</span><small><span>ukupno do vrata</span><br><span>prodavcu na sajtu:</span> ${money(o.eur+o.ship,'EUR')} (<span>dio</span> ${money(o.eur,'EUR')} + <span>dostava</span> ${money(o.ship,'EUR')})<br><span>kuriru pri preuzimanju:</span> ≈${money(Math.round(((o.eur+o.ship)*0.21+CLEAR_FEE)*100)/100,'EUR')} (<span>PDV 21%</span> ${money(Math.round((o.eur+o.ship)*21)/100,'EUR')} + <span>carinjenje oko</span> ${money(CLEAR_FEE,'EUR')})</small>`
   :noCg?`<span class="pz">${o.eur==null?'—':apx(o,'')+money(o.eur,'EUR')}</span><small><span>${o.eur==null?'Cijena na sajtu prodavca':'Cijena kod prodavca'}</span><br><span>dostava do Crne Gore nije uključena</span></small>`
   :!me&&!self&&!lim&&g==='eu'&&o.eur!=null?`<span class="pz">${money(o.eur,'EUR')}</span><small><span>dio kod prodavca</span><br><span>dostava i carina do Crne Gore: —</span></small>`
   :lim&&o.eur!=null?`<span class="pz">${money(o.eur,'EUR')}</span><small><span>dio kod prodavca</span><br><span>dostava i carina po dogovoru s menadžerom</span></small>`
