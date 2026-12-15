@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css?v=20261215k">
+<link rel="stylesheet" href="site.css?v=20261215l">
 </head>
 <body>
 <main class="pg"><div class="wrap pick">
@@ -37,13 +37,13 @@
     <div class="msg" id="msg" role="status" style="margin:12px 0 0;max-width:none"></div>
   </div>
 </div></main>
-<script src="suppliers.js?v=20261215k"></script>
-<script src="catalog.js?v=20261215k"></script>
-<script src="carsvg.js?v=20261215k"></script>
-<script src="models/index.js?v=20261215k"></script>
-<script src="donors.js?v=20261215k"></script>
-<script src="de.js?v=20261215k"></script>
-<script src="common.js?v=20261215k"></script>
+<script src="suppliers.js?v=20261215l"></script>
+<script src="catalog.js?v=20261215l"></script>
+<script src="carsvg.js?v=20261215l"></script>
+<script src="models/index.js?v=20261215l"></script>
+<script src="donors.js?v=20261215l"></script>
+<script src="de.js?v=20261215l"></script>
+<script src="common.js?v=20261215l"></script>
 <script>
 {
 const {$,esc,norm,P,eur,T,FX,price,pkey}=Z;
@@ -91,7 +91,7 @@ const D2={
 'Rezultati pretrage':['Search results','Результаты поиска'],
 'Broj dijela:':['Part number:','Артикул:'],'Prodavac šalje sam u Crnu Goru: 5–7 dana':['The seller ships to Montenegro directly: 5–7 days','Продавец сам везёт в Черногорию: 5–7 дней'],
 '+ dostava i carina (plaćate nama)':['+ shipping and customs (paid to us)','+ доставка и растаможка (оплачиваете нам)'],
-'do vrata, sa dostavom i PDV-om':['to your door, with shipping and VAT','до двери, с доставкой и НДС'],'ukupno do vrata':['total to your door','всего до двери'],'prodavcu na sajtu:':['to the seller online:','продавцу на сайте:'],'dio':['part','деталь'],'kuriru pri preuzimanju:':['to the courier on delivery:','курьеру при получении:'],'PDV 21%':['21% VAT','НДС 21%'],'carinjenje oko':['customs fee approx.','оформление около'],'dostava':['shipping','доставка'],'PDV 21% i carinjenje':['21% VAT and customs fees','НДС 21% и оформление'],
+'do vrata, sa dostavom i PDV-om':['to your door, with shipping and VAT','до двери, с доставкой и НДС'],'ukupno do vrata':['total to your door','всего до двери'],'Prodavcu na sajtu:':['To the seller online:','Продавцу на сайте:'],'dio':['part','деталь'],'Kuriru pri preuzimanju:':['To the courier on delivery:','Курьеру при получении:'],'PDV 21%':['21% VAT','НДС 21%'],'carinjenje DHL':['DHL customs fee','оформление DHL'],'FedEx oko':['FedEx approx.','FedEx около'],'PRIBLIŽAN OBRAČUN':['APPROXIMATE CALCULATION','ПРИМЕРНЫЙ РАСЧЁТ'],'dostava':['shipping','доставка'],'PDV 21% i carinjenje':['21% VAT and customs fees','НДС 21% и оформление'],
 'Pređite na plaćanje, izaberite dostavu u Crnu Goru i upišite svoju adresu.':['Go to checkout, choose delivery to Montenegro and enter your own address.','Перейдите к оформлению, выберите доставку в Черногорию и укажите свой адрес.'],
 'Platite narudžbu kod prodavca. PDV 21% i carinjenje plaćate kuriru kad vam donese paket.':['Pay the seller. You pay the 21% VAT and customs fees to the courier when your parcel arrives.','Оплатите заказ продавцу. НДС 21% и оформление оплатите курьеру, когда он привезёт посылку.'],
 'Prodavac iz Srbije':['Seller in Serbia','Продавец из Сербии'],'Prodavac iz EU':['Seller in the EU','Продавец из ЕС'],'Kupi kod prodavca':['Buy from the seller','Купить у продавца'],
@@ -201,11 +201,15 @@ const LNORM=x=>String(x||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
 function rel(o){const N=LNORM(qs),a=LNORM(o.art),nm=LNORM(o.name);let s=0;
   if(a===N)s+=3;else if(a.includes(N)||N.includes(a)&&a.length>4)s+=2;else if(nm.includes(N))s+=1;
   if(o.stock===true)s+=1;if(o.stock===false)s-=2;if(o.eur==null)s-=0.5;return s}
-/* prodavac iz EU koji sam šalje u Crnu Goru (npr. Spareto): kupac plaća njegovu dostavu, a PDV 21% i carinjenje kuriru.
-   Cijena „do vrata" = (dio + dostava prodavca) × 1,21 + ~10 € naknada kurira za carinjenje (procjena, provjeriti). */
-const CLEAR_FEE=10;
+/* prodavac iz EU koji sam šalje u Crnu Goru (npr. Spareto): kupac plaća prodavcu dio + dostavu, a kuriru pri preuzimanju PDV 21% + naknadu za carinjenje.
+   Naknada (blok BIZNIS, research/eu-parcel-clearance-fees-me-2026-12-15.md): DHL ME 12 € ili 2% od PDV-a i carine, šta je veće (zvanično); FedEx/Nelt ~15 € (procjena). Pošta CG se ne računa (Igor 15.12).
+   Ukupno „do vrata“ računamo po DHL-u; FedEx naveden u tekstu. Carina do 150 € = 0. */
+const FEE_DHL=12,FEE_FDX=15;
 const selfShip=o=>grpOf(o.d)==='eu'&&SUPX(o.d).me==='yes';
-const doorEur=o=>o.eur==null||o.ship==null?null:Math.round(((o.eur+o.ship)*1.21+CLEAR_FEE)*100)/100;
+const r2=x=>Math.round(x*100)/100;
+const vatEur=o=>r2((o.eur+o.ship)*0.21);
+const feeDhl=o=>r2(Math.max(FEE_DHL,vatEur(o)*0.02));
+const doorEur=o=>o.eur==null||o.ship==null?null:r2(o.eur+o.ship+vatEur(o)+feeDhl(o));
 /* Srbija/EU preko nas: procjena ukupne cijene do kupca = dio + naša dostava + PDV 21% i carina + naša usluga (tarife iz common.js, veličina paketa po cijeni) */
 const limOf=o=>{const z=Z.sizeOf(o.name,o.eur);if(z.lim&&grpOf(o.d)!=='me'&&!selfShip(o))Z.limLog(z.lim,'list',{name:o.name,art:o.art,eur:o.eur,zone:grpOf(o.d)});return z};
 /* Srbija: dio + dostava prodavca do našeg prijema u Srbiji (procjena, kuriri od ~400 RSD) + naš obračun (pošta, carinjenje, PDV, usluga, banka). Igor, 11.12. */
@@ -250,7 +254,7 @@ function liveRow(o,best,fast){const g=grpOf(o.d),me=g==='me',self=selfShip(o),do
     <h3>${o.brand?`<b>${esc(o.brand)}</b> `:''}<span class="aoa">${esc(o.art||'')}</span> ${Z.favBtn({key:o.url,name:o.name||'',brand:o.brand||'',art:o.art||'',eur:o.eur,q:qs,g})}</h3>
     <div class="meta"><span>${esc(o.name)}</span></div>${Z.limBadge(lim)}
     <div class="meta">${(o.stockLive??o.stock)===true?'<span class="ok">Na stanju kod prodavca</span> · ':(o.stockLive??o.stock)===false?'<span class="wait">Nema na stanju</span> · ':''}<span>${self?'Prodavac šalje sam u Crnu Goru: 5–7 dana':noCg?'Prodavac ne šalje u Crnu Goru':DTXT[g]}</span></div>${self||noCg?'':getHtml(o,g)}</div>
-  <div class="aop">${self&&door!=null?`<span class="pz">${apx(o,'self')}${money(door,'EUR')}</span><small><span>ukupno do vrata</span><br><span>prodavcu na sajtu:</span> ${money(o.eur+o.ship,'EUR')} (<span>dio</span> ${money(o.eur,'EUR')} + <span>dostava</span> ${money(o.ship,'EUR')})<br><span>kuriru pri preuzimanju:</span> ≈${money(Math.round(((o.eur+o.ship)*0.21+CLEAR_FEE)*100)/100,'EUR')} (<span>PDV 21%</span> ${money(Math.round((o.eur+o.ship)*21)/100,'EUR')} + <span>carinjenje oko</span> ${money(CLEAR_FEE,'EUR')})</small>`
+  <div class="aop">${self&&door!=null?`<span class="pz">${apx(o,'self')}${money(door,'EUR')}</span><small class="dr"><span>ukupno do vrata</span><b class="dr-h">PRIBLIŽAN OBRAČUN</b><span class="dr-l"><span>Prodavcu na sajtu:</span> <b>${money(o.eur+o.ship,'EUR')}</b> (<span>dio</span> ${money(o.eur,'EUR')} + <span>dostava</span> ${money(o.ship,'EUR')})</span><span class="dr-l"><span>Kuriru pri preuzimanju:</span> <b>≈${money(r2(vatEur(o)+feeDhl(o)),'EUR')}</b> (<span>PDV 21%</span> ${money(vatEur(o),'EUR')} + <span>carinjenje DHL</span> ${money(feeDhl(o),'EUR')}; <span>FedEx oko</span> ${money(FEE_FDX,'EUR')})</span></small>`
   :noCg?`<span class="pz">${o.eur==null?'—':apx(o,'')+money(o.eur,'EUR')}</span><small><span>${o.eur==null?'Cijena na sajtu prodavca':'Cijena kod prodavca'}</span><br><span>dostava do Crne Gore nije uključena</span></small>`
   :!me&&!self&&!lim&&g==='eu'&&o.eur!=null?`<span class="pz">${money(o.eur,'EUR')}</span><small><span>dio kod prodavca</span><br><span>dostava i carina do Crne Gore: —</span></small>`
   :lim&&o.eur!=null?`<span class="pz">${money(o.eur,'EUR')}</span><small><span>dio kod prodavca</span><br><span>dostava i carina po dogovoru s menadžerom</span></small>`
@@ -360,7 +364,7 @@ function liveHtml(){
   const l=LIVE.items.filter(o=>keep(o)&&ok(grpOf(o.d))&&(isOrig(o)?okF('or'):okF('zm'))&&o.stock!==false&&(!$('#fst').checked||o.stock===true)&&(!$('#fd5').checked||DAYS[grpOf(o.d)]<=5)); /* нет в наличии — не показываем совсем (решение Игоря 10.12) */
   const pr=o=>o.cmp==null?1e9:o.cmp,dy=o=>(selfShip(o)?6:DAYS[grpOf(o.d)])+(o.stock===false?20:0),ord={me:0,rs:1,eu:2};
   const srt=$('#srt').value;
-  const cmp={rec:(a,b)=>rel(b)-rel(a)||pr(a)-pr(b),pa:(a,b)=>pr(a)-pr(b)||rel(b)-rel(a),dy:(a,b)=>dy(a)-dy(b)||pr(a)-pr(b)}[srt]||((a,b)=>rel(b)-rel(a));
+  const cmp={rec:(a,b)=>pr(a)-pr(b)||dy(a)-dy(b)||(isOrig(b)?1:0)-(isOrig(a)?1:0),/* Igor 15.12: najjeftinije, pa najbrže, pa original */pa:(a,b)=>pr(a)-pr(b)||rel(b)-rel(a),dy:(a,b)=>dy(a)-dy(b)||pr(a)-pr(b)}[srt]||((a,b)=>rel(b)-rel(a));
   l.sort(cmp);
   /* akumulator: ne odgovara = van liste; ne vidi se iz naziva = ispod odgovarajućih (sort je stabilan) */
   const AKR=new Map();

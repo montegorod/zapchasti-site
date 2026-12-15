@@ -327,6 +327,8 @@ footer .wrap.legal{display:block;padding-top:14px;padding-bottom:14px}
 /* pojašnjenje dostave u kartici (zadaci Mihaila 10.12): uzak blok, da ne širi kolonu cijene */
 .aop .aon{display:block;max-width:250px;margin-left:auto;margin-top:2px}
 @media(max-width:600px){.aop .aon{max-width:none;margin-left:0}}
+.aop small.dr{display:flex;flex-direction:column;gap:3px}.aop .dr-h{font-weight:800;text-transform:uppercase;letter-spacing:.02em;color:var(--ink,inherit);font-size:12.5px;margin-top:2px}
+@media(min-width:601px){.ao{grid-template-columns:minmax(0,1fr) 290px}}
 .aop .btn{min-height:44px;padding:0 18px}.aop .shop{padding:6px 12px}.aop .free{text-align:center}
 .aod{font-size:14px;text-align:center}
 @media(max-width:600px){.ao{grid-template-columns:minmax(0,1fr)}.aop{text-align:left;border-top:1px solid var(--line);padding-top:10px}}
