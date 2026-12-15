@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css?v=20261215r">
+<link rel="stylesheet" href="site.css?v=20261215s">
 </head>
 <body>
 <main class="pg"><div class="wrap pick">
@@ -37,13 +37,13 @@
     <div class="msg" id="msg" role="status" style="margin:12px 0 0;max-width:none"></div>
   </div>
 </div></main>
-<script src="suppliers.js?v=20261215r"></script>
-<script src="catalog.js?v=20261215r"></script>
-<script src="carsvg.js?v=20261215r"></script>
-<script src="models/index.js?v=20261215r"></script>
-<script src="donors.js?v=20261215r"></script>
-<script src="de.js?v=20261215r"></script>
-<script src="common.js?v=20261215r"></script>
+<script src="suppliers.js?v=20261215s"></script>
+<script src="catalog.js?v=20261215s"></script>
+<script src="carsvg.js?v=20261215s"></script>
+<script src="models/index.js?v=20261215s"></script>
+<script src="donors.js?v=20261215s"></script>
+<script src="de.js?v=20261215s"></script>
+<script src="common.js?v=20261215s"></script>
 <script>
 {
 const {$,esc,norm,P,eur,T,FX,price,pkey}=Z;
@@ -123,7 +123,7 @@ const D2={
 'Probajte:':['Try:','Попробуйте:'],'Pišite nam u četu':['Message us in the chat','Напишите нам в чат'],
 'Nijedan dio ne odgovara filterima.':['Nothing matches these filters.','Под эти фильтры ничего нет.'],'Poništi filtere':['Clear filters','Сбросить фильтры'],'Promijeni vozilo':['Change car','Сменить машину'],'Kategorija':['Category','Категория'],'Otvaramo katalog po VIN-u…':['Opening the catalogue for your VIN…','Открываем каталог по VIN…'],
 /* cijena i dostava u karticama (zadaci Mihaila 10.12) */
-'Ostale ponude koje smo pronašli — možda vam odgovaraju':['Other offers we found — they may suit you','Другие варианты, которые мы нашли — возможно, вам подойдут'],'Cijenu dostave do Crne Gore za njih ne znamo, zato nisu u redoslijedu iznad.':['We don\u2019t know their delivery cost to Montenegro, so they aren\u2019t ranked above.','Цену доставки до Черногории у них мы не знаем, поэтому они не участвуют в сортировке выше.'],'Ponude s poznatom cijenom do vrata nismo našli. Cijenu dostave do Crne Gore za ove ponude ne znamo.':['We found no offers with a known price to your door. We don\u2019t know the delivery cost to Montenegro for these.','Предложений с известной ценой до двери не нашли. Цену доставки до Черногории для этих вариантов мы не знаем.'],'Dio:':['Part:','Деталь:'],'Dostava po Crnoj Gori:':['Delivery in Montenegro:','Доставка по Черногории:'],'besplatno':['free','бесплатно'],'Približna cijena dostave je uračunata. Tačnu cijenu dostave vidite na sajtu prodavnice pri kupovini.':['An approximate delivery cost is included. You\u2019ll see the exact delivery cost on the shop\u2019s website at checkout.','Примерная стоимость доставки включена. Точную цену доставки увидите на сайте магазина при покупке.'],'Dostava nije uračunata u cijenu. Cijenu dostave računa prodavnica po svojim uslovima.':['Delivery isn’t included in this price. The shop charges for it under its own terms.','Доставка не включена в цену. Стоимость рассчитывается по условиям магазина.'],
+'Ostale ponude koje smo pronašli — možda vam odgovaraju':['Other offers we found — they may suit you','Другие варианты, которые мы нашли — возможно, вам подойдут'],'Cijenu dostave do Crne Gore za njih ne znamo, zato nisu u redoslijedu iznad.':['We don\u2019t know their delivery cost to Montenegro, so they aren\u2019t ranked above.','Цену доставки до Черногории у них мы не знаем, поэтому они не участвуют в сортировке выше.'],'Ponude s poznatom cijenom do vrata nismo našli. Cijenu dostave do Crne Gore za ove ponude ne znamo.':['We found no offers with a known price to your door. We don\u2019t know the delivery cost to Montenegro for these.','Предложений с известной ценой до двери не нашли. Цену доставки до Черногории для этих вариантов мы не знаем.'],'Rok dostave: prodavac ga ne navodi':['Delivery time: not stated by the seller','Срок доставки: продавец не указывает'],'Dostava po Crnoj Gori: do':['Delivery in Montenegro: up to','Доставка по Черногории: до'],'dana':['days','дней'],'Dio:':['Part:','Деталь:'],'Dostava po Crnoj Gori:':['Delivery in Montenegro:','Доставка по Черногории:'],'besplatno':['free','бесплатно'],'Približna cijena dostave je uračunata. Tačnu cijenu dostave vidite na sajtu prodavnice pri kupovini.':['An approximate delivery cost is included. You\u2019ll see the exact delivery cost on the shop\u2019s website at checkout.','Примерная стоимость доставки включена. Точную цену доставки увидите на сайте магазина при покупке.'],'Dostava nije uračunata u cijenu. Cijenu dostave računa prodavnica po svojim uslovima.':['Delivery isn’t included in this price. The shop charges for it under its own terms.','Доставка не включена в цену. Стоимость рассчитывается по условиям магазина.'],
 'Cijena na sajtu prodavnice':['Price on the shop’s website','Цена на сайте магазина'],
 'Način preuzimanja:':['How you get it:','Способ получения:'],
 'Dostava na adresu ili preuzimanje u prodavnici':['Delivery to your address, or pick it up at the shop','Адресная доставка или самовывоз'],
@@ -206,7 +206,9 @@ function rel(o){const N=LNORM(qs),a=LNORM(o.art),nm=LNORM(o.name);let s=0;
    Ukupno „do vrata“ računamo po DHL-u; FedEx naveden u tekstu. Carina do 150 € = 0. */
 const FEE_DHL=12,FEE_FDX=15;
 /* dostava CG prodavnica po Crnoj Gori (research/me-shops-delivery-2026-12-15.md): id -> {eur, days}; nema u spisku = nema podataka o dostavi */
-const MESHIP={'me-01':{eur:5},'me-04':{eur:5,free:30},'me-05':{eur:5}}; /* Monte Parts, Karoserija.me (besplatno od 30 €), Sin Commerce: dostava postoji, cijena pri kupovini; prosjek po CG ~5 € (Express One ME 2–5 kg 5,45 €) */
+const MESHIP={'me-01':{eur:5},'me-04':{eur:5,free:30,days:7},'me-05':{eur:5}}; /* Monte Parts, Karoserija.me (besplatno od 30 €), Sin Commerce: dostava postoji, cijena pri kupovini; prosjek po CG ~5 € (Express One ME 2–5 kg 5,45 €) */
+/* rok u danima; null = ne znamo (Igor 15.12: bez podataka nema „Najbrže“). Karoserija šalje utorkom → do 7 dana. */
+const dkn=o=>{const g=grpOf(o.d);return g==='me'?(MESHIP[o.d]&&MESHIP[o.d].days!=null?MESHIP[o.d].days:null):selfShip(o)?6:DAYS[g]};
 const meShip=o=>{const x=MESHIP[o.d];if(!x||o.eur==null)return null;return x.free&&o.eur>=x.free?0:x.eur};
 const meTot=o=>{const sh=meShip(o);return sh==null?null:r2(o.eur+sh)};
 const selfShip=o=>grpOf(o.d)==='eu'&&SUPX(o.d).me==='yes';
@@ -257,7 +259,7 @@ function liveRow(o,best,fast){const g=grpOf(o.d),me=g==='me',self=selfShip(o),do
   return `<article class="ao${me?' row-me':''}${isOrig(o)?' ao-or':''}${best?' ao-best':''}${open?' ao-open':''}"><div class="aoi"><div class="aoh">${best?'<span class="badge b-best">Najpovoljnije</span>':''}${fast?'<span class="badge b-fast">Najbrže</span>':''}<span class="badge ${isOrig(o)?'b-or':'b-zm'}">${isOrig(o)?'Original':'Zamjenski'}</span><span class="badge ${Z.SRC_CLS[g]}">${Z.SRC_TXT[g]}</span>${me?'':self?'<span class="badge b-cg">Dostava u Crnu Goru</span>':'<span class="badge b-nocg">Ne šalje u Crnu Goru</span>'}<span class="aos">${esc(selName(o))}</span></div>
     <h3>${o.brand?`<b>${esc(o.brand)}</b> `:''}<span class="aoa">${esc(o.art||'')}</span> ${Z.favBtn({key:o.url,name:o.name||'',brand:o.brand||'',art:o.art||'',eur:o.eur,q:qs,g})}</h3>
     <div class="meta"><span>${esc(o.name)}</span></div>${Z.limBadge(lim)}
-    <div class="meta">${(o.stockLive??o.stock)===true?'<span class="ok">Na stanju kod prodavca</span> · ':(o.stockLive??o.stock)===false?'<span class="wait">Nema na stanju</span> · ':''}<span>${self?'Prodavac šalje sam u Crnu Goru: 5–7 dana':noCg?'Prodavac ne šalje u Crnu Goru':DTXT[g]}</span></div>${self||noCg?'':getHtml(o,g)}</div>
+    <div class="meta">${(o.stockLive??o.stock)===true?'<span class="ok">Na stanju kod prodavca</span> · ':(o.stockLive??o.stock)===false?'<span class="wait">Nema na stanju</span> · ':''}<span>${self?'Prodavac šalje sam u Crnu Goru: 5–7 dana':noCg?'Prodavac ne šalje u Crnu Goru':me?(dkn(o)!=null?'<span>Dostava po Crnoj Gori: do</span> '+dkn(o)+' <span>dana</span>':'Rok dostave: prodavac ga ne navodi'):DTXT[g]}</span></div>${self||noCg?'':getHtml(o,g)}</div>
   <div class="aop">${self&&door!=null?`<span class="pz">${apx(o,'self')}${money(door,'EUR')}</span><small class="dr"><span>ukupno do vrata</span><b class="dr-h">PRIBLIŽAN OBRAČUN</b><span class="dr-l"><span>Prodavcu na sajtu:</span> <b>${money(o.eur+o.ship,'EUR')}</b></span><span class="dr-d"><span>dio</span> ${money(o.eur,'EUR')} + <span>dostava</span> ${money(o.ship,'EUR')}</span><span class="dr-l"><span>Kuriru pri preuzimanju:</span> <b>≈${money(r2(vatEur(o)+feeDhl(o)),'EUR')}</b></span><span class="dr-d"><span>PDV 21%</span> ${money(vatEur(o),'EUR')} + <span>carinjenje DHL</span> ${money(feeDhl(o),'EUR')}</span><span class="dr-d"><span>FedEx: carinjenje oko</span> ${money(FEE_FDX,'EUR')}</span></small>`
   :noCg?`<span class="pz">${o.eur==null?'—':apx(o,'')+money(o.eur,'EUR')}</span><small><span>${o.eur==null?'Cijena na sajtu prodavca':'Cijena kod prodavca'}</span><br><span>dostava do Crne Gore nije uključena</span></small>`
   :!me&&!self&&!lim&&g==='eu'&&o.eur!=null?`<span class="pz">${money(o.eur,'EUR')}</span><small><span>dio kod prodavca</span><br><span>dostava i carina do Crne Gore: —</span></small>`
@@ -366,8 +368,8 @@ function liveHtml(){
   const ok=k=>{const e=document.querySelector(`[data-s=${k}]`);return !e||e.checked},okF=k=>{const e=document.querySelector(`[data-f=${k}]`);return !e||e.checked};
   for(const o of LIVE.items){o.eur=ZD.eur(o.price,o.currency);o.cmp=selfShip(o)?doorEur(o):grpOf(o.d)==='me'?meTot(o):ourTotal(o)}
   const keep=sameItem(LIVE.items);
-  const l=LIVE.items.filter(o=>keep(o)&&ok(grpOf(o.d))&&(isOrig(o)?okF('or'):okF('zm'))&&o.stock!==false&&(!$('#fst').checked||o.stock===true)&&(!$('#fd5').checked||DAYS[grpOf(o.d)]<=5)); /* нет в наличии — не показываем совсем (решение Игоря 10.12) */
-  const pr=o=>o.cmp==null?1e9:o.cmp,dy=o=>(selfShip(o)?6:DAYS[grpOf(o.d)])+(o.stock===false?20:0),ord={me:0,rs:1,eu:2};
+  const l=LIVE.items.filter(o=>keep(o)&&ok(grpOf(o.d))&&(isOrig(o)?okF('or'):okF('zm'))&&o.stock!==false&&(!$('#fst').checked||o.stock===true)&&(!$('#fd5').checked||(dkn(o)!=null&&dkn(o)<=5))); /* нет в наличии — не показываем совсем (решение Игоря 10.12) */
+  const pr=o=>o.cmp==null?1e9:o.cmp,dy=o=>(dkn(o)??99)+(o.stock===false?20:0),ord={me:0,rs:1,eu:2};
   /* „Najrelevantnije“ (Igor 15.12): 0 = dostava u CG poznata (CG sa podacima o dostavi, EU koji šalju sami); 1 = CG bez podataka o dostavi; 2 = ne šalje u CG.
      Unutar grupe: original prvi (bez obzira na cijenu), pa najjeftinije, pa najbrže. */
   const tier=o=>{const g=grpOf(o.d);if(g==='me')return MESHIP[o.d]?0:1;return selfShip(o)||Z.OUR_SVC?0:2};
@@ -383,7 +385,7 @@ function liveHtml(){
   const lm=AKU_ON?l.filter(o=>AKR.get(o)===true):l,lu=AKU_ON?l.filter(o=>AKR.get(o)!==true):[],lb=lm.length?lm:l;
   /* značke samo za tačan broj (ne za analoge) i bez sumnjivo jeftinih (isti broj, drugi proizvod): ispod 30% medijane */
   const ex0=lb.filter(o=>o.cmp!=null&&o.stock!==false&&LNORM(o.art).includes(LNORM(qs))),ex=ex0.length>1?ex0:lb.filter(o=>o.cmp!=null&&o.stock!==false),med=ex.length?[...ex].sort((a,b)=>pr(a)-pr(b))[ex.length>>1].cmp:0,
-    good=ex.filter(o=>o.cmp>=med*0.3),best=good.length>1?[...good].sort((a,b)=>pr(a)-pr(b))[0]:null,fast=good.length>1?[...good].sort((a,b)=>dy(a)-dy(b)||pr(a)-pr(b))[0]:null;
+    good=ex.filter(o=>o.cmp>=med*0.3),best=good.length>1?[...good].sort((a,b)=>pr(a)-pr(b))[0]:null,fast=good.filter(o=>dkn(o)!=null).length>1?[...good].filter(o=>dkn(o)!=null).sort((a,b)=>dy(a)-dy(b)||pr(a)-pr(b))[0]:null;
   const st=LIVE.total<0?'Provjeravamo prodavce…':LIVE.total===0?'Pretraga kod prodavaca trenutno nije dostupna.':LIVE.done<LIVE.total?FX('liveRun',LIVE.done,LIVE.total,l.length):FX('liveDone',LIVE.total,l.length);
   const bar=`<div class="lbar"><label class="lsort"><span>Redoslijed</span><select id="lsrt">${Object.entries(LSORT).map(([k,t])=>`<option value="${k}"${k===srt?' selected':''}>${t}</option>`).join('')}</select></label></div>`;
   /* traka pretrage dok prodavci još odgovaraju (Igor, 11.12): krug i traka teku bez prekida i kad se lista ponovo crta */
