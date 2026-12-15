@@ -419,7 +419,7 @@ footer .wrap.legal{display:block;padding-top:14px;padding-bottom:14px}
 .gdesc{margin:0;font-size:14.5px;line-height:1.5}
 .guide .gt{margin:6px 0 8px;font-size:15px}
 .gpay{font-weight:600}
-.b-cg{background:light-dark(#e3f5e8,#173322);color:light-dark(#17803d,#8fe0a8)}.b-nocg{background:light-dark(#f1f1f1,#2c2c2c);color:light-dark(#6b6b6b,#b5b5b5)}
+.b-cg{background:light-dark(#e3f5e8,#173322);color:light-dark(#17803d,#8fe0a8)}.b-nocg{background:light-dark(#d92d20,#b42318);color:#fff;font-weight:600}
 .gnocg{font-weight:600;background:light-dark(#fff4dc,#3a2f14);border-radius:8px;padding:8px 10px}
 .gpaid{display:inline-block;margin-top:6px;color:#17803d;font-weight:700}
 .gopen[disabled]{opacity:.45;cursor:not-allowed}
