@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css?v=20261215n">
+<link rel="stylesheet" href="site.css?v=20261215o">
 </head>
 <body>
 <main class="pg"><div class="wrap pick">
@@ -37,13 +37,13 @@
     <div class="msg" id="msg" role="status" style="margin:12px 0 0;max-width:none"></div>
   </div>
 </div></main>
-<script src="suppliers.js?v=20261215n"></script>
-<script src="catalog.js?v=20261215n"></script>
-<script src="carsvg.js?v=20261215n"></script>
-<script src="models/index.js?v=20261215n"></script>
-<script src="donors.js?v=20261215n"></script>
-<script src="de.js?v=20261215n"></script>
-<script src="common.js?v=20261215n"></script>
+<script src="suppliers.js?v=20261215o"></script>
+<script src="catalog.js?v=20261215o"></script>
+<script src="carsvg.js?v=20261215o"></script>
+<script src="models/index.js?v=20261215o"></script>
+<script src="donors.js?v=20261215o"></script>
+<script src="de.js?v=20261215o"></script>
+<script src="common.js?v=20261215o"></script>
 <script>
 {
 const {$,esc,norm,P,eur,T,FX,price,pkey}=Z;
@@ -123,7 +123,7 @@ const D2={
 'Probajte:':['Try:','Попробуйте:'],'Pišite nam u četu':['Message us in the chat','Напишите нам в чат'],
 'Nijedan dio ne odgovara filterima.':['Nothing matches these filters.','Под эти фильтры ничего нет.'],'Poništi filtere':['Clear filters','Сбросить фильтры'],'Promijeni vozilo':['Change car','Сменить машину'],'Kategorija':['Category','Категория'],'Otvaramo katalog po VIN-u…':['Opening the catalogue for your VIN…','Открываем каталог по VIN…'],
 /* cijena i dostava u karticama (zadaci Mihaila 10.12) */
-'Dio:':['Part:','Деталь:'],'Dostava po Crnoj Gori:':['Delivery in Montenegro:','Доставка по Черногории:'],'besplatno':['free','бесплатно'],'Približna cijena dostave je uračunata. Tačnu cijenu dostave vidite na sajtu prodavnice pri kupovini.':['An approximate delivery cost is included. You\u2019ll see the exact delivery cost on the shop\u2019s website at checkout.','Примерная стоимость доставки включена. Точную цену доставки увидите на сайте магазина при покупке.'],'Dostava nije uračunata u cijenu. Cijenu dostave računa prodavnica po svojim uslovima.':['Delivery isn’t included in this price. The shop charges for it under its own terms.','Доставка не включена в цену. Стоимость рассчитывается по условиям магазина.'],
+'Ostale ponude koje smo pronašli — možda vam odgovaraju':['Other offers we found — they may suit you','Другие варианты, которые мы нашли — возможно, вам подойдут'],'Cijenu dostave do Crne Gore za njih ne znamo, zato nisu u redoslijedu iznad.':['We don\u2019t know their delivery cost to Montenegro, so they aren\u2019t ranked above.','Цену доставки до Черногории у них мы не знаем, поэтому они не участвуют в сортировке выше.'],'Dio:':['Part:','Деталь:'],'Dostava po Crnoj Gori:':['Delivery in Montenegro:','Доставка по Черногории:'],'besplatno':['free','бесплатно'],'Približna cijena dostave je uračunata. Tačnu cijenu dostave vidite na sajtu prodavnice pri kupovini.':['An approximate delivery cost is included. You\u2019ll see the exact delivery cost on the shop\u2019s website at checkout.','Примерная стоимость доставки включена. Точную цену доставки увидите на сайте магазина при покупке.'],'Dostava nije uračunata u cijenu. Cijenu dostave računa prodavnica po svojim uslovima.':['Delivery isn’t included in this price. The shop charges for it under its own terms.','Доставка не включена в цену. Стоимость рассчитывается по условиям магазина.'],
 'Cijena na sajtu prodavnice':['Price on the shop’s website','Цена на сайте магазина'],
 'Način preuzimanja:':['How you get it:','Способ получения:'],
 'Dostava na adresu ili preuzimanje u prodavnici':['Delivery to your address, or pick it up at the shop','Адресная доставка или самовывоз'],
@@ -208,7 +208,7 @@ const FEE_DHL=12,FEE_FDX=15;
 /* dostava CG prodavnica po Crnoj Gori (research/me-shops-delivery-2026-12-15.md): id -> {eur, days}; nema u spisku = nema podataka o dostavi */
 const MESHIP={'me-01':{eur:5},'me-04':{eur:5,free:30},'me-05':{eur:5}}; /* Monte Parts, Karoserija.me (besplatno od 30 €), Sin Commerce: dostava postoji, cijena pri kupovini; prosjek po CG ~5 € (Express One ME 2–5 kg 5,45 €) */
 const meShip=o=>{const x=MESHIP[o.d];if(!x||o.eur==null)return null;return x.free&&o.eur>=x.free?0:x.eur};
-const meTot=o=>{const sh=meShip(o);return sh==null?o.eur:r2(o.eur+sh)};
+const meTot=o=>{const sh=meShip(o);return sh==null?null:r2(o.eur+sh)};
 const selfShip=o=>grpOf(o.d)==='eu'&&SUPX(o.d).me==='yes';
 const r2=x=>Math.round(x*100)/100;
 const vatEur=o=>r2((o.eur+o.ship)*0.21);
@@ -373,7 +373,10 @@ function liveHtml(){
   const tier=o=>{const g=grpOf(o.d);if(g==='me')return MESHIP[o.d]?0:1;return selfShip(o)||Z.OUR_SVC?0:2};
   const srt=$('#srt').value;
   const cmp={rec:(a,b)=>tier(a)-tier(b)||(isOrig(b)?1:0)-(isOrig(a)?1:0)||pr(a)-pr(b)||dy(a)-dy(b)||(a.eur??1e9)-(b.eur??1e9),pa:(a,b)=>pr(a)-pr(b)||rel(b)-rel(a),dy:(a,b)=>dy(a)-dy(b)||pr(a)-pr(b)}[srt]||((a,b)=>rel(b)-rel(a));
-  l.sort(cmp);
+  /* Igor 15.12: u redoslijedu učestvuju samo ponude s gotovom cijenom do vrata (tier 0). Ostale idu ispod crte, uvijek istim redom:
+     CG bez podataka o dostavi, pa ne šalju u CG; unutar: original, pa cijena kod prodavca, pa rok. */
+  const lt=l.filter(o=>tier(o)===0).sort(cmp),lr=l.filter(o=>tier(o)>0).sort((a,b)=>tier(a)-tier(b)||(isOrig(b)?1:0)-(isOrig(a)?1:0)||(a.eur??1e9)-(b.eur??1e9)||dy(a)-dy(b));
+  l.length=0;l.push(...lt,...lr);
   /* akumulator: ne odgovara = van liste; ne vidi se iz naziva = ispod odgovarajućih (sort je stabilan) */
   const AKR=new Map();
   if(AKU_ON){for(const o of l)AKR.set(o,akuMatch(o));for(let i=l.length-1;i>=0;i--)if(AKR.get(l[i])===false)l.splice(i,1);l.sort((a,b)=>(AKR.get(a)===true?0:1)-(AKR.get(b)===true?0:1))}
@@ -386,7 +389,7 @@ function liveHtml(){
   /* traka pretrage dok prodavci još odgovaraju (Igor, 11.12): krug i traka teku bez prekida i kad se lista ponovo crta */
   const busy=LIVE.total<0||LIVE.done<LIVE.total,pct=LIVE.total>0?Math.round(LIVE.done/LIVE.total*100):3,ph=t=>`animation-delay:-${(Date.now()%t)/1000}s`;
   const prog=busy?`<div class="lprog" role="status" aria-live="polite"><div class="lpic" aria-hidden="true"><span class="lpspin" style="${ph(800)}"></span></div><div class="lpt"><b>Pretraga u toku…</b><span class="lps">Tražimo vaš dio kod prodavaca. Ponude se pojavljuju ispod čim ih nađemo.</span><div class="lpbar"><i style="width:${Math.max(3,pct)}%"><em style="${ph(1400)}"></em></i></div><small>${LIVE.total>0?FX('liveProg',LIVE.done,LIVE.total,pct):'<span>Povezujemo se s prodavcima…</span>'}</small></div></div>`:'';
-  return `<section class="blk"><h2 class="grp">Ponude prodavaca</h2>${prog}${akuBar()}${bar}<p class="meta" style="margin:0 0 12px">${st} · <span>cijene u € su približne, po današnjem kursu</span></p>${l.length?(AKU_ON?(lm.length?`<div class="aol">${lm.map(o=>liveRow(o,o===best,o===fast)).join('')}</div>`:'')+(lu.length?`<p class="bsub" style="margin:16px 0 10px">Mogu odgovarati, ali prodavac u nazivu nije naveo sve parametre. Provjerite na stranici prodavca.</p><div class="aol">${lu.map(o=>akuNote(liveRow(o,o===best,o===fast))).join('')}</div>`:''):`<div class="aol">${l.map(o=>liveRow(o,o===best,o===fast)).join('')}</div>`):LIVE.done===LIVE.total&&LIVE.total>0?'<div class="empty">Kod prodavaca koje pretražujemo ovaj broj nije pronađen. Probajte drugo pisanje broja ili nam pišite u čet: potražićemo ga za vas.</div>':''}</section>`}
+  return `<section class="blk"><h2 class="grp">Ponude prodavaca</h2>${prog}${akuBar()}${bar}<p class="meta" style="margin:0 0 12px">${st} · <span>cijene u € su približne, po današnjem kursu</span></p>${l.length?(AKU_ON?(lm.length?`<div class="aol">${lm.map(o=>liveRow(o,o===best,o===fast)).join('')}</div>`:'')+(lu.length?`<p class="bsub" style="margin:16px 0 10px">Mogu odgovarati, ali prodavac u nazivu nije naveo sve parametre. Provjerite na stranici prodavca.</p><div class="aol">${lu.map(o=>akuNote(liveRow(o,o===best,o===fast))).join('')}</div>`:''):(lt.length?`<div class="aol">${lt.map(o=>liveRow(o,o===best,o===fast)).join('')}</div>`:'')+(lr.length?`<div class="lsep"><span>Ostale ponude koje smo pronašli — možda vam odgovaraju</span><small>Cijenu dostave do Crne Gore za njih ne znamo, zato nisu u redoslijedu iznad.</small></div><div class="aol">${lr.map(o=>liveRow(o,false,false)).join('')}</div>`:'')):LIVE.done===LIVE.total&&LIVE.total>0?'<div class="empty">Kod prodavaca koje pretražujemo ovaj broj nije pronađen. Probajte drugo pisanje broja ili nam pišite u čet: potražićemo ga za vas.</div>':''}</section>`}
 function liveDraw(){const b=$('#live');if(!b)return;b.innerHTML=liveHtml();Z.tr(b);Z.trX(b)}
 
 function render(){

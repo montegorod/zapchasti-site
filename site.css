@@ -315,6 +315,7 @@ footer .wrap.legal{display:block;padding-top:14px;padding-bottom:14px}
 /* zamjenski na stranici pretrage: jedna lista svih ponuda */
 .aol{display:grid;gap:10px}
 .ao{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:start}
+.lsep{margin:22px 0 12px;padding-top:14px;border-top:2px dashed var(--line);display:flex;flex-direction:column;gap:2px}.lsep span{font-weight:700;font-size:16px}.lsep small{color:var(--mut);font-size:13px}
 .ao-or{border:2px solid #2f6bff;background:linear-gradient(180deg,light-dark(#eef3ff,#17223d),var(--card) 70%);box-shadow:0 6px 20px rgba(47,107,255,.14)}
 .ao-best{border:1.5px solid var(--acc);box-shadow:0 8px 24px rgba(31,79,216,.10)}
 .aoh{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}.aoh .badge{margin:0}
