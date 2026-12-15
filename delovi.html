@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css?v=20261215v">
+<link rel="stylesheet" href="site.css?v=20261215w">
 </head>
 <body>
 <main class="pg"><div class="wrap pick">
@@ -37,13 +37,13 @@
     <div class="msg" id="msg" role="status" style="margin:12px 0 0;max-width:none"></div>
   </div>
 </div></main>
-<script src="suppliers.js?v=20261215v"></script>
-<script src="catalog.js?v=20261215v"></script>
-<script src="carsvg.js?v=20261215v"></script>
-<script src="models/index.js?v=20261215v"></script>
-<script src="donors.js?v=20261215v"></script>
-<script src="de.js?v=20261215v"></script>
-<script src="common.js?v=20261215v"></script>
+<script src="suppliers.js?v=20261215w"></script>
+<script src="catalog.js?v=20261215w"></script>
+<script src="carsvg.js?v=20261215w"></script>
+<script src="models/index.js?v=20261215w"></script>
+<script src="donors.js?v=20261215w"></script>
+<script src="de.js?v=20261215w"></script>
+<script src="common.js?v=20261215w"></script>
 <script>
 {
 const {$,esc,norm,P,eur,T,FX,price,pkey}=Z;
@@ -260,12 +260,12 @@ function liveRow(o,best,fast){const g=grpOf(o.d),me=g==='me',self=selfShip(o),do
     <h3>${o.brand?`<b>${esc(o.brand)}</b> `:''}<span class="aoa">${esc(o.art||'')}</span> ${Z.favBtn({key:o.url,name:o.name||'',brand:o.brand||'',art:o.art||'',eur:o.eur,q:qs,g})}</h3>
     <div class="meta nm" title="${esc(o.name)}"><span>${esc(o.name)}</span></div>${Z.limBadge(lim)}
     <div class="meta">${(o.stockLive??o.stock)===true?'<span class="ok">Na stanju kod prodavca</span> · ':(o.stockLive??o.stock)===false?'<span class="wait">Nema na stanju</span> · ':''}<span>${self?'Prodavac šalje sam u Crnu Goru: 5–7 dana':noCg?'Prodavac ne šalje u Crnu Goru':me?(dkn(o)!=null?'<span>Dostava po Crnoj Gori: do</span> '+dkn(o)+' <span>dana</span>':'Rok dostave: prodavac ga ne navodi'):DTXT[g]}</span>${self||noCg?'':getHtml(o,g)}</div></div>
-  <div class="aop">${self&&door!=null?`<span class="pz">${apx(o,'self')}${money(door,'EUR')}</span><small class="dr"><b class="dr-h"><span>PRIBLIŽAN OBRAČUN</span> · <span>do vrata</span></b><span class="dr-l"><span>Prodavcu na sajtu:</span> <b>${money(o.eur+o.ship,'EUR')}</b></span><span class="dr-d"><span>dio</span> ${money(o.eur,'EUR')} + <span>dostava</span> ${money(o.ship,'EUR')}</span><span class="dr-l"><span>Kuriru pri preuzimanju:</span> <b>≈${money(r2(vatEur(o)+feeDhl(o)),'EUR')}</b></span><span class="dr-d"><span>PDV</span> ${money(vatEur(o),'EUR')} + <span>carinjenje DHL</span> ${money(feeDhl(o),'EUR')} (<span>FedEx oko</span> ${money(FEE_FDX,'EUR')})</span></small>`
+  <div class="aop">${self&&door!=null?`<span class="pz">${apx(o,'self')}${money(door,'EUR')}</span><small class="dr"><b class="dr-h"><span>PRIBLIŽAN OBRAČUN</span> · <span>do vrata</span></b><span class="dr-l"><span>Prodavcu na sajtu:</span> <b>${money(o.eur+o.ship,'EUR')}</b></span><span class="dr-d"><span>dio</span> ${money(o.eur,'EUR')} + <span>dostava</span> ${money(o.ship,'EUR')}</span><span class="dr-l"><span>Kuriru pri preuzimanju:</span> <b>≈${money(r2(vatEur(o)+feeDhl(o)),'EUR')}</b></span><span class="dr-d"><span>PDV</span> ${money(vatEur(o),'EUR')} + <span>carinjenje DHL</span> ${money(feeDhl(o),'EUR')} / FedEx ${money(FEE_FDX,'EUR')}</span></small>`
   :noCg?`<span class="pz">${o.eur==null?'—':apx(o,'')+money(o.eur,'EUR')}</span><small><span>${o.eur==null?'Cijena na sajtu prodavca':'Cijena kod prodavca'}</span><br><span>dostava do Crne Gore nije uključena</span></small>`
   :!me&&!self&&!lim&&g==='eu'&&o.eur!=null?`<span class="pz">${money(o.eur,'EUR')}</span><small><span>dio kod prodavca</span><br><span>dostava i carina do Crne Gore: —</span></small>`
   :lim&&o.eur!=null?`<span class="pz">${money(o.eur,'EUR')}</span><small><span>dio kod prodavca</span><br><span>dostava i carina po dogovoru s menadžerom</span></small>`
   :!me&&!self&&o.eur!=null?`<span class="pz">${apx(o,'our')}${money(ourTotal(o),'EUR')}</span><small><span>sa dostavom i carinom do vas</span><span class="aon"><span>Cijena dijela kod prodavca:</span> ${money(o.price,o.currency||'EUR')}${g==='rs'?(()=>{const d=domShip(o);return (d==null?'':d===0?' · <span>dostava po Srbiji besplatna</span>':` · <span>dostava po Srbiji</span> ${money(d,'EUR')}`)+'<span class="aon"><span>Dostavu po Srbiji prodavnica naplaćuje posebno, po svojim uslovima.</span>'+(d?' <span>U ukupnoj cijeni je naša procjena te dostave.</span>':'')+'</span>'})():''}</span></small>`
-  :me&&meShip(o)!=null?`<span class="pz">≈ ${money(meTot(o),'EUR')}</span><small class="dr"><b class="dr-h"><span>PRIBLIŽAN OBRAČUN</span> · <span>do vrata</span></b><span class="dr-l dr-in"><span>Dio</span> ${money(o.eur,'EUR')} + <span>dostava</span> <b>${meShip(o)?'≈'+money(meShip(o),'EUR'):'<span>besplatno</span>'}</b></span><span class="dr-d"><span>Tačnu cijenu dostave vidite kod prodavnice pri kupovini.</span></span></small>`
+  :me&&meShip(o)!=null?`<span class="pz">≈ ${money(meTot(o),'EUR')}</span><small class="dr"><b class="dr-h"><span>PRIBLIŽAN OBRAČUN</span> · <span>do vrata</span></b><span class="dr-d"><span>dio</span> ${money(o.eur,'EUR')} + <span>dostava</span> ${meShip(o)?'≈'+money(meShip(o),'EUR'):'<span>besplatno</span>'}</span><span class="dr-d"><span>Tačnu cijenu dostave vidite kod prodavnice pri kupovini.</span></span></small>`
   :me?`<span class="pz">${o.eur==null?'—':'≈ '+money(o.eur,'EUR')}</span><small>${o.eur==null?'<span>Cijena na sajtu prodavnice</span><br>':''}<span class="aon">Dostava nije uračunata u cijenu. Cijenu dostave računa prodavnica po svojim uslovima.</span></small>`
   :`<span class="pz">${o.eur==null?'—':apx(o,'')+money(o.eur,'EUR')}</span><small>${o.eur==null?'Cijena na sajtu prodavca':me?'cijena u prodavnici':o.currency!=='EUR'?`<span>${money(o.price,o.currency)}</span> <span>kod prodavca</span>`:'Cijena kod prodavca'}</small>`}
     ${Z.dg(o.name)?Z.dgBan():`<a class="btn go-sup" href="${hid?'#':esc(o.url)}" ${hid?'':'target="_blank" rel="noopener"'} data-go="${esc(o.url)}">Kupi${hid?'':' ↗'}</a>`}</div>${open&&!Z.dg(o.name)?guideHtml(o,me,self):''}</article>`}
