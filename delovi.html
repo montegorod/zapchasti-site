@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css?v=20261215h">
+<link rel="stylesheet" href="site.css?v=20261215i">
 </head>
 <body>
 <main class="pg"><div class="wrap pick">
@@ -37,13 +37,13 @@
     <div class="msg" id="msg" role="status" style="margin:12px 0 0;max-width:none"></div>
   </div>
 </div></main>
-<script src="suppliers.js?v=20261215h"></script>
-<script src="catalog.js?v=20261215h"></script>
-<script src="carsvg.js?v=20261215h"></script>
-<script src="models/index.js?v=20261215h"></script>
-<script src="donors.js?v=20261215h"></script>
-<script src="de.js?v=20261215h"></script>
-<script src="common.js?v=20261215h"></script>
+<script src="suppliers.js?v=20261215i"></script>
+<script src="catalog.js?v=20261215i"></script>
+<script src="carsvg.js?v=20261215i"></script>
+<script src="models/index.js?v=20261215i"></script>
+<script src="donors.js?v=20261215i"></script>
+<script src="de.js?v=20261215i"></script>
+<script src="common.js?v=20261215i"></script>
 <script>
 {
 const {$,esc,norm,P,eur,T,FX,price,pkey}=Z;
@@ -59,7 +59,8 @@ const brandSel=new Set();
 /* filter akumulatora iz universal.html?k=aku (Igor/Claude 11.12): ah, cca, pol, dim, teh, kl, v u adresi.
    Ponude prodavaca filtriramo po nazivu; parametar koji se iz naziva ne vidi = ponuda ide ispod, sa oznakom „parametri nisu navedeni". */
 const AKU_K=['ah','cca','pol','dim','teh','kl','v'];
-const AK={};for(const k of AKU_K){const v=(q.get(k)||'').trim();if(v)AK[k]=v}
+/* v = napon (12/24); ?v=20261215h je verzija sajta, nije filter (Igor/Claude 15.12) */
+const AK={};for(const k of AKU_K){const v=(q.get(k)||'').trim();if(v&&!(k==='v'&&!/^\d{1,2}$/.test(v)))AK[k]=v}
 const AKU_ON=Object.keys(AK).length>0;
 
 /* koje ponude ulaze u stranicu */
@@ -140,7 +141,11 @@ const D2={
 'Kurir na adresu po Srbiji ili preuzimanje na Novom Beogradu':['Courier to an address in Serbia, or pick-up in New Belgrade','Курьер на адрес по Сербии или самовывоз в Новом Белграде'],
 'Kurir na adresu po Srbiji ili preuzimanje u Šapcu (Kralja Milutina 159). Dostava njihovim vozilom po dogovoru':['Courier to an address in Serbia, or pick-up in Šabac (Kralja Milutina 159). Delivery in their own van can be arranged','Курьер на адрес по Сербии или самовывоз в Шабаце (Kralja Milutina 159). Доставка их транспортом по договорённости'],
 /* filter akumulatora (11.12) */
-'Akumulatori':['Car batteries','Аккумуляторы'],'Tražimo kod prodavaca:':['Searching sellers for:','Ищем у продавцов:'],
+'Akumulatori':['Car batteries','Аккумуляторы'],
+'Dostava u Crnu Goru':['Ships to Montenegro','Доставка в Черногорию'],'Ne šalje u Crnu Goru':['Doesn\'t ship to Montenegro','Не возит в Черногорию'],'Prodavac ne šalje u Crnu Goru':['The seller doesn\'t ship to Montenegro','Продавец не отправляет в Черногорию'],
+'dostava do Crne Gore nije uključena':['delivery to Montenegro not included','доставка до Черногории не включена'],
+'Pažnja: ovaj prodavac ne šalje robu u Crnu Goru. Dostavu do Crne Gore morate organizovati sami. Ako to ne možete, naručujte samo kod prodavaca sa oznakom „Dostava u Crnu Goru“.':['Note: this seller doesn\'t ship to Montenegro. You will need to arrange delivery to Montenegro yourself. If you can\'t, only order from sellers marked “Ships to Montenegro”.','Обратите внимание: этот продавец не отправляет товары в Черногорию. Доставку до Черногории нужно организовать самостоятельно. Если не получится, заказывайте только у продавцов с пометкой «Доставка в Черногорию».'],
+'Tražimo ovaj broj kod prodavaca uživo. Dio kupujete direktno kod prodavca. Prodavci sa oznakom „Dostava u Crnu Goru“ šalju na vašu adresu, ostali ne šalju u Crnu Goru.':['We look this number up at each seller in real time. You buy the part directly from the seller. Sellers marked “Ships to Montenegro” deliver to your address; the others don\'t ship to Montenegro.','Ищем этот номер у продавцов прямо сейчас. Деталь покупаете прямо у продавца. Продавцы с пометкой «Доставка в Черногорию» привезут на ваш адрес, остальные в Черногорию не отправляют.'],'Tražimo kod prodavaca:':['Searching sellers for:','Ищем у продавцов:'],
 'Filteri za akumulator:':['Battery filters:','Фильтры аккумулятора:'],'Ukloni filter':['Remove this filter','Убрать фильтр'],'Poništi sve':['Clear all','Сбросить все'],
 'parametri nisu navedeni':['details not listed','параметры не указаны'],
 'Mogu odgovarati, ali prodavac u nazivu nije naveo sve parametre. Provjerite na stranici prodavca.':['These might fit, but the seller didn’t list every detail in the name. Check on the seller’s page.','Могут подойти, но продавец указал в названии не все параметры. Проверьте на странице продавца.'],
@@ -217,7 +222,7 @@ const apx=(o,kind)=>{const t=[];if(o.currency&&o.currency!=='EUR')t.push(T('Prib
    tek onda se otvara stranica dijela kod prodavca. Crna Gora: prodavac se vidi, plaćanje nama ne treba.
    Prodavac iz EU koji sam šalje u CG (Spareto): ime skriveno, plaćanja nama nema, dugme odmah radi. */
 const hiddenSel=o=>grpOf(o.d)!=='me';
-const gated=o=>hiddenSel(o)&&!selfShip(o);
+const gated=o=>Z.OUR_SVC&&hiddenSel(o)&&!selfShip(o);
 /* TEST (Igor, 10.12): dugme ka prodavcu radi i bez plaćanja, da bismo provjerili prodavce. Prije puštanja: false */
 const TEST_UNLOCK=true;
 const PAID=new Set((()=>{try{return JSON.parse(localStorage.getItem('zp_paid')||'[]')}catch(e){return []}})());
@@ -239,19 +244,20 @@ const RS_GET={
  'rs-14':'Kurir na adresu po Srbiji ili preuzimanje u Šapcu (Kralja Milutina 159). Dostava njihovim vozilom po dogovoru'};
 const getHtml=(o,g)=>g==='me'&&ME_GET[o.d]?`<div class="meta"><span>Način preuzimanja:</span> <span>${ME_GET[o.d]}</span></div>`
   :g==='rs'&&RS_GET[o.d]?`<div class="meta"><span>U Srbiji (od prodavnice do našeg prijema):</span> <span>${RS_GET[o.d]}</span></div>`:'';
-function liveRow(o,best,fast){const g=grpOf(o.d),me=g==='me',self=selfShip(o),door=self?doorEur(o):null,hid=hiddenSel(o),lim=!me&&!self?limOf(o).lim:null;
-  const open=GUIDE.has(o.url);
-  return `<article class="ao${me?' row-me':''}${best?' ao-best':''}${open?' ao-open':''}"><div class="aoi"><div class="aoh">${best?'<span class="badge b-best">Najpovoljnije</span>':''}${fast?'<span class="badge b-fast">Najbrže</span>':''}<span class="badge ${isOrig(o)?'b-or':'b-zm'}">${isOrig(o)?'Original':'Zamjenski'}</span><span class="badge ${Z.SRC_CLS[g]}">${Z.SRC_TXT[g]}</span><span class="aos">${esc(selName(o))}</span></div>
+function liveRow(o,best,fast){const g=grpOf(o.d),me=g==='me',self=selfShip(o),door=self?doorEur(o):null,hid=hiddenSel(o),lim=!me&&!self&&Z.OUR_SVC?limOf(o).lim:null;
+  const open=GUIDE.has(o.url),noCg=!me&&!self&&!Z.OUR_SVC;
+  return `<article class="ao${me?' row-me':''}${best?' ao-best':''}${open?' ao-open':''}"><div class="aoi"><div class="aoh">${best?'<span class="badge b-best">Najpovoljnije</span>':''}${fast?'<span class="badge b-fast">Najbrže</span>':''}<span class="badge ${isOrig(o)?'b-or':'b-zm'}">${isOrig(o)?'Original':'Zamjenski'}</span><span class="badge ${Z.SRC_CLS[g]}">${Z.SRC_TXT[g]}</span>${me?'':self?'<span class="badge b-cg">Dostava u Crnu Goru</span>':'<span class="badge b-nocg">Ne šalje u Crnu Goru</span>'}<span class="aos">${esc(selName(o))}</span></div>
     <h3>${o.brand?`<b>${esc(o.brand)}</b> `:''}<span class="aoa">${esc(o.art||'')}</span> ${Z.favBtn({key:o.url,name:o.name||'',brand:o.brand||'',art:o.art||'',eur:o.eur,q:qs,g})}</h3>
     <div class="meta"><span>${esc(o.name)}</span></div>${Z.limBadge(lim)}
-    <div class="meta">${(o.stockLive??o.stock)===true?'<span class="ok">Na stanju kod prodavca</span> · ':(o.stockLive??o.stock)===false?'<span class="wait">Nema na stanju</span> · ':''}<span>${self?'Prodavac šalje sam u Crnu Goru: 5–7 dana':DTXT[g]}</span></div>${self?'':getHtml(o,g)}</div>
+    <div class="meta">${(o.stockLive??o.stock)===true?'<span class="ok">Na stanju kod prodavca</span> · ':(o.stockLive??o.stock)===false?'<span class="wait">Nema na stanju</span> · ':''}<span>${self?'Prodavac šalje sam u Crnu Goru: 5–7 dana':noCg?'Prodavac ne šalje u Crnu Goru':DTXT[g]}</span></div>${self||noCg?'':getHtml(o,g)}</div>
   <div class="aop">${self&&door!=null?`<span class="pz">${apx(o,'self')}${money(door,'EUR')}</span><small><span>do vrata, sa dostavom i PDV-om</span><br>${money(o.eur,'EUR')} + <span>dostava</span> ${money(o.ship,'EUR')} + <span>PDV 21% i carinjenje</span></small>`
+  :noCg?`<span class="pz">${o.eur==null?'—':apx(o,'')+money(o.eur,'EUR')}</span><small><span>${o.eur==null?'Cijena na sajtu prodavca':'Cijena kod prodavca'}</span><br><span>dostava do Crne Gore nije uključena</span></small>`
   :!me&&!self&&!lim&&g==='eu'&&o.eur!=null?`<span class="pz">${money(o.eur,'EUR')}</span><small><span>dio kod prodavca</span><br><span>dostava i carina do Crne Gore: —</span></small>`
   :lim&&o.eur!=null?`<span class="pz">${money(o.eur,'EUR')}</span><small><span>dio kod prodavca</span><br><span>dostava i carina po dogovoru s menadžerom</span></small>`
   :!me&&!self&&o.eur!=null?`<span class="pz">${apx(o,'our')}${money(ourTotal(o),'EUR')}</span><small><span>sa dostavom i carinom do vas</span><span class="aon"><span>Cijena dijela kod prodavca:</span> ${money(o.price,o.currency||'EUR')}${g==='rs'?(()=>{const d=domShip(o);return (d==null?'':d===0?' · <span>dostava po Srbiji besplatna</span>':` · <span>dostava po Srbiji</span> ${money(d,'EUR')}`)+'<span class="aon"><span>Dostavu po Srbiji prodavnica naplaćuje posebno, po svojim uslovima.</span>'+(d?' <span>U ukupnoj cijeni je naša procjena te dostave.</span>':'')+'</span>'})():''}</span></small>`
   :me?`<span class="pz">${o.eur==null?'—':'≈ '+money(o.eur,'EUR')}</span><small>${o.eur==null?'<span>Cijena na sajtu prodavnice</span><br>':''}<span class="aon">Dostava nije uračunata u cijenu. Cijenu dostave računa prodavnica po svojim uslovima.</span></small>`
   :`<span class="pz">${o.eur==null?'—':apx(o,'')+money(o.eur,'EUR')}</span><small>${o.eur==null?'Cijena na sajtu prodavca':me?'cijena u prodavnici':o.currency!=='EUR'?`<span>${money(o.price,o.currency)}</span> <span>kod prodavca</span>`:'Cijena kod prodavca'}</small>`}
-    ${Z.dg(o.name)?Z.dgBan():`<a class="btn go-sup" href="${hid?'#':esc(o.url)}" ${hid?'':'target="_blank" rel="noopener"'} data-go="${esc(o.url)}">Kupi kod prodavca${hid?'':' ↗'}</a>${me||self?'<span class="free">Bez naše provizije</span>':''}`}</div>${open&&!Z.dg(o.name)?guideHtml(o,me,self):''}</article>`}
+    ${Z.dg(o.name)?Z.dgBan():`<a class="btn go-sup" href="${hid?'#':esc(o.url)}" ${hid?'':'target="_blank" rel="noopener"'} data-go="${esc(o.url)}">Kupi kod prodavca${hid?'':' ↗'}</a>${me||self||noCg?'<span class="free">Bez naše provizije</span>':''}`}</div>${open&&!Z.dg(o.name)?guideHtml(o,me,self):''}</article>`}
 /* uputstvo poslije „Kupi kod prodavca": kartica se otvara ovdje, sajt prodavca u novoj kartici */
 const GUIDE=new Set(),WIN={},DET={};
 /* adresa prijema (jedan prevoznik za sve prodavce; prava adresa kad potpišemo ugovor) */
@@ -280,8 +286,10 @@ function guideHtml(o,me,self){const gate=gated(o),paid=PAID.has(o.url);loadDet(o
   const back='Vratite se na stranicu ovog dijela. Ako ste je izgubili, ovdje ponovo kliknite „Kupi kod prodavca": ista stranica dijela otvoriće se opet.';
   const st=me?[login,back,'Dodajte dio u korpu.','Pređite na plaćanje i platite narudžbu kod prodavca.']
     :self?[login,back,'Dodajte dio u korpu.','Pređite na plaćanje, izaberite dostavu u Crnu Goru i upišite svoju adresu.','Platite narudžbu kod prodavca. PDV 21% i carinjenje plaćate kuriru kad vam donese paket.']
+    :!Z.OUR_SVC?[login,back,'Dodajte dio u korpu.','Pređite na plaćanje.','__NOCG__','Platite narudžbu kod prodavca.']
     :['__PAY__',login,back,'Dodajte dio u korpu.','Pređite na plaćanje.','__ADDR__','Platite narudžbu kod prodavca.'];
   const li=st.map(t=>t==='__ADDR__'?`<li><span>Izaberite dostavu na adresu i upišite našu adresu za prijem:</span><div class="gaddr"><span class="gtxt">${esc(PICKUP)}</span><button type="button" class="gcp" data-copy="${esc(PICKUP)}" title="Kopiraj adresu" aria-label="Kopiraj adresu">${COPYIC}</button></div></li>`
+    :t==='__NOCG__'?`<li class="gnocg"><span>Pažnja: ovaj prodavac ne šalje robu u Crnu Goru. Dostavu do Crne Gore morate organizovati sami. Ako to ne možete, naručujte samo kod prodavaca sa oznakom „Dostava u Crnu Goru“.</span></li>`
     :t==='__PAY__'?`<li class="gpay"><span>Prvo platite nama dostavu i carinu do Crne Gore. Poslije plaćanja otvara se stranica dijela kod prodavca.</span><div class="gb">${paid?'<span class="gpaid">✓ Plaćeno</span>':gone?'<button class="btn" type="button" disabled>Platite dostavu i carinu</button>':`<button class="btn" type="button" data-pay-live="${esc(o.url)}">Platite dostavu i carinu</button>`}</div></li>`
     :`<li><span>${t}</span></li>`).join('');
   const lock=gate&&!paid&&!TEST_UNLOCK;
@@ -380,7 +388,7 @@ function render(){
   const brands=[...new Set(base.map(p=>Z.bname(p.brand)))].sort();
   $('#fbr').innerHTML=brands.map(b=>`<label class="ck"><input type="checkbox" data-b="${esc(b)}" ${brandSel.has(b)?'checked':''}>${esc(b)}</label>`).join('')||'<span class="meta">—</span>';
   if(mode==='vin'){$('#list').innerHTML=`<div class="empty">Otvaramo katalog po VIN-u…</div>`;return}
-  if(mode==='live'){$('#lead').textContent='Tražimo ovaj broj kod prodavaca uživo. Kod prodavaca iz Srbije i EU prvo plaćate nama dostavu i carinu do Crne Gore, zatim se otvara stranica dijela kod prodavca i kupujete ga po njegovoj cijeni. U Crnoj Gori kupujete direktno.';
+  if(mode==='live'){$('#lead').textContent=Z.OUR_SVC?'Tražimo ovaj broj kod prodavaca uživo. Kod prodavaca iz Srbije i EU prvo plaćate nama dostavu i carinu do Crne Gore, zatim se otvara stranica dijela kod prodavca i kupujete ga po njegovoj cijeni. U Crnoj Gori kupujete direktno.':'Tražimo ovaj broj kod prodavaca uživo. Dio kupujete direktno kod prodavca. Prodavci sa oznakom „Dostava u Crnu Goru“ šalju na vašu adresu, ostali ne šalju u Crnu Goru.';
     $('#list').innerHTML=`<div id="live">${liveHtml()}</div>`;return}
   if(!base.length){$('#list').innerHTML=`<div class="empty">Nijedan dio ne odgovara filterima.</div>`;return}
   const l=filtered();

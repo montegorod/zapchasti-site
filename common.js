@@ -137,19 +137,22 @@ const chips=pr=>`<span class="chips">${['rs','eu','me'].filter(s=>pr.cnt[s]).map
 const avail=p=>p.src==='me'?`<span class="ok">${F('me',p.stock)}</span>`:p.src==='eu'?`<span class="ok">${F('eu',p.days)}</span>`:`<span class="${p.stock?'ok':'wait'}">${p.stock?F('stock',p.stock,p.days):F('order',p.days)}</span>`;
 const shopBtn=p=>`<a class="ghost shop" href="${esc(offerLink(p))}" target="_blank" rel="noopener">Kupite u prodavnici ↗</a><span class="free">Bez naše provizije</span>`;
 /* Srbija i EU: kupac naručuje i plaća dio na sajtu prodavca; dostavu i carinu do CG plaća nama posebno */
-const goBtn=p=>p.src==='me'?shopBtn(p):`<a class="btn go-sup" href="${esc(offerLink(p))}" target="_blank" rel="noopener">Naruči kod prodavca ↗</a><button class="ghost paysvc" type="button" data-pay="${esc(p.id)}">Platite dostavu i carinu</button>`;
+/* naša usluga „platite nama dostavu i carinu“ (Srbija/EU → CG). Igor 15.12: isključena dok ne povežemo srpske prodavce, DHL i jedno plaćanje.
+   Kod ostaje; vratiti: OUR_SVC=true. */
+const OUR_SVC=false;
+const goBtn=p=>p.src==='me'?shopBtn(p):`<a class="btn go-sup" href="${esc(offerLink(p))}" target="_blank" rel="noopener">Naruči kod prodavca ↗</a>${OUR_SVC?`<button class="ghost paysvc" type="button" data-pay="${esc(p.id)}">Platite dostavu i carinu</button>`:''}`;
 
 /* --- svi dobavljači za traženi broj: grupe CG / sami šalju u CG / preko nas --- */
 const KIND={o:'Original',n:'Novi',u:'Polovni',k:'Karoserija'};
 const SGRP=[['me','U Crnoj Gori','Kupujete direktno u prodavnici. Naša usluga nije potrebna.',s=>s.me==='local'],
- ['dir','Sami šalju u Crnu Goru','Naručujete kod prodavca sa dostavom na vašu adresu. Carinu možemo riješiti mi.',s=>s.me==='yes'],
- ['via','Dostava preko nas','Prodavac ne šalje u Crnu Goru. Naručite kod njega, a dostavu i carinu platite nama.',s=>s.me!=='local'&&s.me!=='yes']];
+ ['dir','Sami šalju u Crnu Goru',OUR_SVC?'Naručujete kod prodavca sa dostavom na vašu adresu. Carinu možemo riješiti mi.':'Naručujete kod prodavca sa dostavom na vašu adresu. PDV 21% i carinjenje plaćate kuriru.',s=>s.me==='yes'],
+ ['via',OUR_SVC?'Dostava preko nas':'Ne šalju u Crnu Goru',OUR_SVC?'Prodavac ne šalje u Crnu Goru. Naručite kod njega, a dostavu i carinu platite nama.':'Prodavac ne šalje u Crnu Goru. Dostavu do Crne Gore morate organizovati sami.',s=>s.me!=='local'&&s.me!=='yes']];
 /* kartica prodavca: plaćanje, dostava u CG, ponuda (research/aggregator/supplier-cards.json; jezici me/en/ru, de uzima en) */
 const cardTxt=a=>a?a[L==='ru'?2:L==='me'?0:1]||a[0]:'';
 function supCard(s){const c=s.card;
   return `<dl class="spx-dl">${c.range?`<dt>Ponuda</dt><dd>${esc(cardTxt(c.range))}</dd>`:''}${c.pay?`<dt>Plaćanje</dt><dd>${esc(cardTxt(c.pay))}</dd>`:''}${c.ship?`<dt>Dostava u Crnu Goru</dt><dd>${esc(cardTxt(c.ship))}</dd>`:''}</dl><p class="spx-no">Prema uslovima prodavca, decembar 2026. Tačnu cijenu dostave vidite pri naručivanju.</p>`}
 function allSup(n,onlyLocal,page){const row=(s,g)=>{const has=!!s.tpl&&!!n;return `<li class="sp"><span class="spn"><b>${esc(s.name)}</b><span class="spc">${esc(s.country)}</span>${[...(s.kind||'')].map(k=>`<span class="spk${k==='u'?' spk-u':''}">${KIND[k]}</span>`).join('')}</span>
-  <span class="spa"><a class="${has?'btn':'ghost'} sp-go" href="${esc(supLink(s,n))}" target="_blank" rel="noopener">${has?'Traži ovaj broj ↗':'Otvori sajt ↗'}</a>${g==='via'?`<button class="ghost paysvc" type="button" data-pay-sup="${esc(s.id)}">Platite dostavu</button>`:''}</span>
+  <span class="spa"><a class="${has?'btn':'ghost'} sp-go" href="${esc(supLink(s,n))}" target="_blank" rel="noopener">${has?'Traži ovaj broj ↗':'Otvori sajt ↗'}</a>${g==='via'&&OUR_SVC?`<button class="ghost paysvc" type="button" data-pay-sup="${esc(s.id)}">Platite dostavu</button>`:''}</span>
 ${s.card?`<details class="spx"${page?' open':''}><summary>Plaćanje i dostava</summary>${supCard(s)}</details>`:''}</li>`};
   return `<section class="blk allsup" id="svi">${page?'':`<h2 class="grp">Potražite ovaj broj kod svih dobavljača</h2>
   <p class="bsub">Klik vodi na sajt prodavca, pretraga po broju se otvara odmah. Dio naručujete i plaćate kod prodavca. Ako vam treba pomoć, <a href="#" data-chat>pišite nam u četu</a>.</p>`}
@@ -370,7 +373,9 @@ Object.assign(D,{
 'Moja garaža':['My garage','Мой гараж'],'Prijava':['Sign in','Войти'],'Parts Panorama':['Parts Panorama','Parts Panorama'],'Glavni meni':['Main menu','Главное меню'],'Pretraga':['Search','Поиск'],
 'Broj dijela, OEM broj ili VIN (17 znakova)':['Part number, OEM number or VIN (17 characters)','Номер детали, OEM-номер или VIN (17 символов)'],'Pretraži':['Search','Найти'],
 'Maket: brojevi dijelova, dobavljači i cijene su primjer, ne pravi podaci.':['Mockup: part numbers, suppliers and prices are examples, not real data.','Макет: номера деталей, поставщики и цены для примера, не настоящие.'],
-'Kupovina':['Shopping','Покупка'],'Dobavljači':['Suppliers','Поставщики'],'Plaćanje i dostava':['Payment and delivery','Оплата и доставка'],'Ponuda':['Range','Ассортимент'],'Plaćanje':['Payment','Оплата'],'Dostava u Crnu Goru':['Delivery to Montenegro','Доставка в Черногорию'],
+'Kupovina':['Shopping','Покупка'],'Dobavljači':['Suppliers','Поставщики'],'Ne šalju u Crnu Goru':['Don\'t ship to Montenegro','Не возят в Черногорию'],
+'Naručujete kod prodavca sa dostavom na vašu adresu. PDV 21% i carinjenje plaćate kuriru.':['You order from the seller with delivery to your address. You pay the 21% VAT and customs fees to the courier.','Заказываете у продавца с доставкой на свой адрес. НДС 21% и растаможку платите курьеру.'],
+'Prodavac ne šalje u Crnu Goru. Dostavu do Crne Gore morate organizovati sami.':['The seller doesn\'t ship to Montenegro. You need to arrange delivery to Montenegro yourself.','Продавец не отправляет в Черногорию. Доставку до Черногории нужно организовать самим.'],'Plaćanje i dostava':['Payment and delivery','Оплата и доставка'],'Ponuda':['Range','Ассортимент'],'Plaćanje':['Payment','Оплата'],'Dostava u Crnu Goru':['Delivery to Montenegro','Доставка в Черногорию'],
 'Prema uslovima prodavca, decembar 2026. Tačnu cijenu dostave vidite pri naručivanju.':['Based on the seller\'s terms, December 2026. The exact delivery price is shown at checkout.','По условиям продавца, декабрь 2026. Точную цену доставки видно при оформлении.'],'Isporuka i dostava':['Delivery','Доставка'],'Načini plaćanja':['Ways to pay','Способы оплаты'],'Povrat i reklamacije':['Returns and faulty parts','Возврат и претензии'],'Garancija':['Warranty','Гарантия'],'Informacije':['Information','Информация'],'O nama':['About us','О нас'],'Uslovi korišćenja':['Terms of use','Условия использования'],'Politika privatnosti':['Privacy policy','Политика конфиденциальности'],'Blog i savjeti':['Blog and tips','Блог и советы'],'Za firme':['For businesses','Для компаний'],'Nalog za servise':['Garage account','Аккаунт для сервисов'],'Saradnja':['Work with us','Сотрудничество'],'Veleprodaja':['Wholesale','Опт'],
 'Pišite nam u četu':['Message us in the chat','Напишите нам в чат'],'Podgorica, adresa skladišta':['Podgorica, warehouse address','Подгорица, адрес склада'],'Pon–Pet 8–17, Sub 9–14':['Mon–Fri 8–17, Sat 9–14','Пн–Пт 8–17, Сб 9–14'],
 '© Parts Panorama d.o.o., Crna Gora · cijene u eurima sa PDV-om · maket, verzija 4':['© Parts Panorama d.o.o., Montenegro · prices in euros, VAT included · mockup, version 4','© Parts Panorama d.o.o., Черногория · цены в евро с НДС · макет, версия 4'],
@@ -757,7 +762,7 @@ function dg(...a){const t=a.filter(Boolean).join(' ');if(!t)return '';for(const 
 const DG_TIP='Opasna roba: prevoznici je ne primaju za Crnu Goru, zato je ne prodajemo.';
 const dgBan=()=>`<span class="dgban" title="${DG_TIP}"><span>Dostava zabranjena</span></span>`;
 Object.assign(D,{'Dostava zabranjena':['Delivery not allowed','Доставка запрещена'],[DG_TIP]:['Hazardous goods: carriers won\u2019t ship this to Montenegro, so we don\u2019t sell it.','Опасный груз: перевозчики не везут его в Черногорию, поэтому мы его не продаём.']});
-return {dg,dgBan,DG_TIP,DLV,dlvRange,garage,favBtn,srbShip,RSD,ptot,payCalc,sizeOf,limBadge,limLog,LIM_TXT,TA,trTitle,langUi,bindLang,SRC_CLS,SRC_TXT,goBtn,allSup,pay,offerLink,supLink,SUP,order,offerRow,avail,srcBadge,chips,shopBtn,bindTheme,themeUi,$,esc,norm,isVin,P,byId,price,eur,pkey,bname,products,product,cart,T,F,FX,trX,D,tr,init,chat,chatOpen,openChat:()=>chatOpen(true),icDraw,get L(){return L},setL(x){L=x;trChat()},ui};
+return {OUR_SVC,dg,dgBan,DG_TIP,DLV,dlvRange,garage,favBtn,srbShip,RSD,ptot,payCalc,sizeOf,limBadge,limLog,LIM_TXT,TA,trTitle,langUi,bindLang,SRC_CLS,SRC_TXT,goBtn,allSup,pay,offerLink,supLink,SUP,order,offerRow,avail,srcBadge,chips,shopBtn,bindTheme,themeUi,$,esc,norm,isVin,P,byId,price,eur,pkey,bname,products,product,cart,T,F,FX,trX,D,tr,init,chat,chatOpen,openChat:()=>chatOpen(true),icDraw,get L(){return L},setL(x){L=x;trChat()},ui};
 })();
 
 /* „Prijavite grešku": dugme sa bubom na desnoj ivici ekrana, poruka ide na naš server (/feedback). Igor, 10.12. */
