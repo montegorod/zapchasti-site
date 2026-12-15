@@ -135,7 +135,7 @@ const SRC={rs:['','Iz Srbije','b-rs'],eu:['','Iz EU','b-eu'],me:['','U Crnoj Gor
 const srcBadge=p=>`<span class="badge ${SRC[p.src][2]}">${SRC[p.src][1]}</span>`;
 const chips=pr=>`<span class="chips">${['rs','eu','me'].filter(s=>pr.cnt[s]).map(s=>`<span class="badge ${SRC[s][2]}"><span>${SRC[s][1]}</span> · ${pr.cnt[s]}</span>`).join('')}</span>`;
 const avail=p=>p.src==='me'?`<span class="ok">${F('me',p.stock)}</span>`:p.src==='eu'?`<span class="ok">${F('eu',p.days)}</span>`:`<span class="${p.stock?'ok':'wait'}">${p.stock?F('stock',p.stock,p.days):F('order',p.days)}</span>`;
-const shopBtn=p=>`<a class="ghost shop" href="${esc(offerLink(p))}" target="_blank" rel="noopener">Kupite u prodavnici ↗</a><span class="free">Bez naše provizije</span>`;
+const shopBtn=p=>`<a class="ghost shop" href="${esc(offerLink(p))}" target="_blank" rel="noopener">Kupite u prodavnici ↗</a>`;
 /* Srbija i EU: kupac naručuje i plaća dio na sajtu prodavca; dostavu i carinu do CG plaća nama posebno */
 /* naša usluga „platite nama dostavu i carinu“ (Srbija/EU → CG). Igor 15.12: isključena dok ne povežemo srpske prodavce, DHL i jedno plaćanje.
    Kod ostaje; vratiti: OUR_SVC=true. */
