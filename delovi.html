@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css?v=20261215q">
+<link rel="stylesheet" href="site.css?v=20261215r">
 </head>
 <body>
 <main class="pg"><div class="wrap pick">
@@ -37,13 +37,13 @@
     <div class="msg" id="msg" role="status" style="margin:12px 0 0;max-width:none"></div>
   </div>
 </div></main>
-<script src="suppliers.js?v=20261215q"></script>
-<script src="catalog.js?v=20261215q"></script>
-<script src="carsvg.js?v=20261215q"></script>
-<script src="models/index.js?v=20261215q"></script>
-<script src="donors.js?v=20261215q"></script>
-<script src="de.js?v=20261215q"></script>
-<script src="common.js?v=20261215q"></script>
+<script src="suppliers.js?v=20261215r"></script>
+<script src="catalog.js?v=20261215r"></script>
+<script src="carsvg.js?v=20261215r"></script>
+<script src="models/index.js?v=20261215r"></script>
+<script src="donors.js?v=20261215r"></script>
+<script src="de.js?v=20261215r"></script>
+<script src="common.js?v=20261215r"></script>
 <script>
 {
 const {$,esc,norm,P,eur,T,FX,price,pkey}=Z;
@@ -94,7 +94,7 @@ const D2={
 'do vrata, sa dostavom i PDV-om':['to your door, with shipping and VAT','до двери, с доставкой и НДС'],'ukupno do vrata':['total to your door','всего до двери'],'Prodavcu na sajtu:':['To the seller online:','Продавцу на сайте:'],'dio':['part','деталь'],'Kuriru pri preuzimanju:':['To the courier on delivery:','Курьеру при получении:'],'PDV 21%':['21% VAT','НДС 21%'],'carinjenje DHL':['DHL customs fee','оформление DHL'],'FedEx: carinjenje oko':['FedEx: customs fee approx.','FedEx: оформление около'],'PRIBLIŽAN OBRAČUN':['APPROXIMATE CALCULATION','ПРИМЕРНЫЙ РАСЧЁТ'],'dostava':['shipping','доставка'],'PDV 21% i carinjenje':['21% VAT and customs fees','НДС 21% и оформление'],
 'Pređite na plaćanje, izaberite dostavu u Crnu Goru i upišite svoju adresu.':['Go to checkout, choose delivery to Montenegro and enter your own address.','Перейдите к оформлению, выберите доставку в Черногорию и укажите свой адрес.'],
 'Platite narudžbu kod prodavca. PDV 21% i carinjenje plaćate kuriru kad vam donese paket.':['Pay the seller. You pay the 21% VAT and customs fees to the courier when your parcel arrives.','Оплатите заказ продавцу. НДС 21% и оформление оплатите курьеру, когда он привезёт посылку.'],
-'Prodavac iz Srbije':['Seller in Serbia','Продавец из Сербии'],'Prodavac iz EU':['Seller in the EU','Продавец из ЕС'],'Kupi kod prodavca':['Buy from the seller','Купить у продавца'],
+'Prodavac iz Srbije':['Seller in Serbia','Продавец из Сербии'],'Prodavac iz EU':['Seller in the EU','Продавец из ЕС'],'Kupi':['Buy','Купить'],
 'Test: dugme radi bez plaćanja.':['Test: this button works without payment.','Тест: кнопка работает без оплаты.'],'sa dostavom i carinom do vas':['incl. shipping and customs to you','с доставкой и растаможкой до вас'],'dio kod prodavca:':['part from the seller:','деталь у продавца:'],'cijena u prodavnici':['shop price','цена в магазине'],
 'cijene u € su približne, po današnjem kursu':['prices in € are approximate, at today\u2019s rate','цены в € примерные, по сегодняшнему курсу'],
 'Približna cijena u eurima po kursu od {d}. Dio plaćate prodavcu u njegovoj valuti, a konačan iznos u eurima određuje vaša banka (kurs i naknada za konverziju).':['Approximate price in euros at the {d} exchange rate. You pay the seller in their currency, and your bank decides the final amount in euros (its rate and conversion fee).','Примерная цена в евро по курсу на {d}. Деталь вы оплачиваете продавцу в его валюте, итоговую сумму в евро определяет ваш банк (его курс и комиссия за конвертацию).'],
@@ -106,7 +106,7 @@ const D2={
 'Tražimo ovaj broj kod prodavaca uživo. Kod prodavaca iz Srbije i EU prvo plaćate nama dostavu i carinu do Crne Gore, zatim se otvara stranica dijela kod prodavca i kupujete ga po njegovoj cijeni. U Crnoj Gori kupujete direktno.':['We look this number up at each seller in real time. For sellers in Serbia and the EU, you first pay us for shipping and customs to Montenegro; then the seller\u2019s page for the part opens and you buy it at their price. In Montenegro you buy directly.','Ищем этот номер у продавцов прямо сейчас. У продавцов из Сербии и ЕС сначала оплачиваете нам доставку и растаможку до Черногории, затем открывается страница детали у продавца, и вы покупаете её по его цене. В Черногории покупаете напрямую.'],
 'Kako kupiti kod prodavca':['How to buy from the seller','Как купить у продавца'],'Kopiraj adresu':['Copy address','Скопировать адрес'],'Kopirano ✓':['Copied ✓','Скопировано ✓'],'Otvori stranicu dijela kod prodavca ↗':['Open this part on the seller\u2019s site ↗','Открыть деталь на сайте продавца ↗'],
 'Prijavite se na sajt prodavca (otvara se u susjednoj kartici). Ako ste već kupovali u toj prodavnici, uđite sa svojim podacima. Ako niste, prvo se registrujte.':['Sign in on the seller\u2019s site (it opens in a new tab). If you\u2019ve bought from this shop before, sign in with your details. If not, register first.','Войдите на сайт продавца (он откроется в соседней вкладке справа). Если вы уже покупали в этом магазине, войдите под своими данными. Если нет, сначала зарегистрируйтесь.'],
-'Vratite se na stranicu ovog dijela. Ako ste je izgubili, ovdje ponovo kliknite „Kupi kod prodavca": ista stranica dijela otvoriće se opet.':['Go back to this part\u2019s page. Lost it? Click \u201cBuy from the seller\u201d here again and the same part page will open.','Вернитесь на страницу этой детали. Если потеряли её, нажмите здесь ещё раз «Купить у продавца»: страница этой детали откроется снова.'],
+'Vratite se na stranicu ovog dijela. Ako ste je izgubili, ovdje ponovo kliknite „Kupi": ista stranica dijela otvoriće se opet.':['Go back to this part\u2019s page. Lost it? Click \u201cBuy\u201d here again and the same part page will open.','Вернитесь на страницу этой детали. Если потеряли её, нажмите здесь ещё раз «Купить»: страница этой детали откроется снова.'],
 'Dodajte dio u korpu.':['Add the part to your cart.','Положите деталь в корзину.'],'Pređite na plaćanje.':['Go to checkout.','Перейдите к оформлению.'],'Pređite na plaćanje i platite narudžbu kod prodavca.':['Go to checkout and pay the seller.','Перейдите к оформлению и оплатите заказ продавцу.'],
 'Izaberite dostavu na adresu i upišite našu adresu za prijem:':['Choose delivery to an address and enter our receiving address:','Выберите доставку по адресу и укажите наш адрес для приёма:'],'Platite narudžbu kod prodavca.':['Pay the seller for your order.','Оплатите заказ продавцу.'],
 'Sačuvajte broj narudžbe koji vam prodavac pokaže, pa kliknite dugme ispod: „Platite dostavu i carinu".':['Note down the order number the seller gives you, then click the button below: \u201cPay for shipping and customs\u201d.','Сохраните номер заказа, который покажет продавец, и нажмите кнопку ниже: «Оплатить доставку и растаможку».'],
@@ -114,9 +114,9 @@ const D2={
 'U prodavnici u Crnoj Gori':['In a shop in Montenegro','В магазине в Черногории'],'Iz Srbije: 3–5 dana':['From Serbia: 3–5 days','Из Сербии: 3–5 дней'],'Iz EU: 7–10 dana':['From the EU: 7–10 days','Из ЕС: 7–10 дней'],
 'Provjeravamo prodavce…':['Checking sellers…','Проверяем продавцов…'],
 'Pretraga kod prodavaca trenutno nije dostupna.':['Seller search isn’t available right now.','Поиск у продавцов сейчас недоступен.'],
-'Kupi kod prodavca ↗':['Buy from the seller ↗','Купить у продавца ↗'],'Cijena kod prodavca':['Seller’s price','Цена продавца'],'Cijena na sajtu prodavca':['Price on the seller’s site','Цена на сайте продавца'],
+'Kupi ↗':['Buy ↗','Купить ↗'],'Cijena kod prodavca':['Seller’s price','Цена продавца'],'Cijena na sajtu prodavca':['Price on the seller’s site','Цена на сайте продавца'],
 'Na stanju kod prodavca':['In stock at the seller','В наличии у продавца'],'Provjeravamo stanje kod prodavca…':['Checking whether the seller has it in stock…','Проверяем наличие у продавца…'],'Upravo provjereno: dio je na stanju kod prodavca.':['Just checked: the seller has this part in stock.','Только что проверили: деталь есть у продавца.'],'Upravo provjereno: prodavac trenutno nema ovaj dio. Ne plaćajte ga, nego nam pišite u čet: naći ćemo vam drugi.':["Just checked: the seller doesn\u2019t have this part right now. Please don\u2019t pay for it. Message us in the chat and we\u2019ll find you another one.",'Только что проверили: сейчас этой детали у продавца нет. Не оплачивайте её, напишите нам в чат, подберём другую.'],'Prodavac ne prikazuje stanje na svom sajtu.':["The seller doesn\u2019t show on their website whether it\u2019s in stock.",'Продавец не показывает наличие на своём сайте.'],'Nema na stanju':['Out of stock','Нет в наличии'],'Bez naše provizije':['No fee from us','Без нашей комиссии'],
-'Tražimo ovaj broj kod prodavaca uživo. „Kupi kod prodavca“ vodi pravo na stranicu tog dijela: tamo ga kupujete po cijeni prodavca. Dostavu i carinu do Crne Gore plaćate nama posebno.':['We look this number up at each seller in real time. “Buy from the seller” takes you straight to that part’s page, where you buy it at the seller’s price. You pay us separately for shipping and customs to Montenegro.','Ищем этот номер у продавцов прямо сейчас. «Купить у продавца» ведёт прямо на страницу этой детали: там вы покупаете её по цене продавца. Доставку и растаможку до Черногории оплачиваете нам отдельно.'],
+'Tražimo ovaj broj kod prodavaca uživo. „Kupi“ vodi pravo na stranicu tog dijela: tamo ga kupujete po cijeni prodavca. Dostavu i carinu do Crne Gore plaćate nama posebno.':['We look this number up at each seller in real time. “Buy” takes you straight to that part’s page, where you buy it at the seller’s price. You pay us separately for shipping and customs to Montenegro.','Ищем этот номер у продавцов прямо сейчас. «Купить» ведёт прямо на страницу этой детали: там вы покупаете её по цене продавца. Доставку и растаможку до Черногории оплачиваете нам отдельно.'],
 'Kod prodavaca koje pretražujemo ovaj broj nije pronađen. Probajte drugo pisanje broja ili nam pišite u čet: potražićemo ga za vas.':['None of the sellers we search automatically has this number. Try writing it differently, or look it up yourself at any of the sellers below.','У продавцов, которых мы проверяем автоматически, этого номера нет. Попробуйте написать номер иначе или поищите его сами у любого продавца ниже.'],'Djelovi za vaše vozilo':['Parts for your car','Детали для вашей машины'],'Svi djelovi':['All parts','Все детали'],
 'U bazi maketa nema ovog broja.':['This number isn\u2019t in the mockup database.','Этого номера нет в базе макета.'],
 'Na pravom sajtu robot provjerava cijenu i stanje kod dobavljača u trenutku pretrage. Ako dio ne pronađe, pišite nam u četu: javimo cijenu i rok, obično isti dan.':['On the real site, prices and stock are checked with suppliers the moment you search. If nothing comes up, message us in the chat and we\u2019ll get back to you with a price and delivery time, usually the same day.','На настоящем сайте цена и наличие проверяются у поставщиков в момент поиска. Если ничего не нашлось, напишите нам в чат: сообщим цену и срок, обычно в тот же день.'],
@@ -266,8 +266,8 @@ function liveRow(o,best,fast){const g=grpOf(o.d),me=g==='me',self=selfShip(o),do
   :me&&meShip(o)!=null?`<span class="pz">≈ ${money(meTot(o),'EUR')}</span><small class="dr"><span>ukupno do vrata</span><b class="dr-h">PRIBLIŽAN OBRAČUN</b><span class="dr-l"><span>Dio:</span> <b>${money(o.eur,'EUR')}</b></span><span class="dr-l"><span>Dostava po Crnoj Gori:</span> <b>${meShip(o)?'≈'+money(meShip(o),'EUR'):'<span>besplatno</span>'}</b></span><span class="dr-d"><span>Približna cijena dostave je uračunata. Tačnu cijenu dostave vidite na sajtu prodavnice pri kupovini.</span></span></small>`
   :me?`<span class="pz">${o.eur==null?'—':'≈ '+money(o.eur,'EUR')}</span><small>${o.eur==null?'<span>Cijena na sajtu prodavnice</span><br>':''}<span class="aon">Dostava nije uračunata u cijenu. Cijenu dostave računa prodavnica po svojim uslovima.</span></small>`
   :`<span class="pz">${o.eur==null?'—':apx(o,'')+money(o.eur,'EUR')}</span><small>${o.eur==null?'Cijena na sajtu prodavca':me?'cijena u prodavnici':o.currency!=='EUR'?`<span>${money(o.price,o.currency)}</span> <span>kod prodavca</span>`:'Cijena kod prodavca'}</small>`}
-    ${Z.dg(o.name)?Z.dgBan():`<a class="btn go-sup" href="${hid?'#':esc(o.url)}" ${hid?'':'target="_blank" rel="noopener"'} data-go="${esc(o.url)}">Kupi kod prodavca${hid?'':' ↗'}</a>`}</div>${open&&!Z.dg(o.name)?guideHtml(o,me,self):''}</article>`}
-/* uputstvo poslije „Kupi kod prodavca": kartica se otvara ovdje, sajt prodavca u novoj kartici */
+    ${Z.dg(o.name)?Z.dgBan():`<a class="btn go-sup" href="${hid?'#':esc(o.url)}" ${hid?'':'target="_blank" rel="noopener"'} data-go="${esc(o.url)}">Kupi${hid?'':' ↗'}</a>`}</div>${open&&!Z.dg(o.name)?guideHtml(o,me,self):''}</article>`}
+/* uputstvo poslije „Kupi": kartica se otvara ovdje, sajt prodavca u novoj kartici */
 const GUIDE=new Set(),WIN={},DET={};
 /* adresa prijema (jedan prevoznik za sve prodavce; prava adresa kad potpišemo ugovor) */
 const PICKUP='RECIG d.o.o. (prijem pošiljki), adresa partnera-prevoznika u Beogradu, biće upisana';
@@ -292,7 +292,7 @@ function stockHtml(o){const x=DET[o.url];
   return '<p class="gstock gs-unk"><span>Prodavac ne prikazuje stanje na svom sajtu.</span></p>'}
 function guideHtml(o,me,self){const gate=gated(o),paid=PAID.has(o.url);loadDet(o);const gone=DET[o.url]&&DET[o.url].stock===false;
   const login='Prijavite se na sajt prodavca (otvara se u susjednoj kartici). Ako ste već kupovali u toj prodavnici, uđite sa svojim podacima. Ako niste, prvo se registrujte.';
-  const back='Vratite se na stranicu ovog dijela. Ako ste je izgubili, ovdje ponovo kliknite „Kupi kod prodavca": ista stranica dijela otvoriće se opet.';
+  const back='Vratite se na stranicu ovog dijela. Ako ste je izgubili, ovdje ponovo kliknite „Kupi": ista stranica dijela otvoriće se opet.';
   const st=me?[login,back,'Dodajte dio u korpu.','Pređite na plaćanje i platite narudžbu kod prodavca.']
     :self?[login,back,'Dodajte dio u korpu.','Pređite na plaćanje, izaberite dostavu u Crnu Goru i upišite svoju adresu.','Platite narudžbu kod prodavca. PDV 21% i carinjenje plaćate kuriru kad vam donese paket.']
     :!Z.OUR_SVC?[login,back,'Dodajte dio u korpu.','Pređite na plaćanje.','__NOCG__','Platite narudžbu kod prodavca.']
@@ -425,7 +425,7 @@ document.addEventListener('click',e=>{
   if(g&&g.closest('#live')){e.preventDefault();const u=g.dataset.go;
     /* prvi klik na kartici: samo otvaramo uputstvo, kupac ostaje kod nas i čita.
        Pregledač ne dozvoljava da nova kartica ostane u pozadini, zato sajt prodavca otvara dugme u uputstvu. */
-    /* „Kupi kod prodavca" u redu samo otvara/zatvara okno, nikad ne vodi kod prodavca */
+    /* „Kupi" u redu samo otvara/zatvara okno, nikad ne vodi kod prodavca */
     if(!g.closest('.guide')){if(GUIDE.has(u)){GUIDE.delete(u);liveDraw();return}GUIDE.add(u);liveDraw();const a=[...document.querySelectorAll('#live .ao-open')].find(x=>x.querySelector('[data-gclose]').dataset.gclose===u);if(a)a.scrollIntoView({block:'nearest',behavior:'smooth'});return}
     /* Srbija/EU bez plaćanja: ne otvaramo prodavca, samo pokažemo uputstvo */
     const it=LIVE.items.find(x=>x.url===u);if(it&&gated(it)&&!PAID.has(u)&&!TEST_UNLOCK){const a=[...document.querySelectorAll('#live .ao-open')].find(x=>x.querySelector('[data-gclose]').dataset.gclose===u);if(a)a.scrollIntoView({block:'nearest',behavior:'smooth'});return}
