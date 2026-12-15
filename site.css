@@ -572,3 +572,10 @@ body.dark .hero-top .h1b,:root[data-theme=dark] .hero-top .h1b{color:#7fa2ff}
 
 /* opasna roba: ne može se naručiti (Igor, 12.12) */
 .dgban{display:inline-grid;place-items:center;min-height:40px;padding:6px 12px;border-radius:8px;border:1.5px solid #c62828;color:#c62828;background:light-dark(#fdecea,#2a1515);font-weight:700;font-size:14px;text-align:center;cursor:help}
+
+/* kompaktne kartice ponuda (Igor 15.12): više kartica na ekranu */
+.ao{padding:10px 14px;gap:12px}.aoh{margin-bottom:3px}.ao h3{font-size:16px;margin:0}.ao .meta{margin-bottom:2px;font-size:13.5px}
+.ao .meta.nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aop{gap:2px}.aop .pz{font-size:22px;line-height:1.1}.aop small{margin-bottom:2px}
+.aop small.dr{gap:0}.aop .dr-h{margin-top:0;font-size:11.5px}.aop .dr-l{margin-top:3px;font-size:12px}.aop .dr-d{font-size:11px;line-height:1.35}
+.aop .btn{min-height:38px;margin-top:4px}.aol{gap:8px}
