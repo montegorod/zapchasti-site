@@ -151,9 +151,17 @@ const SGRP=[['me','U Crnoj Gori','Kupujete direktno u prodavnici. Naša usluga n
 const cardTxt=a=>a?a[L==='ru'?2:L==='me'?0:1]||a[0]:'';
 function supCard(s){const c=s.card;
   return `<dl class="spx-dl">${c.range?`<dt>Ponuda</dt><dd>${esc(cardTxt(c.range))}</dd>`:''}${c.pay?`<dt>Plaćanje</dt><dd>${esc(cardTxt(c.pay))}</dd>`:''}${c.ship?`<dt>Dostava u Crnu Goru</dt><dd>${esc(cardTxt(c.ship))}</dd>`:''}</dl><p class="spx-no">Prema uslovima prodavca, decembar 2026. Tačnu cijenu dostave vidite pri naručivanju.</p>`}
-function allSup(n,onlyLocal,page){const row=(s,g)=>{const has=!!s.tpl&&!!n;return `<li class="sp"><span class="spn"><b>${esc(s.name)}</b><span class="spc">${esc(s.country)}</span>${[...(s.kind||'')].map(k=>`<span class="spk${k==='u'?' spk-u':''}">${KIND[k]}</span>`).join('')}</span>
+function supRow(s,g,n,page){const has=!!s.tpl&&!!n;return `<li class="sp"><span class="spn"><b>${esc(s.name)}</b><span class="spc">${esc(s.country)}</span>${[...(s.kind||'')].map(k=>`<span class="spk${k==='u'?' spk-u':''}">${KIND[k]}</span>`).join('')}</span>
   <span class="spa"><a class="${has?'btn':'ghost'} sp-go" href="${esc(supLink(s,n))}" target="_blank" rel="noopener">${has?'Traži ovaj broj ↗':'Otvori sajt ↗'}</a>${g==='via'&&OUR_SVC?`<button class="ghost paysvc" type="button" data-pay-sup="${esc(s.id)}">Platite dostavu</button>`:''}</span>
-${s.card?`<details class="spx"${page?' open':''}><summary>Plaćanje i dostava</summary>${supCard(s)}</details>`:''}</li>`};
+${s.card?`<details class="spx"${page?' open':''}><summary>Plaćanje i dostava</summary>${supCard(s)}</details>`:''}</li>`}
+/* Mišini provjereni prodavci (imaju karticu „Plaćanje i dostava“) koje još ne pretražujemo uživo: ispod žive pretrage linkovi sa brojem.
+   Ne tvrdimo da imaju dio ni cijenu. Polovni (ECOCAR) ne — prodajemo samo nove. live = id-jevi koje već pretražujemo uživo. Igor/Claude 15.12. */
+function supCheck(n,live){const l=SUP.filter(s=>s.card&&s.kind!=='u'&&!(live&&live.has(s.id))).sort((a,b)=>(b.tpl?1:0)-(a.tpl?1:0)||a.name.localeCompare(b.name));
+  if(!l.length)return '';
+  return `<section class="blk allsup" id="svi"><h2 class="grp">Potražite ovaj broj i kod ovih prodavaca</h2>
+  <p class="bsub">Ove prodavce ne pretražujemo automatski. Klik otvara njihov sajt, gdje sami vidite da li imaju dio i po kojoj cijeni. Svi šalju u Crnu Goru; PDV 21% i carinjenje plaćate kuriru pri preuzimanju.</p>
+  <ul class="spl">${l.map(s=>supRow(s,'dir',n,false)).join('')}</ul></section>`}
+function allSup(n,onlyLocal,page){const row=(s,g)=>supRow(s,g,n,page);
   return `<section class="blk allsup" id="svi">${page?'':`<h2 class="grp">Potražite ovaj broj kod svih dobavljača</h2>
   <p class="bsub">Klik vodi na sajt prodavca, pretraga po broju se otvara odmah. Dio naručujete i plaćate kod prodavca. Ako vam treba pomoć, <a href="#" data-chat>pišite nam u četu</a>.</p>`}
   ${SGRP.filter(([g])=>!onlyLocal||g==='me').map(([g,t,h,f])=>{const l=SUP.filter(f).sort((a,b)=>(page?(b.card?1:0)-(a.card?1:0):0)||(b.tpl?1:0)-(a.tpl?1:0)||b.ok-a.ok||a.name.localeCompare(b.name));return l.length?`<details class="spg"${g==='me'||page?' open':''}><summary><b>${t}</b> · ${l.length}</summary><p class="meta">${h}</p><ul class="spl">${l.map(s=>row(s,g)).join('')}</ul></details>`:''}).join('')}</section>`}
@@ -604,6 +612,8 @@ Object.assign(D,{
 'Naruči kod prodavca ↗':['Order from the seller ↗','Заказать у продавца ↗'],'Platite dostavu i carinu':['Pay for shipping and customs','Оплатить доставку и растаможку'],
 'Platite našu uslugu':['Pay for our service','Оплатить нашу услугу'],'Platite dostavu':['Pay for shipping','Оплатить доставку'],
 'Potražite ovaj broj kod svih dobavljača':['Search for this number at every supplier','Найти этот номер у всех поставщиков'],
+'Potražite ovaj broj i kod ovih prodavaca':['Search for this number at these sellers too','Поищите этот номер и у этих продавцов'],
+'Ove prodavce ne pretražujemo automatski. Klik otvara njihov sajt, gdje sami vidite da li imaju dio i po kojoj cijeni. Svi šalju u Crnu Goru; PDV 21% i carinjenje plaćate kuriru pri preuzimanju.':['We do not search these sellers automatically. The link opens their website, where you can see whether they have the part and at what price. All of them ship to Montenegro; you pay 21% VAT and customs clearance to the courier on delivery.','Этих продавцов мы не ищем автоматически. Ссылка открывает их сайт, где вы сами увидите, есть ли деталь и по какой цене. Все они доставляют в Черногорию; НДС 21% и растаможку вы платите курьеру при получении.'],
 'Klik vodi na sajt prodavca, pretraga po broju se otvara odmah. Dio naručujete i plaćate kod prodavca. Ako vam treba pomoć,':['Each link opens the seller\u2019s website with a search for this number. You order and pay for the part there. If you need a hand,','Ссылка открывает сайт продавца сразу с поиском по номеру. Деталь заказываете и оплачиваете там. Если нужна помощь,'],
 'pišite nam u četu':['message us in the chat','напишите нам в чат'],
 'U Crnoj Gori':['In Montenegro','В Черногории'],'Sami šalju u Crnu Goru':['Ship to Montenegro themselves','Сами возят в Черногорию'],'Dostava preko nas':['Delivery through us','Доставка через нас'],
@@ -762,7 +772,7 @@ function dg(...a){const t=a.filter(Boolean).join(' ');if(!t)return '';for(const 
 const DG_TIP='Opasna roba: prevoznici je ne primaju za Crnu Goru, zato je ne prodajemo.';
 const dgBan=()=>`<span class="dgban" title="${DG_TIP}"><span>Dostava zabranjena</span></span>`;
 Object.assign(D,{'Dostava zabranjena':['Delivery not allowed','Доставка запрещена'],[DG_TIP]:['Hazardous goods: carriers won\u2019t ship this to Montenegro, so we don\u2019t sell it.','Опасный груз: перевозчики не везут его в Черногорию, поэтому мы его не продаём.']});
-return {OUR_SVC,dg,dgBan,DG_TIP,DLV,dlvRange,garage,favBtn,srbShip,RSD,ptot,payCalc,sizeOf,limBadge,limLog,LIM_TXT,TA,trTitle,langUi,bindLang,SRC_CLS,SRC_TXT,goBtn,allSup,pay,offerLink,supLink,SUP,order,offerRow,avail,srcBadge,chips,shopBtn,bindTheme,themeUi,$,esc,norm,isVin,P,byId,price,eur,pkey,bname,products,product,cart,T,F,FX,trX,D,tr,init,chat,chatOpen,openChat:()=>chatOpen(true),icDraw,get L(){return L},setL(x){L=x;trChat()},ui};
+return {OUR_SVC,dg,dgBan,DG_TIP,DLV,dlvRange,garage,favBtn,srbShip,RSD,ptot,payCalc,sizeOf,limBadge,limLog,LIM_TXT,TA,trTitle,langUi,bindLang,SRC_CLS,SRC_TXT,goBtn,allSup,supCheck,pay,offerLink,supLink,SUP,order,offerRow,avail,srcBadge,chips,shopBtn,bindTheme,themeUi,$,esc,norm,isVin,P,byId,price,eur,pkey,bname,products,product,cart,T,F,FX,trX,D,tr,init,chat,chatOpen,openChat:()=>chatOpen(true),icDraw,get L(){return L},setL(x){L=x;trChat()},ui};
 })();
 
 /* „Prijavite grešku": dugme sa bubom na desnoj ivici ekrana, poruka ide na naš server (/feedback). Igor, 10.12. */

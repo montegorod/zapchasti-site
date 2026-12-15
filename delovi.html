@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css?v=20261215w">
+<link rel="stylesheet" href="site.css?v=20261215x">
 </head>
 <body>
 <main class="pg"><div class="wrap pick">
@@ -37,13 +37,13 @@
     <div class="msg" id="msg" role="status" style="margin:12px 0 0;max-width:none"></div>
   </div>
 </div></main>
-<script src="suppliers.js?v=20261215w"></script>
-<script src="catalog.js?v=20261215w"></script>
-<script src="carsvg.js?v=20261215w"></script>
-<script src="models/index.js?v=20261215w"></script>
-<script src="donors.js?v=20261215w"></script>
-<script src="de.js?v=20261215w"></script>
-<script src="common.js?v=20261215w"></script>
+<script src="suppliers.js?v=20261215x"></script>
+<script src="catalog.js?v=20261215x"></script>
+<script src="carsvg.js?v=20261215x"></script>
+<script src="models/index.js?v=20261215x"></script>
+<script src="donors.js?v=20261215x"></script>
+<script src="de.js?v=20261215x"></script>
+<script src="common.js?v=20261215x"></script>
 <script>
 {
 const {$,esc,norm,P,eur,T,FX,price,pkey}=Z;
@@ -364,7 +364,7 @@ function akuBar(){const ks=Object.keys(AK);if(!ks.length)return '';
 const akuNote=h=>h.replace('<div class="aoh">','<div class="aoh"><span class="badge" style="border:1px dashed var(--line);color:var(--mut)">parametri nisu navedeni</span>');
 function liveHtml(){
   /* server ne odgovara ni poslije 3 ponavljanja (ZNET u catalog.js): miran tekst, „Pokušaj ponovo“ i čet umjesto „nije dostupna“. Igor/Claude, 11.12. */
-  if(ZD.down&&!LIVE.items.length&&LIVE.total>=0&&LIVE.done>=LIVE.total)return `<section class="blk"><h2 class="grp">Ponude prodavaca</h2>${ZNET.downHtml()}</section>`;
+  if(ZD.down&&!LIVE.items.length&&LIVE.total>=0&&LIVE.done>=LIVE.total)return `<section class="blk"><h2 class="grp">Ponude prodavaca</h2>${ZNET.downHtml()}</section>`+supBox();
   const ok=k=>{const e=document.querySelector(`[data-s=${k}]`);return !e||e.checked},okF=k=>{const e=document.querySelector(`[data-f=${k}]`);return !e||e.checked};
   for(const o of LIVE.items){o.eur=ZD.eur(o.price,o.currency);o.cmp=selfShip(o)?doorEur(o):grpOf(o.d)==='me'?meTot(o):ourTotal(o)}
   const keep=sameItem(LIVE.items);
@@ -396,7 +396,9 @@ function liveHtml(){
   /* traka pretrage dok prodavci još odgovaraju (Igor, 11.12): krug i traka teku bez prekida i kad se lista ponovo crta */
   const busy=LIVE.total<0||LIVE.done<LIVE.total,pct=LIVE.total>0?Math.round(LIVE.done/LIVE.total*100):3,ph=t=>`animation-delay:-${(Date.now()%t)/1000}s`;
   const prog=busy?`<div class="lprog" role="status" aria-live="polite"><div class="lpic" aria-hidden="true"><span class="lpspin" style="${ph(800)}"></span></div><div class="lpt"><b>Pretraga u toku…</b><span class="lps">Tražimo vaš dio kod prodavaca. Ponude se pojavljuju ispod čim ih nađemo.</span><div class="lpbar"><i style="width:${Math.max(3,pct)}%"><em style="${ph(1400)}"></em></i></div><small>${LIVE.total>0?FX('liveProg',LIVE.done,LIVE.total,pct):'<span>Povezujemo se s prodavcima…</span>'}</small></div></div>`:'';
-  return `<section class="blk"><h2 class="grp">Ponude prodavaca</h2>${prog}${akuBar()}${bar}<p class="meta" style="margin:0 0 12px">${st} · <span>cijene u € su približne, po današnjem kursu</span></p>${l.length?(AKU_ON?(lm.length?`<div class="aol">${lm.map(o=>liveRow(o,best.has(o),fast.has(o))).join('')}</div>`:'')+(lu.length?`<p class="bsub" style="margin:16px 0 10px">Mogu odgovarati, ali prodavac u nazivu nije naveo sve parametre. Provjerite na stranici prodavca.</p><div class="aol">${lu.map(o=>akuNote(liveRow(o,best.has(o),fast.has(o)))).join('')}</div>`:''):(lt.length?`<div class="aol">${lt.map(o=>liveRow(o,best.has(o),fast.has(o))).join('')}</div>`:'')+(lr.length?`<div class="lsep"><span>Ostale ponude koje smo pronašli — možda vam odgovaraju</span><small>${lt.length?'<span>Cijenu dostave do Crne Gore za njih ne znamo, zato nisu u redoslijedu iznad.</span>':'<span>Ponude s poznatom cijenom do vrata nismo našli. Cijenu dostave do Crne Gore za ove ponude ne znamo.</span>'}</small></div><div class="aol">${lr.map(o=>liveRow(o,false,false)).join('')}</div>`:'')):LIVE.done===LIVE.total&&LIVE.total>0?'<div class="empty">Kod prodavaca koje pretražujemo ovaj broj nije pronađen. Probajte drugo pisanje broja ili nam pišite u čet: potražićemo ga za vas.</div>':''}</section>`}
+  return `<section class="blk"><h2 class="grp">Ponude prodavaca</h2>${prog}${akuBar()}${bar}<p class="meta" style="margin:0 0 12px">${st} · <span>cijene u € su približne, po današnjem kursu</span></p>${l.length?(AKU_ON?(lm.length?`<div class="aol">${lm.map(o=>liveRow(o,best.has(o),fast.has(o))).join('')}</div>`:'')+(lu.length?`<p class="bsub" style="margin:16px 0 10px">Mogu odgovarati, ali prodavac u nazivu nije naveo sve parametre. Provjerite na stranici prodavca.</p><div class="aol">${lu.map(o=>akuNote(liveRow(o,best.has(o),fast.has(o)))).join('')}</div>`:''):(lt.length?`<div class="aol">${lt.map(o=>liveRow(o,best.has(o),fast.has(o))).join('')}</div>`:'')+(lr.length?`<div class="lsep"><span>Ostale ponude koje smo pronašli — možda vam odgovaraju</span><small>${lt.length?'<span>Cijenu dostave do Crne Gore za njih ne znamo, zato nisu u redoslijedu iznad.</span>':'<span>Ponude s poznatom cijenom do vrata nismo našli. Cijenu dostave do Crne Gore za ove ponude ne znamo.</span>'}</small></div><div class="aol">${lr.map(o=>liveRow(o,false,false)).join('')}</div>`:'')):LIVE.done===LIVE.total&&LIVE.total>0?'<div class="empty">Kod prodavaca koje pretražujemo ovaj broj nije pronađen. Probajte drugo pisanje broja ili nam pišite u čet: potražićemo ga za vas.</div>':''}</section>`+supBox()}
+/* linkovi na Mišine provjerene prodavce ispod žive pretrage (common.js supCheck); ne za akumulatore (opasna roba) */
+const supBox=()=>AKU_ON||!LIVE.ids?'':Z.supCheck(qs,LIVE.ids);
 function liveDraw(){const b=$('#live');if(!b)return;b.innerHTML=liveHtml();Z.tr(b);Z.trX(b)}
 
 function render(){
@@ -451,6 +453,7 @@ if(mode==='live')ZD.fxReady.then(()=>liveDraw());
 document.addEventListener('zp:paid',e=>{PAID.add(e.detail.key);savePaid();liveDraw()});
 Z.init(D2,render);
 /* pravi katalog: šta je taj broj i koji brojevi analoga postoje (jedan upit, keš na serveru) */
+if(mode==='live')ZD.donors().then(l=>{LIVE.ids=new Set(l);liveDraw()});
 if(mode==='live')ZD.run(qs,(r,done,total)=>{LIVE.total=total;LIVE.done=done;if(r&&r.items)for(const it of r.items)LIVE.items.push({...it,d:r.d});liveDraw()});
 /* katalog se ne pita za broj dijela (Igor, 10.12): katalog = VIN i marka/model, broj = prodavci */
 if(false&&window.ZC&&ZC.on()&&mode==='q'&&qs){const box=$('#catm');box.innerHTML='<p class="meta">Provjeravamo broj u katalogu…</p>';Z.tr(box);

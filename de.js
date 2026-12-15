@@ -249,6 +249,8 @@ window.DE = Object.assign(window.DE || {
 
 /* --- svi dobavljači, obrazac za plaćanje usluge --- */
 'Potražite ovaj broj kod svih dobavljača':'Diese Nummer bei allen Lieferanten suchen',
+'Potražite ovaj broj i kod ovih prodavaca':'Diese Nummer auch bei diesen Händlern suchen',
+'Ove prodavce ne pretražujemo automatski. Klik otvara njihov sajt, gdje sami vidite da li imaju dio i po kojoj cijeni. Svi šalju u Crnu Goru; PDV 21% i carinjenje plaćate kuriru pri preuzimanju.':'Diese Händler durchsuchen wir nicht automatisch. Der Link öffnet ihre Website, dort sehen Sie selbst, ob das Teil verfügbar ist und was es kostet. Alle liefern nach Montenegro; 21 % MwSt. und Verzollung zahlen Sie bei Lieferung an den Kurier.',
 'Klik vodi na sajt prodavca, pretraga po broju se otvara odmah. Dio naručujete i plaćate kod prodavca. Ako vam treba pomoć,':'Jeder Link öffnet die Website des Verkäufers gleich mit der Suche nach dieser Nummer. Bestellt und bezahlt wird das Teil dort. Wenn Sie Hilfe brauchen,',
 'pišite nam u četu':'schreiben Sie uns im Chat',
 'Sami šalju u Crnu Goru':'Liefern selbst nach Montenegro',
