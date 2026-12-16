@@ -61,19 +61,25 @@ window.HOME_STATS = (() => {
   }
   const num = (n, L) => n.toLocaleString(L === 'en' ? 'en-US' : L === 'ru' ? 'ru-RU' : 'de-DE');
 
+  /* oblik riječi po broju (Igor 16.12: „21 магазин, 22 магазина, 25 магазинов“). ru: 1 / 2–4 / 5+ (11–14 → 5+); me: 1 prodavnica, 2–4 prodavnice, 5+ prodavnica (isto pravilo) */
+  function pl(n, L, one, few, many) {
+    const a = Math.abs(n) % 100, b = a % 10;
+    if (a >= 11 && a <= 14) return many;
+    return b === 1 ? one : b >= 2 && b <= 4 ? few : many;
+  }
   const TX = {
     me: { parts: 'pozicija u pretrazi', partsT: (k, t) => `Procjena: zbir kataloga ${k} od ${t} prodavnica. Katalozi se preklapaju, zato je ovo broj pozicija, ne jedinstvenih djelova.`,
-      visits: 'posjeta sajtu', days: 'dana', post: 'Srbija → CG poštom + carinjenje', rs: d => `po Srbiji ${d} dana`,
-      shops: 'prodavnica: Srbija, EU, Crna Gora' },
+      visits: n => `${pl(n, 'me', 'posjeta', 'posjete', 'posjeta')} sajtu`, days: 'dana', post: 'Srbija → CG poštom + carinjenje', rs: d => `po Srbiji ${d} dana`,
+      shops: n => `${pl(n, 'me', 'prodavnica', 'prodavnice', 'prodavnica')}: Srbija, EU, Crna Gora` },
     en: { parts: 'listings to search', partsT: (k, t) => `Estimate: the catalogues of ${k} of our ${t} shops added up. Shops often sell the same parts, so this counts listings, not unique parts.`,
-      visits: 'site visits', days: 'days', post: 'Serbia → Montenegro by post, plus customs', rs: d => `within Serbia: ${d} days`,
-      shops: 'shops in Serbia, the EU and Montenegro' },
+      visits: n => n === 1 ? 'site visit' : 'site visits', days: 'days', post: 'Serbia → Montenegro by post, plus customs', rs: d => `within Serbia: ${d} days`,
+      shops: n => `${n === 1 ? 'shop' : 'shops'} in Serbia, the EU and Montenegro` },
     ru: { parts: 'позиций в поиске', partsT: (k, t) => `Оценка: сумма каталогов ${k} из ${t} магазинов. Каталоги пересекаются, поэтому это число позиций, а не уникальных деталей.`,
-      visits: 'посещений сайта', days: 'дн.', post: 'Сербия → Черногория почтой + растаможка', rs: d => `по Сербии ${d} дн.`,
-      shops: 'магазинов: Сербия, ЕС, Черногория' },
+      visits: n => `${pl(n, 'ru', 'посещение', 'посещения', 'посещений')} сайта`, days: 'дн.', post: 'Сербия → Черногория почтой + растаможка', rs: d => `по Сербии ${d} дн.`,
+      shops: n => `${pl(n, 'ru', 'магазин', 'магазина', 'магазинов')}: Сербия, ЕС, Черногория` },
     de: { parts: 'Angebote in der Suche', partsT: (k, t) => `Schätzung: Kataloge von ${k} unserer ${t} Shops zusammengezählt. Viele Teile gibt es in mehreren Shops, deshalb zählen wir Angebote, nicht einzelne Teile.`,
-      visits: 'Website-Besuche', days: 'Tage', post: 'Serbien → Montenegro per Post, plus Verzollung', rs: d => `innerhalb Serbiens ${d} Tage`,
-      shops: 'Shops in Serbien, der EU und Montenegro' },
+      visits: n => n === 1 ? 'Website-Besuch' : 'Website-Besuche', days: 'Tage', post: 'Serbien → Montenegro per Post, plus Verzollung', rs: d => `innerhalb Serbiens ${d} Tage`,
+      shops: n => `${n === 1 ? 'Shop' : 'Shops'} in Serbien, der EU und Montenegro` },
   };
 
   let ids = null, visits = null;
@@ -83,13 +89,14 @@ window.HOME_STATS = (() => {
     const t = TX[L] || TX.me, Z = window.Z || {};
     const dl = Z.DLV && Z.dlvRange ? { post: Z.dlvRange(Z.DLV.rsme), rs: Z.dlvRange(Z.DLV.rs) } : null;
     let pb = '—', pt = '';
+    const ns = ids ? shops(ids) : null;
     if (ids) { const p = parts(ids), size = window.CATALOG_SIZE || {}, known = ids.filter(id => size[id] && size[id].n != null).length;
       if (p.sum) { pb = '≈ ' + compact(p.sum, L) + (p.partial ? '+' : ''); pt = t.partsT(known, ids.length); } }
     const cells = [
       ['box', pb, t.parts, pt],
-      ['users', visits == null ? '—' : num(visits, L), t.visits, ''],
+      ['users', visits == null ? '—' : num(visits, L), t.visits(visits == null ? 0 : visits), ''],
       ['truck', dl ? `${rng(dl.post)} ${t.days}` : '—', dl ? `${t.post} · ${t.rs(rng(dl.rs))}` : t.post, ''],
-      ['store', ids ? String(shops(ids)) : '—', t.shops, ''],
+      ['store', ns == null ? '—' : String(ns), t.shops(ns == null ? 0 : ns), ''],
     ];
     const e = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     el.innerHTML = cells.map(([i, b, s, tt]) => `<div class="st"${tt ? ` title="${e(tt)}"` : ''}>${svg(i)}<div><b>${e(b)}</b><span>${e(s)}</span></div></div>`).join('');

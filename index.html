@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Parts Panorama · auto djelovi iz cijelog svijeta u Srbiji i Crnoj Gori</title>
+<title>Parts Panorama · auto djelovi iz cijelog svijeta u Crnoj Gori i Srbiji</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Roboto+Condensed:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Roboto+Condensed:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
 <link rel="icon" href="favicon.ico?v=2d" sizes="48x48"><link rel="icon" href="favicon-32.png?v=2d" type="image/png" sizes="32x32"><link rel="icon" href="icon-192.png?v=2d" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=2d">
-<link rel="stylesheet" href="site.css?v=20261216t">
+<link rel="stylesheet" href="site.css?v=20261216u">
 </head>
 <body class="drawbg">
 <script>(function(){var b=new URLSearchParams(location.search).get('bg');try{localStorage.removeItem('zp_bg')}catch(e){}if(b==='blueprint')document.body.classList.add('bg-bp');else if(b!=='old')document.body.classList.add('bg-pencil')})()</script>
@@ -18,7 +18,7 @@
 </div></header>
 
 <section class="hero" id="hero"><div class="wrap">
-  <div class="hero-top"><h1><span class="h1a">Auto djelovi iz cijelog svijeta u Srbiji i Crnoj Gori</span> <span class="h1b">Uporedite cijene na jednom mjestu</span></h1><canvas class="engine3d" aria-hidden="true"></canvas></div>
+  <div class="hero-top"><h1><span class="h1a" id="h1a"><span class="h1l">Auto djelovi</span> <span class="h1l">iz cijelog svijeta</span> <span class="h1l h1pp">u <b class="pp-w">Crnoj Gori</b> i <b class="pp-b">Srbiji</b></span></span> <span class="h1b">Uporedite cijene na jednom mjestu</span></h1><canvas class="engine3d" aria-hidden="true"></canvas></div>
   <label class="srch-lbl" for="q">Broj dijela, OEM broj ili VIN</label>
   <form class="srch" id="srch" role="search">
     <input id="q" aria-label="Pretraga" placeholder="Broj dijela, OEM broj ili VIN (17 znakova)" autocomplete="off">
@@ -52,10 +52,12 @@
 <section class="band" id="kategorije" style="padding-top:0"><div class="wrap">
   <h2>Kategorije bez vezivanja za auto</h2>
   <div class="grid" id="top"></div>
-  <h2 style="margin-top:36px">Grupe djelova</h2>
-  <p class="bsub" style="margin:-6px 0 14px">Iste grupe kao u katalogu vašeg auta. Izaberite grupu, pa marku, model i motor.</p>
-  <div class="grid gcat" id="cats"></div>
-  <div class="cat-need" id="catneed" hidden role="status"></div>
+  <div class="grp-block">
+   <h2 style="margin-top:36px">Grupe djelova</h2>
+   <p class="bsub" style="margin:-6px 0 14px">Iste grupe kao u katalogu vašeg auta. Izaberite grupu, pa marku, model i motor.</p>
+   <div class="grid gcat" id="cats"></div>
+   <div class="cat-need" id="catneed" hidden role="status"></div>
+  </div>
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap">
@@ -99,13 +101,13 @@
   <details class="fg"><summary>Kontakt</summary><div class="fgl"><a href="#" id="chatlink">Pišite nam u četu</a><a href="#">Podgorica, adresa skladišta</a><a href="#">Pon–Pet 8–17, Sub 9–14</a></div></details>
 </div><div class="wrap legal">© Parts Panorama d.o.o., Crna Gora · cijene u eurima sa PDV-om · maket, verzija 4</div></footer>
 
-<script src="catalog.js?v=20261216t"></script>
-<script src="catnames.js?v=20261216t"></script>
-<script src="carsvg.js?v=20261216t"></script>
-<script src="models/index.js?v=20261216t"></script>
-<script src="de.js?v=20261216t"></script>
-<script src="common.js?v=20261216t"></script>
-<script src="stats.js?v=20261216t"></script>
+<script src="catalog.js?v=20261216u"></script>
+<script src="catnames.js?v=20261216u"></script>
+<script src="carsvg.js?v=20261216u"></script>
+<script src="models/index.js?v=20261216u"></script>
+<script src="de.js?v=20261216u"></script>
+<script src="common.js?v=20261216u"></script>
+<script src="stats.js?v=20261216u"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -116,8 +118,8 @@ const D={
 'Broj dijela, OEM broj ili VIN':['Part number, OEM number or VIN','Номер детали, OEM-номер или VIN'],'Pretraži po VIN-u':['Search by VIN','Искать по VIN'],'Narudžba':['Order','Заказ'],'Trap, upravljanje i točkovi':['Axles, steering and wheels','Подвеска, рулевое управление и колёса'],'Klima uređaj':['Air conditioning','Кондиционер'],
 'Kategorije':['Categories','Категории'],'Marke':['Car makes','Марки'],'Za servise':['For garages','Для автосервисов'],'Kontakt':['Contact','Контакты'],
 'Moja garaža':['My garage','Мой гараж'],'Prijava':['Sign in','Войти'],'Korpa · 0':['Cart · 0','Корзина · 0'],
-'Auto djelovi iz cijelog svijeta u Srbiji i Crnoj Gori — uporedite cijene na jednom mjestu':['Car parts from all over the world in Serbia and Montenegro. Compare prices in one place.','Автозапчасти со всего мира в Сербии и Черногории: сравните цены в одном месте'],
-'Auto djelovi iz cijelog svijeta u Srbiji i Crnoj Gori':['Car parts from all over the world in Serbia and Montenegro','Автозапчасти со всего мира в Сербии и Черногории'],'Uporedite cijene na jednom mjestu':['Compare prices in one place','Сравните цены в одном месте'],
+'Auto djelovi iz cijelog svijeta u Crnoj Gori i Srbiji — uporedite cijene na jednom mjestu':['Car parts from all over the world in Montenegro and Serbia. Compare prices in one place.','Автозапчасти со всего мира в Черногории и Сербии: сравните цены в одном месте'],
+'Uporedite cijene na jednom mjestu':['Compare prices in one place','Сравните цены в одном месте'],
 'Broj dijela, OEM broj ili VIN (17 znakova)':['Part number, OEM number or VIN (17 characters)','Номер детали, OEM-номер или VIN (17 символов)'],
 'Pretraži':['Search','Найти'],'Primjer:':['Try:','Например:'],'Gdje je VIN broj?':['Where do I find my VIN?','Где найти VIN?'],
 'djelova u pretrazi':['parts to search','деталей в поиске'],'zadovoljnih kupaca':['happy customers','довольных клиентов'],'3–5 dana':['3–5 days','3–5 дней'],'dostava iz Srbije':['delivery from Serbia','доставка из Сербии'],'12 mjeseci':['12 months','12 месяцев'],'garancija na djelove':['warranty on parts','гарантия на детали'],'prodavnica: Srbija, EU, Crna Gora':['shops in Serbia, the EU and Montenegro','магазинов в Сербии, ЕС и Черногории'],
@@ -178,7 +180,10 @@ const orig=new WeakMap();
 const TA=v=>{if(D[v]||Z.D[v]||L==='me')return T(v);const m=/^(.*?)(\s*\(\d+\))$/.exec(v);return m&&(D[m[1]]||Z.D[m[1]])?T(m[1])+m[2]:v};
 function tr(root){if(!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(!orig.has(n))orig.set(n,n.nodeValue);const o=orig.get(n),k=o.trim();if(!k)continue;if(D[k]||Z.D[k]||L==='me')n.nodeValue=o.replace(k,T(k))}
   for(const el of root.querySelectorAll('[placeholder],[aria-label],[title],optgroup[label]'))for(const a of ['placeholder','aria-label','title','label']){if(!el.hasAttribute(a))continue;const ka='data-o-'+a;if(!el.hasAttribute(ka))el.setAttribute(ka,el.getAttribute(a));el.setAttribute(a,TA(el.getAttribute(ka)))}}
-function I18N(){document.documentElement.lang=L==='me'?'sr-Latn-ME':L;Z.langUi();Z.trTitle();if(typeof drawCats==='function')drawCats();tr(document.body);drawBrands();Z.ui();Z.themeUi();const m=$('#msg');if(m.style.display==='block')m.style.display='none'}
+/* naslov: tri reda; treći (zemlje) slovima i bojama logotipa — Crna Gora kao PARTS, Srbija plavo kao PANORAMA (Igor 16.12) */
+const H1={me:['Auto djelovi','iz cijelog svijeta','u','Crnoj Gori','i','Srbiji'],en:['Car parts','from all over the world','in','Montenegro','and','Serbia'],ru:['Автозапчасти','со всего мира','в','Черногории','и','Сербии'],de:['Autoteile','aus aller Welt','in','Montenegro','und','Serbien']};
+const drawH1=()=>{const h=H1[L]||H1.me,e=Z.esc;$('#h1a').innerHTML=`<span class="h1l">${e(h[0])}</span> <span class="h1l">${e(h[1])}</span> <span class="h1l h1pp">${e(h[2])} <b class="pp-w">${e(h[3])}</b> ${e(h[4])} <b class="pp-b">${e(h[5])}</b></span>`};
+function I18N(){document.documentElement.lang=L==='me'?'sr-Latn-ME':L;Z.langUi();Z.trTitle();if(typeof drawCats==='function')drawCats();tr(document.body);drawH1();drawBrands();Z.ui();Z.themeUi();const m=$('#msg');if(m.style.display==='block')m.style.display='none'}
 Z.bindLang(l=>{L=l;Z.setL(L);try{localStorage.setItem('lang',L)}catch(x){}I18N()});
 
 

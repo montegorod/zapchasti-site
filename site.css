@@ -505,6 +505,14 @@ button.cat{font:inherit;text-align:left;cursor:pointer;color:inherit}
 .hero-top{display:flex;align-items:center;justify-content:center;gap:clamp(16px,3vw,40px);max-width:1040px;margin:0 auto 26px}
 .hero-top h1{margin:0;text-align:center;max-width:none;flex:1 1 auto;line-height:1.08;text-wrap:balance}
 .hero-top .h1a{display:block}
+/* naslov u tri reda; treći red — slova i boje logotipa (Roboto Condensed 700, velika slova): Crna Gora kao PARTS (bijelo / tamno u svijetloj temi), Srbija kao PANORAMA #1076DA. Igor 16.12 */
+.hero-top .h1l{display:block}
+.hero-top .h1pp{font-family:'Roboto Condensed',Archivo,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.005em;font-size:1.12em;line-height:1.05;margin-top:.08em}
+.hero-top .h1pp b{font-weight:700}
+.hero-top .h1pp .pp-w{color:light-dark(#1d2127,#fff)}
+.hero-top .h1pp .pp-b{color:#1076da}
+.hero-top .h1pp{white-space:nowrap}
+@media (max-width:760px){.hero-top .h1pp{font-size:min(1.12em,8.4vw)}}
 .hero-top .h1b{display:block;margin-top:.45em;font-size:.5em;font-weight:600;letter-spacing:.01em;color:var(--acc);text-wrap:balance}
 body.dark .hero-top .h1b,:root[data-theme=dark] .hero-top .h1b{color:#7fa2ff}
 .hero-top canvas.windshield{flex:0 0 auto;width:clamp(200px,28vw,370px);height:auto;aspect-ratio:1247/552;opacity:0;transition:opacity .8s}
@@ -613,3 +621,6 @@ footer .fgl a{display:block}
  #tags{display:none}
  .stats-end .stats{margin-top:0}
 }
+
+/* telefon: blok «Grupe djelova» skriven — predugačak i nečitljiv na malom ekranu (Igor 16.12) */
+@media (max-width:760px){.grp-block{display:none}}
