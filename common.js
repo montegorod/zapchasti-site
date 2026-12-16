@@ -359,6 +359,11 @@ function bindLang(set){const w=document.getElementById('lang');if(!w)return;cons
   document.addEventListener('click',e=>{if(!w.contains(e.target))show(false)});
   document.addEventListener('keydown',e=>{if(e.key==='Escape')show(false)});langUi()}
 function apply(){document.documentElement.lang=L==='me'?'sr-Latn-ME':L;langUi();trTitle();render();tr(document.body);trX(document.body);ui();themeUi()}
+/* brži prelaz: čim se miš zadrži na linku našeg sajta ili ga prst dotakne (logo, meni), stranica se unaprijed učita, pa klik otvara odmah (Igor, 16.12: logo „zatupi"). Samo HTML, ne pokreće skripte. */
+(function(){const done=new Set();const pf=e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target==='_blank'||a.hasAttribute('download'))return;
+  const u=new URL(a.href,location.href);if(u.origin!==location.origin||!/\.html$|\/$/.test(u.pathname))return;u.hash='';const k=u.href;if(k===location.href.split('#')[0]||done.has(k))return;done.add(k);
+  const l=document.createElement('link');l.rel='prefetch';l.href=k;document.head.appendChild(l)};
+  document.addEventListener('mouseover',pf,{passive:true});document.addEventListener('touchstart',pf,{passive:true});document.addEventListener('focusin',pf)})();
 /* init za unutrašnje stranice: ubaci zaglavlje/podnožje/čet, rječnik, crtanje */
 function init(dict,fn){Object.assign(D,dict||{});render=fn||render;
   document.body.insertAdjacentHTML('afterbegin',HDR);document.body.insertAdjacentHTML('beforeend',FTR);chat();
