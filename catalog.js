@@ -57,10 +57,12 @@ window.ZNET = (() => {
         if (gated && r.status === 401 && !regated) {   // propusnica istekla / druga IP adresa: nova pa još jednom
           const j = await r.clone().json().catch(() => null);
           if (j && j.gate) { regated = true; opt = withGate(opt, await gate((opt.headers || {})['X-Zp-Gate'] || '')); r = await fetch(url, { ...opt, cache: 'no-store', ...(ctl ? { signal: ctl.signal } : {}) }); }
+          /* provjera pregledača nije prošla ni drugi put: ne „0 ponuda“, nego poruka s dugmetom „Pokušaj ponovo“ (e.down) */
+          if (r.status === 401) { const k = await r.clone().json().catch(() => null); if (k && k.gate) { report(url, 'gate'); const e = new Error('gate'); e.down = true; e.status = 401; throw e; } }
         }
         if (!again(r.status)) return r;
         st = r.status;
-      } catch (e) { st = e && e.name === 'AbortError' ? 'timeout' : 'network'; }
+      } catch (e) { if (e && e.message === 'gate') throw e; st = e && e.name === 'AbortError' ? 'timeout' : 'network'; }
       finally { if (tm) clearTimeout(tm); }
     }
     report(url, st);
