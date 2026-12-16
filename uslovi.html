@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css?v=20261216i">
+<link rel="stylesheet" href="site.css?v=20261216j">
 <style>
 .us{max-width:880px}
 .us .draft{background:light-dark(#fff4d6,#3a2f10);color:light-dark(#5a4300,#f3dc9b);border:1px solid light-dark(#f0d48a,#5a4a1c);border-radius:10px;padding:10px 14px;font-size:14px;font-weight:600;margin:0 0 18px}
@@ -31,7 +31,7 @@
   <h1>Uslovi kupovine</h1>
   <p class="draft">Nacrt teksta — provjerava pravnik prije objave.</p>
   <nav class="toc" aria-label="Sadržaj">
-    <a href="#dostava">Dostava</a><a href="#placanje">Plaćanje</a><a href="#cijene">Cijene i kurs</a><a href="#povrat">Povrat i reklamacije</a><a href="#pomoc">Pomoć pri izboru</a>
+    <a href="#dostava">Dostava</a><a href="#placanje">Plaćanje</a><a href="#cijene">Cijene i kurs</a><a href="#povrat">Povrat i reklamacije</a><a href="#pomoc">Pomoć pri izboru</a><a href="#koriscenje">Korišćenje sajta</a>
   </nav>
 
   <section class="box" id="dostava">
@@ -97,12 +97,29 @@
     <p>Pomažemo da nađete broj dijela, ali za izbor odgovara kupac: ako dio ne odgovara, ne snosimo odgovornost.</p>
     <p class="mut">Savjet: upišite VIN u pretragu, otvara se katalog vašeg auta i tačni brojevi dijelova.</p>
   </section>
+
+  <section class="box" id="koriscenje">
+    <h2>Korišćenje sajta</h2>
+    <ul>
+      <li>Sadržaj sajta (spisak prodavaca, cijene, obračun dostave, opisi i fotografije) služi za pronalaženje i kupovinu auto djelova, za vas ili za klijente vašeg servisa.</li>
+      <li>Zabranjeno je automatsko preuzimanje podataka sa sajta: roboti, skripte, scraping, masovni upiti našem serveru, kopiranje spiska prodavaca i cijena u druge baze ili na druge sajtove.</li>
+      <li>Spisak prodavaca i puna ponuda vidljivi su samo prijavljenim korisnicima. Nalog je ličan: ne dijelite ga i ne prodajete pristup.</li>
+      <li>Ako primijetimo automatsko preuzimanje podataka ili drugo kršenje ovih pravila, možemo bez upozorenja ograničiti ili zatvoriti pristup sajtu i nalogu.</li>
+      <li>Za saradnju i pristup podacima (API, feed) pišite nam.</li>
+    </ul>
+  </section>
 </div></main>
-<script src="de.js?v=20261216i"></script>
-<script src="common.js?v=20261216i"></script>
+<script src="de.js?v=20261216j"></script>
+<script src="common.js?v=20261216j"></script>
 <script>
 {
 const D2={
+'Korišćenje sajta':['Using this site','Пользование сайтом'],
+'Sadržaj sajta (spisak prodavaca, cijene, obračun dostave, opisi i fotografije) služi za pronalaženje i kupovinu auto djelova, za vas ili za klijente vašeg servisa.':['Everything here — the seller list, prices, delivery estimates, descriptions and photos — is here to help you find and buy car parts, for yourself or for your garage\'s customers.','Всё на сайте (список продавцов, цены, расчёт доставки, описания и фото) нужно, чтобы находить и покупать запчасти: для себя или для клиентов вашего сервиса.'],
+'Zabranjeno je automatsko preuzimanje podataka sa sajta: roboti, skripte, scraping, masovni upiti našem serveru, kopiranje spiska prodavaca i cijena u druge baze ili na druge sajtove.':['Please don\'t collect data from the site automatically: no bots, scripts or scrapers, no mass requests to our server, and no copying our seller list or prices into other databases or websites.','Автоматически собирать данные с сайта нельзя. Это значит: никаких роботов, скриптов и парсеров, массовых запросов к нашему серверу, копирования списка продавцов и цен в другие базы и на другие сайты.'],
+'Spisak prodavaca i puna ponuda vidljivi su samo prijavljenim korisnicima. Nalog je ličan: ne dijelite ga i ne prodajete pristup.':['The full seller list and offer details are only shown to signed-in users. Your account is just for you: don\'t share it or sell access to it.','Полный список продавцов и все детали предложений видны только после входа. Аккаунт личный: не передавайте его и не продавайте доступ.'],
+'Ako primijetimo automatsko preuzimanje podataka ili drugo kršenje ovih pravila, možemo bez upozorenja ograničiti ili zatvoriti pristup sajtu i nalogu.':['If we spot automated collection or other breaches of these rules, we may limit or close your access to the site and your account without notice.','Если заметим автоматический сбор или другое нарушение этих правил, можем без предупреждения ограничить или закрыть доступ к сайту и аккаунту.'],
+'Za saradnju i pristup podacima (API, feed) pišite nam.':['Want to work with our data (API or feed)? Get in touch.','Хотите работать с нашими данными (API или фид)? Напишите нам.'],
 'Cijene i kurs':['Prices and exchange rates','Цены и курс'],
 'Cijene prodavaca iz Srbije i drugih zemalja koje ne koriste euro prikazujemo u eurima, da biste lakše poredili. To je približan iznos po kursu na dan pretrage, označen znakom ≈.':['We show prices from sellers in Serbia and other countries that don\u2019t use the euro in euros, so they\u2019re easier to compare. It\u2019s an approximate amount at the exchange rate on the day you search, marked with ≈.','Цены продавцов из Сербии и других стран без евро мы показываем в евро, чтобы их было проще сравнивать. Это примерная сумма по курсу на день поиска, она отмечена знаком ≈.'],
 'Dio plaćate prodavcu u njegovoj valuti (na primjer u dinarima). Konačan iznos u eurima određuje vaša banka: njen kurs i naknada za konverziju. Može biti malo veći ili manji od prikazanog.':['You pay the seller for the part in their currency (dinars, for example). Your bank decides the final amount in euros, using its own rate and conversion fee, so it may be a little higher or lower than shown.','Деталь вы оплачиваете продавцу в его валюте (например, в динарах). Итоговую сумму в евро определяет ваш банк: его курс и комиссия за конвертацию. Она может быть немного больше или меньше показанной.'],

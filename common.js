@@ -335,7 +335,7 @@ const HDR=`<header class="top"><div class="wrap">
 <div class="sub"><div class="wrap"><form action="delovi.html" role="search" id="hsearch"><input name="q" aria-label="Pretraga" placeholder="Broj dijela, OEM broj ili VIN (17 znakova)" autocomplete="off"><button class="btn" type="submit">Pretraži</button></form><span class="crumbs" id="crumbs"></span></div></div>`;
 const FTR=`<footer id="kontakt"><div class="wrap">
  <div><b>Kupovina</b><a href="uslovi.html#dostava">Isporuka i dostava</a><a href="uslovi.html#placanje">Načini plaćanja</a><a href="uslovi.html#povrat">Povrat i reklamacije</a><a href="uslovi.html#povrat">Garancija</a><a href="dobavljaci.html">Dobavljači</a></div>
- <div><b>Informacije</b><a href="#">O nama</a><a href="#">Uslovi korišćenja</a><a href="#">Politika privatnosti</a><a href="#">Blog i savjeti</a></div>
+ <div><b>Informacije</b><a href="#">O nama</a><a href="uslovi.html#koriscenje">Uslovi korišćenja</a><a href="#">Politika privatnosti</a><a href="#">Blog i savjeti</a></div>
  <div><b>Za firme</b><a href="index.html#servisi">Nalog za servise</a><a href="#">Saradnja</a><a href="#">Veleprodaja</a></div>
  <div><b>Kontakt</b><a href="#" data-chat>Pišite nam u četu</a><a href="#">Podgorica, adresa skladišta</a><a href="#">Pon–Pet 8–17, Sub 9–14</a></div>
 </div><div class="wrap legal">© Parts Panorama d.o.o., Crna Gora · cijene u eurima sa PDV-om · maket, verzija 4</div></footer>`;
