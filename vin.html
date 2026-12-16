@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0e0f11">
 <title>Parts Panorama · Katalog po VIN-u</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
 <link rel="icon" href="favicon.ico?v=2d" sizes="48x48"><link rel="icon" href="favicon-32.png?v=2d" type="image/png" sizes="32x32"><link rel="icon" href="icon-192.png?v=2d" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=2d">
-<link rel="stylesheet" href="site.css?v=20261216v">
+<link rel="stylesheet" href="site.css?v=20261216w">
 <style>
 .vf{display:flex;gap:8px;max-width:640px;margin:0 0 8px}
 .vf input{flex:1;min-height:48px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);padding:0 14px;font-size:18px;letter-spacing:1px;text-transform:uppercase;font-family:ui-monospace,Consolas,monospace}
@@ -57,7 +58,7 @@
 .alist .pzc{display:grid;justify-items:end;align-content:center;gap:1px;white-space:nowrap;text-align:right;min-width:110px}
 .alist .pzc .pz{font:700 17px Archivo,Inter,sans-serif;color:var(--ink)}.alist .pzc .pz small{font:500 13px Inter,sans-serif;color:var(--mut);margin-right:4px}
 .alist .pzc .na{font-size:13px;color:var(--mut)}.alist .pzc .lk{font-size:13px;color:var(--acc)}
-.alist .pzc .wait{font-size:13px;color:var(--mut)}
+.alist .pzc .dgs{color:#c62828;font-size:12px;font-weight:700;text-align:right}.pzc .wait{font-size:13px;color:var(--mut)}
 .cerr{color:light-dark(#a3242c,#f3b1b5)}
 @media(max-width:700px){.sel3{grid-template-columns:1fr}}
 @media(max-width:900px){.carc{grid-template-columns:repeat(2,minmax(0,1fr))}.carc div{border-bottom:1px solid var(--line)}.cat3{grid-template-columns:1fr}}
@@ -79,14 +80,14 @@
   <div id="car"></div>
   <div id="cat"></div>
 </div></main>
-<script src="catalog.js?v=20261216v"></script>
-<script src="carsvg.js?v=20261216v"></script>
-<script src="models/index.js?v=20261216v"></script>
-<script src="donors.js?v=20261216v"></script>
-<script src="catnames.js?v=20261216v"></script>
-<script src="de.js?v=20261216v"></script>
-<script src="common.js?v=20261216v"></script>
-<script src="vinhelp.js?v=20261216v"></script>
+<script src="catalog.js?v=20261216w"></script>
+<script src="carsvg.js?v=20261216w"></script>
+<script src="models/index.js?v=20261216w"></script>
+<script src="donors.js?v=20261216w"></script>
+<script src="catnames.js?v=20261216w"></script>
+<script src="de.js?v=20261216w"></script>
+<script src="common.js?v=20261216w"></script>
+<script src="vinhelp.js?v=20261216w"></script>
 <script>
 {
 const {$,esc,T}=Z;
@@ -148,7 +149,7 @@ $('#cat').addEventListener('mouseover',e=>{const a=e.target.closest('[data-k]');
 $('#cat').addEventListener('mouseout',e=>{const a=e.target.closest('[data-k]');if(a)hl(a.dataset.k,false)});
 
 const D2={
-'Generacija':['Generation','Поколение'],'Model':['Model','Модель'],'Katalog trenutno ne odgovara.':['The catalogue isn\u2019t responding right now.','Каталог сейчас не отвечает.'],'Pišite nam u četu.':['Message us in the chat.','Напишите нам в чат.'],
+'Generacija':['Generation','Поколение'],'Model':['Model','Модель'],'Katalog trenutno ne odgovara.':['The catalogue isn\u2019t responding right now.','Каталог сейчас не отвечает.'],'Samo u prodavnicama u Crnoj Gori':['Only in shops in Montenegro','Только в магазинах Черногории'],'Pišite nam u četu.':['Message us in the chat.','Напишите нам в чат.'],
 'Ili izaberite konkretan dio: tražimo taj broj kod svih dobavljača.':['Or pick a specific part and we\u2019ll search for its number at every supplier.','Или выберите конкретную деталь: найдём её номер у всех поставщиков.'],'Nemate VIN? Izaberite auto':["No VIN to hand? Pick your car",'Нет VIN? Выберите машину'],'Marka…':['Make…','Марка…'],'Model…':['Model…','Модель…'],'Motor…':['Engine…','Двигатель…'],
 'Tražimo auto po VIN-u…':['Looking up your car by VIN…','Ищем машину по VIN…'],'Vaše vozilo':['Your car','Ваша машина'],'Učitavamo grupe djelova…':['Loading part groups…','Загружаем группы деталей…'],
 '← Sve grupe':['← All groups','← Все группы'],'Učitavamo djelove…':['Loading parts…','Загружаем детали…'],'U ovoj grupi katalog nema djelova za vaše vozilo.':['The catalogue has no parts in this group for your car.','В этой группе для вашей машины деталей нет.'],
@@ -245,8 +246,8 @@ async function liveArts(n,btn){$('#lv-cat').querySelectorAll('[data-k]').forEach
   const rank=b=>{const k=TOP.indexOf(String(b).toUpperCase());return k<0?999:k};
   const OEM_MK=/^(VW|VAG|VOLKSWAGEN|AUDI|SKODA|SEAT|CUPRA|OE|OEM|ORIGINAL|BMW|MINI|MERCEDES|DAIMLER|OPEL|GM|FORD|RENAULT|DACIA|PEUGEOT|CITROEN|PSA|STELLANTIS|FIAT|ALFA|LANCIA|TOYOTA|LEXUS|NISSAN|MAZDA|HONDA|HYUNDAI|KIA|VOLVO|MITSUBISHI|SUBARU|SUZUKI|JAGUAR|LAND|PORSCHE|MOPAR|MOTORCRAFT)$/;
   const isOE=b=>OEM_MK.test(String(b||'').toUpperCase().normalize('NFD').replace(/[^A-Z0-9 ]/g,' ').trim().split(/\s+/)[0]||'');
-  /* opasna roba (akumulatori, airbag, zatezači pojaseva…): bez ponuda, „Dostava zabranjena" — Igor, 12.12 */
-  const row=(no,brand,name,id)=>Z.dg(name,n.name)?`<a class="dg" aria-disabled="true" data-no="${esc(no)}"><span class="ph" aria-hidden="true"></span><span><b>${esc(brand)}</b> <span class="num">${esc(no)}</span>${name?'<br>'+cnS(name):''}</span><span class="pzc">${Z.dgBan()}</span></a>`:`<a href="delovi.html?q=${encodeURIComponent(no)}"${id?` data-id="${esc(id)}"`:''} data-no="${esc(no)}"><span class="ph" aria-hidden="true"></span><span><b>${esc(brand)}</b> <span class="num">${esc(no)}</span>${name?'<br>'+cnS(name):''}<span class="oem"></span></span><span class="pzc"><span class="wait">…</span><span class="lk">Sve ponude →</span></span></a>`;
+  /* opasna roba (akumulatori, airbag…): Igor 16.12 — vodi na ponude; kupuje se u prodavnicama u CG, strane ponude ispod uz „ne dostavljamo“ */
+  const row=(no,brand,name,id)=>{const dgx=Z.dg(name,n.name);return `<a href="delovi.html?q=${encodeURIComponent(no)}"${id?` data-id="${esc(id)}"`:''} data-no="${esc(no)}"><span class="ph" aria-hidden="true"></span><span><b>${esc(brand)}</b> <span class="num">${esc(no)}</span>${name?'<br>'+cnS(name):''}<span class="oem"></span></span><span class="pzc">${dgx?'<span class="dgs">Samo u prodavnicama u Crnoj Gori</span>':'<span class="wait">…</span>'}<span class="lk">Sve ponude →</span></span></a>`};
   try{const l=(await ZC.articles(LV.car.vehicle,n.id)).sort((a,b)=>rank(a.brand)-rank(b.brand)||a.brand.localeCompare(b.brand));
     if(!l.length){A.innerHTML='<div class="empty">U ovoj grupi katalog nema djelova za vaše vozilo.</div>';Z.tr(A);return}
     const oe=l.filter(a=>isOE(a.brand)),an=l.filter(a=>!isOE(a.brand));

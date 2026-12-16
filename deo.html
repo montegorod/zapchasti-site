@@ -3,16 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0e0f11">
 <title>Parts Panorama · Ponude za dio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
 <link rel="icon" href="favicon.ico?v=2d" sizes="48x48"><link rel="icon" href="favicon-32.png?v=2d" type="image/png" sizes="32x32"><link rel="icon" href="icon-192.png?v=2d" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=2d">
-<link rel="stylesheet" href="site.css?v=20261216v">
+<link rel="stylesheet" href="site.css?v=20261216w">
 </head>
 <body>
 <main class="pg"><div class="wrap" id="root"></div></main>
-<script src="de.js?v=20261216v"></script>
-<script src="common.js?v=20261216v"></script>
+<script src="de.js?v=20261216w"></script>
+<script src="common.js?v=20261216w"></script>
 <script>
 {
 const {$,esc,P,byId,price,eur,cart,T,FX,pkey}=Z;
@@ -81,7 +82,7 @@ function render(){
     <div class="panel dark"><b>Odgovara li mom autu?</b><p>Provjerite broj dijela u katalogu vašeg auta po VIN-u. Ako niste sigurni, pišite nam u četu. Za izbor dijela odgovara kupac.</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" style="display:inline-grid;place-items:center;text-decoration:none" href="vin.html">Katalog po VIN-u</a><button class="ghost inv" type="button" data-chat>Pišite nam u četu</button></div></div>
   </aside>
-  <section id="ponude"><h2>Ponude</h2><p class="lead">Sve ponude za ovaj dio, od najniže cijene.</p>
+  <section id="ponude"><h2>Ponude</h2><p class="lead">Sve ponude za ovaj dio, od najniže cijene.</p><p class="fitw">Izbor po autu je samo pomoć. Prije kupovine provjerite broj sa starim dijelom ili po VIN-u.</p>
     ${o.map(offer).join('')}
     <p class="meta" style="display:block">Cijena je primjer: dio bez PDV-a zemlje odakle dolazi, dostava do Crne Gore, PDV 21% i carina u Crnoj Gori i naša usluga 12% (najmanje 4 €).</p>
     <p class="meta" style="display:block">Za ponude iz Crne Gore kupujete direktno u prodavnici, po njihovoj cijeni.</p>
