@@ -637,3 +637,12 @@ footer .fgl a{display:block}
 .faq-i summary::after{content:"+";color:var(--acc);font-size:20px;line-height:1}
 .faq-i[open] summary::after{content:"−"}
 .faq-i p{margin:0 0 14px;color:light-dark(#1076da,#3d97ea);line-height:1.55}
+
+/* «Kako stiže vaš dio»: baner-ruta (Gemini, var. 2), 4 kružića trepću redom; telefon — kartice sa slikom (Igor 16.12) */
+.route{position:relative;margin:0 0 12px;border-radius:12px;overflow:hidden;background:#121417;border:1px solid var(--line);line-height:0}
+.route img{display:block;width:100%;height:auto}
+.rdot{position:absolute;width:3.1%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;display:grid;place-items:center;color:#fff;font:700 clamp(10px,1.1vw,14px)/1 Inter,system-ui,sans-serif;text-shadow:0 0 6px #4fb3ff;animation:rpulse 3.6s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes rpulse{0%,30%,100%{box-shadow:0 0 0 0 rgba(79,179,255,0);background:transparent}12%{box-shadow:0 0 18px 6px rgba(79,179,255,.75);background:rgba(120,200,255,.28)}}
+@media (prefers-reduced-motion:reduce){.rdot{animation:none}}
+.step .sti{display:none}
+@media(max-width:760px){.route{display:none}.step{padding:0 0 14px;overflow:hidden}.step .sti{display:block;width:100%;height:auto;aspect-ratio:1;margin:0 0 10px;background:#121417}.step::before{position:absolute;margin:8px;width:26px;height:26px;font-size:13px}.step{position:relative}.step b,.step span{display:block;padding:0 12px}.step b{margin-top:0}}
