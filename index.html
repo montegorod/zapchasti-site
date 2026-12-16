@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Roboto+Condensed:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Roboto+Condensed:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
 <link rel="icon" href="favicon.ico?v=2d" sizes="48x48"><link rel="icon" href="favicon-32.png?v=2d" type="image/png" sizes="32x32"><link rel="icon" href="icon-192.png?v=2d" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=2d">
-<link rel="stylesheet" href="site.css?v=20261217a">
+<link rel="stylesheet" href="site.css?v=20261217b">
 </head>
 <body class="drawbg">
 <script>(function(){var b=new URLSearchParams(location.search).get('bg');try{localStorage.removeItem('zp_bg')}catch(e){}if(b==='blueprint')document.body.classList.add('bg-bp');else if(b!=='old')document.body.classList.add('bg-pencil')})()</script>
@@ -25,7 +25,8 @@
     <input id="q" aria-label="Pretraga" placeholder="Broj dijela, OEM broj ili VIN (17 znakova)" autocomplete="off">
     <button class="btn" type="submit">Pretraži</button>
   </form>
-  <div class="ex"><span class="exl"><span>Primjer:</span> <b>DF4823</b>, <b>1K0615301AA</b>, <b>WVWZZZ1KZAW000000</b></span> <a class="vin" href="#vin">Gdje je VIN broj?</a></div>
+  <div class="ex"><span class="exl"><span>Primjer:</span> <b>DF4823</b>, <b>1K0615301AA</b>, <b>WVWZZZ1KZAW000000</b></span> <a class="vin" href="#vhx" id="vinq" aria-controls="vhx" aria-expanded="false">Gdje je VIN broj?</a></div>
+  <div class="vhx" id="vhx" data-vinbox hidden></div>
   <div class="msg" id="msg" role="status"></div>
   <div class="stats" id="stats"></div>
 </div></section>
@@ -113,13 +114,15 @@
  <details class="fg"><summary>Kontakt</summary><div class="fgl"><a href="#" id="chatlink">Pišite nam u četu</a><a href="mailto:info@partspanorama.com">info@partspanorama.com</a></div></details>
 </div><div class="wrap legal">© 2026 RECIG DOO, Crna Gora</div></footer>
 
-<script src="catalog.js?v=20261217a"></script>
-<script src="catnames.js?v=20261217a"></script>
-<script src="carsvg.js?v=20261217a"></script>
-<script src="models/index.js?v=20261217a"></script>
-<script src="de.js?v=20261217a"></script>
-<script src="common.js?v=20261217a"></script>
-<script src="stats.js?v=20261217a"></script>
+<script src="catalog.js?v=20261217b"></script>
+<script src="catnames.js?v=20261217b"></script>
+<script src="carsvg.js?v=20261217b"></script>
+<script src="models/index.js?v=20261217b"></script>
+<script src="de.js?v=20261217b"></script>
+<script src="common.js?v=20261217b"></script>
+<script src="stats.js?v=20261217b"></script>
+<script src="vinhelp.js?v=20261217b"></script>
+<script>document.getElementById('vinq').addEventListener('click',e=>{e.preventDefault();const b=document.getElementById('vhx'),a=e.currentTarget;b.hidden=!b.hidden;a.setAttribute('aria-expanded',String(!b.hidden))});</script>
 <script>
 {
 const $=s=>document.querySelector(s);

@@ -21,11 +21,13 @@ const H={
   '<b>Fahrzeugschein</b> (Zulassungsbescheinigung Teil I): Feld <b>E</b>.',
   '<b>Montenegrinische Saobraćajna dozvola:</b> meist ebenfalls Feld <b>E</b> (broj šasije).',
   '<b>Am Auto:</b> meist unten an der Windschutzscheibe auf der Fahrerseite oder auf einem Aufkleber im Rahmen der Fahrertür.']}};
-const css='.vhelp{max-width:640px;margin:0 0 12px;font-size:14px}.vhelp summary{cursor:pointer;color:var(--acc);font-weight:600;width:max-content;max-width:100%}.vhelp ul{margin:8px 0 0;padding:10px 14px 10px 30px;background:var(--card);border:1px solid var(--line);border-radius:10px;display:grid;gap:6px;line-height:1.4}';
+const css='.vhelp{max-width:640px;margin:0 0 12px;font-size:14px}.vhelp summary{cursor:pointer;color:var(--acc);font-weight:600;width:max-content;max-width:100%}.vhx{max-width:640px;margin:10px auto 0;font-size:14px;text-align:left}.vhx ul,.vhelp ul{margin:8px 0 0;padding:10px 14px 10px 30px;background:var(--card);border:1px solid var(--line);border-radius:10px;display:grid;gap:6px;line-height:1.4}';
 function lang(){try{return (window.Z&&Z.L)||localStorage.getItem('lang')||'me'}catch(e){return 'me'}}
 function draw(){const t=H[lang()]||H.me;
  for(const el of document.querySelectorAll('[data-vinhelp]')){const d=el.querySelector('details'),open=!!(d&&d.open);
-  el.innerHTML=`<details class="vhelp"${open?' open':''}><summary>${t.s}</summary><ul>${t.p.map(x=>`<li>${x}</li>`).join('')}</ul></details>`}}
+  el.innerHTML=`<details class="vhelp"${open?' open':''}><summary>${t.s}</summary><ul>${t.p.map(x=>`<li>${x}</li>`).join('')}</ul></details>`}
+ /* [data-vinbox]: samo spisak, bez naslova (glavna: otvara se klikom na „Gdje je VIN broj?“) */
+ for(const el of document.querySelectorAll('[data-vinbox]'))el.innerHTML=`<ul>${t.p.map(x=>`<li>${x}</li>`).join('')}</ul>`}
 document.head.insertAdjacentHTML('beforeend',`<style>${css}</style>`);
 draw();
 /* promjena jezika: common.js prvo prevede stranicu, pa mi crtamo svoj tekst */
