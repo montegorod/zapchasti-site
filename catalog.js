@@ -12,14 +12,52 @@ window.ZNET = (() => {
   const WAIT = [1000, 2000, 3000], TIMEOUT = 20000;
   const again = s => s === 408 || s === 429 || s >= 500;
   const sleep = ms => new Promise(r => setTimeout(r, ms));
+  /* Propusnica za pretragu (zaštita od robota, p.4, Igor/Claude 16.12): nevidljivi Cloudflare Turnstile → POST /gate → kratka propusnica
+     (30 min, sessionStorage zp_gate) u zaglavlju X-Zp-Gate. Server bez nje odgovara 401 {gate:1}: uzimamo novu i ponavljamo jednom.
+     Bez TS_KEY, ili kad server kaže off, ili kad Turnstile ne proradi — šaljemo kao prije (server odlučuje). Lokalno — test-ključ Cloudflare. */
+  const TS_KEY = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? '1x00000000000000000000BB' : '0x4AAAAAAGyvINzH2UkbVfBu';   /* Turnstile parts-panorama (invisible), domen montegorod.github.io; za partspanorama.com dodati domen u vidžet */
+  const GATED = /\/(offer|detail|supcheck|search|oem|articles)\?/;
+  const apiBase = () => (window.CATALOG_API || 'https://zapchasti-catalog.monte-gorodnichii.workers.dev').replace(/\/+$/, '');
+  const gRead = () => { try { const j = JSON.parse(sessionStorage.getItem('zp_gate') || 'null'); return j && j.g && j.exp * 1000 > Date.now() + 60000 ? j.g : null; } catch (e) { return null; } };
+  const gSave = j => { try { if (j) sessionStorage.setItem('zp_gate', JSON.stringify(j)); else sessionStorage.removeItem('zp_gate'); } catch (e) { /* */ } };
+  let tsP = null, gP = null;
+  const tsLoad = () => window.turnstile ? Promise.resolve() : (tsP = tsP || new Promise((ok, no) => {
+    const s = document.createElement('script'); s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'; s.async = true;
+    s.onload = ok; s.onerror = () => { tsP = null; no(new Error('ts load')); }; document.head.appendChild(s);
+  }));
+  const tsToken = () => tsLoad().then(() => new Promise((ok, no) => {
+    const d = document.createElement('div'); d.style.cssText = 'position:fixed;left:-9999px;top:0;width:1px;height:1px;overflow:hidden'; document.body.appendChild(d);
+    let id = null, fin = false;
+    const end = (f, x) => { if (fin) return; fin = true; clearTimeout(tm); try { if (id != null) turnstile.remove(id); } catch (e) { /* */ } d.remove(); f(x); };
+    const tm = setTimeout(() => end(no, new Error('ts timeout')), 15000);
+    try { id = turnstile.render(d, { sitekey: TS_KEY, action: 'search', callback: t => end(ok, t), 'error-callback': () => end(no, new Error('ts')), 'timeout-callback': () => end(no, new Error('ts')) }); }
+    catch (e) { end(no, e); }
+  }));
+  /* gate(bad): važeća propusnica; bad = ona koju je server odbio (tada nova, ali samo jedna za sve istovremene upite) */
+  function gate(bad) {
+    if (!TS_KEY) return Promise.resolve(null);
+    { const g = gRead(); if (g && g !== bad) return Promise.resolve(g); }
+    if (gP) return gP;
+    gSave(null);
+    gP = tsToken().then(t => fetch(apiBase() + '/gate', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ t }) }))
+      .then(r => r.json()).then(j => { if (j && j.g) { gSave({ g: j.g, exp: j.exp }); return j.g; } return null; })
+      .catch(() => null).finally(() => { gP = null; });
+    return gP;
+  }
+  const withGate = (opt, g) => g ? { ...opt, headers: { ...(opt.headers || {}), 'X-Zp-Gate': g } } : opt;
   /* get(url, opt): Response (i 4xx, njih ne ponavljamo) ili greška s e.down = true kad server ne odgovara ni poslije 3 ponavljanja */
   async function get(url, opt = {}) {
-    let st = 0;
+    let st = 0, gated = GATED.test(url), regated = false;
+    if (gated) opt = withGate(opt, await gate());
     for (let i = 0; i <= WAIT.length; i++) {
       if (i) await sleep(WAIT[i - 1]);
       const ctl = typeof AbortController === 'function' ? new AbortController() : null, tm = ctl && setTimeout(() => ctl.abort(), TIMEOUT);
       try {
-        const r = await fetch(url, { ...opt, ...(i ? { cache: 'no-store' } : {}), ...(ctl ? { signal: ctl.signal } : {}) });
+        let r = await fetch(url, { ...opt, ...(i ? { cache: 'no-store' } : {}), ...(ctl ? { signal: ctl.signal } : {}) });
+        if (gated && r.status === 401 && !regated) {   // propusnica istekla / druga IP adresa: nova pa još jednom
+          const j = await r.clone().json().catch(() => null);
+          if (j && j.gate) { regated = true; opt = withGate(opt, await gate((opt.headers || {})['X-Zp-Gate'] || '')); r = await fetch(url, { ...opt, cache: 'no-store', ...(ctl ? { signal: ctl.signal } : {}) }); }
+        }
         if (!again(r.status)) return r;
         st = r.status;
       } catch (e) { st = e && e.name === 'AbortError' ? 'timeout' : 'network'; }
