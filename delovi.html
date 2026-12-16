@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
 <link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32"><link rel="icon" href="icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="site.css?v=20261216r">
+<link rel="stylesheet" href="site.css?v=20261216s">
 </head>
 <body>
 <main class="pg"><div class="wrap pick">
@@ -37,12 +37,12 @@
     <div class="msg" id="msg" role="status" style="margin:12px 0 0;max-width:none"></div>
   </div>
 </div></main>
-<script src="catalog.js?v=20261216r"></script>
-<script src="carsvg.js?v=20261216r"></script>
-<script src="models/index.js?v=20261216r"></script>
-<script src="donors.js?v=20261216r"></script>
-<script src="de.js?v=20261216r"></script>
-<script src="common.js?v=20261216r"></script>
+<script src="catalog.js?v=20261216s"></script>
+<script src="carsvg.js?v=20261216s"></script>
+<script src="models/index.js?v=20261216s"></script>
+<script src="donors.js?v=20261216s"></script>
+<script src="de.js?v=20261216s"></script>
+<script src="common.js?v=20261216s"></script>
 <script>
 {
 const {$,esc,norm,P,eur,T,FX,price,pkey}=Z;
@@ -386,7 +386,7 @@ function liveHtml(){
   /* traka pretrage dok prodavci još odgovaraju (Igor, 11.12): krug i traka teku bez prekida i kad se lista ponovo crta */
   const busy=LIVE.total<0||LIVE.done<LIVE.total,pct=LIVE.total>0?Math.round(LIVE.done/LIVE.total*100):3,ph=t=>`animation-delay:-${(Date.now()%t)/1000}s`;
   const prog=busy?`<div class="lprog" role="status" aria-live="polite"><div class="lpic" aria-hidden="true"><span class="lpspin" style="${ph(800)}"></span></div><div class="lpt"><b>Pretraga u toku…</b><span class="lps">Tražimo vaš dio kod prodavaca. Ponude se pojavljuju ispod čim ih nađemo.</span><div class="lpbar"><i style="width:${Math.max(3,pct)}%"><em style="${ph(1400)}"></em></i></div><small>${LIVE.total>0?FX('liveProg',LIVE.done,LIVE.total,pct):'<span>Povezujemo se s prodavcima…</span>'}</small></div></div>`:'';
-  return `<section class="blk"><h2 class="grp">Ponude prodavaca</h2>${prog}${akuBar()}${bar}<p class="meta" style="margin:0 0 12px">${st} · <span>cijene u € su približne, po današnjem kursu</span></p>${l.length?(AKU_ON?(lm.length?`<div class="aol">${lm.map(o=>liveRow(o,best.has(o),fast.has(o))).join('')}</div>`:'')+(lu.length?`<p class="bsub" style="margin:16px 0 10px">Mogu odgovarati, ali prodavac u nazivu nije naveo sve parametre. Provjerite na stranici prodavca.</p><div class="aol">${lu.map(o=>akuNote(liveRow(o,best.has(o),fast.has(o)))).join('')}</div>`:''):(lt.length?`<div class="aol">${lt.map(o=>liveRow(o,best.has(o),fast.has(o))).join('')}</div>`:'')+(lr.length?`<div class="lsep"><span>Ostale ponude koje smo pronašli — možda vam odgovaraju</span><small>${lt.length?'<span>Cijenu dostave do Crne Gore za njih ne znamo, zato nisu u redoslijedu iznad.</span>':'<span>Ponude s poznatom cijenom do vrata nismo našli. Cijenu dostave do Crne Gore za ove ponude ne znamo.</span>'}</small></div><div class="aol">${lr.map(o=>liveRow(o,false,false)).join('')}</div>`:'')):LIVE.done===LIVE.total&&LIVE.total>0?'<div class="empty">Kod prodavaca koje pretražujemo ovaj broj nije pronađen. Probajte drugo pisanje broja ili nam pišite u čet: potražićemo ga za vas.</div>':''}</section>`+supBox()}
+  return `<section class="blk"><h2 class="grp">Ponude prodavaca</h2>${prog}${akuBar()}${bar}<p class="meta" style="margin:0 0 12px"><span>${st}</span> · <span>cijene u € su približne, po današnjem kursu</span></p>${l.length?(AKU_ON?(lm.length?`<div class="aol">${lm.map(o=>liveRow(o,best.has(o),fast.has(o))).join('')}</div>`:'')+(lu.length?`<p class="bsub" style="margin:16px 0 10px">Mogu odgovarati, ali prodavac u nazivu nije naveo sve parametre. Provjerite na stranici prodavca.</p><div class="aol">${lu.map(o=>akuNote(liveRow(o,best.has(o),fast.has(o)))).join('')}</div>`:''):(lt.length?`<div class="aol">${lt.map(o=>liveRow(o,best.has(o),fast.has(o))).join('')}</div>`:'')+(lr.length?`<div class="lsep"><span>Ostale ponude koje smo pronašli — možda vam odgovaraju</span><small>${lt.length?'<span>Cijenu dostave do Crne Gore za njih ne znamo, zato nisu u redoslijedu iznad.</span>':'<span>Ponude s poznatom cijenom do vrata nismo našli. Cijenu dostave do Crne Gore za ove ponude ne znamo.</span>'}</small></div><div class="aol">${lr.map(o=>liveRow(o,false,false)).join('')}</div>`:'')):LIVE.done===LIVE.total&&LIVE.total>0?'<div class="empty">Kod prodavaca koje pretražujemo ovaj broj nije pronađen. Probajte drugo pisanje broja ili nam pišite u čet: potražićemo ga za vas.</div>':''}</section>`+supBox()}
 /* linkovi na Mišine provjerene prodavce ispod žive pretrage (common.js supCheck); ne za akumulatore (opasna roba) */
 /* od 16.12 spisak daje server (/supcheck): prijavljenom gotovi linkovi, gostu samo broj prodavaca i poziv na prijavu */
 let SUPCHK=null;

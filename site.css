@@ -580,3 +580,36 @@ body.dark .hero-top .h1b,:root[data-theme=dark] .hero-top .h1b{color:#7fa2ff}
 .aop small.dr{gap:0}.aop .dr-h{margin-top:0;font-size:11.5px}.aop .dr-l{margin-top:3px;font-size:12px}.aop .dr-d{font-size:11px;line-height:1.35}
 .aop .btn{min-height:38px;margin-top:4px}.aol{gap:8px}
 .aop .dr-in b{float:none}
+
+/* ===== Шапка без «EUR €», меню языка и сворачиваемый подвал на телефоне (Миша 16.12, п.1, 7) ===== */
+footer details.fg>summary{color:#fff;display:block;margin-bottom:8px;font-weight:700;list-style:none;cursor:default}
+footer details.fg>summary::-webkit-details-marker{display:none}
+footer .fgl a{display:block}
+@media (max-width:760px){
+ /* меню языка открывается от левого края кнопки и не выходит за экран */
+ .lmenu{left:0;right:auto;min-width:min(190px,calc(100vw - 24px));max-width:calc(100vw - 24px)}
+ .lmenu button{min-height:44px!important;justify-content:flex-start!important;padding:0 12px!important}
+}
+@media (max-width:600px){
+ footer .wrap:not(.legal){gap:0;padding-top:12px;padding-bottom:16px}
+ footer details.fg{border-bottom:1px solid #2c3036}
+ footer details.fg>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;margin:0;padding:4px 0;cursor:pointer;font-size:15px;-webkit-tap-highlight-color:transparent}
+ footer details.fg>summary::after{content:"";width:9px;height:9px;border-right:2px solid #c8ccd3;border-bottom:2px solid #c8ccd3;transform:translateY(-3px) rotate(45deg);transition:transform .2s;flex-shrink:0;margin-right:4px}
+ footer details.fg[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
+ footer details.fg>summary:focus-visible{outline:2px solid #5b8cff;outline-offset:2px}
+ footer .fgl{padding:0 0 12px}
+ footer .fgl a{padding:9px 0;min-height:40px;box-sizing:border-box}
+}
+/* Mobilna početna (Mihailo 16.12, t.3–5), Igor/Claude:
+   t.3 polje pretrage uočljivo: vidljiva oznaka iznad, polje sa okvirom i kontrastnom podlogom;
+   t.5 red brzih oznaka (#tags) ispod filtera na telefonu sakriven; t.4 #stats se na telefonu seli u #statsend (JS u index.html) */
+.srch-lbl{display:none}
+@media (max-width:760px){
+ .srch-lbl{display:block;max-width:860px;margin:4px auto 6px;font-size:14px;font-weight:600;color:var(--ink);text-align:left;padding-left:2px}
+ .srch{border:2px solid var(--acc);scroll-margin-top:40px}
+ .srch input{background:var(--bg);border:1px solid var(--line);border-radius:8px;scroll-margin-top:72px}
+ .srch input:focus{border-color:var(--acc)}
+ .srch input::placeholder{color:var(--mut);opacity:1}
+ #tags{display:none}
+ .stats-end .stats{margin-top:0}
+}

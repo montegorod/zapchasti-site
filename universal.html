@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
 <link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32"><link rel="icon" href="icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="site.css?v=20261216r">
+<link rel="stylesheet" href="site.css?v=20261216s">
 <style>
 /* Kategorije bez vezivanja za auto: ulja, akumulatori, kuke, sijalice, univerzalni djelovi, alati. Filteri po uzoru na ProdajaDelova.rs. Igor/Claude, 11.12. */
 .un{max-width:1100px}
@@ -46,8 +46,8 @@
   <nav class="tabs" id="tabs" aria-label="Kategorije"></nav>
   <section class="box" id="box"></section>
 </div></main>
-<script src="de.js?v=20261216r"></script>
-<script src="common.js?v=20261216r"></script>
+<script src="de.js?v=20261216s"></script>
+<script src="common.js?v=20261216s"></script>
 <script>
 {
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -100,7 +100,7 @@ function render(){const c=Z.$('#crumbs');if(c)c.innerHTML='<a href="index.html">
   V={};if(c0.f)for(const f of c0.f)if(f[4]&&f[4].def)V[f[0]]=f[4].def;upd();Z.tr($('#box'));Z.tr($('#tabs'))}
 /* akumulator odozgo, polovi prema kupcu; r=1: plus desno (D+), r=0: plus lijevo (L+) */
 function polSvg(r){const p=r?66:22,m=r?22:66;return `<svg viewBox="0 0 96 60" width="96" height="60" aria-hidden="true"><rect x="4" y="6" width="88" height="48" rx="5" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="${m+4}" cy="40" r="8" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M${m} 40h8" stroke="currentColor" stroke-width="2.5"/><circle cx="${p+4}" cy="40" r="8" fill="#a3242c"/><path d="M${p} 40h8M${p+4} 36v8" stroke="#fff" stroke-width="2.5"/></svg>`}
-function upd(){const q=C[k].q(V).trim();$('#go').disabled=!q;$('#qv').textContent=q?'Upit: '+q:'Izaberite bar jednu osobinu.';Z.tr($('#qv'))}
+function upd(){const q=C[k].q(V).trim();$('#go').disabled=!q;$('#qv').innerHTML=q?'<span>Upit:</span> '+esc(q):'Izaberite bar jednu osobinu.';Z.tr($('#qv'))}
 document.addEventListener('change',e=>{const f=e.target.closest('[data-f]');if(f){V[f.dataset.f]=f.value;upd()}});
 document.addEventListener('input',e=>{const f=e.target.closest('input[data-f]');if(f){V[f.dataset.f]=f.value.trim();upd()}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-chip]');if(b){for(const x of document.querySelectorAll('[data-chip]'))x.setAttribute('aria-pressed',x===b);V.chip=b.dataset.chip;upd();return}
@@ -108,6 +108,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-chip]');if
   if(e.target.closest('[data-chatopen]')){e.preventDefault();Z.openChat();return}
   if(e.target.closest('#go')){const q=C[k].q(V).trim();if(q)location.href='delovi.html?'+new URLSearchParams({q,t:C[k].n,...(C[k].p?C[k].p(V):{})})}});
 const D2={
+/* opisi kategorija (Mihailo 16.12, t.6) */
+'Skidajuća':['Detachable','Съёмный'],'Vertikalno skidajuća':['Vertically detachable','Вертикально-съёмный'],'Sklopiva (električna)':['Swivelling (electric)','Складной (электрический)'],'Na primjer: VW Golf 7':['For example: VW Golf 7','Например: VW Golf 7'],'Obična (signalna)':['Standard (signal)','Обычная (сигнальная)'],'Žmigavac i stop':['Indicators and brake lights','Поворотники и стоп-сигналы'],'Šrafovi i matice točka':['Wheel bolts and nuts','Колёсные болты и гайки'],'Šelne za crijeva':['Hose clamps','Хомуты для шлангов'],'Audio uređaji':['Car audio','Автоаудио'],'Alat i garažna oprema':['Tools and garage equipment','Инструмент и гаражное оборудование'],'Rezanje, bušenje i brušenje':['Cutting, drilling and grinding','Резка, сверление и шлифовка'],'Upit:':['Search:','Запрос:'],
+'Motorna i ulja za mjenjač, antifriz, kočiona tečnost i hemija. Izaberite viskozitet, proizvođača i pakovanje.':['Engine and gearbox oils, antifreeze, brake fluid and car care products. Choose the viscosity, brand and pack size.','Моторные и трансмиссионные масла, антифриз, тормозная жидкость и автохимия. Выберите вязкость, производителя и объём.'],'Kuke i elektro-setovi za prikolicu. Tačan model zavisi od auta: upišite marku i model, pomoći ćemo da izaberete.':['Tow bars and trailer wiring kits. The exact model depends on your car: tell us the make and model and we’ll help you choose.','Фаркопы и электрокомплекты для прицепа. Точная модель зависит от машины: укажите марку и модель, и мы поможем выбрать.'],'Halogene, LED i ksenon sijalice. Izaberite vrstu i grlo: grlo piše na staroj sijalici (H4, H7, W5W…).':['Halogen, LED and xenon bulbs. Choose the type and socket: the socket is printed on the old bulb (H4, H7, W5W…).','Галогенные, LED и ксеноновые лампы. Выберите тип и цоколь: цоколь указан на старой лампе (H4, H7, W5W…).'],'Oprema i djelovi koji odgovaraju svakom autu.':['Gear and parts that fit any car.','Оснащение и детали, которые подходят к любой машине.'],'Ručni i električni alat, oprema za garažu i radionicu.':['Hand and power tools, garage and workshop equipment.','Ручной и электроинструмент, оборудование для гаража и мастерской.'],
 'Kategorije bez vezivanja za auto':['Parts that fit any car','Категории без привязки к авто'],
 'Ulja, sijalice, kuke, alat i oprema: izaberite osobine, a mi tražimo kod svih naših prodavaca.':['Oils, bulbs, tow bars, tools and gear. Pick what you need and we’ll check all our sellers for you.','Масла, лампы, фаркопы, инструмент и оборудование: выберите характеристики, а мы поищем у всех наших продавцов.'],
 'Ulja i tečnosti':['Oils and fluids','Масла и жидкости'],'Akumulatori':['Car batteries','Аккумуляторы'],'Kuke za vuču':['Tow bars','Фаркопы'],'Sijalice':['Bulbs','Лампы'],'Univerzalni djelovi':['Universal parts','Универсальные детали'],'Alati i oprema':['Tools and equipment','Инструменты и оборудование'],
@@ -135,6 +138,7 @@ const D2={
 'Upit: ':['Search: ','Запрос: '],'Početna':['Home','Главная']};
 /* DE za filtere ove stranice (11.12); ostaje ovdje da ne diramo de.js dok ga mijenjaju drugi */
 Object.assign(window.DE=window.DE||{},{
+'Skidajuća':'Abnehmbar','Vertikalno skidajuća':'Vertikal abnehmbar','Sklopiva (električna)':'Schwenkbar (elektrisch)','Na primjer: VW Golf 7':'Zum Beispiel: VW Golf 7','Obična (signalna)':'Standard (Signallampe)','Žmigavac i stop':'Blinker und Bremslicht','Šrafovi i matice točka':'Radschrauben und -muttern','Šelne za crijeva':'Schlauchschellen','Audio uređaji':'Autoradio und Audio','Alat i garažna oprema':'Werkzeug und Garagenausstattung','Rezanje, bušenje i brušenje':'Schneiden, Bohren und Schleifen','Upit:':'Suche:',
 'Svejedno':'Egal','Traži kod prodavaca':'Bei Verkäufern suchen','Izaberite bar jednu osobinu.':'Wählen Sie mindestens eine Eigenschaft.',
 'Kapacitet (Ah)':'Kapazität (Ah)','Broj sa „Ah“ na naljepnici. Može isti ili malo veći.':'Die Zahl mit „Ah“ auf dem Etikett. Gleich oder etwas höher ist in Ordnung.',
 'Akumulator se bira po naponu, kapacitetu, poziciji plusa i dimenzijama. Sve to piše na naljepnici starog akumulatora.':'Eine Batterie wählt man nach Spannung, Kapazität, Lage des Pluspols und Größe. All das steht auf dem Etikett der alten Batterie.',

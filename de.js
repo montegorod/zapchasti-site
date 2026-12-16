@@ -54,6 +54,14 @@ window.DE = Object.assign(window.DE || {
 'Glavni meni':'Hauptmenü',
 'Pretraga':'Suche',
 'Broj dijela, OEM broj ili VIN (17 znakova)':'Teilenummer, OEM-Nummer oder VIN (17 Zeichen)',
+'Broj dijela, OEM broj ili VIN':'Teilenummer, OEM-Nummer oder VIN',
+'Da bismo pokazali tačne djelove, izaberite marku, model i motor vašeg auta ili upišite VIN.':'Damit wir passende Teile zeigen können, wählen Sie Marke, Modell und Motor Ihres Autos oder geben Sie die VIN ein.',
+'Izaberi auto':'Auto wählen',
+'Motorna i ulja za mjenjač, antifriz, kočiona tečnost i hemija. Izaberite viskozitet, proizvođača i pakovanje.':'Motor- und Getriebeöle, Frostschutz, Bremsflüssigkeit und Autochemie. Wählen Sie Viskosität, Hersteller und Gebindegröße.',
+'Kuke i elektro-setovi za prikolicu. Tačan model zavisi od auta: upišite marku i model, pomoći ćemo da izaberete.':'Anhängerkupplungen und Elektrosätze für den Anhänger. Das genaue Modell hängt vom Auto ab: Nennen Sie Marke und Modell, wir helfen bei der Auswahl.',
+'Halogene, LED i ksenon sijalice. Izaberite vrstu i grlo: grlo piše na staroj sijalici (H4, H7, W5W…).':'Halogen-, LED- und Xenonlampen. Wählen Sie Art und Sockel: Der Sockel steht auf der alten Lampe (H4, H7, W5W…).',
+'Oprema i djelovi koji odgovaraju svakom autu.':'Zubehör und Teile, die zu jedem Auto passen.',
+'Ručni i električni alat, oprema za garažu i radionicu.':'Hand- und Elektrowerkzeuge, Ausrüstung für Garage und Werkstatt.',
 'Pretraži':'Suchen',
 'Maket: brojevi dijelova, dobavljači i cijene su primjer, ne pravi podaci.':'Demo: Teilenummern, Lieferanten und Preise sind nur Beispiele, keine echten Daten.',
 'Kupovina':'Einkaufen',
@@ -280,8 +288,8 @@ window.DE = Object.assign(window.DE || {
 
 /* --- početna (index.html) --- */
 'Korpa · 0':'Warenkorb · 0',
-'Auto djelovi iz Srbije, EU i Crne Gore — uporedite cijene na jednom mjestu':'Autoteile aus Serbien, der EU und Montenegro: alle Preise auf einen Blick',
-'Auto djelovi iz Srbije, EU i Crne Gore':'Autoteile aus Serbien, der EU und Montenegro','Uporedite cijene na jednom mjestu':'Alle Preise auf einen Blick',
+'Auto djelovi iz cijelog svijeta u Srbiji i Crnoj Gori — uporedite cijene na jednom mjestu':'Autoteile aus aller Welt in Serbien und Montenegro: alle Preise auf einen Blick',
+'Auto djelovi iz cijelog svijeta u Srbiji i Crnoj Gori':'Autoteile aus aller Welt in Serbien und Montenegro','Uporedite cijene na jednom mjestu':'Alle Preise auf einen Blick',
 'Primjer:':'Beispiel:',
 'Gdje je VIN broj?':'Wo finde ich die VIN?',
 'djelova u pretrazi':'Teile in der Suche',
@@ -627,7 +635,7 @@ window.XDE = Object.assign(window.XDE || {}, {
 /* Dodato pri provjeri jezika (10.12): naslovi kartica, atributi, ostaci bez prevoda. */
 Object.assign(window.DE, {
 'Jezik':'Sprache','Količina':'Menge','Model':'Modell','Sve marke':'Alle Marken','Vaše vozilo':'Ihr Fahrzeug','Izaberite karoseriju':'Karosserie wählen','Ove marke nema u katalogu':'Diese Marke ist nicht im Katalog',
-'Maket početne stranice':'Autoteile aus Serbien, der EU und Montenegro (Demo)','Maket: rezultati pretrage':'Suchergebnisse (Demo)','Maket: ponude za dio':'Angebote für dieses Teil (Demo)',
+'Maket početne stranice':'Autoteile aus aller Welt in Serbien und Montenegro (Demo)','Maket: rezultati pretrage':'Suchergebnisse (Demo)','Maket: ponude za dio':'Angebote für dieses Teil (Demo)',
 'Maket: korpa i narudžba':'Warenkorb und Bestellung (Demo)','Maket: uslovi kupovine':'Kaufbedingungen (Demo)','Maket: katalog po VIN-u':'Teile nach VIN finden (Demo)',
 'npr. ND-100144':'z. B. ND-100144','Marko, +382 6x xxx xxx':'Marko, +382 6x xxx xxx','PaySpot — test':'PaySpot (Test)',
 'Model A (primjer)':'Modell A (Beispiel)','Model B (primjer)':'Modell B (Beispiel)','Motor 1':'Motor 1',
