@@ -335,7 +335,7 @@ const HDR=`<header class="top"><div class="wrap">
 <div class="sub"><div class="wrap"><form action="delovi.html" role="search" id="hsearch"><input name="q" aria-label="Pretraga" placeholder="Broj dijela, OEM broj ili VIN (17 znakova)" autocomplete="off"><button class="btn" type="submit">Pretraži</button></form><span class="crumbs" id="crumbs"></span></div></div>`;
 const FTR=`<footer id="kontakt"><div class="wrap">
  <div><b>Kupovina</b><a href="uslovi.html#dostava">Isporuka i dostava</a><a href="uslovi.html#placanje">Načini plaćanja</a><a href="uslovi.html#povrat">Povrat i reklamacije</a><a href="uslovi.html#povrat">Garancija</a><a href="dobavljaci.html">Dobavljači</a></div>
- <div><b>Informacije</b><a href="#">O nama</a><a href="uslovi.html#koriscenje">Uslovi korišćenja</a><a href="#">Politika privatnosti</a><a href="#">Blog i savjeti</a></div>
+ <div><b>Informacije</b><a href="#">O nama</a><a href="uslovi.html#koriscenje">Uslovi korišćenja</a><a href="uslovi.html#privatnost">Politika privatnosti</a><a href="#">Blog i savjeti</a></div>
  <div><b>Za firme</b><a href="index.html#servisi">Nalog za servise</a><a href="#">Saradnja</a><a href="#">Veleprodaja</a></div>
  <div><b>Kontakt</b><a href="#" data-chat>Pišite nam u četu</a><a href="#">Podgorica, adresa skladišta</a><a href="#">Pon–Pet 8–17, Sub 9–14</a></div>
 </div><div class="wrap legal">© Parts Panorama d.o.o., Crna Gora · cijene u eurima sa PDV-om · maket, verzija 4</div></footer>`;
@@ -833,3 +833,8 @@ chk();setInterval(function(){if(!document.hidden)chk()},60000)})();
 
 /* Dva loga za poređenje (Igor 11.12): ?logo=old — stari detaljni znak, inače novi jednostavni. Bira se samo na toj stranici. */
 (function(){if(new URLSearchParams(location.search).get('logo')!=='old')return;var go=function(){document.querySelectorAll('img.brand-logo').forEach(function(i){i.src=i.classList.contains('lt')?'logo-header-line-light.webp':'logo-header-line.webp'})};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();
+
+/* Zaglavlje: prijavljenom ne pokazuj „Prijava" (Igor 16.12, poslije Google prijave). garaza.html zove hdrAcc() posle prijave/odjave. */
+function hdrAcc(){var on=false;try{on=!!localStorage.getItem('zp_sess')}catch(e){}
+  document.querySelectorAll('.tl a[href="garaza.html#prijava"]').forEach(function(a){a.style.display=on?'none':''})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(hdrAcc,0)});else setTimeout(hdrAcc,0);

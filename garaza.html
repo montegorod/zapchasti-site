@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css?v=20261216n">
+<link rel="stylesheet" href="site.css?v=20261216o">
 <style>
 /* Moja garaža = lični nalog. Od 12.12: pravi nalozi na serveru (catalog-proxy, /acct/*), prijava lozinkom ili ključem za pristup
    (otisak prsta / Face ID), firme po PIB-u, auta iz kataloga ili po VIN-u. Igor/Claude. Opis servera: site/catalog-proxy/ACCOUNTS.md */
@@ -109,10 +109,10 @@
     <div class="lst" id="favs"></div>
   </section>
 </div></main>
-<script src="catalog.js?v=20261216n"></script>
-<script src="de.js?v=20261216n"></script>
-<script src="common.js?v=20261216n"></script>
-<script src="vinhelp.js?v=20261216n"></script>
+<script src="catalog.js?v=20261216o"></script>
+<script src="de.js?v=20261216o"></script>
+<script src="common.js?v=20261216o"></script>
+<script src="vinhelp.js?v=20261216o"></script>
 <script>
 {
 /* za lokalnu provjeru: localStorage.zpDevApi = 'http://localhost:8772' → nalozi i katalog idu na lokalni server (site/catalog-proxy/dev-server.mjs) */
@@ -195,7 +195,7 @@ function meHtml(){const a=ME,f=a.firma,nm=f?f.name:[a.ime,a.prezime].join(' ');
      <button class="btn" type="button" id="pk-add">Uključi prijavu otiskom prsta / Face ID</button> <small class="fe" id="e-pk" aria-live="polite"></small></div>`;
   return `<h2>Moj nalog</h2><div class="who"><div class="wn"><b>${esc(nm)}</b>${f?`<small>${esc([a.ime,a.prezime].join(' '))}</small>`:''}<small>${esc([a.email,a.tel&&fmtTel(a.tel)].filter(Boolean).join(' · '))}</small>${f?`<small>PIB ${esc(f.pib)}${f.address||f.city?' · '+esc([f.address,f.city].filter(Boolean).join(', ')):''}</small>`:''}</div>
    <span class="badge b-acc">${f?'Nalog za firmu':'Lični nalog'}</span><button class="ghost" type="button" id="logout">Odjava</button></div>${pk}`}
-function drawAcc(){const el=$('#acc');
+function drawAcc(){if(window.hdrAcc)hdrAcc();const el=$('#acc');
   el.innerHTML=STATE==='loading'?'<p class="gmut">Učitavanje…</p>':STATE==='down'?`<h2>Moj nalog</h2><p class="ferr">${esc(msg('network'))}</p><button class="ghost" type="button" id="retry">Pokušaj ponovo</button>`:ME?meHtml():outHtml();
   Z.tr(el);$('#c-guest').hidden=!!ME||STATE==='loading';if(!ME&&STATE!=='loading'&&STATE!=='down')gMount()}
 /* ---------- prijava preko Google-a (Google Identity Services → POST /acct/google), Igor/Claude 16.12 ---------- */
