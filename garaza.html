@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css?v=20261216l">
+<link rel="stylesheet" href="site.css?v=20261216m">
 <style>
 /* Moja garaža = lični nalog. Od 12.12: pravi nalozi na serveru (catalog-proxy, /acct/*), prijava lozinkom ili ključem za pristup
    (otisak prsta / Face ID), firme po PIB-u, auta iz kataloga ili po VIN-u. Igor/Claude. Opis servera: site/catalog-proxy/ACCOUNTS.md */
@@ -38,6 +38,7 @@
 .gz .vinrow input{flex:1;text-transform:uppercase}.gz .vinrow .ghost{white-space:nowrap}
 .gz .ferr{color:light-dark(#b3261e,#ff8a80);font-weight:600;margin:0 0 10px}.gz .ferr:empty{display:none}
 .gz .acts2{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.gz .gsi{min-height:44px;display:flex;justify-content:flex-start;margin:4px 0}.gz .gsi:empty{min-height:0}
 .gz .or{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:13px;margin:16px 0 12px}.gz .or::before,.gz .or::after{content:"";flex:1;border-top:1px solid var(--line)}
 .gz details.fg{margin:14px 0 0;font-size:14px}.gz details.fg summary{cursor:pointer;color:var(--acc);font-weight:600;width:max-content;max-width:100%}
 .gz details.fg p{margin:8px 0 0;padding:10px 14px;background:var(--acc2);border-radius:10px}
@@ -108,10 +109,10 @@
     <div class="lst" id="favs"></div>
   </section>
 </div></main>
-<script src="catalog.js?v=20261216l"></script>
-<script src="de.js?v=20261216l"></script>
-<script src="common.js?v=20261216l"></script>
-<script src="vinhelp.js?v=20261216l"></script>
+<script src="catalog.js?v=20261216m"></script>
+<script src="de.js?v=20261216m"></script>
+<script src="common.js?v=20261216m"></script>
+<script src="vinhelp.js?v=20261216m"></script>
 <script>
 {
 /* za lokalnu provjeru: localStorage.zpDevApi = 'http://localhost:8772' → nalozi i katalog idu na lokalni server (site/catalog-proxy/dev-server.mjs) */
@@ -138,7 +139,7 @@ const MSG={required:'Obavezno polje.',name:'Upišite ime slovima.',email:'Provje
  bad_login:'Pogrešan e-mail, telefon ili lozinka.',too_many:'Previše pokušaja. Sačekajte 15 minuta pa pokušajte ponovo.',network:'Server trenutno ne odgovara. Pokušajte ponovo za minut.',
  storage:'Server trenutno ne odgovara. Pokušajte ponovo za minut.',bad:'Nešto nije u redu. Pokušajte ponovo ili nam pišite u čet.',auth:'Sesija je istekla. Prijavite se ponovo.',
  pk_failed:'Prijava otiskom prsta ili licem nije uspjela. Prijavite se lozinkom.',pk_cancel:'Prijava otiskom prsta ili licem je otkazana.',
- pk_exists:'Ovaj uređaj je već dodat.',pk_many:'Već imate 10 uređaja. Pišite nam u čet ako treba još.',invalid:'Provjerite označena polja.'};
+ g_failed:'Prijava preko Google-a nije uspjela. Pokušajte ponovo ili se prijavite lozinkom.',pk_exists:'Ovaj uređaj je već dodat.',pk_many:'Već imate 10 uređaja. Pišite nam u čet ako treba još.',invalid:'Provjerite označena polja.'};
 const msg=c=>MSG[c]||MSG.bad;
 function fe(id,code,kind){const el=$('#e-'+id),inp=$('#'+id);if(el){el.textContent=code?(kind?code:msg(code)):'';el.className='fe'+(code?' '+(kind||'bad'):'');Z.tr(el)}
   if(inp&&!kind)inp.setAttribute('aria-invalid',code?'true':'false')}
@@ -166,9 +167,11 @@ function loginHtml(){return `<form id="f-login" novalidate>
   <div class="frm one">${FLD('l-id','E-mail ili telefon','autocomplete="username webauthn" autocapitalize="off" spellcheck="false" inputmode="email"')}${PWF('l-pw','Lozinka','current-password')}</div>
   <p class="ferr" id="l-err" role="alert"></p>
   <div class="acts2"><button class="btn" type="submit" id="l-go">Prijavi se</button>${PK?`<button class="ghost" type="button" id="pk-login">Prijava otiskom prsta / Face ID</button>`:''}</div>
+  <div class="or"><span>ili</span></div><div class="gsi" id="g-btn"></div><p class="ferr" id="g-err" role="alert"></p>
   <details class="fg"><summary>Zaboravili ste lozinku?</summary><p><span>Za sada lozinku mijenjamo ručno. Pišite nam u čet ili na e-mail i navedite e-mail ili telefon naloga. Odgovaramo u toku dana.</span> <a href="#" data-chat>Otvori čet</a></p></details>
   <p class="gmut" style="margin:14px 0 0"><span>Nemate nalog?</span> <a href="#registracija" data-view="reg">Napravite nalog</a></p></form>`}
 function regHtml(){const f=TYP==='firma';return `<div class="seg" role="group" aria-label="Vrsta naloga"><button type="button" data-typ="fiz" aria-pressed="${!f}">Fizičko lice</button><button type="button" data-typ="firma" aria-pressed="${f}">Firma ili auto servis</button></div>
+ ${f?'':`<div class="gsi" id="g-btn"></div><p class="ferr" id="g-err" role="alert"></p><div class="or"><span>ili popunite formu</span></div>`}
  <form id="f-reg" novalidate>
  ${f?`<div class="sub">Firma</div><div class="frm">${FLD('r-pib','PIB','inputmode="numeric" autocomplete="off" maxlength="9"','Crna Gora: 8 cifara · Srbija: 9 cifara')}
    ${FLD('r-fname','Naziv firme','autocomplete="organization"','Upišite naziv: pokazaćemo firme koje odgovaraju.')}</div>
@@ -190,11 +193,24 @@ function meHtml(){const a=ME,f=a.firma,nm=f?f.name:[a.ime,a.prezime].join(' ');
   const pk=!PK?'':pkHere()?`<p class="pkon">✓ <span>Prijava otiskom prsta / Face ID je uključena na ovom uređaju.</span></p>`
    :`<div class="pkb${JUST?' hot':''}"><p><b>Ulazite brže, bez lozinke</b></p><p>Uključite prijavu otiskom prsta ili licem (Touch ID, Face ID, Windows Hello). Otisak i lice ostaju na vašem uređaju, mi ih ne vidimo.</p>
      <button class="btn" type="button" id="pk-add">Uključi prijavu otiskom prsta / Face ID</button> <small class="fe" id="e-pk" aria-live="polite"></small></div>`;
-  return `<h2>Moj nalog</h2><div class="who"><div class="wn"><b>${esc(nm)}</b>${f?`<small>${esc([a.ime,a.prezime].join(' '))}</small>`:''}<small>${esc(a.email)} · ${esc(fmtTel(a.tel))}</small>${f?`<small>PIB ${esc(f.pib)}${f.address||f.city?' · '+esc([f.address,f.city].filter(Boolean).join(', ')):''}</small>`:''}</div>
+  return `<h2>Moj nalog</h2><div class="who"><div class="wn"><b>${esc(nm)}</b>${f?`<small>${esc([a.ime,a.prezime].join(' '))}</small>`:''}<small>${esc([a.email,a.tel&&fmtTel(a.tel)].filter(Boolean).join(' · '))}</small>${f?`<small>PIB ${esc(f.pib)}${f.address||f.city?' · '+esc([f.address,f.city].filter(Boolean).join(', ')):''}</small>`:''}</div>
    <span class="badge b-acc">${f?'Nalog za firmu':'Lični nalog'}</span><button class="ghost" type="button" id="logout">Odjava</button></div>${pk}`}
 function drawAcc(){const el=$('#acc');
   el.innerHTML=STATE==='loading'?'<p class="gmut">Učitavanje…</p>':STATE==='down'?`<h2>Moj nalog</h2><p class="ferr">${esc(msg('network'))}</p><button class="ghost" type="button" id="retry">Pokušaj ponovo</button>`:ME?meHtml():outHtml();
-  Z.tr(el);$('#c-guest').hidden=!!ME||STATE==='loading'}
+  Z.tr(el);$('#c-guest').hidden=!!ME||STATE==='loading';if(!ME&&STATE!=='loading'&&STATE!=='down')gMount()}
+/* ---------- prijava preko Google-a (Google Identity Services → POST /acct/google), Igor/Claude 16.12 ---------- */
+const GCID='491749750066-tpar4sn3k6b3qfjhbdcrtoms1pgvoj5q.apps.googleusercontent.com';let gP=null;
+const gLoad=()=>window.google&&google.accounts&&google.accounts.id?Promise.resolve():(gP=gP||new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.onload=ok;s.onerror=()=>{gP=null;no()};document.head.appendChild(s)}));
+let gInit=false;
+async function gMount(){const el=$('#g-btn');if(!el||/^__/.test(GCID))return;
+  try{await gLoad()}catch(e){el.hidden=true;return}if(!document.body.contains(el))return;
+  if(!gInit){google.accounts.id.initialize({client_id:GCID,callback:gDone,ux_mode:'popup',context:'signin',itp_support:true});gInit=true}
+  const lg={me:'bs',en:'en',ru:'ru',de:'de'}[(document.documentElement.lang||'').slice(0,2)==='sr'?'me':(document.documentElement.lang||'').slice(0,2)]||'bs';
+  google.accounts.id.renderButton(el,{type:'standard',theme:(document.documentElement.dataset.theme?document.documentElement.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches)?'filled_black':'outline',size:'large',shape:'pill',text:VIEW==='reg'?'signup_with':'continue_with',logo_alignment:'left',locale:lg,width:Math.min(320,el.clientWidth||320)})}
+async function gDone(r){ferr('g-err','');if(!r||!r.credential){ferr('g-err','g_failed');return}
+  const j=await api('/acct/google',{credential:r.credential});
+  if(!j.ok){ferr('g-err',j.error==='too_many'||j.error==='network'||j.error==='storage'?j.error:'g_failed');return}
+  loggedIn(j,true)}
 
 /* ---------- prijava / registracija ---------- */
 async function loadMe(){if(!TOK){STATE='out';drawAcc();drawCars();return}

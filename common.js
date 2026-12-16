@@ -710,7 +710,7 @@ Object.assign(D,{
 'Moj nalog':['My account','Мой аккаунт'],'Učitavanje…':['Loading…','Загрузка…'],'Napravi nalog':['Create account','Создать аккаунт'],
 'E-mail ili telefon':['Email or phone number','E-mail или телефон'],'Lozinka':['Password','Пароль'],'Ponovite lozinku':['Confirm password','Повторите пароль'],
 'Prijavi se':['Sign in','Войти'],'Prijavite se':['Sign in','Войдите'],'Prijava otiskom prsta / Face ID':['Sign in with fingerprint / Face ID','Войти по отпечатку / Face ID'],
-'Zaboravili ste lozinku?':['Forgot your password?','Забыли пароль?'],
+'Zaboravili ste lozinku?':['Forgot your password?','Забыли пароль?'],'ili':['or','или'],'ili popunite formu':['or fill in the form','или заполните форму'],'Prijava preko Google-a nije uspjela. Pokušajte ponovo ili se prijavite lozinkom.':['Google sign-in failed. Try again or sign in with your password.','Вход через Google не удался. Попробуйте ещё раз или войдите по паролю.'],
 'Za sada lozinku mijenjamo ručno. Pišite nam u čet ili na e-mail i navedite e-mail ili telefon naloga. Odgovaramo u toku dana.':['For now we reset passwords by hand. Message us in the chat or by email and tell us the email or phone number on your account. We’ll get back to you the same day.','Пока пароль меняем вручную. Напишите нам в чат или на e-mail и укажите e-mail или телефон аккаунта. Ответим в течение дня.'],
 'Otvori čet':['Open chat','Открыть чат'],'Nemate nalog?':['Don’t have an account?','Нет аккаунта?'],'Napravite nalog':['Create one','Создайте аккаунт'],'Već imate nalog?':['Already have an account?','Уже есть аккаунт?'],
 'Vrsta naloga':['Account type','Тип аккаунта'],'Fizičko lice':['Personal','Частное лицо'],'Firma ili auto servis':['Business or garage','Компания или автосервис'],
