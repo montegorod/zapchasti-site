@@ -778,7 +778,7 @@ Object.assign(D,{
    zatezači sigurnosnih pojaseva, aparati za gašenje, sprejevi (aerosoli), boce sa gasom. Ulja, kočiona tečnost, antifriz, AdBlue i gasne opruge — DOZVOLJENI.
    dg(tekst…) → razlog ili ''. Pribor (kablovi, klema, punjač, nosač, senzor, mlaznica) NIJE opasna roba. */
 const DG_RULES=[
-  ['bat',/akumulat|акумулат|аккумулят|\bbatter(y|ie)|starterbatt|baterij|батаре|батери|li-?ion|litij|lithium|литий|\bcr\s?20(16|25|32)\b/i],
+  ['bat',/akumulat|акумулат|аккумулят|\bbatter(y|ie|ia)|\bakku|starterbatt|baterij|батаре|батери|li-?ion|litij|lithium|литий|\bcr\s?20(16|25|32)\b/i],
   ['air',/air\s?-?bag|vazdušn\w*\s+jastuk|zračn\w*\s+jastuk|подушк\w*\s+безопас|gasgenerator|gas generator|inflator/i],
   ['belt',/zatezač\w*\s+(sigurnosn\w*\s+)?pojas|pretenzion|pretension|gurtstraff|gurtstraffer|преднатяж|натяжител\w*\s+(ремн\w*|пояс\w*)\s+безопас|seat\s?belt\s+tension/i],
   ['fire',/protivpožar|aparat\w*\s+za\s+gašenj|fire\s?extinguish|feuerlösch|огнетуш|ватрогас|vatrogasn/i],
