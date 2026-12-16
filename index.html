@@ -8,12 +8,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Roboto+Condensed:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Roboto+Condensed:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
 <link rel="icon" href="favicon.ico?v=2d" sizes="48x48"><link rel="icon" href="favicon-32.png?v=2d" type="image/png" sizes="32x32"><link rel="icon" href="icon-192.png?v=2d" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=2d">
-<link rel="stylesheet" href="site.css?v=20261217d">
+<link rel="stylesheet" href="site.css?v=20261217e">
 </head>
 <body class="drawbg">
 <script>(function(){var b=new URLSearchParams(location.search).get('bg');try{localStorage.removeItem('zp_bg')}catch(e){}if(b==='blueprint')document.body.classList.add('bg-bp');else if(b!=='old')document.body.classList.add('bg-pencil')})()</script>
 <header class="top"><div class="wrap">
-  <a class="logo" href="#"><img class="brand-logo dk" src="logo-simple-dark.webp" width="1235" height="162" alt="Parts Panorama"><img class="brand-logo lt" src="logo-simple-light.webp" width="1235" height="162" alt="Parts Panorama"></a>
+  <a class="logo" href="index.html"><img class="brand-logo dk" src="logo-simple-dark.webp" width="1235" height="162" alt="Parts Panorama"><img class="brand-logo lt" src="logo-simple-light.webp" width="1235" height="162" alt="Parts Panorama"></a>
   <nav class="nav" aria-label="Glavni meni"><a href="#kategorije">Kategorije</a><a href="#marke">Marke</a><a href="#kontakt">Kontakt</a></nav>
   <div class="tl"><div class="lang" id="lang"><button type="button" class="lcur" aria-haspopup="true" aria-expanded="false" aria-label="Jezik"><span id="lcur">ME</span><svg viewBox="0 0 12 8" width="10" height="7" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><div class="lmenu" hidden><button type="button" data-l="me"><b>ME</b>Crnogorski</button><button type="button" data-l="en"><b>EN</b>English</button><button type="button" data-l="de"><b>DE</b>Deutsch</button><button type="button" data-l="ru"><b>RU</b>Русский</button></div></div><button type="button" class="thm" id="theme"></button><a href="garaza.html">Moja garaža</a><a href="garaza.html#prijava">Prijava</a></div>
 </div></header>
@@ -105,14 +105,15 @@
  <details class="fg"><summary>Kontakt</summary><div class="fgl"><a href="#" id="chatlink">Pišite nam u četu</a><a href="mailto:info@partspanorama.com">info@partspanorama.com</a></div></details>
 </div><div class="wrap legal">© 2026 RECIG DOO, Crna Gora</div></footer>
 
-<script src="catalog.js?v=20261217d"></script>
-<script src="catnames.js?v=20261217d"></script>
-<script src="carsvg.js?v=20261217d"></script>
-<script src="models/index.js?v=20261217d"></script>
-<script src="de.js?v=20261217d"></script>
-<script src="common.js?v=20261217d"></script>
-<script src="stats.js?v=20261217d"></script>
-<script src="vinhelp.js?v=20261217d"></script>
+<script src="catalog.js?v=20261217e"></script>
+<script src="catnames.js?v=20261217e"></script>
+<script src="carsvg.js?v=20261217e"></script>
+<script src="models/index.js?v=20261217e"></script>
+<script src="de.js?v=20261217e"></script>
+<script src="common.js?v=20261217e"></script>
+<script src="stats.js?v=20261217e"></script>
+<script>/* 16.12 Igor: logo i osvježavanje — glavna uvijek od vrha (nazad u istoriji čuva poziciju) */(function(){var n=(performance.getEntriesByType('navigation')[0]||{}).type;if(n!=='back_forward'&&!location.hash){history.scrollRestoration='manual';scrollTo(0,0);addEventListener('load',function(){scrollTo(0,0)})}addEventListener('pagehide',function(){history.scrollRestoration='auto'})})();</script>
+<script src="vinhelp.js?v=20261217e"></script>
 <script>document.getElementById('vinq').addEventListener('click',e=>{e.preventDefault();const b=document.getElementById('vhx'),a=e.currentTarget;b.hidden=!b.hidden;a.setAttribute('aria-expanded',String(!b.hidden))});</script>
 <script>
 {
