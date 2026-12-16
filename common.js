@@ -328,14 +328,14 @@ ${avail(p)}</div>
 
 const HDR=`<header class="top"><div class="wrap">
  <a class="logo" href="index.html"><img class="brand-logo dk" src="logo-simple-dark.webp" width="1235" height="162" alt="Parts Panorama"><img class="brand-logo lt" src="logo-simple-light.webp" width="1235" height="162" alt="Parts Panorama"></a>
- <nav class="nav" aria-label="Glavni meni"><a href="index.html#kategorije">Kategorije</a><a href="index.html#marke">Marke</a><a href="index.html#servisi">Za servise</a><a href="#kontakt">Kontakt</a></nav>
+ <nav class="nav" aria-label="Glavni meni"><a href="index.html#kategorije">Kategorije</a><a href="index.html#marke">Marke</a><a href="#kontakt">Kontakt</a></nav>
  <div class="tl"><div class="lang" id="lang"><button type="button" class="lcur" aria-haspopup="true" aria-expanded="false" aria-label="Jezik"><span id="lcur">ME</span><svg viewBox="0 0 12 8" width="10" height="7" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><div class="lmenu" hidden><button type="button" data-l="me"><b>ME</b>Crnogorski</button><button type="button" data-l="en"><b>EN</b>English</button><button type="button" data-l="de"><b>DE</b>Deutsch</button><button type="button" data-l="ru"><b>RU</b>Русский</button></div></div><button type="button" class="thm" id="theme"></button><a href="garaza.html">Moja garaža</a><a href="garaza.html#prijava">Prijava</a></div>
 </div></header>
 <div class="sub"><div class="wrap"><form action="delovi.html" role="search" id="hsearch"><input name="q" aria-label="Pretraga" placeholder="Broj dijela, OEM broj ili VIN (17 znakova)" autocomplete="off"><button class="btn" type="submit">Pretraži</button></form><span class="crumbs" id="crumbs"></span></div></div>`;
 const FTR=`<footer id="kontakt"><div class="wrap">
  <details class="fg"><summary>Kupovina</summary><div class="fgl"><a href="uslovi.html#dostava">Isporuka i dostava</a><a href="uslovi.html#placanje">Načini plaćanja</a><a href="uslovi.html#povrat">Povrat i reklamacije</a><a href="dobavljaci.html">Dobavljači</a></div></details>
  <details class="fg"><summary>Informacije</summary><div class="fgl"><a href="onama.html">O nama</a><a href="index.html#faq">Pitanja i odgovori</a><a href="uslovi.html#koriscenje">Uslovi korišćenja</a><a href="uslovi.html#privatnost">Politika privatnosti</a></div></details>
- <details class="fg"><summary>Za firme</summary><div class="fgl"><a href="index.html#servisi">Nalog za servise</a><a href="saradnja.html">Saradnja</a></div></details>
+ <details class="fg"><summary>Za firme</summary><div class="fgl"><a href="saradnja.html">Saradnja</a></div></details>
  <details class="fg"><summary>Kontakt</summary><div class="fgl"><a href="#" data-chat>Pišite nam u četu</a><a href="mailto:info@partspanorama.com">info@partspanorama.com</a></div></details>
 </div><div class="wrap legal">© 2026 RECIG DOO, Crna Gora</div></footer>`;
 

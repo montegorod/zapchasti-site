@@ -8,13 +8,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Roboto+Condensed:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Roboto+Condensed:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
 <link rel="icon" href="favicon.ico?v=2d" sizes="48x48"><link rel="icon" href="favicon-32.png?v=2d" type="image/png" sizes="32x32"><link rel="icon" href="icon-192.png?v=2d" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=2d">
-<link rel="stylesheet" href="site.css?v=20261217c">
+<link rel="stylesheet" href="site.css?v=20261217d">
 </head>
 <body class="drawbg">
 <script>(function(){var b=new URLSearchParams(location.search).get('bg');try{localStorage.removeItem('zp_bg')}catch(e){}if(b==='blueprint')document.body.classList.add('bg-bp');else if(b!=='old')document.body.classList.add('bg-pencil')})()</script>
 <header class="top"><div class="wrap">
   <a class="logo" href="#"><img class="brand-logo dk" src="logo-simple-dark.webp" width="1235" height="162" alt="Parts Panorama"><img class="brand-logo lt" src="logo-simple-light.webp" width="1235" height="162" alt="Parts Panorama"></a>
-  <nav class="nav" aria-label="Glavni meni"><a href="#kategorije">Kategorije</a><a href="#marke">Marke</a><a href="#servisi">Za servise</a><a href="#kontakt">Kontakt</a></nav>
+  <nav class="nav" aria-label="Glavni meni"><a href="#kategorije">Kategorije</a><a href="#marke">Marke</a><a href="#kontakt">Kontakt</a></nav>
   <div class="tl"><div class="lang" id="lang"><button type="button" class="lcur" aria-haspopup="true" aria-expanded="false" aria-label="Jezik"><span id="lcur">ME</span><svg viewBox="0 0 12 8" width="10" height="7" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><div class="lmenu" hidden><button type="button" data-l="me"><b>ME</b>Crnogorski</button><button type="button" data-l="en"><b>EN</b>English</button><button type="button" data-l="de"><b>DE</b>Deutsch</button><button type="button" data-l="ru"><b>RU</b>Русский</button></div></div><button type="button" class="thm" id="theme"></button><a href="garaza.html">Moja garaža</a><a href="garaza.html#prijava">Prijava</a></div>
 </div></header>
 
@@ -68,16 +68,7 @@
   <div class="prods" id="prods"></div>
 </div></section>
 
-<section class="band" id="vin" style="padding-top:0"><div class="wrap split">
-  <div class="panel dark"><h2>Niste sigurni koji dio vam treba?</h2>
-    <p>Upišite VIN u pretragu i otvara se katalog vašeg auta. Nađete dio na šemi, kliknete broj dijela i vidite original i zamjenske djelove sa konačnim cijenama.</p>
-    <p><b style="color:#fff">VIN</b> se nalazi u saobraćajnoj dozvoli, na donjem uglu vjetrobranskog stakla i na stubu vozačevih vrata.</p>
-    <button class="btn" type="button" id="vinfocus">Pretraži po VIN-u</button></div>
-  <div class="panel" id="servisi"><h2>Za auto servise i firme</h2>
-    <p>Posebne cijene za servise, plaćanje na fakturu, istorija narudžbi i brza ponovna narudžba. Jedna zajednička dostava sedmično za sve vaše narudžbe.</p>
-    <div class="tags"><span class="chip">Cijene za servise</span><span class="chip">Plaćanje na fakturu</span><span class="chip">Sedmična dostava</span><span class="chip">Lični menadžer</span></div>
-    <a class="ghost" href="garaza.html?firma=1#prijava" style="margin-top:16px;display:inline-grid;place-items:center;text-decoration:none">Otvori nalog za firmu</a></div>
-</div></section>
+<!-- 16.12 Igor: blok „Niste sigurni…“ uklonjen, „Za auto servise i firme“ isključen (vratiti iz gita kad bude aktuelno) -->
 
 <section class="band" id="kako" style="padding-top:0"><div class="wrap">
   <h2>Kako stiže vaš dio</h2>
@@ -110,18 +101,18 @@
 <footer id="kontakt"><div class="wrap">
   <details class="fg"><summary>Kupovina</summary><div class="fgl"><a href="uslovi.html#dostava">Isporuka i dostava</a><a href="uslovi.html#placanje">Načini plaćanja</a><a href="uslovi.html#povrat">Povrat i reklamacije</a><a href="dobavljaci.html">Dobavljači</a></div></details>
  <details class="fg"><summary>Informacije</summary><div class="fgl"><a href="onama.html">O nama</a><a href="index.html#faq">Pitanja i odgovori</a><a href="uslovi.html#koriscenje">Uslovi korišćenja</a><a href="uslovi.html#privatnost">Politika privatnosti</a></div></details>
- <details class="fg"><summary>Za firme</summary><div class="fgl"><a href="index.html#servisi">Nalog za servise</a><a href="saradnja.html">Saradnja</a></div></details>
+ <details class="fg"><summary>Za firme</summary><div class="fgl"><a href="saradnja.html">Saradnja</a></div></details>
  <details class="fg"><summary>Kontakt</summary><div class="fgl"><a href="#" id="chatlink">Pišite nam u četu</a><a href="mailto:info@partspanorama.com">info@partspanorama.com</a></div></details>
 </div><div class="wrap legal">© 2026 RECIG DOO, Crna Gora</div></footer>
 
-<script src="catalog.js?v=20261217c"></script>
-<script src="catnames.js?v=20261217c"></script>
-<script src="carsvg.js?v=20261217c"></script>
-<script src="models/index.js?v=20261217c"></script>
-<script src="de.js?v=20261217c"></script>
-<script src="common.js?v=20261217c"></script>
-<script src="stats.js?v=20261217c"></script>
-<script src="vinhelp.js?v=20261217c"></script>
+<script src="catalog.js?v=20261217d"></script>
+<script src="catnames.js?v=20261217d"></script>
+<script src="carsvg.js?v=20261217d"></script>
+<script src="models/index.js?v=20261217d"></script>
+<script src="de.js?v=20261217d"></script>
+<script src="common.js?v=20261217d"></script>
+<script src="stats.js?v=20261217d"></script>
+<script src="vinhelp.js?v=20261217d"></script>
 <script>document.getElementById('vinq').addEventListener('click',e=>{e.preventDefault();const b=document.getElementById('vhx'),a=e.currentTarget;b.hidden=!b.hidden;a.setAttribute('aria-expanded',String(!b.hidden))});</script>
 <script>
 {
@@ -333,7 +324,7 @@ $('#srch').addEventListener('submit',e=>{e.preventDefault();const v=$('#q').valu
   if(!v)return say(T('Upišite broj dijela, OEM broj ili VIN.'));
   if(/^[A-HJ-NPR-Z0-9]{17}$/.test(c))return location.href='vin.html?vin='+encodeURIComponent(c);
   location.href='delovi.html?q='+encodeURIComponent(v)});
-$('#vinfocus').addEventListener('click',()=>{$('#q').focus({preventScroll:true});$('#hero').scrollIntoView({behavior:'smooth'})});
+$('#vinfocus')?.addEventListener('click',()=>{$('#q').focus({preventScroll:true});$('#hero').scrollIntoView({behavior:'smooth'})});
 $('#chatlink').addEventListener('click',e=>{e.preventDefault();if(Z.openChat)return Z.openChat();const w=document.querySelector('[id*=chat]:not(#chatlink) button,[class*=chat] button,button[id*=chat],button[class*=chat]');if(w)w.click()});
 document.querySelector('.ex').addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(!b)return;if(b.dataset.t)return location.href='delovi.html?'+new URLSearchParams({q:b.dataset.q,t:b.dataset.t,car:b.dataset.car});$('#q').value=b.dataset.q;$('#srch').requestSubmit()});
 
