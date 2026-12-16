@@ -507,8 +507,9 @@ button.cat{font:inherit;text-align:left;cursor:pointer;color:inherit}
 .hero-top .h1a{display:block}
 /* naslov u tri reda; treći red — slova i boje logotipa (Roboto Condensed 700, velika slova): Crna Gora kao PARTS (bijelo / tamno u svijetloj temi), Srbija kao PANORAMA #1076DA. Igor 16.12 */
 .hero-top .h1l{display:block}
-.hero-top .h1pp{font-family:'Roboto Condensed',Archivo,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.005em;font-size:1.12em;line-height:1.05;margin-top:.08em}
-.hero-top .h1pp b{font-weight:700}
+.hero-top .h1pp{font-family:'Roboto Condensed',Archivo,sans-serif;font-weight:700;letter-spacing:.005em;font-size:1.12em;line-height:1.05;margin-top:.08em}
+.hero-top .h1pp b{font-weight:700;text-transform:uppercase}
+.hero-top .h1pp i{font-style:normal;text-transform:none}
 .hero-top .h1pp .pp-w{color:light-dark(#1d2127,#fff)}
 .hero-top .h1pp .pp-b{color:#1076da}
 .hero-top .h1pp{white-space:nowrap}
