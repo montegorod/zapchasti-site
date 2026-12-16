@@ -390,7 +390,7 @@ window.DE = Object.assign(window.DE || {
 'Jedno plaćanje, cijena bez iznenađenja. Narudžba ide direktno dobavljaču.':'Eine Zahlung, keine Überraschungen beim Preis. Die Bestellung geht direkt an den Lieferanten.',
 'Dostava i carinjenje':'Versand und Verzollung',
 'Od dobavljača iz cijelog svijeta, kurirom ili poštom. Ili kupite odmah u Crnoj Gori.':'Von Lieferanten aus aller Welt, per Kurier oder Post. Oder direkt in Montenegro kaufen.',
-'Preuzimanje':'Übergabe',
+'Uručenje':'Übergabe',
 'Kurir donosi dio na vašu adresu ili ga preuzimate u Podgorici.':'Ein Kurier bringt das Teil zu Ihnen, oder Sie holen es in Podgorica ab.',
 
 'Po broju dijela ili VIN-u.':'Über die Teilenummer oder die VIN.',

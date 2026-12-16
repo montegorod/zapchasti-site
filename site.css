@@ -656,3 +656,14 @@ footer .fgl a{display:block}
 .gcat .cat{padding:12px;gap:10px;font-size:14px;line-height:1.35}
 .gcat .cat svg{width:26px;height:26px}
 .steps{grid-auto-rows:1fr}
+
+/* «Kako stiže vaš dio» kao jedan blok: tamno-plava ploča sa mrežom (kao baner), kartice u istom stilu, broj u kartici N trepće zajedno sa kružićem N (Igor 16.12) */
+.howp{background:#121417;background-image:radial-gradient(ellipse at 50% 0,rgba(79,179,255,.16),transparent 65%),linear-gradient(rgba(79,179,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(79,179,255,.07) 1px,transparent 1px);background-size:auto,24px 24px,24px 24px;border:1px solid rgba(79,179,255,.35);border-radius:14px;padding:12px;box-shadow:0 0 24px rgba(79,179,255,.12)}
+.howp .route{border-color:rgba(79,179,255,.25)}
+.howp .step{background:rgba(18,28,40,.72);border:1px solid rgba(79,179,255,.3);color:#eaf6ff}
+.howp .step b{color:#fff}.howp .step span{color:#a9d4f5}
+.howp .step::before{background:rgba(18,28,40,.9);border:1.5px solid #4fb3ff;color:#fff;text-shadow:0 0 6px #4fb3ff;animation:rpulse 3.6s ease-in-out infinite;animation-delay:var(--d,0s)}
+.howp .step:nth-child(2){--d:.9s}.howp .step:nth-child(3){--d:1.8s}.howp .step:nth-child(4){--d:2.7s}
+.howp .step .sti{background:#121417}
+@media (prefers-reduced-motion:reduce){.howp .step::before{animation:none}}
+@media(max-width:760px){.howp{padding:8px}}
