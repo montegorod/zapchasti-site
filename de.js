@@ -386,6 +386,13 @@ window.DE = Object.assign(window.DE || {
 'Lični menadžer':'Fester Ansprechpartner',
 'Otvori nalog za firmu':'Firmenkonto eröffnen',
 'Kako stiže vaš dio':'So kommt Ihr Teil zu Ihnen',
+'Po broju dijela ili VIN-u. Izaberite original ili zamjenski i uporedite cijene.':'Nach Teilenummer oder VIN suchen, Original oder andere Marke wählen und Preise vergleichen.',
+'Jedno plaćanje, cijena bez iznenađenja. Narudžba ide direktno dobavljaču.':'Eine Zahlung, keine Überraschungen beim Preis. Die Bestellung geht direkt an den Lieferanten.',
+'Dostava i carinjenje':'Versand und Verzollung',
+'Od dobavljača iz cijelog svijeta, kurirom ili poštom. Ili kupite odmah u Crnoj Gori.':'Von Lieferanten aus aller Welt, per Kurier oder Post. Oder direkt in Montenegro kaufen.',
+'Preuzimanje':'Übergabe',
+'Kurir donosi dio na vašu adresu ili ga preuzimate u Podgorici.':'Ein Kurier bringt das Teil zu Ihnen, oder Sie holen es in Podgorica ab.',
+
 'Po broju dijela ili VIN-u.':'Über die Teilenummer oder die VIN.',
 'Izbor':'Auswählen',
 'Original ili zamjenski, uporedite cijene.':'Original oder andere Marke: Preise vergleichen.',

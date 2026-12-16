@@ -646,3 +646,13 @@ footer .fgl a{display:block}
 @media (prefers-reduced-motion:reduce){.rdot{animation:none}}
 .step .sti{display:none}
 @media(max-width:760px){.route{display:none}.step{padding:0 0 14px;overflow:hidden}.step .sti{display:block;width:100%;height:auto;aspect-ratio:1;margin:0 0 10px;background:#121417}.step::before{position:absolute;margin:8px;width:26px;height:26px;font-size:13px}.step{position:relative}.step b,.step span{display:block;padding:0 12px}.step b{margin-top:0}}
+
+/* Plašice na početnoj: dugačke riječi (npr. «Электрооборудование») se ne izlaze iz plašice, sve plašice u mreži iste visine (Igor 16.12) */
+.grid{grid-auto-rows:1fr}
+.cat{min-width:0;text-align:left}
+.cat>div,.cat>span{min-width:0;overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto}
+/* Grupe djelova: 5 kolona na računaru, najduža riječ («Электрооборудование») staje u plašicu */
+.gcat{grid-template-columns:repeat(auto-fill,minmax(216px,1fr));gap:10px}
+.gcat .cat{padding:12px;gap:10px;font-size:14px;line-height:1.35}
+.gcat .cat svg{width:26px;height:26px}
+.steps{grid-auto-rows:1fr}
