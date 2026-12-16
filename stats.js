@@ -37,8 +37,10 @@ window.HOME_STATS = (() => {
   const host = s => { try { return new URL(s.site).hostname.replace(/^www\./, '').toLowerCase(); } catch (e) { return ''; } };
 
   /* aktivne prodavnice = ista lista kao pretraga (/donors); jedan sajt = jedna prodavnica */
-  const donors = () => fetch(api() + '/donors').then(r => r.ok ? r.json() : null).then(j => (j && j.donors) || null).catch(() => null);
+  let SHOPS = null;   /* broj prodavnica računa server (/donors → shops): spiska prodavaca više nema u sajtu (16.12) */
+  const donors = () => fetch(api() + '/donors').then(r => r.ok ? r.json() : null).then(j => { if (j && j.shops) SHOPS = j.shops; return (j && j.donors) || null; }).catch(() => null);
   function shops(ids) {
+    if (SHOPS) return SHOPS;
     const sup = window.SUPPLIERS || [], seen = new Set();
     for (const id of ids) { const s = sup.find(x => x.id === id); seen.add(s ? (host(s) || s.name.toLowerCase()) : id); }
     return seen.size;

@@ -48,14 +48,21 @@ const P=[
 for(const p of P)p.src=p.src||'rs';
 const byId=id=>P.find(p=>p.id===id);
 
-/* --- pravi dobavljači (suppliers.js): ponuda vodi kupca na sajt prodavca, tamo kupuje sam --- */
-const SUP=(window.SUPPLIERS||[]);
+/* --- pravi dobavljači: ponuda vodi kupca na sajt prodavca, tamo kupuje sam.
+   Od 16.12 (zaštita od preuzimanja podataka, Igor) spisak nije u sajtu: daje ga naš server, i to samo prijavljenima (supSet). --- */
+const SUP=[];
+const supSet=l=>{SUP.length=0;SUP.push(...(l||[]))};
+/* token prijave (garaza.html) i zaglavlje za naš server */
+const tok=()=>{try{return localStorage.getItem('zp_sess')||''}catch(e){return ''}};
+const authH=()=>tok()?{Authorization:'Bearer '+tok()}:{};
+/* link na prijavu sa povratkom na ovu stranicu */
+const loginUrl=()=>'garaza.html?nazad='+encodeURIComponent(location.pathname.split('/').pop()+location.search)+'#prijava';
 const supById=id=>SUP.find(s=>s.id===id);
 /* primjer ponuda → pravi prodavac (cijene u maketu su i dalje primjer) */
 const SUPMAP={'Dobavljač 1 · Beograd':'rs-01','Dobavljač 2 · Novi Sad':'rs-02','Dobavljač 3 · Niš':'rs-06','Partner u Njemačkoj (EU)':'eu004','Partner u Poljskoj (EU)':'eu001','Partner u Italiji (EU)':'eu005','Partner u Danskoj (EU)':'eu008','Prodavnica u Podgorici':'me-01','Prodavnica u Nikšiću':'me-01'};
 for(const p of P){p.shop=SUPMAP[p.sup];const s=supById(p.shop);if(s)p.sup=s.name}
 /* link pretrage kod prodavca: {N} broj, {n} malim slovima, {B64} i {N_BASE64} za sajtove koji traže base64 */
-function supLink(s,n){if(!s)return '#';if(!s.tpl||!n)return s.site;const b=x=>btoa(unescape(encodeURIComponent(x)));
+function supLink(s,n){if(!s)return '#';if(s.link)return s.link;if(!s.tpl||!n)return s.site;const b=x=>btoa(unescape(encodeURIComponent(x)));
   return s.tpl.split('{N}').join(encodeURIComponent(n)).split('{n}').join(encodeURIComponent(n.toLowerCase()))
    .split('{B64}').join(encodeURIComponent(b('{ "text": "'+n+'" }'))).split('{N_BASE64}').join(encodeURIComponent(b(n)))}
 /* uvijek OEM broj: kod prodavca se otvaraju i original i svi zamjenski */
@@ -156,7 +163,7 @@ function supRow(s,g,n,page){const has=!!s.tpl&&!!n;return `<li class="sp"><span 
 ${s.card?`<details class="spx"${page?' open':''}><summary>Plaćanje i dostava</summary>${supCard(s)}</details>`:''}</li>`}
 /* Mišini provjereni prodavci (imaju karticu „Plaćanje i dostava“) koje još ne pretražujemo uživo: ispod žive pretrage linkovi sa brojem.
    Ne tvrdimo da imaju dio ni cijenu. Polovni (ECOCAR) ne — prodajemo samo nove. live = id-jevi koje već pretražujemo uživo. Igor/Claude 15.12. */
-function supCheck(n,live){const l=SUP.filter(s=>s.card&&s.kind!=='u'&&!(live&&live.has(s.id))).sort((a,b)=>(b.tpl?1:0)-(a.tpl?1:0)||a.name.localeCompare(b.name));
+function supCheck(n,live,src){const l=(src||SUP).filter(s=>s.card&&s.kind!=='u'&&!(live&&live.has(s.id))).sort((a,b)=>(b.tpl?1:0)-(a.tpl?1:0)||a.name.localeCompare(b.name));
   if(!l.length)return '';
   return `<section class="blk allsup" id="svi"><h2 class="grp">Potražite ovaj broj i kod ovih prodavaca</h2>
   <p class="bsub">Ove prodavce ne pretražujemo automatski. Klik otvara njihov sajt, gdje sami vidite da li imaju dio i po kojoj cijeni. Svi šalju u Crnu Goru; PDV 21% i carinjenje plaćate kuriru pri preuzimanju.</p>
@@ -777,7 +784,7 @@ function dg(...a){const t=a.filter(Boolean).join(' ');if(!t)return '';for(const 
 const DG_TIP='Opasna roba: prevoznici je ne primaju za Crnu Goru, zato je ne prodajemo.';
 const dgBan=()=>`<span class="dgban" title="${DG_TIP}"><span>Dostava zabranjena</span></span>`;
 Object.assign(D,{'Dostava zabranjena':['Delivery not allowed','Доставка запрещена'],[DG_TIP]:['Hazardous goods: carriers won\u2019t ship this to Montenegro, so we don\u2019t sell it.','Опасный груз: перевозчики не везут его в Черногорию, поэтому мы его не продаём.']});
-return {OUR_SVC,dg,dgBan,DG_TIP,DLV,dlvRange,garage,favBtn,srbShip,RSD,ptot,payCalc,sizeOf,limBadge,limLog,LIM_TXT,TA,trTitle,langUi,bindLang,SRC_CLS,SRC_TXT,goBtn,allSup,supCheck,pay,offerLink,supLink,SUP,order,offerRow,avail,srcBadge,chips,shopBtn,bindTheme,themeUi,$,esc,norm,isVin,P,byId,price,eur,pkey,bname,products,product,cart,T,F,FX,trX,D,tr,init,chat,chatOpen,openChat:()=>chatOpen(true),icDraw,get L(){return L},setL(x){L=x;trChat()},ui};
+return {supSet,tok,authH,loginUrl,OUR_SVC,dg,dgBan,DG_TIP,DLV,dlvRange,garage,favBtn,srbShip,RSD,ptot,payCalc,sizeOf,limBadge,limLog,LIM_TXT,TA,trTitle,langUi,bindLang,SRC_CLS,SRC_TXT,goBtn,allSup,supCheck,pay,offerLink,supLink,SUP,order,offerRow,avail,srcBadge,chips,shopBtn,bindTheme,themeUi,$,esc,norm,isVin,P,byId,price,eur,pkey,bname,products,product,cart,T,F,FX,trX,D,tr,init,chat,chatOpen,openChat:()=>chatOpen(true),icDraw,get L(){return L},setL(x){L=x;trChat()},ui};
 })();
 
 /* „Prijavite grešku": dugme sa bubom na desnoj ivici ekrana, poruka ide na naš server (/feedback). Igor, 10.12. */

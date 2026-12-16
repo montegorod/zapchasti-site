@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css?v=20261216f">
+<link rel="stylesheet" href="site.css?v=20261216i">
 <style>
 /* Moja garaža = lični nalog. Od 12.12: pravi nalozi na serveru (catalog-proxy, /acct/*), prijava lozinkom ili ključem za pristup
    (otisak prsta / Face ID), firme po PIB-u, auta iz kataloga ili po VIN-u. Igor/Claude. Opis servera: site/catalog-proxy/ACCOUNTS.md */
@@ -108,11 +108,10 @@
     <div class="lst" id="favs"></div>
   </section>
 </div></main>
-<script src="suppliers.js?v=20261216f"></script>
-<script src="catalog.js?v=20261216f"></script>
-<script src="de.js?v=20261216f"></script>
-<script src="common.js?v=20261216f"></script>
-<script src="vinhelp.js?v=20261216f"></script>
+<script src="catalog.js?v=20261216i"></script>
+<script src="de.js?v=20261216i"></script>
+<script src="common.js?v=20261216i"></script>
+<script src="vinhelp.js?v=20261216i"></script>
 <script>
 {
 /* za lokalnu provjeru: localStorage.zpDevApi = 'http://localhost:8772' → nalozi i katalog idu na lokalni server (site/catalog-proxy/dev-server.mjs) */
@@ -206,6 +205,8 @@ async function loggedIn(j,offer){TOK=j.token;ls.set('zp_sess',TOK);ME=j.acct;STA
   /* auta iz pregledača prebacujemo u nalog (jednom) */
   const g=Z.garage.get();if(g.cars&&g.cars.length){const key=c=>[c.vin,c.mkId||c.mk,c.mdId||c.md,c.y,c.vh||c.mt].join('|');const have=new Set((ME.cars||[]).map(key));
     const add=g.cars.filter(c=>!have.has(key(c)));if(add.length){const r=await api('/acct/update',{cars:(ME.cars||[]).concat(add).slice(0,20)});if(r.ok){ME=r.acct;g.cars=[];Z.garage.set(g)}}else{g.cars=[];Z.garage.set(g)}}
+  /* povratak na stranicu sa koje je kupac došao na prijavu (?nazad=delovi.html?q=…), 16.12; samo naše stranice */
+  const nz=new URLSearchParams(location.search).get('nazad')||'';if(!JUST&&/^[a-z]+\.html(\?[^#<>"']*)?$/.test(nz)){location.href=nz;return}
   drawAcc();drawCars();const h=$('#prijava');if(h)h.scrollIntoView({block:'start'})}
 async function doLogin(e){e.preventDefault();const id=$('#l-id').value.trim(),pw=$('#l-pw').value;ferr('l-err','');
   fe('l-id',id?'':'required');fe('l-pw',pw?'':'required');if(!id){$('#l-id').focus();return}if(!pw){$('#l-pw').focus();return}

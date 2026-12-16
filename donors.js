@@ -10,7 +10,9 @@ window.ZD = (() => {
   const st = { down: false };
   const nget = u => window.ZNET ? ZNET.get(u) : fetch(u);
   const donors = () => list || (list = nget(base() + '/donors').then(r => r.json()).then(j => { st.down = false; return j.donors || []; }).catch(e => { list = null; if (e && e.down) st.down = true; return []; }));
-  const offerRaw = (n, d) => nget(base() + '/offer?n=' + encodeURIComponent(n) + '&d=' + encodeURIComponent(d));
+  /* prijavljeni šalju token: server tada daje i ime prodavca i link (16.12); gost dobija cijene bez prodavca */
+  const hdr = () => (window.Z && Z.authH ? Z.authH() : {});
+  const offerRaw = (n, d) => (window.ZNET ? ZNET.get(base() + '/offer?n=' + encodeURIComponent(n) + '&d=' + encodeURIComponent(d), { headers: hdr() }) : fetch(base() + '/offer?n=' + encodeURIComponent(n) + '&d=' + encodeURIComponent(d), { headers: hdr() }));
   const offer = (n, d) => offerRaw(n, d)
     .then(r => r.json()).catch(e => ({ d, ok: false, items: [], down: !!(e && e.down) }));
   /* run(n, onEach): pita sve prodavce paralelno, onEach(odgovor, gotovo, ukupno) za svakog */
@@ -30,7 +32,7 @@ window.ZD = (() => {
   const N = x => String(x || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
   function landed(o) {
     const e = eur(o.price, o.currency); if (e == null) return null; const g = grp(o.d); if (g === 'me') return e;
-    const s = ((window.Z && Z.SUP) || []).find(x => x.id === o.d) || {};
+    const s = o.s || {};   /* podaci o prodavcu stižu uz ponudu sa servera (16.12) */
     if (g === 'eu' && s.me === 'yes') return o.ship == null ? null : Math.round(((e + o.ship) * 1.21 + 10) * 100) / 100;
     if (!window.Z || !Z.payCalc) return null;
     return Math.round((e + Z.payCalc(g === 'rs' ? 'rs' : 'eu', e, e < 30 ? 'S' : e < 150 ? 'M' : e < 400 ? 'L' : 'XL').total) * 100) / 100;
@@ -40,7 +42,7 @@ window.ZD = (() => {
   function from(n) {
     if (memo.has(n)) return memo.get(n);
     const k = N(n), items = [];
-    const p = fxReady.then(() => run(n, r => { if (r && r.items) for (const it of r.items) items.push({ ...it, d: r.d }); })).then(() => {
+    const p = fxReady.then(() => run(n, r => { if (r && r.items) for (const it of r.items) items.push({ ...it, d: r.d, s: r.s }); })).then(() => {
       const same = items.filter(o => N(o.art) === k || (k.length >= 5 && N(o.art).includes(k)));
       const ex = same.filter(o => o.stock === true).map(landed).filter(v => v != null).sort((a, b) => a - b);
       if (!ex.length) return { min: null, count: 0, items: same };
