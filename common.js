@@ -243,7 +243,7 @@ const limBadge=k=>k?`<div class="limb lim-${k}"><span>${LIM_BADGE[k]}</span></di
 let limN=0;const limSeen=new Set();
 function limLog(kind,where,info){const k=kind+'|'+where+'|'+(info.name||'')+'|'+(info.art||'');if(limSeen.has(k)||limN>=6)return;limSeen.add(k);limN++;
   try{const ss=JSON.parse(sessionStorage.getItem('zp_lim')||'[]');if(ss.includes(k))return;ss.push(k);sessionStorage.setItem('zp_lim',JSON.stringify(ss.slice(-200)))}catch(e){}
-  const api=(window.CATALOG_API||'https://zapchasti-catalog.monte-gorodnichii.workers.dev').replace(/\/+$/,'');
+  const api=(window.CATALOG_API||'https://api.partspanorama.com').replace(/\/+$/,'');
   const text=`[LIMIT ${kind}] ${where}: ${info.name||''} | ${info.art||''} | ${info.eur!=null?info.eur+' €':''} | ${info.zone||''} | q=${new URLSearchParams(location.search).get('q')||''}`;
   try{fetch(api+'/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,page:location.href,lang:L}),keepalive:true}).catch(()=>{})}catch(e){}}
 const SZ_OPT=[['S','S: do 2 kg (filter, senzor, pločice)'],['M','M: do 10 kg (pumpa, brizgaljke, amortizer, set kaiša)'],['L','L: do 30 kg, do 1,5 m (radilica, glava motora, zamajac, turbina)'],['XL','XL: preko 30 kg ili duže od 1,5 m (motor, mjenjač, branik, vrata)']];
@@ -802,7 +802,7 @@ return {supSet,tok,authH,loginUrl,OUR_SVC,dg,dgBan,DG_TIP,DLV,dlvRange,garage,fa
       d=document.getElementById('bugdlg');if(window.Z&&Z.tr)Z.tr(d);d.querySelector('#bug-x').addEventListener('click',()=>d.close());
       d.querySelector('#bug-go').addEventListener('click',()=>{const t=d.querySelector('#bug-t').value.trim();if(t.length<3){d.querySelector('#bug-t').focus();return}
         const ok=d.querySelector('#bug-ok'),T=k=>(window.Z&&Z.T?Z.T(k):k);
-        fetch((window.CATALOG_API||'https://zapchasti-catalog.monte-gorodnichii.workers.dev').replace(/\/+$/,'')+'/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:t,contact:d.querySelector('#bug-c').value,page:location.href,lang:(localStorage.getItem('lang')||'me')})})
+        fetch((window.CATALOG_API||'https://api.partspanorama.com').replace(/\/+$/,'')+'/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:t,contact:d.querySelector('#bug-c').value,page:location.href,lang:(localStorage.getItem('lang')||'me')})})
           .then(r=>r.json()).then(j=>{ok.hidden=false;ok.textContent=T(j.ok?'Hvala! Poruka je poslata.':'Nije poslato. Pokušajte ponovo.');if(j.ok)setTimeout(()=>d.close(),1500)})
           .catch(()=>{ok.hidden=false;ok.textContent=T('Nije poslato. Pokušajte ponovo.')})});
       d.addEventListener('close',()=>d.remove());d.showModal()})};
@@ -817,7 +817,7 @@ return {supSet,tok,authH,loginUrl,OUR_SVC,dg,dgBan,DG_TIP,DLV,dlvRange,garage,fa
 window.ZVISIT=(()=>{const K='zp_vt',GAP=30*60*1000,now=Date.now();let last=0;
   try{last=+localStorage.getItem(K)||0;localStorage.setItem(K,String(now))}catch(e){return Promise.resolve(null)}
   if(last&&now-last<GAP)return Promise.resolve(null);
-  const api=(window.CATALOG_API||'https://zapchasti-catalog.monte-gorodnichii.workers.dev').replace(/\/+$/,'');
+  const api=(window.CATALOG_API||'https://api.partspanorama.com').replace(/\/+$/,'');
   return fetch(api+'/visit',{method:'POST',keepalive:true}).then(r=>r.ok?r.json():null).then(j=>{if(!j||typeof j.visits!=='number'){try{localStorage.setItem(K,String(last))}catch(e){}return null}return j.visits}).catch(()=>{try{localStorage.setItem(K,String(last))}catch(e){}return null})})();
 
 /* Samoažuriranje (Igor 11.12): GitHub Pages drži HTML 10 min u pregledaču. Pitamo version.json mimo keša

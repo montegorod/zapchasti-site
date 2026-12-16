@@ -1,7 +1,7 @@
 /* Katalog djelova (Auto Parts Catalog, RapidAPI) preko našeg servera-posrednika (site/catalog-proxy).
    Autor: Igor/Claude, 2026-12-09. Ključ API-ja NIJE ovdje: stoji samo na serveru-posredniku.
    Dok CATALOG_API nije upisan, sajt radi kao maket (primjer podataka). */
-window.CATALOG_API = 'https://zapchasti-catalog.monte-gorodnichii.workers.dev';
+window.CATALOG_API = 'https://api.partspanorama.com';
 try{ if(!window.CATALOG_API) window.CATALOG_API = localStorage.getItem('catalogApi') || ''; }catch(e){} /* za test: localStorage.catalogApi */   /* npr. 'https://zapchasti-catalog.<ime>.workers.dev' — upisuje Claude posle postavljanja */
 
 /* Kad server-posrednik ne odgovara (mreža, 5xx, 429, isteklo vrijeme), ne pokazujemo grešku odmah: indikator učitavanja ostaje,
@@ -17,7 +17,7 @@ window.ZNET = (() => {
      Bez TS_KEY, ili kad server kaže off, ili kad Turnstile ne proradi — šaljemo kao prije (server odlučuje). Lokalno — test-ključ Cloudflare. */
   const TS_KEY = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? '1x00000000000000000000BB' : '0x4AAAAAAGyvINzH2UkbVfBu';   /* Turnstile parts-panorama (invisible), domen montegorod.github.io; za partspanorama.com dodati domen u vidžet */
   const GATED = /\/(offer|detail|supcheck|search|oem|articles)\?/;
-  const apiBase = () => (window.CATALOG_API || 'https://zapchasti-catalog.monte-gorodnichii.workers.dev').replace(/\/+$/, '');
+  const apiBase = () => (window.CATALOG_API || 'https://api.partspanorama.com').replace(/\/+$/, '');
   const gRead = () => { try { const j = JSON.parse(sessionStorage.getItem('zp_gate') || 'null'); return j && j.g && j.exp * 1000 > Date.now() + 60000 ? j.g : null; } catch (e) { return null; } };
   const gSave = j => { try { if (j) sessionStorage.setItem('zp_gate', JSON.stringify(j)); else sessionStorage.removeItem('zp_gate'); } catch (e) { /* */ } };
   let tsP = null, gP = null;
@@ -71,7 +71,7 @@ window.ZNET = (() => {
   /* jedna poruka po sesiji pregledača, kao [LIMIT] u common.js */
   function report(url, st) {
     try { if (sessionStorage.getItem('zp_cdown')) return; sessionStorage.setItem('zp_cdown', '1'); } catch (e) { /* bez sessionStorage: šaljemo */ }
-    const api = (window.CATALOG_API || 'https://zapchasti-catalog.monte-gorodnichii.workers.dev').replace(/\/+$/, '');
+    const api = (window.CATALOG_API || 'https://api.partspanorama.com').replace(/\/+$/, '');
     try { fetch(api + '/feedback', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: `[CATALOG_DOWN] ${url} ${st}`, page: location.href, lang: window.Z ? Z.L : '' }), keepalive: true }).catch(() => {}); } catch (e) { /* */ }
   }
   /* poruka kad sva ponavljanja propadnu; retry = šta dugme radi (bez njega — ponovo učitaj stranicu). Tekst prevodi Z.tr/tr stranice. */

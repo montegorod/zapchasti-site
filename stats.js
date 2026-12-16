@@ -33,7 +33,7 @@ window.CATALOG_SIZE = {
 };
 
 window.HOME_STATS = (() => {
-  const api = () => (window.CATALOG_API || 'https://zapchasti-catalog.monte-gorodnichii.workers.dev').replace(/\/+$/, '');
+  const api = () => (window.CATALOG_API || 'https://api.partspanorama.com').replace(/\/+$/, '');
   const host = s => { try { return new URL(s.site).hostname.replace(/^www\./, '').toLowerCase(); } catch (e) { return ''; } };
 
   /* aktivne prodavnice = ista lista kao pretraga (/donors); jedan sajt = jedna prodavnica */
