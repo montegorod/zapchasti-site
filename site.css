@@ -671,8 +671,7 @@ footer .fgl a{display:block}
 @media (prefers-reduced-motion:reduce){.howp .step::before{animation:none}}
 @media(max-width:760px){.howp{padding:8px}}
 
-/* Mihailo 17.12: na početnoj bez „Kategorije / Marke / Kontakt" u zaglavlju (sekcije ostaju) */
-.home .nav{display:none}
+/* Mihailo/Igor 17.12: u zaglavlju nema „Kategorije / Marke / Kontakt" ni na jednoj stranici; jezik, tema i garaža uz desnu ivicu */
 .tl{margin-left:auto}
 #show[hidden]{display:none}
 /* status provjere u katalogu (vin.html) = ista ploča kao pretraga po broju (.lprog), samo lijepi se uz vrh dok se skroluje */
