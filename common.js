@@ -339,17 +339,48 @@ const FTR=`<footer id="kontakt"><div class="wrap">
  <details class="fg"><summary>Kontakt</summary><div class="fgl"><a href="#" data-chat>Pišite nam u četu</a><a href="mailto:info@partspanorama.com">info@partspanorama.com</a></div></details>
 </div><div class="wrap legal">© 2026 RECIG DOO, Crna Gora</div></footer>`;
 
-/* --- čet za pomoć: plutajuće dugme dolje desno; Z.chat() ga dodaje, Z.chatOpen() ga otvara --- */
+/* --- „Pomoć": plutajuće dugme dolje desno, forma „Pišite nam" → POST /chat/send → e-mail timu (info@). Bot za sada isključen (Igor 17.12: prvo pokretanje sajta).
+   Z.chat() dodaje dugme, Z.chatOpen() otvara formu. Server traži propusnicu X-Zp-Gate (Turnstile, ZNET.gate iz catalog.js; učitavamo ga ako ga stranica nema). --- */
 const CHAT=`<button type="button" class="chatb" id="chatb" aria-expanded="false" aria-controls="chatp"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Pomoć</span></button>
-<section class="chatp" id="chatp" hidden aria-labelledby="chath"><div class="chath"><b id="chath">Pomoć pri izboru dijela</b><button type="button" class="chatx" id="chatx" aria-label="Zatvori">×</button></div>
+<section class="chatp" id="chatp" hidden aria-labelledby="chath"><div class="chath"><b id="chath">Pišite nam</b><button type="button" class="chatx" id="chatx" aria-label="Zatvori">×</button></div>
 <p>Pišite nam ovdje, odgovaramo na crnogorskom, engleskom ili ruskom. Pomažemo da nađete broj dijela, ali za izbor odgovara kupac: ako dio ne odgovara, ne snosimo odgovornost.</p>
-<textarea id="chatt" aria-label="Vaša poruka" placeholder="Vaša poruka"></textarea><button class="btn" type="button" id="chats">Pošalji</button><p class="chatok" id="chatok" role="status" hidden>Poruka poslata (maket).</p></section>`;
+<input id="chatn" class="chatc" maxlength="80" autocomplete="name" aria-label="Ime *" placeholder="Ime *">
+<input id="chatc" class="chatc" type="email" maxlength="120" autocomplete="email" aria-label="E-mail *" placeholder="E-mail *">
+<input id="chatp2" class="chatc" type="tel" maxlength="20" autocomplete="tel" aria-label="Telefon (nije obavezno)" placeholder="Telefon (nije obavezno)">
+<textarea id="chatt" maxlength="2000" aria-label="Vaša poruka" placeholder="Vaša poruka"></textarea>
+<label class="chatg"><input type="checkbox" id="chatg"><span>Slažem se da se poruka i kontakt pošalju timu Parts Panorama radi odgovora.</span> <a href="uslovi.html#privatnost" target="_blank" rel="noopener">Privatnost</a></label>
+<button class="btn" type="button" id="chats">Pošalji</button><p class="chatok" id="chatok" role="status" hidden></p></section>`;
 const trChat=()=>{const b=document.getElementById('chatb'),p=document.getElementById('chatp');if(b){tr(b);tr(p)}};
-function chatOpen(open=true){chat();const b=document.getElementById('chatb'),p=document.getElementById('chatp');p.hidden=!open;b.setAttribute('aria-expanded',open);if(open){trChat();document.getElementById('chatt').focus()}}
+function chatOpen(open=true){chat();const b=document.getElementById('chatb'),p=document.getElementById('chatp');p.hidden=!open;b.setAttribute('aria-expanded',open);if(open){trChat();chatMe();const n=document.getElementById('chatn');(n.value?document.getElementById('chatt'):n).focus()}}
+/* prijavljen kupac: ime, e-mail i telefon iz naloga (/acct/me), samo u prazna polja */
+let chatMeP=null;function chatMe(){if(!tok()||chatMeP)return;const api=(window.CATALOG_API||'https://api.partspanorama.com').replace(/\/+$/,'');
+  chatMeP=fetch(api+'/acct/me',{headers:authH(),cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{const a=j&&j.ok&&j.acct;if(!a)return;const f=(id,v)=>{const e=document.getElementById(id);if(e&&!e.value&&v)e.value=v};
+    f('chatn',[a.ime,a.prezime].filter(Boolean).join(' ')||(a.firma&&a.firma.name));f('chatc',a.email);f('chatp2',a.tel)}).catch(()=>{chatMeP=null})}
+const chatNet=()=>window.ZNET&&ZNET.gate?Promise.resolve():new Promise(ok=>{const s=document.createElement('script');s.src='catalog.js?v='+((document.querySelector('script[src*="common.js?v="]')||{src:''}).src.split('?v=')[1]||'');s.onload=s.onerror=()=>ok();document.head.appendChild(s)});
+async function chatSend(){const t=document.getElementById('chatt'),n=document.getElementById('chatn'),c=document.getElementById('chatc'),ph=document.getElementById('chatp2'),g=document.getElementById('chatg'),ok=document.getElementById('chatok'),btn=document.getElementById('chats');
+  const say=(k,bad)=>{ok.hidden=false;ok.textContent=T(k);ok.classList.toggle('chaterr',!!bad)};
+  const text=t.value.trim(),name=n.value.trim(),email=c.value.trim(),phone=ph.value.trim();
+  if(name.length<2){say('Upišite ime.',1);n.focus();return}
+  if(!/^[\w.+-]+@[\w-]+(\.[\w-]+)+$/.test(email)){say('Upišite ispravan e-mail da bismo vam odgovorili.',1);c.focus();return}
+  if(phone&&!/^\+?[\d ()./-]{6,20}$/.test(phone)){say('Telefon nije ispravan. Možete ga i izostaviti.',1);ph.focus();return}
+  if(text.length<3){say('Upišite poruku.',1);t.focus();return}
+  if(!g.checked){say('Označite saglasnost da bismo mogli da vam odgovorimo.',1);g.focus();return}
+  btn.disabled=true;say('Šaljemo…');
+  const api=(window.CATALOG_API||'https://api.partspanorama.com').replace(/\/+$/,'');
+  const body=JSON.stringify({lang:L,text,name,email,phone,consent:true,log:[],page:location.href});
+  const go=async gt=>fetch(api+'/chat/send',{method:'POST',headers:{'Content-Type':'application/json',...(gt?{'X-Zp-Gate':gt}:{})},body});
+  try{await chatNet();let gt=window.ZNET&&ZNET.gate?await ZNET.gate():null;let r=await go(gt);
+    if(r.status===401&&window.ZNET&&ZNET.gate){gt=await ZNET.gate(gt||'');r=await go(gt)}
+    const j=await r.json().catch(()=>({}));
+    if(j.ok){t.value='';say('Hvala! Poruka je poslata. Odgovorićemo u toku radnog dana.')}
+    else if(r.status===429)say('Previše poruka za kratko vrijeme. Pokušajte za minut.',1);
+    else say('Nije poslato. Pokušajte ponovo ili pišite na info@partspanorama.com.',1)}
+  catch(e){say('Nije poslato. Pokušajte ponovo ili pišite na info@partspanorama.com.',1)}
+  finally{btn.disabled=false}}
 function chat(){if(document.getElementById('chatb'))return;document.body.insertAdjacentHTML('beforeend',CHAT);
   document.getElementById('chatb').addEventListener('click',()=>chatOpen(document.getElementById('chatp').hidden));
   document.getElementById('chatx').addEventListener('click',()=>{chatOpen(false);document.getElementById('chatb').focus()});
-  document.getElementById('chats').addEventListener('click',()=>{const t=document.getElementById('chatt'),ok=document.getElementById('chatok');if(!t.value.trim()){t.focus();return}t.value='';ok.hidden=false});
+  document.getElementById('chats').addEventListener('click',chatSend);
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElementById('chatp').hidden)chatOpen(false)});
   document.addEventListener('click',e=>{const a=e.target.closest('[data-chat]');if(a){e.preventDefault();chatOpen(true)}});
   trChat()}
@@ -412,7 +443,7 @@ Object.assign(D,{
 'Denso (original Mazda)':['Denso (genuine Mazda)','Denso (оригинал Mazda)'],'Mercedes-Benz (original)':['Mercedes-Benz (genuine)','Mercedes-Benz (оригинал)'],'Bosch (original PSA)':['Bosch (genuine Peugeot-Citroën)','Bosch (оригинал PSA)'],'BMW (original)':['BMW (genuine)','BMW (оригинал)'],'Volkswagen (original)':['Volkswagen (genuine)','Volkswagen (оригинал)'],
 'Dio (plaćamo dobavljaču)':['The part (we pay the supplier)','Деталь (платим поставщику)'],'Dostava do Crne Gore':['Shipping to Montenegro','Доставка до Черногории'],'PDV 21% i carina (Crna Gora)':['Montenegro VAT (21%) and import duty','НДС 21% и таможня (Черногория)'],'Naša usluga':['Our fee','Наша услуга'],'Ukupno':['Total','Итого'],
 'Iz Srbije':['From Serbia','Из Сербии'],'Iz EU':['From the EU','Из ЕС'],'U Crnoj Gori':['In Montenegro','В Черногории'],'Kupi ↗':['Buy ↗','Купить ↗'],'Bez naše provizije':['We add nothing to the price','Без нашей наценки'],
-'Pomoć':['Help','Помощь'],'Pomoć pri izboru dijela':['Help finding the right part','Помощь с выбором детали'],'Zatvori':['Close','Закрыть'],'Vaša poruka':['Your message','Ваше сообщение'],'Pošalji':['Send','Отправить'],'Poruka poslata (maket).':['Message sent (mockup).','Сообщение отправлено (макет).'],
+'Pomoć':['Help','Помощь'],'Pišite nam':['Write to us','Напишите нам'],'Ime *':['Name *','Имя *'],'E-mail *':['Email *','E-mail *'],'Telefon (nije obavezno)':['Phone (optional)','Телефон (необязательно)'],'Upišite ime.':['Please enter your name.','Укажите имя.'],'Upišite ispravan e-mail da bismo vam odgovorili.':['Please enter a valid email so we can reply.','Укажите правильный e-mail, чтобы мы могли ответить.'],'Telefon nije ispravan. Možete ga i izostaviti.':['The phone number looks wrong. You can also leave it out.','Телефон указан неверно. Можно его не указывать.'],'Privatnost':['Privacy','Конфиденциальность'],'Slažem se da se poruka i kontakt pošalju timu Parts Panorama radi odgovora.':['I agree that my message and contact details are sent to the Parts Panorama team so they can reply.','Я согласен(на), чтобы сообщение и контакт были переданы команде Parts Panorama для ответа.'],'Upišite poruku.':['Please type your message.','Напишите сообщение.'],'Označite saglasnost da bismo mogli da vam odgovorimo.':['Please tick the consent box so we can reply.','Отметьте согласие, чтобы мы могли ответить.'],'Šaljemo…':['Sending…','Отправляем…'],'Hvala! Poruka je poslata. Odgovorićemo u toku radnog dana.':['Thank you! Your message has been sent. We’ll reply within one working day.','Спасибо! Сообщение отправлено. Ответим в течение рабочего дня.'],'Previše poruka za kratko vrijeme. Pokušajte za minut.':['Too many messages in a short time. Please try again in a minute.','Слишком много сообщений за короткое время. Попробуйте через минуту.'],'Nije poslato. Pokušajte ponovo ili pišite na info@partspanorama.com.':['Not sent. Please try again or write to info@partspanorama.com.','Не отправлено. Попробуйте ещё раз или напишите на info@partspanorama.com.'],'Pomoć pri izboru dijela':['Help finding the right part','Помощь с выбором детали'],'Zatvori':['Close','Закрыть'],'Vaša poruka':['Your message','Ваше сообщение'],'Pošalji':['Send','Отправить'],'Poruka poslata (maket).':['Message sent (mockup).','Сообщение отправлено (макет).'],
 'Pišite nam ovdje, odgovaramo na crnogorskom, engleskom ili ruskom. Pomažemo da nađete broj dijela, ali za izbor odgovara kupac: ako dio ne odgovara, ne snosimo odgovornost.':['Write to us here in English, Montenegrin or Russian. We are happy to help you find the part number, but the final choice is yours: if the part turns out not to fit, we cannot take responsibility for it.','Напишите нам здесь: отвечаем на черногорском, английском или русском. Поможем найти номер детали, но выбор делает покупатель: если деталь не подойдёт, мы за это не отвечаем.']});
 /* ===== narudžba u modalu (maket) =====
    Model: mi smo agregator, prodavac je uvijek dobavljač. Kupac nam daje nalog da ga registrujemo kod prodavca

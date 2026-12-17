@@ -246,6 +246,9 @@ details.ret p{margin:8px 0 0;color:var(--ink)}details.ret .draft{font-size:12px;
 .chatp p{margin:0;font-size:14px;color:var(--mut)}
 .chatp textarea{min-height:90px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:10px;font:inherit;font-size:15px;resize:vertical}
 .chatp .chatok{color:#17803d;font-weight:600}
+.chatp .chatok.chaterr{color:#c0392b}
+.chatp .chatc{border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:10px;font:inherit;font-size:15px}
+.chatg{display:block;font-size:13px;color:var(--mut);line-height:1.4}.chatg input{margin:0 6px 0 0;vertical-align:-2px;width:16px;height:16px}.chatg a{color:var(--acc)}
 .ofp .shop{text-align:center;padding:6px 12px}
 footer .wrap.legal{display:block;padding-top:14px;padding-bottom:14px}
 @media(max-width:600px){.sub form{flex-wrap:wrap}.sub input{flex:1 1 100%}.dhead .gal{aspect-ratio:16/7}.dhead .gal svg{width:90px;height:90px}}

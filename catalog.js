@@ -81,7 +81,7 @@ window.ZNET = (() => {
     return `<div class="zdown" role="status"><p><span>Katalog je trenutno zauzet. Pokušajte ponovo za minut.</span></p><p><button class="ghost" type="button" data-zretry="${k}">Pokušaj ponovo</button> <a href="#" data-chat>Pitajte nas u četu</a></p></div>`;
   }
   if (typeof document !== 'undefined') document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-zretry]'); if (!b) return; e.preventDefault(); const f = FN.get(b.dataset.zretry); FN.delete(b.dataset.zretry); (f || (() => location.reload()))(); });
-  return { get, downHtml, report, WAIT };
+  return { get, downHtml, report, WAIT, gate };
 })();
 
 window.ZC = (() => {
