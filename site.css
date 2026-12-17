@@ -675,4 +675,5 @@ footer .fgl a{display:block}
 .home .nav{display:none}
 .tl{margin-left:auto}
 #show[hidden]{display:none}
-.lvst{display:flex;align-items:center;gap:10px;margin:6px 0 12px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:600;position:sticky;top:64px;z-index:3}.lvst[hidden]{display:none}.lvst .lpspin{width:18px;height:18px;border-width:3px;flex:none}
+/* status provjere u katalogu (vin.html) = ista ploča kao pretraga po broju (.lprog), samo lijepi se uz vrh dok se skroluje */
+.lvst{position:sticky;top:64px;z-index:3;background:linear-gradient(90deg,rgba(31,79,216,.07),rgba(255,165,58,.07)),var(--card)}.lvst[hidden]{display:none}
