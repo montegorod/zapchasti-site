@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
 <link rel="icon" href="favicon.ico?v=2d" sizes="48x48"><link rel="icon" href="favicon-32.png?v=2d" type="image/png" sizes="32x32"><link rel="icon" href="icon-192.png?v=2d" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=2d">
-<link rel="stylesheet" href="site.css?v=20261217x">
+<link rel="stylesheet" href="site.css?v=20261217y">
 <style>
 .vf{display:flex;gap:8px;max-width:640px;margin:0 0 8px}
 .vf input{flex:1;min-height:48px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);padding:0 14px;font-size:18px;letter-spacing:1px;text-transform:uppercase;font-family:ui-monospace,Consolas,monospace}
@@ -83,14 +83,14 @@
   <div id="car"></div>
   <div id="cat"></div>
 </div></main>
-<script src="catalog.js?v=20261217x"></script>
-<script src="carsvg.js?v=20261217x"></script>
-<script src="models/index.js?v=20261217x"></script>
-<script src="donors.js?v=20261217x"></script>
-<script src="catnames.js?v=20261217x"></script>
-<script src="sr.js?v=20261217x"></script>
-<script src="common.js?v=20261217x"></script>
-<script src="vinhelp.js?v=20261217x"></script>
+<script src="catalog.js?v=20261217y"></script>
+<script src="carsvg.js?v=20261217y"></script>
+<script src="models/index.js?v=20261217y"></script>
+<script src="donors.js?v=20261217y"></script>
+<script src="catnames.js?v=20261217y"></script>
+<script src="sr.js?v=20261217y"></script>
+<script src="common.js?v=20261217y"></script>
+<script src="vinhelp.js?v=20261217y"></script>
 <script>
 {
 const {$,esc,T}=Z;
@@ -257,7 +257,7 @@ async function liveArts(n,btn){$('#lv-cat').querySelectorAll('[data-k]').forEach
     PQ.length=0;LVS=false;LVT=0;LVD=0;
     A.innerHTML=`<h2>${cnS(n.name)}</h2><div class="lprog lvst" id="lv-st" role="status" aria-live="polite" hidden><div class="lpic" aria-hidden="true"><span class="lpspin"></span></div><div class="lpt"><b>Pretraga u toku…</b><span class="lps">Tražimo ponude kod dobavljača…</span><div class="lpbar"><i id="lv-bar" style="width:3%"><em></em></i></div><small id="lv-cnt"></small></div></div>
       <div class="asec orig" id="lv-og"><h3><span class="tag-or">Original</span> <span>Originalni dio proizvođača vozila</span></h3><p class="meta" style="display:block">Broj dijela kod proizvođača auta. Po njemu tražimo original kod svih prodavaca.</p><div class="alist" id="lv-orig">${oe.map(a=>row(a.no,a.brand,a.name,a.id)).join('')}${oe.length?'':'<p class="meta" style="display:block;padding:10px 14px;margin:0" id="lv-ow">Tražimo originalni broj…</p>'}</div>
-        <p class="ogm" id="lv-ogm" role="status" aria-live="polite" hidden><span class="lpspin" aria-hidden="true"></span><span class="ogs">Tražimo ponude kod dobavljača…</span><span class="ogn">Originalnih djelova na stanju kod dobavljača nema</span></p>
+        <p class="ogm" id="lv-ogm" role="status" aria-live="polite" hidden><span class="ogn">Originalnih djelova na stanju kod dobavljača nema</span></p>
         <button type="button" class="ghost ogb" id="lv-ogb" aria-controls="lv-orig" aria-expanded="false" hidden><span class="ogo">Prikaži sve originalne djelove</span><span class="ogc">Prikaži samo originale na stanju</span> <small></small></button></div>
       <div class="asec"><h3>Zamjenski djelovi</h3><p class="meta" style="display:block"><span>Djelovi drugih proizvođača koji odgovaraju vašem vozilu. Obično su jeftiniji od originala.</span> (${an.length})</p><div class="alist">${an.map(a=>row(a.no,a.brand,a.name,a.id)).join('')}</div></div>`;
     Z.tr(A);prices(A);$('#lv-ogb').onclick=()=>{$('#lv-og').classList.toggle('ogx');ogUpd()};ogUpd();A.scrollIntoView({block:'start',behavior:'smooth'});
@@ -291,8 +291,8 @@ function ogUpd(){const B=document.getElementById('lv-og');if(!B)return;const L=d
   const busy=on&&(!B.dataset.oem||R.some(a=>a.dataset.pq&&!a.dataset.ck)),ok=R.filter(a=>a.dataset.st==='1').length,open=!on||B.classList.contains('ogx'),more=on&&R.length>ok;
   if(!busy&&B.dataset.srt!==String(R.length)){B.dataset.srt=R.length;const k=a=>a.dataset.st==='1'?0:a.dataset.st==='0'?2:1;R.map((a,i)=>[a,i]).sort((x,y)=>k(x[0])-k(y[0])||x[1]-y[1]).forEach(([a])=>L.appendChild(a))}
   B.classList.toggle('ogc',!open);B.classList.toggle('og0',!open&&!ok&&!document.getElementById('lv-ow'));
-  const M=document.getElementById('lv-ogm'),sb=busy&&R.length>0,nn=!busy&&!open&&R.length>0&&!ok;
-  M.hidden=!(sb||nn);M.querySelector('.lpspin').hidden=!sb;M.querySelector('.ogs').hidden=!sb;M.querySelector('.ogn').hidden=!nn;
+  const M=document.getElementById('lv-ogm'),nn=!busy&&!open&&R.length>0&&!ok; // 17.12 (Игорь): своей полоски «Tražimo ponude…» у оригиналов нет — идёт общий прогресс сверху
+  M.hidden=!nn;
   const b=document.getElementById('lv-ogb');b.hidden=!more;b.setAttribute('aria-expanded',open);b.querySelector('.ogo').hidden=open;b.querySelector('.ogc').hidden=!open;b.querySelector('small').textContent=open?'':'('+R.length+')'}
 const PIO='IntersectionObserver' in window?new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){PIO.unobserve(e.target);if(e.target.closest('#lv-orig'))PQ.unshift(e.target);else PQ.push(e.target);pump()}},{rootMargin:'200px'}):null;
 /* odmah: originali + prvih 20 analoga (status vidljiv, pa jednom poređamo); ostali kad se pojave na ekranu */
