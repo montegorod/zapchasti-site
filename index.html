@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Roboto+Condensed:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Roboto+Condensed:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
 <link rel="icon" href="favicon.ico?v=2d" sizes="48x48"><link rel="icon" href="favicon-32.png?v=2d" type="image/png" sizes="32x32"><link rel="icon" href="icon-192.png?v=2d" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=2d">
-<link rel="stylesheet" href="site.css?v=20261217y">
+<link rel="stylesheet" href="site.css?v=20261217z">
 </head>
 <body class="drawbg home">
 <script>(function(){var b=new URLSearchParams(location.search).get('bg');try{localStorage.removeItem('zp_bg')}catch(e){}if(b==='blueprint')document.body.classList.add('bg-bp');else if(b!=='old')document.body.classList.add('bg-pencil')})()</script>
@@ -106,15 +106,15 @@
  <details class="fg"><summary>Kontakt</summary><div class="fgl"><a href="#" id="chatlink">Pišite nam u četu</a><a href="mailto:info@partspanorama.com">info@partspanorama.com</a></div></details>
 </div><div class="wrap legal">© 2026 RECIG DOO, Crna Gora</div></footer>
 
-<script src="catalog.js?v=20261217y"></script>
-<script src="catnames.js?v=20261217y"></script>
-<script src="carsvg.js?v=20261217y"></script>
-<script src="models/index.js?v=20261217y"></script>
-<script src="sr.js?v=20261217y"></script>
-<script src="common.js?v=20261217y"></script>
-<script src="stats.js?v=20261217y"></script>
+<script src="catalog.js?v=20261217z"></script>
+<script src="catnames.js?v=20261217z"></script>
+<script src="carsvg.js?v=20261217z"></script>
+<script src="models/index.js?v=20261217z"></script>
+<script src="sr.js?v=20261217z"></script>
+<script src="common.js?v=20261217z"></script>
+<script src="stats.js?v=20261217z"></script>
 <script>/* 16.12 Igor: logo i osvježavanje — glavna uvijek od vrha (nazad u istoriji čuva poziciju) */(function(){var n=(performance.getEntriesByType('navigation')[0]||{}).type;if(n!=='back_forward'&&!location.hash){history.scrollRestoration='manual';scrollTo(0,0);addEventListener('load',function(){scrollTo(0,0)})}addEventListener('pagehide',function(){history.scrollRestoration='auto'})})();</script>
-<script src="vinhelp.js?v=20261217y"></script>
+<script src="vinhelp.js?v=20261217z"></script>
 <script>document.getElementById('vinq').addEventListener('click',e=>{e.preventDefault();const b=document.getElementById('vhx'),a=e.currentTarget;b.hidden=!b.hidden;a.setAttribute('aria-expanded',String(!b.hidden))});</script>
 <script>
 {
@@ -217,7 +217,7 @@ $('#vt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 
 /* zemlje i marke: top 20 = najčešće na Balkanu */
 const C={de:['Njemačka','<rect width="30" height="7" fill="#000"/><rect y="7" width="30" height="7" fill="#d00"/><rect y="14" width="30" height="6" fill="#fc0"/>'],fr:['Francuska','<rect width="10" height="20" fill="#0055a4"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#ef4135"/>'],it:['Italija','<rect width="10" height="20" fill="#009246"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#ce2b37"/>'],es:['Španija','<rect width="30" height="20" fill="#c60b1e"/><rect y="5" width="30" height="10" fill="#ffc400"/>'],cz:['Češka','<rect width="30" height="10" fill="#fff"/><rect y="10" width="30" height="10" fill="#d7141a"/><path d="M0 0l15 10L0 20z" fill="#11457e"/>'],ro:['Rumunija','<rect width="10" height="20" fill="#002b7f"/><rect x="10" width="10" height="20" fill="#fcd116"/><rect x="20" width="10" height="20" fill="#ce1126"/>'],se:['Švedska','<rect width="30" height="20" fill="#006aa7"/><rect x="9" width="4" height="20" fill="#fecc00"/><rect y="8" width="30" height="4" fill="#fecc00"/>'],gb:['V. Britanija','<rect width="30" height="20" fill="#012169"/><path d="M0 0l30 20M30 0L0 20" stroke="#fff" stroke-width="4"/><path d="M0 0l30 20M30 0L0 20" stroke="#c8102e" stroke-width="1.5"/><path d="M15 0v20M0 10h30" stroke="#fff" stroke-width="6"/><path d="M15 0v20M0 10h30" stroke="#c8102e" stroke-width="3.5"/>'],jp:['Japan','<rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="6" fill="#bc002d"/>'],kr:['Koreja','<rect width="30" height="20" fill="#fff"/><path d="M9 10a6 6 0 0 1 12 0z" fill="#cd2e3a"/><path d="M9 10a6 6 0 0 0 12 0z" fill="#0047a0"/>'],us:['SAD','<rect width="30" height="20" fill="#fff"/><path d="M0 1.5h30M0 4.6h30M0 7.7h30M0 10.8h30M0 13.9h30M0 17h30" stroke="#b22234" stroke-width="1.6"/><rect width="13" height="10.8" fill="#3c3b6e"/>'],cn:['Kina','<rect width="30" height="20" fill="#de2910"/><path d="M6 3l1.2 3.6H11l-3 2.2 1.1 3.6L6 10.2 2.9 12.4 4 8.8 1 6.6h3.8z" fill="#ffde00"/>'],rs:['Srbija','<rect width="30" height="7" fill="#c6363c"/><rect y="7" width="30" height="7" fill="#0c4076"/><rect y="14" width="30" height="6" fill="#fff"/>'],ru:['Rusija','<rect width="30" height="7" fill="#fff"/><rect y="7" width="30" height="7" fill="#0039a6"/><rect y="14" width="30" height="6" fill="#d52b1e"/>']};
-const B=[['Volkswagen','de',1],['Opel','de',1],['Audi','de',1],['BMW','de',1],['Mercedes-Benz','de',1],['Škoda','cz',1],['Renault','fr',1],['Peugeot','fr',1],['Citroën','fr',1],['Fiat','it',1],['Alfa Romeo','it',1],['Ford','us',1],['Toyota','jp',1],['Nissan','jp',1],['Mazda','jp',1],['Hyundai','kr',1],['Kia','kr',1],['Dacia','ro',1],['Seat','es',1],['Volvo','se',1],
+const B=[['Volkswagen','de',1],['Opel','de',1],['Audi','de',1],['BMW','de',1],['Mercedes-Benz','de',1],['Škoda','cz',1],['Renault','fr',1],['Peugeot','fr',1],['Citroën','fr',1],['Fiat','it',1],['Alfa Romeo','it',1],['Ford','us',1],['Toyota','jp',1],['Nissan','jp',1],['Mazda','jp',1],['Hyundai','kr',1],['Kia','kr',1],['Dacia','ro',1],['Seat','es',0],['Volvo','se',0],
 ['Porsche','de'],['Smart','de'],['DS','fr'],['Lancia','it'],['Iveco','it'],['Cupra','es'],['Saab','se'],['Land Rover','gb'],['Jaguar','gb'],['Mini','gb'],['Honda','jp'],['Suzuki','jp'],['Mitsubishi','jp'],['Subaru','jp'],['Lexus','jp'],['Infiniti','jp'],['Isuzu','jp'],['SsangYong','kr'],['Daewoo','kr'],['Chevrolet','us'],['Jeep','us'],['Chrysler','us'],['Dodge','us'],['Tesla','us'],['MG','cn'],['BYD','cn'],['Chery','cn'],['Lada','ru'],['Zastava','rs']];
 /* logotip marke: logos/<slug>.png (car-logos-dataset) */
 const logoSlug=n=>n.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/\s+/g,'-');
@@ -226,7 +226,10 @@ let land='',all=false,sel='';const PP={mk:'',miss:false,draw:null};
 $('#flags').innerHTML=`<button type="button" data-c="" aria-pressed="true">Sve zemlje</button>`+Object.entries(C).map(([k,[n,f]])=>`<button type="button" data-c="${k}" aria-pressed="false"><svg viewBox="0 0 30 20" aria-hidden="true">${f}</svg>${n}</button>`).join('');
 const drawBrands=()=>{if(PP.mk&&PP.draw)return PP.draw();$('#brands').classList.remove('pp');$('#flags').style.display='';const list=B.filter(b=>land?b[1]===land:(all||b[2]));$('#brands').innerHTML=list.map(([n])=>`<button type="button" class="br" data-b="${esc(n)}" aria-pressed="${n===sel}"><span class="em"><img src="logos/${logoSlug(n)}.png?v=2" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(mono(n))}'))"></span>${esc(n)}</button>`).join('');
   $('#cnt').textContent='';   /* podnaslov ispod marki uklonjen (Mihail, 09.12) */
-  $('#all').hidden=!!land;$('#all').textContent=T(all?'Prikaži samo najtraženije':'Prikaži sve marke');tr($('#brands'));tr($('#flags'))};
+  $('#all').hidden=!!land;$('#all').textContent=T(all?'Prikaži samo najtraženije':'Prikaži sve marke');tr($('#brands'));tr($('#flags'));fitB()};
+/* 17.12 (Igor): pločice najtraženijih marki do dna panela «Pronađite pravi dio» — malo produžimo pločice, samo kad su panel i marke jedno pored drugog */
+function fitB(){const g=$('#brands'),s=document.querySelector('.pick .flt'),bs=[...g.querySelectorAll(':scope>.br')];bs.forEach(b=>b.style.minHeight='');if(!s||!bs.length||land||all||g.classList.contains('pp'))return;const sr=s.getBoundingClientRect(),gr=g.getBoundingClientRect();if(sr.right>gr.left)return;const cols=getComputedStyle(g).gridTemplateColumns.split(' ').length,rows=Math.ceil(bs.length/cols),d=g.parentElement.getBoundingClientRect().top+s.offsetHeight-gr.bottom;/* panel je sticky: dno računamo od vrha kolone, ne po trenutnom položaju */if(d>0&&d<rows*40){const h=bs[0].getBoundingClientRect().height+d/rows;bs.forEach(b=>b.style.minHeight=h+'px')}};
+addEventListener('resize',()=>{clearTimeout(fitB.t);fitB.t=setTimeout(fitB,120)});document.fonts&&document.fonts.ready.then(fitB);
 $('#flags').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;land=b.dataset.c;for(const x of $('#flags').children)x.setAttribute('aria-pressed',x===b);drawBrands()});
 $('#all').addEventListener('click',()=>{all=!all;drawBrands()});
 
