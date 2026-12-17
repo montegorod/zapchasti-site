@@ -38,18 +38,24 @@ window.ZD = (() => {
     return Math.round((e + Z.payCalc(g === 'rs' ? 'rs' : 'eu', e, e < 30 ? 'S' : e < 150 ? 'M' : e < 400 ? 'L' : 'XL').total) * 100) / 100;
   }
   /* from(n): najniža cijena do kupca za tačno taj broj, samo „na stanju"; sumnjivo jeftine (ispod 30% medijane) ne računamo */
+  /* b = marka iz kataloga (analozi): ponuda mora biti iste marke. Igor 17.12: TrakMotive 40-0941 dobio „od 429 €“ od
+     DT Spare Parts 4.00941 (izduvna cijev) — bez tačaka/crtica oba broja su 400941. Za originale (OEM) b se ne šalje. */
+  const BN = x => String(x || '').normalize('NFD').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  const sameBrand = (ob, bk) => { ob = BN(ob); if (!bk) return true; if (!ob) return false;
+    return ob === bk || ob.includes(bk) || bk.includes(ob) || (ob.length >= 5 && bk.length >= 5 && ob.slice(0, 5) === bk.slice(0, 5)); };
   const memo = new Map();
-  function from(n) {
-    if (memo.has(n)) return memo.get(n);
+  function from(n, b) {
+    const bk = BN(b), mk = n + '|' + bk;
+    if (memo.has(mk)) return memo.get(mk);
     const k = N(n), items = [];
     const p = fxReady.then(() => run(n, r => { if (r && r.items) for (const it of r.items) items.push({ ...it, d: r.d, s: r.s }); })).then(() => {
-      const same = items.filter(o => N(o.art) === k || (k.length >= 5 && N(o.art).includes(k)));
+      const same = items.filter(o => (N(o.art) === k || (k.length >= 5 && N(o.art).includes(k))) && sameBrand(o.brand, bk));
       const ex = same.filter(o => o.stock === true).map(landed).filter(v => v != null).sort((a, b) => a - b);
       if (!ex.length) return { min: null, count: 0, items: same };
       const med = ex[ex.length >> 1], ok = ex.filter(v => v >= med * 0.3);
       return { min: ok[0], count: ok.length, items: same };
     }).catch(() => ({ min: null, count: 0 }));
-    memo.set(n, p); return p;
+    memo.set(mk, p); return p;
   }
   /* imgOk(url): ima li na slici prodavca stvarno nešto. Prazna/bijela/jednobojna ili sitna slika (ikonica, „nema slike")
      = false, takvu ne pokazujemo, nego „Nema fotografije". Igor, 12.12. Slika ide kroz naš server (CORS), pa je čitamo u canvasu;
