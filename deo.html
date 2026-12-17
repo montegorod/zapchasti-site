@@ -8,12 +8,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
 <link rel="icon" href="favicon.ico?v=2d" sizes="48x48"><link rel="icon" href="favicon-32.png?v=2d" type="image/png" sizes="32x32"><link rel="icon" href="icon-192.png?v=2d" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=2d">
-<link rel="stylesheet" href="site.css?v=20261217s">
+<link rel="stylesheet" href="site.css?v=20261217t">
 </head>
 <body>
 <main class="pg"><div class="wrap" id="root"></div></main>
-<script src="de.js?v=20261217s"></script>
-<script src="common.js?v=20261217s"></script>
+<script src="sr.js?v=20261217t"></script>
+<script src="common.js?v=20261217t"></script>
 <script>
 {
 const {$,esc,P,byId,price,eur,cart,T,FX,pkey}=Z;
@@ -26,21 +26,21 @@ const RET={
  eu:'Uslovi povrata zavise od prodavca i zemlje. Prije narudžbe vidite uslove tog prodavca. Vraćanje iz Crne Gore u EU je sporo i skupo, zato pažljivo provjerite broj dijela prije plaćanja. Mi smo agregator i ne odgovaramo za povrat.'};
 const D2={
 'Ponude':['Offers','Предложения'],'Najpovoljnije':['Lowest price','Дешевле всех'],'Najbrže':['Fastest','Быстрее всех'],
-'Sve ponude za ovaj dio, od najniže cijene.':['Every offer for this part, cheapest first.','Все предложения на эту деталь, от самой низкой цены.'],
-'Cijene su konačne: dostava, carina i PDV su uračunati.':['Prices are final: shipping, import duty and VAT are already included.','Цены окончательные: доставка, таможня и НДС уже включены.'],
+'Sve ponude za ovaj dio, od najniže cijene.':['Every offer for this part, cheapest first.','Все предложения на эту деталь, от дешёвых к дорогим.'],
+'Cijene su konačne: dostava, carina i PDV su uračunati.':['Prices are final: shipping, import duty and VAT are already included.','Цены окончательные: доставка, растаможка и НДС уже включены.'],
 'Konačna cijena':['Final price','Итоговая цена'],'Naruči':['Order','Заказать'],'Cijena prodavnice':['Shop price','Цена магазина'],'besplatno':['free','бесплатно'],
-'Povrat i garancija':['Returns and warranty','Возврат и гарантия'],'Nacrt teksta — provjerava pravnik':['Draft wording, still being checked by a lawyer','Черновик текста, проверяет юрист'],
+'Povrat i garancija':['Returns and warranty','Возврат и гарантия'],'Nacrt teksta — provjerava pravnik':['Draft wording, still being checked by a lawyer','Черновик: текст проверяет юрист'],
 'Karakteristike':['Details','Характеристики'],'Proizvođač dijela':['Made by','Производитель'],'Broj dijela':['Part number','Номер детали'],'Vrsta':['Type','Тип'],'Kategorija':['Category','Категория'],'Odgovara za':['Fits','Подходит для'],'OEM brojevi':['Car maker part numbers (OEM)','OEM-номера'],
 'Druge varijante ovog dijela':['Other options for this part','Другие варианты этой детали'],
-'Odgovara li mom autu?':['Will it fit my car?','Подойдёт ли на мою машину?'],
-'Provjerite broj dijela u katalogu vašeg auta po VIN-u. Ako niste sigurni, pišite nam u četu. Za izbor dijela odgovara kupac.':['Check the part number in the catalogue for your exact car using your VIN. Not sure? Message us in the chat. The final choice of part is yours.','Проверьте номер детали в каталоге вашей машины по VIN. Не уверены, напишите нам в чат. За выбор детали отвечает покупатель.'],
+'Da li odgovara mom autu?':['Will it fit my car?','Подойдёт ли на мою машину?'],
+'Provjerite broj dijela u katalogu vašeg auta po VIN-u. Ako niste sigurni, pišite nam u četu. Za izbor dijela odgovara kupac.':['Check the part number in the catalogue for your exact car using your VIN. Not sure? Message us in the chat. The final choice of part is yours.','Проверьте номер детали в каталоге вашей машины по VIN. Если не уверены — напишите нам в чат. За выбор детали отвечает покупатель.'],
 'Katalog po VIN-u':['Look up by VIN','Каталог по VIN'],'Pišite nam u četu':['Message us in the chat','Напишите нам в чат'],
-'Cijena je primjer: dio bez PDV-a zemlje odakle dolazi, dostava do Crne Gore, PDV 21% i carina u Crnoj Gori i naša usluga 12% (najmanje 4 €).':['These prices are examples. Each one is made up of the part (without the VAT of the country it comes from), shipping to Montenegro, Montenegro VAT (21%) and import duty, and our 12% fee (at least €4).','Цены для примера: деталь без НДС страны отправки, доставка до Черногории, НДС 21% и таможня в Черногории и наша услуга 12% (минимум 4 €).'],
-'Za ponude iz Crne Gore kupujete direktno u prodavnici, po njihovoj cijeni.':['For offers from shops in Montenegro, you buy straight from the shop at its own price.','Предложения из Черногории покупаются прямо в магазине, по его цене.'],
+'Cijena je data kao primjer: dio bez PDV-a zemlje odakle dolazi, dostava do Crne Gore, PDV 21% i carina u Crnoj Gori, kao i naša usluga 12% (najmanje 4 €).':['These prices are examples. Each one is made up of the part (without the VAT of the country it comes from), shipping to Montenegro, Montenegro VAT (21%) and import duty, and our 12% fee (at least €4).','Цена для примера: деталь без НДС страны отправки, доставка до Черногории, НДС 21% и пошлина в Черногории, наша услуга 12% (минимум 4 €).'],
+'Kod ponuda iz Crne Gore kupujete direktno u prodavnici, po njenoj cijeni.':['For offers from shops in Montenegro, you buy straight from the shop at its own price.','Предложения из Черногории вы покупаете прямо в магазине, по его цене.'],
 'Dio (plaćate prodavcu na njegovom sajtu)':['Part (you pay the seller on their website)','Деталь (платите продавцу на его сайте)'],'Pogledaj ponude ↓':['See offers ↓','К предложениям ↓'],
-[RET.me]:['You buy straight from the shop, so returns and faulty parts are handled by the shop under Montenegrin law. If you bought online, you have 14 days from delivery to send the part back without giving a reason. If you bought in the shop itself, you can return a faulty part, and any exchange is up to the shop.','Вы покупаете напрямую в магазине. Возврат и претензии решаете с магазином по закону Черногории: при покупке через интернет есть 14 дней с получения, чтобы вернуть деталь без объяснения причин; при покупке в самом магазине возвращают неисправную деталь, а обмен по договорённости с магазином.'],
-[RET.rs]:['We are a marketplace: you buy the part through us from a supplier in Serbia, and returns and faulty parts are handled under that supplier\u2019s terms. You have 14 days from delivery to send it back without giving a reason. Delivery takes a few days, and sending a part back to Serbia is slow and paid by you, so please double-check the part number before you pay.','Мы агрегатор: вы покупаете деталь через нас у поставщика в Сербии, а возврат и претензии идут по условиям этого поставщика. Вернуть без объяснения причин можно в течение 14 дней с получения. Доставка занимает несколько дней, а обратная отправка в Сербию медленная и за счёт покупателя, поэтому внимательно проверьте номер детали до оплаты.'],
-[RET.eu]:['Return rules depend on the seller and the country. You will see this seller\u2019s terms before you order. Sending a part back from Montenegro to the EU is slow and expensive, so please double-check the part number before you pay. We are a marketplace and are not responsible for returns.','Условия возврата зависят от продавца и страны. Перед заказом вы увидите условия этого продавца. Отправка обратно из Черногории в ЕС медленная и дорогая, поэтому внимательно проверьте номер детали до оплаты. Мы агрегатор и за возврат не отвечаем.']};
+[RET.me]:['You buy straight from the shop, so returns and faulty parts are handled by the shop under Montenegrin law. If you bought online, you have 14 days from delivery to send the part back without giving a reason. If you bought in the shop itself, you can return a faulty part, and any exchange is up to the shop.','Вы покупаете напрямую в магазине. Возврат и претензии решаете с магазином по закону Черногории: при покупке через интернет у вас есть 14 дней с получения, чтобы вернуть деталь без объяснения причин; при покупке в самом магазине вернуть можно неисправную деталь, а обмен — по договорённости с магазином.'],
+[RET.rs]:['We’re a comparison site: you buy the part through us from a supplier in Serbia, and returns and faulty parts are handled under that supplier’s terms. You have 14 days from delivery to send it back without giving a reason. Delivery takes a few days, and sending a part back to Serbia is slow and paid by you, so please double-check the part number before you pay.','Мы агрегатор: вы покупаете деталь через нас у поставщика в Сербии, а возврат и претензии — по условиям этого поставщика. Вернуть без объяснения причин можно в течение 14 дней с получения. Доставка занимает несколько дней, а обратная отправка в Сербию медленная и за счёт покупателя, поэтому внимательно проверьте номер детали до оплаты.'],
+[RET.eu]:['Return rules depend on the seller and the country. You’ll see this seller’s terms before you order. Sending a part back from Montenegro to the EU is slow and expensive, so please double-check the part number before you pay. We’re a comparison site, so we’re not responsible for returns.','Условия возврата зависят от продавца и страны. Перед заказом вы увидите условия этого продавца. Отправка обратно из Черногории в ЕС медленная и дорогая, поэтому внимательно проверьте номер детали до оплаты. Мы агрегатор и за возврат не отвечаем.']};
 
 function offer(p,i,o){const x=price(p),cheap=o.length>1&&i===0,fastD=Math.min(...o.map(y=>y.days)),fast=o.length>1&&o.findIndex(y=>y.days===fastD)===i;
   const rows=p.src==='me'
@@ -79,13 +79,13 @@ function render(){
       <p class="note2">Cijene su konačne: dostava, carina i PDV su uračunati.</p>
       <a class="ghost go" href="#ponude">Pogledaj ponude ↓</a></div>
     ${sib.length?`<div class="box"><h3 class="grp" style="margin:0 0 8px">Druge varijante ovog dijela</h3>${sib.map(s=>`<a class="sib" href="deo.html?k=${encodeURIComponent(s.k)}"><span><span class="badge ${s.or?'b-or':'b-zm'}">${s.or?'Original':'Zamjenski'}</span><b>${esc(s.brands.join(', '))}</b></span><span>${FX('from',eur(s.min))}</span></a>`).join('')}</div>`:''}
-    <div class="panel dark"><b>Odgovara li mom autu?</b><p>Provjerite broj dijela u katalogu vašeg auta po VIN-u. Ako niste sigurni, pišite nam u četu. Za izbor dijela odgovara kupac.</p>
+    <div class="panel dark"><b>Da li odgovara mom autu?</b><p>Provjerite broj dijela u katalogu vašeg auta po VIN-u. Ako niste sigurni, pišite nam u četu. Za izbor dijela odgovara kupac.</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" style="display:inline-grid;place-items:center;text-decoration:none" href="vin.html">Katalog po VIN-u</a><button class="ghost inv" type="button" data-chat>Pišite nam u četu</button></div></div>
   </aside>
-  <section id="ponude"><h2>Ponude</h2><p class="lead">Sve ponude za ovaj dio, od najniže cijene.</p><p class="fitw">Izbor po autu je samo pomoć. Prije kupovine provjerite broj sa starim dijelom ili po VIN-u.</p>
+  <section id="ponude"><h2>Ponude</h2><p class="lead">Sve ponude za ovaj dio, od najniže cijene.</p><p class="fitw">Izbor po autu je samo pomoć. Prije kupovine uporedite broj sa starim dijelom ili ga provjerite po VIN-u.</p>
     ${o.map(offer).join('')}
-    <p class="meta" style="display:block">Cijena je primjer: dio bez PDV-a zemlje odakle dolazi, dostava do Crne Gore, PDV 21% i carina u Crnoj Gori i naša usluga 12% (najmanje 4 €).</p>
-    <p class="meta" style="display:block">Za ponude iz Crne Gore kupujete direktno u prodavnici, po njihovoj cijeni.</p>
+    <p class="meta" style="display:block">Cijena je data kao primjer: dio bez PDV-a zemlje odakle dolazi, dostava do Crne Gore, PDV 21% i carina u Crnoj Gori, kao i naša usluga 12% (najmanje 4 €).</p>
+    <p class="meta" style="display:block">Kod ponuda iz Crne Gore kupujete direktno u prodavnici, po njenoj cijeni.</p>
   </section></div>`;
   document.querySelectorAll('details.ret').forEach((d,i)=>d.open=!!op[i]);
   document.title=T(pr.name)+' · '+pr.brands.join(', ');

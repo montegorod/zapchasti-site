@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
 <link rel="icon" href="favicon.ico?v=2d" sizes="48x48"><link rel="icon" href="favicon-32.png?v=2d" type="image/png" sizes="32x32"><link rel="icon" href="icon-192.png?v=2d" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=2d">
-<link rel="stylesheet" href="site.css?v=20261217s">
+<link rel="stylesheet" href="site.css?v=20261217t">
 <style>
 /* Moja garaža = lični nalog. Od 12.12: pravi nalozi na serveru (catalog-proxy, /acct/*), prijava lozinkom ili ključem za pristup
    (otisak prsta / Face ID), firme po PIB-u, auta iz kataloga ili po VIN-u. Igor/Claude. Opis servera: site/catalog-proxy/ACCOUNTS.md */
@@ -86,7 +86,7 @@
 
   <section class="box" id="auta">
     <h2>Moji automobili</h2>
-    <p class="gmut">Dodajte svoje auto: kad tražite dio, odmah vidite šta mu odgovara.</p>
+    <p class="gmut">Dodajte svoj auto: kad tražite dio, odmah vidite šta mu odgovara.</p>
     <p class="gmut" id="c-guest" hidden>Niste prijavljeni: auta čuvamo samo u ovom pregledaču. Kad se prijavite, prebacićemo ih u vaš nalog.</p>
     <div class="sub">Izaberite auto iz kataloga</div>
     <div class="frm">
@@ -110,10 +110,10 @@
     <div class="lst" id="favs"></div>
   </section>
 </div></main>
-<script src="catalog.js?v=20261217s"></script>
-<script src="de.js?v=20261217s"></script>
-<script src="common.js?v=20261217s"></script>
-<script src="vinhelp.js?v=20261217s"></script>
+<script src="catalog.js?v=20261217t"></script>
+<script src="sr.js?v=20261217t"></script>
+<script src="common.js?v=20261217t"></script>
+<script src="vinhelp.js?v=20261217t"></script>
 <script>
 {
 /* za lokalnu provjeru: localStorage.zpDevApi = 'http://localhost:8772' → nalozi i katalog idu na lokalni server (site/catalog-proxy/dev-server.mjs) */
@@ -140,7 +140,7 @@ const MSG={required:'Obavezno polje.',name:'Upišite ime slovima.',email:'Provje
  bad_login:'Pogrešan e-mail, telefon ili lozinka.',too_many:'Previše pokušaja. Sačekajte 15 minuta pa pokušajte ponovo.',network:'Server trenutno ne odgovara. Pokušajte ponovo za minut.',
  storage:'Server trenutno ne odgovara. Pokušajte ponovo za minut.',bad:'Nešto nije u redu. Pokušajte ponovo ili nam pišite u čet.',auth:'Sesija je istekla. Prijavite se ponovo.',
  pk_failed:'Prijava otiskom prsta ili licem nije uspjela. Prijavite se lozinkom.',pk_cancel:'Prijava otiskom prsta ili licem je otkazana.',
- g_failed:'Prijava preko Google-a nije uspjela. Pokušajte ponovo ili se prijavite lozinkom.',pk_exists:'Ovaj uređaj je već dodat.',pk_many:'Već imate 10 uređaja. Pišite nam u čet ako treba još.',invalid:'Provjerite označena polja.'};
+ g_failed:'Prijava preko Google-a nije uspjela. Pokušajte ponovo ili se prijavite lozinkom.',pk_exists:'Ovaj uređaj je već dodat.',pk_many:'Već imate 10 uređaja. Pišite nam u čet ako vam treba više.',invalid:'Provjerite označena polja.'};
 const msg=c=>MSG[c]||MSG.bad;
 function fe(id,code,kind){const el=$('#e-'+id),inp=$('#'+id);if(el){el.textContent=code?(kind?code:msg(code)):'';el.className='fe'+(code?' '+(kind||'bad'):'');Z.tr(el)}
   if(inp&&!kind)inp.setAttribute('aria-invalid',code?'true':'false')}
@@ -192,7 +192,7 @@ function fmtTel(t){const c=CC.map(x=>x[0]).filter(Boolean).sort((a,b)=>b.length-
 const pkHere=()=>ME&&ls.get('zp_pk_'+ME.id);
 function meHtml(){const a=ME,f=a.firma,nm=f?f.name:[a.ime,a.prezime].join(' ');
   const pk=!PK?'':pkHere()?`<p class="pkon">✓ <span>Prijava otiskom prsta / Face ID je uključena na ovom uređaju.</span></p>`
-   :`<div class="pkb${JUST?' hot':''}"><p><b>Ulazite brže, bez lozinke</b></p><p>Uključite prijavu otiskom prsta ili licem (Touch ID, Face ID, Windows Hello). Otisak i lice ostaju na vašem uređaju, mi ih ne vidimo.</p>
+   :`<div class="pkb${JUST?' hot':''}"><p><b>Prijavljujte se brže, bez lozinke</b></p><p>Uključite prijavu otiskom prsta ili licem (Touch ID, Face ID, Windows Hello). Otisak i lice ostaju na vašem uređaju, mi ih ne vidimo.</p>
      <button class="btn" type="button" id="pk-add">Uključi prijavu otiskom prsta / Face ID</button> <small class="fe" id="e-pk" aria-live="polite"></small></div>`;
   return `<h2>Moj nalog</h2><div class="who"><div class="wn"><b>${esc(nm)}</b>${f?`<small>${esc([a.ime,a.prezime].join(' '))}</small>`:''}<small>${esc([a.email,a.tel&&fmtTel(a.tel)].filter(Boolean).join(' · '))}</small>${f?`<small>PIB ${esc(f.pib)}${f.address||f.city?' · '+esc([f.address,f.city].filter(Boolean).join(', ')):''}</small>`:''}</div>
    <span class="badge b-acc">${f?'Nalog za firmu':'Lični nalog'}</span><button class="ghost" type="button" id="logout">Odjava</button></div>${pk}`}
@@ -206,7 +206,7 @@ let gInit=false;
 async function gMount(){const el=$('#g-btn');if(!el||/^__/.test(GCID))return;
   try{await gLoad()}catch(e){el.hidden=true;return}if(!document.body.contains(el))return;
   if(!gInit){google.accounts.id.initialize({client_id:GCID,callback:gDone,ux_mode:'popup',context:'signin',itp_support:true});gInit=true}
-  const lg={me:'bs',en:'en',ru:'ru',de:'de'}[(document.documentElement.lang||'').slice(0,2)==='sr'?'me':(document.documentElement.lang||'').slice(0,2)]||'bs';
+  const lg={me:'bs',en:'en',ru:'ru'}[(document.documentElement.lang||'').slice(0,2)==='sr'?'me':(document.documentElement.lang||'').slice(0,2)]||'bs';
   google.accounts.id.renderButton(el,{type:'standard',theme:(document.documentElement.dataset.theme?document.documentElement.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches)?'filled_black':'outline',size:'large',shape:'pill',text:VIEW==='reg'?'signup_with':'continue_with',logo_alignment:'left',locale:lg,width:Math.min(320,el.clientWidth||320)})}
 async function gDone(r){ferr('g-err','');if(!r||!r.credential){ferr('g-err','g_failed');return}
   const j=await api('/acct/google',{credential:r.credential});

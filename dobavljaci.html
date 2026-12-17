@@ -8,13 +8,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
 <link rel="icon" href="favicon.ico?v=2d" sizes="48x48"><link rel="icon" href="favicon-32.png?v=2d" type="image/png" sizes="32x32"><link rel="icon" href="icon-192.png?v=2d" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=2d">
-<link rel="stylesheet" href="site.css?v=20261217s">
+<link rel="stylesheet" href="site.css?v=20261217t">
 </head>
 <body>
 <main class="pg"><div class="wrap" id="root"></div></main>
-<script src="catalog.js?v=20261217s"></script>
-<script src="de.js?v=20261217s"></script>
-<script src="common.js?v=20261217s"></script>
+<script src="catalog.js?v=20261217t"></script>
+<script src="sr.js?v=20261217t"></script>
+<script src="common.js?v=20261217t"></script>
 <script>
 {
 /* Svi dobavljači sa karticama (plaćanje, dostava u CG, ponuda). Autor: Igor/Claude, 2026-12-15. */
@@ -22,18 +22,18 @@ const {$}=Z;
 const D2={
 'Početna':['Home','Главная'],
 'Svi dobavljači':['All suppliers','Все поставщики'],
-'Prodavnice i sajtovi kod kojih tražimo dijelove. Dio naručujete i plaćate direktno kod prodavca, a kod svakog piše kako se plaća i kako stiže u Crnu Goru.':['Shops and websites where we look for parts. You order and pay the seller directly; each card shows how to pay and how the part gets to Montenegro.','Магазины и сайты, где мы ищем детали. Деталь вы заказываете и оплачиваете прямо у продавца, в карточке написано, как платить и как она доедет до Черногории.'],
-'Svi dobavljači vidljivi su samo prijavljenim korisnicima.':['All suppliers are visible to signed-in users only.','Все поставщики видны только вошедшим пользователям.'],
+'Prodavnice i sajtovi kod kojih tražimo djelove. Dio naručujete i plaćate direktno kod prodavca, a kod svakog piše kako se plaća i kako stiže u Crnu Goru.':['Shops and websites where we look for parts. You order and pay the seller directly; each card shows how to pay and how the part gets to Montenegro.','Магазины и сайты, где мы ищем детали. Деталь вы заказываете и оплачиваете прямо у продавца, а у каждого указано, как платить и как деталь доедет до Черногории.'],
+'Svi dobavljači vidljivi su samo prijavljenim korisnicima.':['Only signed-in users can see the full list of suppliers.','Полный список поставщиков доступен только после входа.'],
 'Prijavite se ili se registrujte':['Sign in or register','Войдите или зарегистрируйтесь'],
 'Učitavamo…':['Loading…','Загружаем…'],
-'Polovne dijelove ne prodajemo preko našeg sajta: stanje polovnog dijela provjerite kod prodavca.':['We don\'t sell used parts through our site: check the condition of a used part with the seller.','Б/у детали через наш сайт не продаём: состояние б/у детали уточняйте у продавца.']};
+'Polovne djelove ne prodajemo preko našeg sajta: stanje polovnog dijela provjerite kod prodavca.':['We don\'t sell used parts on our site. Check the condition of a used part with the seller.','Б/у детали через наш сайт не продаём: состояние б/у детали уточняйте у продавца.']};
 /* Od 16.12 (Igor): spisak dobavljača vide samo prijavljeni, daje ga naš server (/suppliers). Gost vidi poziv na prijavu. */
 let ST=Z.tok()?'load':'guest';
 function render(){
   $('#crumbs').innerHTML=`<a href="index.html">Početna</a> › <span>Dobavljači</span>`;
   $('#root').innerHTML=`<h1>Svi dobavljači</h1>
-  <p class="bsub">Prodavnice i sajtovi kod kojih tražimo dijelove. Dio naručujete i plaćate direktno kod prodavca, a kod svakog piše kako se plaća i kako stiže u Crnu Goru.</p>
-  ${ST==='ok'?`<p class="meta">Polovne dijelove ne prodajemo preko našeg sajta: stanje polovnog dijela provjerite kod prodavca.</p>${Z.allSup('',false,true)}`
+  <p class="bsub">Prodavnice i sajtovi kod kojih tražimo djelove. Dio naručujete i plaćate direktno kod prodavca, a kod svakog piše kako se plaća i kako stiže u Crnu Goru.</p>
+  ${ST==='ok'?`<p class="meta">Polovne djelove ne prodajemo preko našeg sajta: stanje polovnog dijela provjerite kod prodavca.</p>${Z.allSup('',false,true)}`
    :ST==='guest'?`<p class="meta">Svi dobavljači vidljivi su samo prijavljenim korisnicima.</p><p><a class="btn" href="${Z.esc(Z.loginUrl())}">Prijavite se ili se registrujte</a></p>`
    :ST==='down'?ZNET.downHtml(()=>{ST='load';render();load()}):'<p class="meta">Učitavamo…</p>'}`;
 }

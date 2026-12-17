@@ -16,11 +16,10 @@ const H={
   '<b>СТС</b> (пластиковая карточка): лицевая сторона, строка «Идентификационный номер (VIN)». <b>ПТС</b>: пункт 1 «Идентификационный номер (VIN)»; электронный ПТС — в выписке.',
   '<b>Черногорский техпаспорт:</b> обычно поле <b>E</b> (номер шасси).',
   '<b>На машине:</b> чаще всего внизу лобового стекла со стороны водителя или на табличке в проёме водительской двери.']},
- de:{s:'Wo finde ich die VIN?',p:[
-  'Die VIN (FIN) hat 17 Zeichen: Buchstaben und Ziffern, aber nie I, O oder Q.',
-  '<b>Fahrzeugschein</b> (Zulassungsbescheinigung Teil I): Feld <b>E</b>.',
-  '<b>Montenegrinischer Fahrzeugschein:</b> meist ebenfalls Feld <b>E</b> (Fahrgestellnummer).',
-  '<b>Am Auto:</b> meist unten an der Windschutzscheibe auf der Fahrerseite oder auf einem Aufkleber im Rahmen der Fahrertür.']}};
+ sr:{s:'Gde se nalazi VIN?',p:[
+  'VIN (broj šasije) ima 17 znakova: slova i brojevi, bez I, O i Q.',
+  '<b>Saobraćajna dozvola:</b> polje <b>E</b> (broj šasije).',
+  '<b>Na automobilu:</b> najčešće dole na vetrobranskom staklu sa strane vozača ili na nalepnici u okviru vozačevih vrata.']}};
 const css='.vhelp{max-width:640px;margin:0 0 12px;font-size:14px}.vhelp summary{cursor:pointer;color:var(--acc);font-weight:600;width:max-content;max-width:100%}.vhx{max-width:640px;margin:10px auto 0;font-size:14px;text-align:left}.vhx ul,.vhelp ul{margin:8px 0 0;padding:10px 14px 10px 30px;background:var(--card);border:1px solid var(--line);border-radius:10px;display:grid;gap:6px;line-height:1.4}';
 function lang(){try{return (window.Z&&Z.L)||localStorage.getItem('lang')||'me'}catch(e){return 'me'}}
 function draw(){const t=H[lang()]||H.me;

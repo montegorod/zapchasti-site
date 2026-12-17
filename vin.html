@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
 <link rel="icon" href="favicon.ico?v=2d" sizes="48x48"><link rel="icon" href="favicon-32.png?v=2d" type="image/png" sizes="32x32"><link rel="icon" href="icon-192.png?v=2d" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=2d">
-<link rel="stylesheet" href="site.css?v=20261217s">
+<link rel="stylesheet" href="site.css?v=20261217t">
 <style>
 .vf{display:flex;gap:8px;max-width:640px;margin:0 0 8px}
 .vf input{flex:1;min-height:48px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);padding:0 14px;font-size:18px;letter-spacing:1px;text-transform:uppercase;font-family:ui-monospace,Consolas,monospace}
@@ -68,7 +68,7 @@
 <body>
 <main class="pg"><div class="wrap">
   <h1>Katalog po VIN-u</h1>
-  <p class="lead">Upišite VIN, otvara se katalog vašeg auta.</p>
+  <p class="lead">Upišite VIN i otvoriće se katalog vašeg auta.</p>
   <form class="vf" id="vf" role="search">
     <input id="vin" aria-label="VIN broj (17 znakova)" placeholder="VIN broj (17 znakova)" maxlength="25" autocomplete="off" spellcheck="false">
     <button class="btn" type="submit">Otvori katalog</button>
@@ -76,18 +76,18 @@
   <div id="vhelp" data-vinhelp></div>
   <p class="verr" id="verr" role="alert"></p>
   <section id="live" hidden></section>
-  <p class="vnote" id="vnote">Maket: ovdje će biti katalog proizvođača (plaćeni katalog, npr. Parts-Catalogs). Nađete dio na šemi, kliknete broj i odmah vidite ponude.</p>
+  <p class="vnote" id="vnote">Demo: ovdje će biti katalog proizvođača (plaćeni katalog, npr. Parts-Catalogs). Nađete dio na šemi, kliknete broj i odmah vidite ponude.</p>
   <div id="car"></div>
   <div id="cat"></div>
 </div></main>
-<script src="catalog.js?v=20261217s"></script>
-<script src="carsvg.js?v=20261217s"></script>
-<script src="models/index.js?v=20261217s"></script>
-<script src="donors.js?v=20261217s"></script>
-<script src="catnames.js?v=20261217s"></script>
-<script src="de.js?v=20261217s"></script>
-<script src="common.js?v=20261217s"></script>
-<script src="vinhelp.js?v=20261217s"></script>
+<script src="catalog.js?v=20261217t"></script>
+<script src="carsvg.js?v=20261217t"></script>
+<script src="models/index.js?v=20261217t"></script>
+<script src="donors.js?v=20261217t"></script>
+<script src="catnames.js?v=20261217t"></script>
+<script src="sr.js?v=20261217t"></script>
+<script src="common.js?v=20261217t"></script>
+<script src="vinhelp.js?v=20261217t"></script>
 <script>
 {
 const {$,esc,T}=Z;
@@ -125,10 +125,10 @@ function carCard(){
 function catalog(){
   if(!vin)return '';
   let h=`<h2>Grupe djelova</h2><div class="grps">${G.map(([n,i],k)=>`<button type="button" data-g="${k}" aria-pressed="${k===grp}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${ic[i]}</svg>${n}</button>`).join('')}</div>`;
-  if(grp<0)return h+`<div class="empty">Izaberite grupu djelova: otvara se šema i spisak brojeva.</div>`;
+  if(grp<0)return h+`<div class="empty">Izaberite grupu djelova: otvoriće se šema i spisak brojeva.</div>`;
   const [n,i,parts]=G[grp];
   const pins=parts.map((p,k)=>`<a class="pin" data-k="${k}" href="delovi.html?q=${encodeURIComponent(p[0])}"><circle cx="${PINS[k][0]}" cy="${PINS[k][1]}" r="14"/><text x="${PINS[k][0]}" y="${PINS[k][1]+5}" text-anchor="middle">${k+1}</text></a>`).join('');
-  h+=`<div class="cat3"><figure class="dia" style="margin:0"><svg viewBox="0 0 400 300" role="img" aria-label="Šema (maket)"><g fill="none" stroke="currentColor" stroke-width="2.5">${ART[i]}</g>${pins}</svg><figcaption>Šema (maket): <span>${esc(n)}</span></figcaption></figure>
+  h+=`<div class="cat3"><figure class="dia" style="margin:0"><svg viewBox="0 0 400 300" role="img" aria-label="Šema (demo)"><g fill="none" stroke="currentColor" stroke-width="2.5">${ART[i]}</g>${pins}</svg><figcaption>Šema (demo): <span>${esc(n)}</span></figcaption></figure>
   <div><div class="plist">${parts.map((p,k)=>`<a data-k="${k}" href="delovi.html?q=${encodeURIComponent(p[0])}"><span class="n">${k+1}</span><span><span class="num">${esc(p[0])}</span><br>${esc(p[1])}</span><span class="go">Ponude →</span></a>`).join('')}</div>
   <p class="meta" style="margin-top:10px">Kliknite broj dijela: vidite original i zamjenske djelove sa konačnim cijenama.</p></div></div>`;
   return h}
@@ -150,23 +150,23 @@ $('#cat').addEventListener('mouseout',e=>{const a=e.target.closest('[data-k]');i
 
 const D2={
 'Generacija':['Generation','Поколение'],'Model':['Model','Модель'],'Katalog trenutno ne odgovara.':['The catalogue isn\u2019t responding right now.','Каталог сейчас не отвечает.'],'Samo u prodavnicama u Crnoj Gori':['Only in shops in Montenegro','Только в магазинах Черногории'],'Pišite nam u četu.':['Message us in the chat.','Напишите нам в чат.'],
-'Ili izaberite konkretan dio: tražimo taj broj kod svih dobavljača.':['Or pick a specific part and we\u2019ll search for its number at every supplier.','Или выберите конкретную деталь: найдём её номер у всех поставщиков.'],'Nemate VIN? Izaberite auto':["No VIN to hand? Pick your car",'Нет VIN? Выберите машину'],'Marka…':['Make…','Марка…'],'Model…':['Model…','Модель…'],'Motor…':['Engine…','Двигатель…'],
+'Ili izaberite konkretan dio: tražimo taj broj kod svih dobavljača.':['Or pick a specific part and we\u2019ll search for its number at every supplier.','Или выберите конкретную деталь: поищем её номер у всех поставщиков.'],'Nemate VIN? Izaberite auto':["No VIN to hand? Pick your car",'Нет VIN? Выберите машину'],'Marka…':['Make…','Марка…'],'Model…':['Model…','Модель…'],'Motor…':['Engine…','Двигатель…'],
 'Tražimo auto po VIN-u…':['Looking up your car by VIN…','Ищем машину по VIN…'],'Vaše vozilo':['Your car','Ваша машина'],'Učitavamo grupe djelova…':['Loading part groups…','Загружаем группы деталей…'],
 '← Sve grupe':['← All groups','← Все группы'],'Učitavamo djelove…':['Loading parts…','Загружаем детали…'],'U ovoj grupi katalog nema djelova za vaše vozilo.':['The catalogue has no parts in this group for your car.','В этой группе для вашей машины деталей нет.'],
-'Originalni broj (OEM) za vaše vozilo':['Car maker part number (OEM) for your car','Оригинальный номер (OEM) для вашей машины'],'Po ovom broju dobavljači nalaze i original i sve zamjenske djelove.':['Suppliers use this number to find both the genuine part and every alternative.','По этому номеру поставщики находят и оригинал, и все аналоги.'],'Kliknite dio: tražimo taj broj kod svih dobavljača.':['Click a part and we\u2019ll search for that number at every supplier.','Нажмите деталь: найдём этот номер у всех поставщиков.'],'Pokaži OEM brojeve':['Show car maker numbers (OEM)','Показать OEM-номера'],
-'Katalog je prepoznao auto, ali ne i tačnu verziju. Izaberite marku, model i motor iznad.':['The catalogue recognised the car but not the exact version. Pick the make, model and engine above.','Каталог узнал машину, но не точную версию. Выберите марку, модель и двигатель выше.'],
+'Originalni broj (OEM) za vaše vozilo':['Car maker part number (OEM) for your car','Оригинальный номер (OEM) для вашей машины'],'Po ovom broju dobavljači nalaze i original i sve zamjenske djelove.':['Suppliers use this number to find both the genuine part and every alternative.','По этому номеру поставщики находят и оригинал, и все аналоги.'],'Kliknite dio: tražimo taj broj kod svih dobavljača.':['Click a part and we\u2019ll search for that number at every supplier.','Нажмите на деталь: поищем этот номер у всех поставщиков.'],'Pokaži OEM brojeve':['Show car maker numbers (OEM)','Показать OEM-номера'],
+'Katalog je prepoznao auto, ali ne i tačnu verziju. Izaberite marku, model i motor iznad.':['The catalogue recognised the car but not the exact version. Pick the make, model and engine above.','Каталог распознал машину, но не её точную версию. Выберите марку, модель и двигатель выше.'],
 'Katalog po VIN-u':['Find parts by VIN','Каталог по VIN'],'Početna':['Home','Главная'],
-'Upišite VIN, otvara se katalog vašeg auta.':['Type in your VIN and the parts catalogue for your car opens.','Введите VIN, и откроется каталог вашей машины.'],
+'Upišite VIN i otvoriće se katalog vašeg auta.':['Type in your VIN and the parts catalogue for your car opens.','Введите VIN, и откроется каталог вашей машины.'],
 'VIN broj (17 znakova)':['VIN (17 characters)','VIN (17 символов)'],'Otvori katalog':['Open the catalogue','Открыть каталог'],
-'Maket: ovdje će biti katalog proizvođača (plaćeni katalog, npr. Parts-Catalogs). Nađete dio na šemi, kliknete broj i odmah vidite ponude.':['Mockup: the real carmaker catalogue goes here (a paid service such as Parts-Catalogs). You find the part on the diagram, click its number and see the offers straight away.','Макет: здесь будет каталог производителя (платный, например Parts-Catalogs). Находите деталь на схеме, нажимаете номер и сразу видите предложения.'],
+'Demo: ovdje će biti katalog proizvođača (plaćeni katalog, npr. Parts-Catalogs). Nađete dio na šemi, kliknete broj i odmah vidite ponude.':['Mockup: the real car maker catalogue goes here (a paid service such as Parts-Catalogs). You find the part on the diagram, click its number and see the offers straight away.','Макет: здесь будет каталог производителя (платный, например Parts-Catalogs). Находите деталь на схеме, нажимаете номер и сразу видите предложения.'],
 'VIN ima tačno 17 znakova (slova i brojevi, bez I, O i Q).':['A VIN is exactly 17 characters: letters and numbers, but never I, O or Q.','В VIN ровно 17 символов: буквы и цифры, без I, O и Q.'],
 'VIN ne smije sadržati slova I, O i Q.':['A VIN never has the letters I, O or Q in it.','В VIN не бывает букв I, O и Q.'],
-'Marka':['Make','Марка'],'Model (primjer)':['Model (example)','Модель (пример)'],'Godina':['Year','Год'],'Motor (primjer)':['Engine (example)','Двигатель (пример)'],'Šasija':['VIN','Номер кузова (VIN)'],'Nepoznata marka':['Unknown make','Марка не определена'],
+'Marka':['Make','Марка'],'Model (primjer)':['Model (example)','Модель (пример)'],'Godina':['Year','Год'],'Motor (primjer)':['Engine (example)','Двигатель (пример)'],'Šasija':['VIN','VIN'],'Nepoznata marka':['Unknown make','Марка не определена'],
 'Grupe djelova':['Part groups','Группы деталей'],'Motor':['Engine','Двигатель'],'Kočnice':['Brakes','Тормоза'],'Filteri':['Filters','Фильтры'],'Kvačilo i mjenjač':['Clutch and gearbox','Сцепление и коробка передач'],'Vješanje':['Suspension','Подвеска'],
-'Izaberite grupu djelova: otvara se šema i spisak brojeva.':['Pick a group to see the diagram and the list of part numbers.','Выберите группу: откроется схема и список номеров.'],
-'Šema (maket):':['Diagram (mockup):','Схема (макет):'],'Šema (maket)':['Diagram (mockup)','Схема (макет)'],
+'Izaberite grupu djelova: otvoriće se šema i spisak brojeva.':['Pick a group to see the diagram and the list of part numbers.','Выберите группу: откроется схема и список номеров.'],
+'Šema (demo):':['Diagram (mockup):','Схема (макет):'],'Šema (demo)':['Diagram (mockup)','Схема (макет)'],
 'Brizgaljka':['Fuel injector','Форсунка'],'Pumpa visokog pritiska':['High-pressure fuel pump','ТНВД'],'Kočioni diskovi':['Brake discs','Тормозные диски'],'Kočione pločice':['Brake pads','Тормозные колодки'],'Filter ulja':['Oil filter','Масляный фильтр'],'Dvomaseni zamajac':['Dual-mass flywheel','Двухмассовый маховик'],'Amortizer':['Shock absorber','Амортизатор'],
-'Ponude →':['See offers →','Предложения →'],'Sve ponude →':['All offers →','Все предложения →'],'od':['from','от'],'Nema na stanju':['Out of stock','Нет в наличии'],'Tražimo ponude kod dobavljača…':['Checking offers from suppliers…','Ищем предложения у поставщиков…'],'Provjereno':['Checked','Проверено'],'Originalni dio proizvođača vozila':['Made by the car maker','Оригинальная деталь производителя автомобиля'],'Broj dijela kod proizvođača auta. Po njemu tražimo original kod svih prodavaca.':['The car maker\u2019s own part number. We use it to find the genuine part at every seller.','Номер детали у производителя машины. По нему ищем оригинал у всех продавцов.'],'Zamjenski djelovi (analozi)':['Parts from other brands','Аналоги'],'Djelovi drugih proizvođača koji odgovaraju vašem vozilu. Obično su jeftiniji od originala.':['Parts from other makers that fit your car. They usually cost less than the genuine part.','Детали других производителей, которые подходят к вашей машине. Обычно дешевле оригинала.'],'Tražimo originalni broj…':['Looking up the genuine part number…','Ищем оригинальный номер…'],'Katalog ne navodi originalni broj za ovaj dio.':['The catalogue doesn\u2019t list a genuine part number for this part.','Каталог не указывает оригинальный номер для этой детали.'],
+'Ponude →':['See offers →','Предложения →'],'Sve ponude →':['All offers →','Все предложения →'],'od':['from','от'],'Nema na stanju':['Out of stock','Нет в наличии'],'Tražimo ponude kod dobavljača…':['Checking offers from suppliers…','Ищем предложения у поставщиков…'],'Provjereno':['Checked','Проверено'],'Originalni dio proizvođača vozila':['Genuine part from the car maker','Оригинальная деталь производителя автомобиля'],'Broj dijela kod proizvođača auta. Po njemu tražimo original kod svih prodavaca.':['The car maker\u2019s own part number. We use it to find the genuine part at every seller.','Номер детали у производителя машины. По нему ищем оригинал у всех продавцов.'],'Zamjenski djelovi':['Parts from other brands','Аналоги'],'Djelovi drugih proizvođača koji odgovaraju vašem vozilu. Obično su jeftiniji od originala.':['Parts from other makers that fit your car. They usually cost less than the genuine part.','Детали других производителей, которые подходят к вашей машине. Обычно дешевле оригинала.'],'Tražimo originalni broj…':['Looking up the genuine part number…','Ищем оригинальный номер…'],'Katalog ne navodi originalni broj za ovaj dio.':['The catalogue doesn\u2019t list a genuine part number for this part.','В каталоге нет оригинального номера для этой детали.'],
 'Kliknite broj dijela: vidite original i zamjenske djelove sa konačnim cijenama.':['Click a part number to see genuine and aftermarket parts, with the full price for each.','Нажмите номер детали: увидите оригинал и аналоги с итоговыми ценами.']};
 
 /* --- pravi katalog (Auto Parts Catalog preko našeg posrednika); bez CATALOG_API ostaje maket --- */
@@ -254,7 +254,7 @@ async function liveArts(n,btn){$('#lv-cat').querySelectorAll('[data-k]').forEach
     PQ.length=0;LVS=false;LVT=0;LVD=0;
     A.innerHTML=`<h2>${cnS(n.name)}</h2><div class="lprog lvst" id="lv-st" role="status" aria-live="polite" hidden><div class="lpic" aria-hidden="true"><span class="lpspin"></span></div><div class="lpt"><b>Pretraga u toku…</b><span class="lps">Tražimo ponude kod dobavljača…</span><div class="lpbar"><i id="lv-bar" style="width:3%"><em></em></i></div><small id="lv-cnt"></small></div></div>
       <div class="asec orig"><h3><span class="tag-or">Original</span> <span>Originalni dio proizvođača vozila</span></h3><p class="meta" style="display:block">Broj dijela kod proizvođača auta. Po njemu tražimo original kod svih prodavaca.</p><div class="alist" id="lv-orig">${oe.map(a=>row(a.no,a.brand,a.name,a.id)).join('')}${oe.length?'':'<p class="meta" style="display:block;padding:10px 14px;margin:0" id="lv-ow">Tražimo originalni broj…</p>'}</div></div>
-      <div class="asec"><h3>Zamjenski djelovi (analozi)</h3><p class="meta" style="display:block"><span>Djelovi drugih proizvođača koji odgovaraju vašem vozilu. Obično su jeftiniji od originala.</span> (${an.length})</p><div class="alist">${an.map(a=>row(a.no,a.brand,a.name,a.id)).join('')}</div></div>`;
+      <div class="asec"><h3>Zamjenski djelovi</h3><p class="meta" style="display:block"><span>Djelovi drugih proizvođača koji odgovaraju vašem vozilu. Obično su jeftiniji od originala.</span> (${an.length})</p><div class="alist">${an.map(a=>row(a.no,a.brand,a.name,a.id)).join('')}</div></div>`;
     Z.tr(A);prices(A);A.scrollIntoView({block:'start',behavior:'smooth'});
     /* originalni (OEM) brojevi za prvih 50 djelova: jedan upit; najčešći brojevi = original za ovo vozilo */
     try{const o=await ZC.oem(l.slice(0,50).map(a=>a.id).filter(Boolean));const nn=x=>x.replace(/\s+/g,'').toUpperCase();

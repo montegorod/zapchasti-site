@@ -52,7 +52,7 @@ window.HOME_STATS = (() => {
     return { sum, partial };
   }
   /* kompaktno: ≈ 500 hilj. / ≈ 2,5 mil. / ≈ 25 mil. */
-  const U = { me: ['hilj.', 'mil.'], en: ['K', 'M'], ru: ['тыс.', 'млн'], de: ['Tsd.', 'Mio.'] };
+  const U = { me: ['hilj.', 'mil.'], sr: ['hilj.', 'mil.'], en: ['K', 'M'], ru: ['тыс.', 'млн'] };
   function compact(n, L) {
     const u = U[L] || U.me, dec = L === 'en' ? '.' : ',', sp = L === 'en' ? '' : ' ';
     if (n >= 1e6) { const v = n >= 1e7 ? Math.round(n / 1e6) : Math.round(n / 1e5) / 10; return String(v).replace('.', dec) + sp + u[1]; }
@@ -77,9 +77,9 @@ window.HOME_STATS = (() => {
     ru: { parts: 'позиций в поиске', partsT: (k, t) => `Оценка: сумма каталогов ${k} из ${t} магазинов. Каталоги пересекаются, поэтому это число позиций, а не уникальных деталей.`,
       visits: n => `${pl(n, 'ru', 'посещение', 'посещения', 'посещений')} сайта`, days: 'дн.', routes: ['Сербия → Черногория', 'ЕС → Черногория'],
       shops: n => `${pl(n, 'ru', 'магазин', 'магазина', 'магазинов')}: Сербия, ЕС, Черногория` },
-    de: { parts: 'Angebote in der Suche', partsT: (k, t) => `Schätzung: Kataloge von ${k} unserer ${t} Shops zusammengezählt. Viele Teile gibt es in mehreren Shops, deshalb zählen wir Angebote, nicht einzelne Teile.`,
-      visits: n => n === 1 ? 'Website-Besuch' : 'Website-Besuche', days: 'Tage', routes: ['Serbien → Montenegro', 'EU → Montenegro'],
-      shops: n => `${n === 1 ? 'Shop' : 'Shops'} in Serbien, der EU und Montenegro` },
+    sr: { parts: 'pozicija u pretrazi', partsT: (k, t) => `Procena: zbir kataloga ${k} od ${t} prodavnica. Katalozi se preklapaju, pa je ovo broj pozicija, a ne jedinstvenih delova.`,
+      visits: n => `${pl(n, 'sr', 'poseta', 'posete', 'poseta')} sajtu`, days: 'dana', routes: ['Srbija → Crna Gora', 'EU → Crna Gora'],
+      shops: n => `${pl(n, 'sr', 'prodavnica', 'prodavnice', 'prodavnica')}: Srbija, EU, Crna Gora` },
   };
 
   let ids = null, visits = null;
