@@ -8,9 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Roboto+Condensed:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Roboto+Condensed:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
 <link rel="icon" href="favicon.ico?v=2d" sizes="48x48"><link rel="icon" href="favicon-32.png?v=2d" type="image/png" sizes="32x32"><link rel="icon" href="icon-192.png?v=2d" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=2d">
-<link rel="stylesheet" href="site.css?v=20261217n">
+<link rel="stylesheet" href="site.css?v=20261217o">
 </head>
-<body class="drawbg">
+<body class="drawbg home">
 <script>(function(){var b=new URLSearchParams(location.search).get('bg');try{localStorage.removeItem('zp_bg')}catch(e){}if(b==='blueprint')document.body.classList.add('bg-bp');else if(b!=='old')document.body.classList.add('bg-pencil')})()</script>
 <header class="top"><div class="wrap">
   <a class="logo" href="index.html"><img class="brand-logo dk" src="logo-simple-dark.webp" width="1235" height="162" alt="Parts Panorama"><img class="brand-logo lt" src="logo-simple-light.webp" width="1235" height="162" alt="Parts Panorama"></a>
@@ -39,7 +39,7 @@
     <label class="lbl" for="mk">Marka</label><select id="mk"></select>
     <label class="lbl" for="md">Model</label><select id="md" disabled><option>Prvo izaberite marku</option></select>
     <label class="lbl" for="mt">Motor</label><select id="mt" disabled><option>Prvo izaberite model</option></select>
-    <button class="btn" type="button" id="show">Prikaži djelove</button>
+    <button class="btn" type="button" id="show" hidden>Prikaži djelove</button><!-- Mihailo 17.12: katalog se otvara odmah po izboru motora; dugme ostaje skriveno (poziva ga kod) -->
     <p class="fitw">Izbor po autu je samo pomoć. Prije kupovine provjerite broj sa starim dijelom ili po VIN-u.</p>
     <div class="tags" id="tags"></div>
     <div class="viber">Ne znate broj dijela? Upišite VIN — otvara se katalog vašeg auta.</div>
@@ -108,15 +108,15 @@
  <details class="fg"><summary>Kontakt</summary><div class="fgl"><a href="#" id="chatlink">Pišite nam u četu</a><a href="mailto:info@partspanorama.com">info@partspanorama.com</a></div></details>
 </div><div class="wrap legal">© 2026 RECIG DOO, Crna Gora</div></footer>
 
-<script src="catalog.js?v=20261217n"></script>
-<script src="catnames.js?v=20261217n"></script>
-<script src="carsvg.js?v=20261217n"></script>
-<script src="models/index.js?v=20261217n"></script>
-<script src="de.js?v=20261217n"></script>
-<script src="common.js?v=20261217n"></script>
-<script src="stats.js?v=20261217n"></script>
+<script src="catalog.js?v=20261217o"></script>
+<script src="catnames.js?v=20261217o"></script>
+<script src="carsvg.js?v=20261217o"></script>
+<script src="models/index.js?v=20261217o"></script>
+<script src="de.js?v=20261217o"></script>
+<script src="common.js?v=20261217o"></script>
+<script src="stats.js?v=20261217o"></script>
 <script>/* 16.12 Igor: logo i osvježavanje — glavna uvijek od vrha (nazad u istoriji čuva poziciju) */(function(){var n=(performance.getEntriesByType('navigation')[0]||{}).type;if(n!=='back_forward'&&!location.hash){history.scrollRestoration='manual';scrollTo(0,0);addEventListener('load',function(){scrollTo(0,0)})}addEventListener('pagehide',function(){history.scrollRestoration='auto'})})();</script>
-<script src="vinhelp.js?v=20261217n"></script>
+<script src="vinhelp.js?v=20261217o"></script>
 <script>document.getElementById('vinq').addEventListener('click',e=>{e.preventDefault();const b=document.getElementById('vhx'),a=e.currentTarget;b.hidden=!b.hidden;a.setAttribute('aria-expanded',String(!b.hidden))});</script>
 <script>
 {
@@ -138,7 +138,7 @@ const D={
 'Auto':['Car','Легковая'],'Auto i kombi':['Cars and vans','Легковые и фургоны'],'Kombi':['Van','Фургон'],'Kamion':['Truck','Грузовик'],'Motocikl':['Motorbike','Мотоцикл'],'Traktor':['Tractor','Трактор'],
 'Marka':['Make','Марка'],'Model':['Model','Модель'],'Motor':['Engine','Двигатель'],
 'Izaberite marku':['Choose a make','Выберите марку'],'Prvo izaberite marku':['Choose a make first','Сначала выберите марку'],'Izaberite model':['Choose a model','Выберите модель'],'Prvo izaberite model':['Choose a model first','Сначала выберите модель'],'Izaberite motor':['Choose an engine','Выберите двигатель'],
-'Prikaži djelove':['Show parts','Показать детали'],
+'Prikaži djelove':['Show parts','Показать детали'],'Otvaramo katalog za vaše vozilo…':['Opening the catalogue for your car…','Открываем каталог для вашей машины…'],
 'Kočioni disk':['Brake disc','Тормозной диск'],'Set kvačila':['Clutch kit','Комплект сцепления'],'Filter za ulje':['Oil filter','Масляный фильтр'],'Akumulator':['Battery','Аккумулятор'],'Brizgaljka':['Injector','Форсунка'],'Zamajac':['Flywheel','Маховик'],
 'Ne znate broj dijela? Upišite VIN — otvara se katalog vašeg auta.':["Don't know the part number? Type in your VIN and the parts catalogue for your car opens.",'Не знаете номер детали? Введите VIN, и откроется каталог вашей машины.'],
 'Auto djelovi po marki':['Parts by car make','Запчасти по марке'],'Sve zemlje':['All countries','Все страны'],
@@ -293,7 +293,7 @@ if(window.ZC&&ZC.on()){
     else if(!F){lbl='Izaberite model';body=!MODELS.length?PP.down==='md'?ZNET.downHtml(PP.retry):`<p class="pp-wait">${/Katalog ne odgovara/.test($('#md').textContent)?'Katalog ne odgovara':'Učitavamo modele…'}</p>`:`<div class="gens">${famList().map(x=>tile(`data-fam="${esc(x.f)}"`,x.img,x.f,x.y)).join('')}</div>`}
     else if(!M1){lbl='Izaberite karoseriju';body=ZC.genTiles(MODELS.filter(m=>ZC.family(m)===fam))}
     else if(!vid){lbl='Izaberite motor';const o=[...$('#mt').options].filter(x=>x.value);body=!mtOk||!o.length?PP.down==='mt'?ZNET.downHtml(PP.retry):`<p class="pp-wait">${esc(($('#mt').selectedOptions[0]||{}).text||'Učitavamo motore…')}</p>`:`<div class="pp-engs">${o.map(x=>{const [a,...r]=x.text.split(' · ');return `<button type="button" data-vid="${esc(x.value)}"><b>${esc(a)}</b><small>${esc(r.join(' · '))}</small></button>`}).join('')}</div>`}
-    else body=`<button class="btn pp-go" type="button">Prikaži djelove</button>`;
+    else body=`<p class="pp-wait">Otvaramo katalog za vaše vozilo…</p>`;
     Bx.innerHTML=`<div class="pp-row">${row}<button type="button" class="ghost pp-reset">Sve marke</button></div>${lbl?`<span class="lbl pp-lbl">${lbl}</span>`:''}${body}`;tr(Bx)};
   const resetMt=()=>fill($('#mt'),'Prvo izaberite model',[],x=>x);
   const chg=el=>el.dispatchEvent(new Event('change'));
@@ -303,7 +303,7 @@ if(window.ZC&&ZC.on()){
       if(m)pickMk(m.id);else{$('#mk').value='';fill($('#md'),'Prvo izaberite marku',[],x=>x);resetMt()}PP.draw();$('#marke').scrollIntoView({block:'start',behavior:'smooth'});return}
     if(t.dataset.fam!=null){$('#md').value=t.dataset.fam;chg($('#md'));return}
     if(t.dataset.model){pickModel(t.dataset.model);PP.draw();return}
-    if(t.dataset.vid){$('#mt').value=t.dataset.vid;PP.draw();return}
+    if(t.dataset.vid){$('#mt').value=t.dataset.vid;PP.draw();$('#show').click();return}
     if(t.classList.contains('pp-go'))return $('#show').click();
     const k=t.dataset.pp;
     if(k==='mk'){if(!$('#md').value||PP.miss)return $('#brands .pp-reset').click();$('#md').value='';chg($('#md'));return}
@@ -312,7 +312,7 @@ if(window.ZC&&ZC.on()){
   /* izbor lijevo prati i zona marki */
   $('#mk').addEventListener('change',e=>{if(!e.target.value)return;PP.mk=bName(e.target.selectedOptions[0].text);PP.miss=false;sel=PP.mk;PP.draw()});
   $('#md').addEventListener('change',()=>PP.draw());
-  $('#mt').addEventListener('change',()=>PP.draw());
+  $('#mt').addEventListener('change',()=>{PP.draw();if($('#mt').value)$('#show').click()});
   $('#show').addEventListener('click',()=>{const t=s=>s.selectedOptions[0]?s.selectedOptions[0].text:'';
     if(!$('#mk').value)return say(T('Izaberite marku, model i motor.'));
     if(!$('#mt').value)return say(T('Izaberite model i motor: tada vidimo grupe djelova baš za vaše vozilo.'));

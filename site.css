@@ -670,3 +670,8 @@ footer .fgl a{display:block}
 .howp .step .sti{background:#121417}
 @media (prefers-reduced-motion:reduce){.howp .step::before{animation:none}}
 @media(max-width:760px){.howp{padding:8px}}
+
+/* Mihailo 17.12: na početnoj bez „Kategorije / Marke / Kontakt" u zaglavlju (sekcije ostaju) */
+.home .nav{display:none}
+#show[hidden]{display:none}
+.lvst{display:flex;align-items:center;gap:10px;margin:6px 0 12px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:600;position:sticky;top:64px;z-index:3}.lvst[hidden]{display:none}.lvst .lpspin{width:18px;height:18px;border-width:3px;flex:none}
