@@ -3,7 +3,7 @@
    - Prodavnice: jedinstvene aktivne prodavnice sa liste po kojoj radi pretraga (/donors na našem serveru), ista prodavnica (isti sajt) se broji jednom.
    - Djelova u pretrazi: zbir procjena obima kataloga (CATALOG_SIZE ispod) za aktivne prodavnice. Ako za neku procjene nema,
      ili je procjena samo donja granica, prikazujemo „+“ (najmanje toliko). Katalozi se preklapaju, zato je to procjena broja pozicija, ne jedinstvenih djelova.
-   - Rok dostave: iz Z.DLV (common.js), isto mjesto koje koristi prozor plaćanja. Dvije rute: po Srbiji i Srbija → Crna Gora.
+   - Rok dostave: iz Z.DLV (common.js), isto mjesto koje koristi prozor plaćanja. Od 17.12 (Mihailo): jedan raspon „2–10 dana“ za obje rute, Srbija → Crna Gora i EU → Crna Gora.
    - Posjete sajtu: brojač na serveru (/visit, /visits). Dok server ne odgovara, umjesto broja stoji „—“. */
 
 /* Procjena obima kataloga po prodavcu (id kao u suppliers.js i /donors).
@@ -75,7 +75,7 @@ window.HOME_STATS = (() => {
       visits: n => n === 1 ? 'site visit' : 'site visits', days: 'days', routes: ['Serbia → Montenegro', 'EU → Montenegro'],
       shops: n => `${n === 1 ? 'shop' : 'shops'} in Serbia, the EU and Montenegro` },
     ru: { parts: 'позиций в поиске', partsT: (k, t) => `Оценка: сумма каталогов ${k} из ${t} магазинов. Каталоги пересекаются, поэтому это число позиций, а не уникальных деталей.`,
-      visits: n => `${pl(n, 'ru', 'посещение', 'посещения', 'посещений')} сайта`, days: 'дн.', routes: ['Сербия → Черногория', 'ЕС → Черногория'],
+      visits: n => `${pl(n, 'ru', 'посещение', 'посещения', 'посещений')} сайта`, days: 'дней', routes: ['Сербия → Черногория', 'ЕС → Черногория'],
       shops: n => `${pl(n, 'ru', 'магазин', 'магазина', 'магазинов')}: Сербия, ЕС, Черногория` },
     sr: { parts: 'pozicija u pretrazi', partsT: (k, t) => `Procena: zbir kataloga ${k} od ${t} prodavnica. Katalozi se preklapaju, pa je ovo broj pozicija, a ne jedinstvenih delova.`,
       visits: n => `${pl(n, 'sr', 'poseta', 'posete', 'poseta')} sajtu`, days: 'dana', routes: ['Srbija → Crna Gora', 'EU → Crna Gora'],

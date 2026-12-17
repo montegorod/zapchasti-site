@@ -69,7 +69,7 @@ function supLink(s,n){if(!s)return '#';if(s.link)return s.link;if(!s.tpl||!n)ret
 const offerNo=p=>p.oem[0];
 const offerLink=p=>supLink(supById(p.shop),offerNo(p));
 
-/* --- cijena za kupca: dio + dostava do CG + carinjenje i PDV 21% u CG + naša usluga (10% od svega, najmanje 10 €). Igor, 11.12. --- */
+/* --- cijena za kupca: dio + dostava do CG + carinjenje i PDV 21% u CG. Igor 11.12; naša naknada ukinuta 17.12 (Igor). --- */
 const r2=x=>Math.round(x*100)/100;
 function price(p){if(p.src==='me')return {me:1,total:p.retail};
   if(p.src==='eu'){const z=sizeOf(p.name,p.base);return {part:r2(p.base),ship:null,vat:null,svc:null,total:null,sort:p.base,eu:1,lim:z.lim,size:z.size}}const part=p.base,z=sizeOf(p.name,part),zone=p.src==='rs'?'rs':'eu',x=payCalc(zone,part,z.size==='XL'?'L':z.size,'pak',p.src==='eu'?p.ship:null),
@@ -154,7 +154,7 @@ const goBtn=p=>p.src==='me'?shopBtn(p):`<a class="btn go-sup" href="${esc(offerL
 
 /* --- svi dobavljači za traženi broj: grupe CG / sami šalju u CG / preko nas --- */
 const KIND={o:'Original',n:'Novi',u:'Polovni',k:'Karoserija'};
-const SGRP=[['me','U Crnoj Gori','Kupujete direktno u prodavnici. Naša usluga nije potrebna.',s=>s.me==='local'],
+const SGRP=[['me','U Crnoj Gori','Kupujete direktno u prodavnici.',s=>s.me==='local'],
  ['dir','Sami šalju u Crnu Goru',OUR_SVC?'Naručujete kod prodavca sa dostavom na vašu adresu. Carinjenje možemo obaviti mi.':'Naručujete kod prodavca sa dostavom na vašu adresu. PDV 21% i carinjenje plaćate kuriru.',s=>s.me==='yes'],
  ['via',OUR_SVC?'Dostava preko nas':'Ne šalju u Crnu Goru',OUR_SVC?'Prodavac ne šalje u Crnu Goru. Naručite kod njega, a dostavu i carinu platite nama.':'Prodavac ne šalje u Crnu Goru. Dostavu do Crne Gore morate organizovati sami.',s=>s.me!=='local'&&s.me!=='yes']];
 /* kartica prodavca: plaćanje, dostava u CG, ponuda (research/aggregator/supplier-cards.json; jezici me/en/ru, de uzima en) */
@@ -179,9 +179,9 @@ function allSup(n,onlyLocal,page){const row=(s,g)=>supRow(s,g,n,page);
 /* --- dostava i plaćanje naše usluge ---
    Srbija → CG poštom (posta.rs, postacg.me, provjereno 10.12.2026): EMS 2–4 dana ili obični paket 5–10 dana, do 30 kg, najduža strana do 1,5 m.
    Carinjenje Pošta CG: 4 € predaja carini + 24,20 € deklaracija ako je dio skuplji od 150 €; carina ~1% preko 150 € (procjena).
-   EU: tarife su još primjer. Naša usluga: 10% od cijelog iznosa, najmanje 10 €. */
+   EU: tarife su još primjer. Naše naknade nema (Igor 17.12). */
 const POST={ems:{S:20.3,M:50.4,L:125.6},pak:{S:19.1,M:36.2,L:79}},TAR_EU={S:25,M:40,L:70};
-const CG_PRED=4,CG_DECL=24.2,DUTY=.01,FEE=.10,FEE_MIN=10,ACQ=.045;
+const CG_PRED=4,CG_DECL=24.2,DUTY=.01,FEE=0,FEE_MIN=0,ACQ=0;/* Igor 17.12: nikakve naše naknade (bila 10%/min 10 € + banka 4,5%) — mi ne prodajemo i ne dostavljamo */
 function payCalc(zone,part,size,how='ems',shipFix=null){if(size==='XL')return null;
   const ship=shipFix!=null?shipFix:zone==='rs'?POST[how==='pak'?'pak':'ems'][size]:TAR_EU[size],fees=zone==='rs'?CG_PRED+(part>150?CG_DECL:0):0,
     duty=part>150?(part+ship)*DUTY:0,vat=(part+ship+duty)*.21,svc=Math.max(FEE_MIN,(part+ship+fees+duty+vat)*FEE),
@@ -258,9 +258,9 @@ const DLV={rs:{kur:[1,5]},rsme:{ems:[2,4],pak:[5,10]}};
 const dlvRange=o=>{const v=Object.values(o);return [Math.min(...v.map(x=>x[0])),Math.max(...v.map(x=>x[1]))]};
 const HOW_OPT=[['pak','Obični poštanski paket',`${DLV.rsme.pak[0]}–${DLV.rsme.pak[1]} dana + carinjenje`],['ems','EMS pošta',`${DLV.rsme.ems[0]}–${DLV.rsme.ems[1]} dana + carinjenje`]];
 for(const [a,b] of Object.values(DLV.rsme))D[`${a}–${b} dana + carinjenje`]=[`${a}–${b} days + customs clearance`,`${a}–${b} ${pl(b,'день','дня','дней')} + растаможка`];
-function payRows(x){return `<tr><td>Dostava do Crne Gore</td><td>${eur(x.ship)}</td></tr><tr><td>Carinjenje i carina (Crna Gora)</td><td>${eur(x.fees)}</td></tr><tr><td>PDV 21% (Crna Gora)</td><td>${eur(x.vat)}</td></tr><tr><td>Naša usluga (10%, najmanje 10 €)</td><td>${eur(x.svc)}</td></tr><tr><td>Provizija banke za plaćanje karticom (4,5%)</td><td>${eur(x.acq)}</td></tr><tr class="tot"><td>Plaćate nama</td><td>${eur(x.total)}</td></tr>`}
+function payRows(x){return `<tr><td>Dostava do Crne Gore</td><td>${eur(x.ship)}</td></tr><tr><td>Carinjenje i carina (Crna Gora)</td><td>${eur(x.fees)}</td></tr><tr><td>PDV 21% (Crna Gora)</td><td>${eur(x.vat)}</td></tr><tr class="tot"><td>Plaćate nama</td><td>${eur(x.total)}</td></tr>`}
 /* EU (osim prodavaca koji sami šalju): cijenu dostave još ne znamo, crtice. Igor, 11.12. */
-const EU_ROWS='<tr><td>Dostava do Crne Gore</td><td>—</td></tr><tr><td>Carinjenje i carina (Crna Gora)</td><td>—</td></tr><tr><td>PDV 21% (Crna Gora)</td><td>—</td></tr><tr><td>Naša usluga (10%, najmanje 10 €)</td><td>—</td></tr><tr><td>Provizija banke za plaćanje karticom (4,5%)</td><td>—</td></tr><tr class="tot"><td>Plaćate nama</td><td>—</td></tr>';
+const EU_ROWS='<tr><td>Dostava do Crne Gore</td><td>—</td></tr><tr><td>Carinjenje i carina (Crna Gora)</td><td>—</td></tr><tr><td>PDV 21% (Crna Gora)</td><td>—</td></tr><tr class="tot"><td>Plaćate nama</td><td>—</td></tr>';
 /* zajednički dio oba prozora: veličina, način dostave (dugmad s cijenom i rokom), tabela ili poruka „pišite menadžeru“ */
 function payBody(zone,size,lim){return `<label>Veličina paketa<select id="pay-z">${SZ_OPT.map(([v,t])=>`<option value="${v}"${v===size?' selected':''}>${t}</option>`).join('')}</select></label>
   ${zone==='rs'?`<fieldset class="howf" id="pay-hw"><legend>Dostava poštom iz Srbije</legend>${HOW_OPT.map(([v,t,dd],i)=>`<label class="howo"><input type="radio" name="pay-h" value="${v}"${i?'':' checked'}><span class="hown">${t}</span><span class="howd">${dd}</span><b class="howp" data-how="${v}"></b></label>`).join('')}</fieldset>`
@@ -468,7 +468,7 @@ function oItem(l){const p=l.p,x=l.pr,q=l.q;return `<div class="om-it">
  <div class="om-ith"><span class="badge ${p.or?'b-or':'b-zm'}">${p.or?'Original':'Zamjenski'}</span>${srcBadge(p)}<b>${esc(p.name)}</b>${q>1?`<span class="om-q">× ${q}</span>`:''}</div>
  <div class="meta"><span><b>${esc(p.brand)}</b> ${esc(p.art)}</span><span>${esc(p.car)}</span></div>
  <p class="om-sel"><span>Prodavac:</span> <b>${esc(p.sup)}</b></p>
- <table class="brk"><tr><td>Dio (plaćate direktno prodavcu)</td><td>${eur(x.part*q)}</td></tr><tr><td>Dostava do Crne Gore</td><td>${eur(x.ship*q)}</td></tr><tr><td>PDV 21% i carina (Crna Gora)</td><td>${eur(x.vat*q)}</td></tr><tr><td>Naša usluga</td><td>${eur(x.svc*q)}</td></tr><tr class="tot"><td>Ukupno</td><td>${eur(x.total*q)}</td></tr></table>
+ <table class="brk"><tr><td>Dio (plaćate direktno prodavcu)</td><td>${eur(x.part*q)}</td></tr><tr><td>Dostava do Crne Gore</td><td>${eur(x.ship*q)}</td></tr><tr><td>PDV 21% i carina (Crna Gora)</td><td>${eur(x.vat*q)}</td></tr><tr class="tot"><td>Ukupno</td><td>${eur(x.total*q)}</td></tr></table>
  <p class="om-li">${FX('omEta',p.days)}</p><p class="om-li om-ret">${ORET[p.src]||ORET.rs}</p></div>`}
 const fld=(id,lab,v,extra='',hint='')=>`<label for="om-${id}"><span>${lab}</span><input id="om-${id}" value="${esc(v||'')}" aria-describedby="om-${id}-e" ${extra}>${hint?`<small>${hint}</small>`:''}<small class="om-fe" id="om-${id}-e"></small></label>`;
 function oBody(st){const s=oSums(),d=O.d,many=O.items.length>1;
@@ -486,7 +486,7 @@ function oBody(st){const s=oSums(),d=O.d,many=O.items.length>1;
     <label class="opt"><input type="radio" name="om-dl" value="bud" ${d.dl==='bud'?'checked':''}><span><b>Preuzimanje u Budvi</b><span> · 0 €</span><small>Besplatno, na našem punktu za preuzimanje.</small></span></label>
     <label class="opt"><input type="radio" name="om-dl" value="kur" ${d.dl==='kur'?'checked':''}><span><b>Kurirom na adresu</b><span> · ${eur(DLK)}</span><small>Bilo gdje u Crnoj Gori.</small></span></label></div>
    ${d.dl==='kur'?`<div class="fm" style="margin-top:12px"><label for="om-ct"><span>Grad</span><select id="om-ct" required aria-describedby="om-ct-e"><option value=""></option>${CITY.map(c=>`<option${c===d.ct?' selected':''}>${c}</option>`).join('')}</select><small class="om-fe" id="om-ct-e"></small></label>${fld('ad','Adresa',d.ad,'autocomplete="street-address" required')}</div>`:''}
-   <p class="note2">Prodavac šalje dio našem logističkom partneru, a mi ga dostavljamo vama u Crnoj Gori.</p>`;
+   <p class="note2">Prodavac šalje dio kuriru, a kurir ga dostavlja vama u Crnoj Gori.</p>`;
   if(st===3)return `<table class="brk om-sum">
     <tr><td>Prodavac</td><td>${O.sel.map(x=>`<b>${esc(x.name)}</b>`).join(', ')}</td></tr>
     <tr><td>Djelovi</td><td>${O.items.map(l=>`<span>${esc(l.p.brand)}</span> ${esc(l.p.art)}${l.q>1?' × '+l.q:''}`).join('<br>')}</td></tr>
@@ -638,7 +638,7 @@ Object.assign(D,{
 'Ime i prezime':['Full name','Имя и фамилия'],'Telefon':['Phone','Телефон'],'E-mail':['Email','Эл. почта'],'VIN (nije obavezno, za provjeru)':['VIN (optional, so we can check the fit)','VIN (необязательно, для проверки)'],
 'Provjerićemo da li dio odgovara vašem autu prije narudžbe.':['We check that the part fits your car before we order it.','Перед заказом проверим, подходит ли деталь к вашей машине.'],
 'Dostava':['Delivery','Доставка'],'Preuzimanje u Podgorici':['Pick up in Podgorica','Самовывоз в Подгорице'],'Besplatno, u našem skladištu.':['Free, from our warehouse.','Бесплатно, с нашего склада.'],'Kurirom na adresu':['Courier to your door','Курьером на адрес'],'Bilo gdje u Crnoj Gori.':['Anywhere in Montenegro.','По всей Черногории.'],'Grad':['Town','Город'],'Adresa':['Address','Адрес'],
-'Prodavac šalje dio našem logističkom partneru, a mi ga dostavljamo vama u Crnoj Gori.':['The seller ships the part to our delivery partner, and we bring it to you in Montenegro.','Продавец отправляет деталь нашему логисту, а мы доставляем её вам в Черногории.'],
+'Prodavac šalje dio kuriru, a kurir ga dostavlja vama u Crnoj Gori.':['The seller hands the part to a courier, who delivers it to you in Montenegro.','Продавец отправляет деталь нашему логисту, а мы доставляем её вам в Черногории.'],
 'Upišite ime i prezime.':['Please enter your full name.','Укажите имя и фамилию.'],'Upišite ispravan broj telefona, npr. +382 67 123 456.':['Please enter a valid phone number, for example +382 67 123 456.','Укажите правильный номер телефона, например +382 67 123 456.'],
 'Upišite ispravan e-mail.':['Please enter a valid email address.','Укажите правильный адрес почты.'],'VIN ima 17 znakova: slova i brojevi, bez I, O i Q.':['A VIN has 17 letters and numbers, and never uses I, O or Q.','VIN состоит из 17 букв и цифр, без I, O и Q.'],
 'Izaberite grad.':['Please choose a town.','Выберите город.'],'Upišite adresu.':['Please enter your address.','Укажите адрес.'],
@@ -666,7 +666,7 @@ Object.assign(D,{
 'Klik vodi na sajt prodavca, pretraga po broju se otvara odmah. Dio naručujete i plaćate kod prodavca. Ako vam treba pomoć,':['Each link opens the seller\u2019s website with a search for this number. You order and pay for the part there. If you need a hand,','Ссылка открывает сайт продавца сразу с поиском по номеру. Деталь заказываете и оплачиваете там. Если нужна помощь,'],
 'pišite nam u četu':['message us in the chat','напишите нам в чат'],
 'U Crnoj Gori':['In Montenegro','В Черногории'],'Sami šalju u Crnu Goru':['Ship to Montenegro themselves','Сами доставляют в Черногорию'],'Dostava preko nas':['Delivered through us','Доставка через нас'],
-'Kupujete direktno u prodavnici. Naša usluga nije potrebna.':['You buy straight from the shop. You don\u2019t need our service.','Покупаете прямо в магазине. Наша услуга не нужна.'],
+'Kupujete direktno u prodavnici.':['You buy straight from the shop.','Покупаете прямо в магазине.'],
 'Naručujete kod prodavca sa dostavom na vašu adresu. Carinjenje možemo obaviti mi.':['Order from the seller with delivery to your address. We can take care of customs for you.','Заказываете у продавца с доставкой на свой адрес. Растаможку можем взять на себя.'],
 'Prodavac ne šalje u Crnu Goru. Naručite kod njega, a dostavu i carinu platite nama.':['This seller doesn\u2019t ship to Montenegro. Order from them, then pay us for shipping and customs.','Продавец в Черногорию не отправляет. Закажите у него, а доставку и растаможку оплатите нам.'],
 'Traži ovaj broj ↗':['Search this number ↗','Искать этот номер ↗'],'Otvori sajt ↗':['Open website ↗','Открыть сайт ↗'],
@@ -695,7 +695,7 @@ Object.assign(D,{
 'Ovlašćujem Parts Panorama da u moje ime otvori nalog kod prodavca sa mojim podacima i naruči ovaj dio uz dostavu našem logističkom partneru.':['I give Parts Panorama permission to set up an account with the seller in my name, using my details, and to order this part to be sent to its delivery partner.','Поручаю Parts Panorama завести на моё имя аккаунт у продавца с моими данными и заказать эту деталь с доставкой перевозчику Parts Panorama.'],
 'Ovlašćujem Parts Panorama da u moje ime otvori nalog kod prodavca sa mojim podacima i naruči ove djelove uz dostavu našem logističkom partneru.':['I give Parts Panorama permission to set up accounts with the sellers in my name, using my details, and to order these parts to be sent to its delivery partner.','Поручаю Parts Panorama завести на моё имя аккаунты у продавцов с моими данными и заказать эти детали с доставкой перевозчику Parts Panorama.'],
 'Saglasan/na sam da se moji lični podaci (ime, telefon, e-mail) proslijede prodavcu, logističkom partneru i platnom servisu radi ove narudžbe.':['I agree that my personal details (name, phone and email) can be shared with the seller, the delivery company and the payment service for this order.','Я согласен(на), чтобы мои личные данные (имя, телефон, эл. почта) получили продавец, перевозчик и платёжный сервис для этого заказа.'],
-'Prodavac šalje dio našem logističkom partneru, a mi ga dostavljamo vama u Crnoj Gori.':['The seller ships the part to our delivery partner, and we bring it to you in Montenegro.','Продавец отправляет деталь нашему перевозчику, а мы доставляем её вам в Черногории.'],
+'Prodavac šalje dio kuriru, a kurir ga dostavlja vama u Crnoj Gori.':['The seller hands the part to a courier, who delivers it to you in Montenegro.','Продавец передаёт деталь курьеру, и курьер доставляет её вам в Черногории.'],
 'Prodavac šalje dio našem logističkom partneru.':['The seller sends the part to our delivery partner.','Продавец отправляет деталь нашему перевозчику.'],
 'Naš ugovor o usluzi pokriva samo naručivanje, dostavu i carinjenje.':['Our service agreement only covers placing the order, delivery and customs.','Наш договор с вами касается только заказа, доставки и растаможки.'],
 'Ostatak ide Parts Panorama':['The rest goes to Parts Panorama','Остальное получает Parts Panorama'],
@@ -721,7 +721,7 @@ Object.assign(D,{
 'Dostava':['Delivery','Доставка'],
 'Carinjenje i carina (Crna Gora)':['Customs clearance and duty (Montenegro)','Растаможка и пошлина (Черногория)'],
 'PDV 21% (Crna Gora)':['21% VAT (Montenegro)','НДС 21% (Черногория)'],
-'Naša usluga (10%, najmanje 10 €)':['Our fee (10%, at least €10)','Наша услуга (10%, минимум 10 €)'],
+
 'Pišite menadžeru u četu':['Message our manager','Написать менеджеру в чат'],
 'Tarife Pošte Srbije i Pošte Crne Gore (decembar 2026), carina je procjena. Adresu koju ćete navesti prodavcu za dostavu šaljemo vam u četu nakon plaćanja.':['Prices are from Serbian Post and Montenegro Post (December 2026); the duty is an estimate. After you pay, we’ll send you the delivery address for the seller in the chat.','Тарифы Почты Сербии и Почты Черногории (декабрь 2026), пошлина ориентировочная. Адрес доставки для продавца пришлём вам в чат после оплаты.'],
 'Tarife za EU su za sada samo primjer. Adresu koju ćete navesti prodavcu za dostavu šaljemo vam u četu nakon plaćanja.':['EU prices are just an example for now. After you pay, we’ll send you the delivery address for the seller in the chat.','Тарифы для ЕС пока примерные. Адрес доставки для продавца пришлём вам в чат после оплаты.'],
