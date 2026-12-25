@@ -379,7 +379,7 @@ const helpOn=()=>HELP_PUBLIC?Promise.resolve(true):!helpKey()?Promise.resolve(fa
 const helpSave=()=>SS.set('zp_helpc',HC?JSON.stringify(HC):null);
 const hEl=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 /* samo tekst (textContent) i linkovi na naše dvije stranice — nikakav HTML sa servera */
-function helpDraw(){const p=document.getElementById('chatp');if(!p)return;const on=!!HC;p.classList.toggle('chdlg',on);document.getElementById('chd').hidden=!on;document.getElementById('chath').textContent=T(on?'Izbor dijela':'Pišite nam');if(!on)return;
+function helpDraw(){const p=document.getElementById('chatp');if(!p)return;const on=!!HC;p.classList.toggle('chdlg',on);document.getElementById('chd').hidden=!on;{const h=document.getElementById('chath'),k=on?'Izbor dijela':'Pišite nam';h.textContent=T(k);orig.set(h.firstChild,k)}if(!on)return;
   const g=document.getElementById('chlog');g.textContent='';HC.log.forEach((m,i)=>{const d=hEl('div','chm '+(m.r==='a'?'cha':'chu'));if(m.k)m={...m,t:T(m.k)};String(m.t).split('\n').forEach(x=>d.append(hEl('p','',x)));
     (m.l||[]).forEach(l=>{if(!/^(vin|delovi)\.html\?/.test(l.u))return;const a=hEl('a','btn chl',l.t+' →');a.href=l.u;d.append(a)});
     if(m.o&&i===HC.log.length-1&&!HC.end){const w=hEl('div','cho');m.o.forEach(o=>{const b=hEl('button','ghost',o.t);b.type='button';b.disabled=helpBusy;b.onclick=()=>helpAsk({pick:o.p,label:o.t});w.append(b)});d.append(w)}
