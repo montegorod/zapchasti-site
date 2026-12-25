@@ -368,10 +368,10 @@ const chatPost=async(path,o)=>{const api=(window.CATALOG_API||'https://api.parts
   await chatNet();let gt=window.ZNET&&ZNET.gate?await ZNET.gate():null;let r=await go(gt);
   if(r.status===401&&window.ZNET&&ZNET.gate){gt=await ZNET.gate(gt||'');r=await go(gt)}
   return {r,j:await r.json().catch(()=>({}))}};
-/* --- AI pomoćnik za izbor dijela (Igor/Claude, 25.12.2026). SKRIVENO: radi samo kad je stranica otvorena sa ?pomoc=<ključ> (ključ provjerava server, /help/ping).
-   Za sve posjetioce: HELP_PUBLIC=true ovdje i HELP_ON='1' u deploy-worker.py — tek posle Igorovog „da“.
+/* --- AI pomoćnik za izbor dijela (Igor/Claude, 25.12.2026). Od 25.12. radi za sve posjetioce (Igorovo „da“).
+   Isključiti: HELP_PUBLIC=false ovdje i HELP_ON=0 u deploy-worker.py (tada opet samo sa ?pomoc=<ključ>).
    Server vraća act 'reply' (tekst, linkovi, dugmad) ili 'team' (odmah šaljemo /chat/send sa cijelim razgovorom). Razgovor živi u sessionStorage, da ostane i kad se otvori katalog. */
-const HELP_PUBLIC=false,SS={get:k=>{try{return sessionStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{v==null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch(e){}}};
+const HELP_PUBLIC=true,SS={get:k=>{try{return sessionStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{v==null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch(e){}}};
 {const u=new URL(location.href),k=u.searchParams.get('pomoc');if(k){SS.set('zp_help',k.slice(0,80));u.searchParams.delete('pomoc');history.replaceState(null,'',u)}}
 let HC=null,helpP=null,helpBusy=false;const helpKey=()=>SS.get('zp_help')||'',helpId=()=>Array.from(crypto.getRandomValues(new Uint8Array(9)),b=>b.toString(36).padStart(2,'0')).join('');
 const helpCid=()=>{let c=null;try{c=localStorage.getItem('zp_cid');if(!c){c=helpId();localStorage.setItem('zp_cid',c)}}catch(e){}return c||'0'};
