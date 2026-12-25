@@ -350,15 +350,63 @@ const CHAT=`<button type="button" class="chatb" id="chatb" aria-expanded="false"
 <input id="chatc" class="chatc" type="email" maxlength="120" autocomplete="email" aria-label="E-mail *" placeholder="E-mail *">
 <input id="chatp2" class="chatc" type="tel" maxlength="20" autocomplete="tel" aria-label="Telefon (nije obavezno)" placeholder="Telefon (nije obavezno)">
 <textarea id="chatt" maxlength="2000" aria-label="Vaša poruka" placeholder="Vaša poruka"></textarea>
+<p class="chai" id="chai" hidden>Ako tražite dio, prvo odgovara AI pomoćnik. Ime, e-mail i telefon mu ne šaljemo.</p>
 <label class="chatg"><input type="checkbox" id="chatg"><span>Slažem se da se poruka i kontakt pošalju timu Parts Panorama radi odgovora.</span> <a href="uslovi.html#privatnost" target="_blank" rel="noopener">Privatnost</a></label>
-<button class="btn" type="button" id="chats">Pošalji</button><p class="chatok" id="chatok" role="status" hidden></p></section>`;
+<button class="btn" type="button" id="chats">Pošalji</button><p class="chatok" id="chatok" role="status" hidden></p>
+<div class="chd" id="chd" hidden><p class="chai">Odgovara AI pomoćnik i može da pogriješi.</p><div class="chlog" id="chlog" role="log" aria-live="polite" tabindex="0" aria-label="Razgovor"></div>
+<form class="chin" id="chin"><input id="chq" class="chatc" maxlength="500" autocomplete="off" aria-label="Vaš odgovor" placeholder="Vaš odgovor"><button class="btn" type="submit" id="chgo">Pošalji</button></form>
+<div class="chbt"><button type="button" class="ghost" id="chteam">Napišite našem timu</button><button type="button" class="ghost" id="chnew">Novi razgovor</button></div></div></section>`;
 const trChat=()=>{const b=document.getElementById('chatb'),p=document.getElementById('chatp');if(b){tr(b);tr(p)}};
-function chatOpen(open=true){chat();const b=document.getElementById('chatb'),p=document.getElementById('chatp');p.hidden=!open;b.setAttribute('aria-expanded',open);if(open){trChat();chatMe();const n=document.getElementById('chatn');(n.value?document.getElementById('chatt'):n).focus()}}
+function chatOpen(open=true){chat();const b=document.getElementById('chatb'),p=document.getElementById('chatp');p.hidden=!open;b.setAttribute('aria-expanded',open);if(open){trChat();chatMe();if(HC){helpDraw();document.getElementById('chq').focus({preventScroll:true});return}const n=document.getElementById('chatn');(n.value?document.getElementById('chatt'):n).focus()}}
 /* prijavljen kupac: ime, e-mail i telefon iz naloga (/acct/me), samo u prazna polja */
 let chatMeP=null;function chatMe(){if(!tok()||chatMeP)return;const api=(window.CATALOG_API||'https://api.partspanorama.com').replace(/\/+$/,'');
   chatMeP=fetch(api+'/acct/me',{headers:authH(),cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{const a=j&&j.ok&&j.acct;if(!a)return;const f=(id,v)=>{const e=document.getElementById(id);if(e&&!e.value&&v)e.value=v};
     f('chatn',[a.ime,a.prezime].filter(Boolean).join(' ')||(a.firma&&a.firma.name));f('chatc',a.email);f('chatp2',a.tel)}).catch(()=>{chatMeP=null})}
 const chatNet=()=>window.ZNET&&ZNET.gate?Promise.resolve():new Promise(ok=>{const s=document.createElement('script');s.src='catalog.js?v='+((document.querySelector('script[src*="common.js?v="]')||{src:''}).src.split('?v=')[1]||'');s.onload=s.onerror=()=>ok();document.head.appendChild(s)});
+const chatPost=async(path,o)=>{const api=(window.CATALOG_API||'https://api.partspanorama.com').replace(/\/+$/,''),body=JSON.stringify(o);
+  const go=gt=>fetch(api+path,{method:'POST',headers:{'Content-Type':'application/json',...(gt?{'X-Zp-Gate':gt}:{})},body});
+  await chatNet();let gt=window.ZNET&&ZNET.gate?await ZNET.gate():null;let r=await go(gt);
+  if(r.status===401&&window.ZNET&&ZNET.gate){gt=await ZNET.gate(gt||'');r=await go(gt)}
+  return {r,j:await r.json().catch(()=>({}))}};
+/* --- AI pomoćnik za izbor dijela (Igor/Claude, 25.12.2026). SKRIVENO: radi samo kad je stranica otvorena sa ?pomoc=<ključ> (ključ provjerava server, /help/ping).
+   Za sve posjetioce: HELP_PUBLIC=true ovdje i HELP_ON='1' u deploy-worker.py — tek posle Igorovog „da“.
+   Server vraća act 'reply' (tekst, linkovi, dugmad) ili 'team' (odmah šaljemo /chat/send sa cijelim razgovorom). Razgovor živi u sessionStorage, da ostane i kad se otvori katalog. */
+const HELP_PUBLIC=false,SS={get:k=>{try{return sessionStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{v==null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch(e){}}};
+{const u=new URL(location.href),k=u.searchParams.get('pomoc');if(k){SS.set('zp_help',k.slice(0,80));u.searchParams.delete('pomoc');history.replaceState(null,'',u)}}
+let HC=null,helpP=null,helpBusy=false;const helpKey=()=>SS.get('zp_help')||'',helpId=()=>Array.from(crypto.getRandomValues(new Uint8Array(9)),b=>b.toString(36).padStart(2,'0')).join('');
+const helpCid=()=>{let c=null;try{c=localStorage.getItem('zp_cid');if(!c){c=helpId();localStorage.setItem('zp_cid',c)}}catch(e){}return c||'0'};
+const helpOn=()=>HELP_PUBLIC?Promise.resolve(true):!helpKey()?Promise.resolve(false):(helpP=helpP||fetch((window.CATALOG_API||'https://api.partspanorama.com').replace(/\/+$/,'')+'/help/ping',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({k:helpKey()})}).then(r=>r.json()).then(j=>!!j.ok).catch(()=>{helpP=null;return false}));
+const helpSave=()=>SS.set('zp_helpc',HC?JSON.stringify(HC):null);
+const hEl=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+/* samo tekst (textContent) i linkovi na naše dvije stranice — nikakav HTML sa servera */
+function helpDraw(){const p=document.getElementById('chatp');if(!p)return;const on=!!HC;p.classList.toggle('chdlg',on);document.getElementById('chd').hidden=!on;document.getElementById('chath').textContent=T(on?'Izbor dijela':'Pišite nam');if(!on)return;
+  const g=document.getElementById('chlog');g.textContent='';HC.log.forEach((m,i)=>{const d=hEl('div','chm '+(m.r==='a'?'cha':'chu'));if(m.k)m={...m,t:T(m.k)};String(m.t).split('\n').forEach(x=>d.append(hEl('p','',x)));
+    (m.l||[]).forEach(l=>{if(!/^(vin|delovi)\.html\?/.test(l.u))return;const a=hEl('a','btn chl',l.t+' →');a.href=l.u;d.append(a)});
+    if(m.o&&i===HC.log.length-1&&!HC.end){const w=hEl('div','cho');m.o.forEach(o=>{const b=hEl('button','ghost',o.t);b.type='button';b.disabled=helpBusy;b.onclick=()=>helpAsk({pick:o.p,label:o.t});w.append(b)});d.append(w)}
+    g.append(d)});
+  if(helpBusy)g.append(hEl('div','chm cha chw',T('Tražimo…')));
+  document.getElementById('chin').hidden=HC.end;document.getElementById('chteam').hidden=HC.end;document.getElementById('chgo').disabled=helpBusy;document.getElementById('chteam').disabled=helpBusy;
+  const last=g.lastElementChild;if(last)g.scrollTop=last.classList.contains('cha')&&last.offsetHeight>g.clientHeight?last.offsetTop-g.offsetTop:g.scrollHeight}
+async function helpAsk({text,pick,label}){if(helpBusy||!HC||HC.end)return;const c=HC,msgs=c.log.map(m=>({r:m.r,t:m.k?T(m.k):m.t}));
+  if(c.st&&c.st.done&&!pick)c.pid=helpId();
+  c.log.push({r:'u',t:text||label});helpBusy=true;helpSave();helpDraw();let j=null;
+  try{const x=await chatPost('/help/ask',{k:helpKey(),lang:L,cid:helpCid(),pid:c.pid,text,pick,st:c.st,msgs});if(x.r.ok&&x.j.ok)j=x.j}catch(e){}
+  if(HC!==c){helpBusy=false;return}
+  if(j)c.st=j.st;
+  if(!j||j.act==='team'){await helpTeam(j?j.why:'busy',j&&j.text);return}
+  c.log.push({r:'a',t:j.text,l:j.links,o:j.opts});helpBusy=false;helpSave();helpDraw();if(matchMedia('(hover:hover)').matches)document.getElementById('chq').focus()}
+/* poruka timu: cijeli razgovor ide e-mailom; tekst „poslato“ tek kad je zaista poslato */
+async function helpTeam(why,say){const c=HC;helpBusy=true;helpDraw();let ok=false;const u=c.log.filter(m=>m.r==='u').map(m=>m.t);
+  try{const {j}=await chatPost('/chat/send',{k:helpKey(),why,lang:L,text:u.join('\n').slice(0,2000),name:c.n,email:c.e,phone:c.p,consent:true,page:location.href,log:c.log.map(m=>({r:m.r,t:(m.k?T(m.k):m.t)+(m.l||[]).map(l=>'\n→ '+l.t+': '+new URL(l.u,location.href).href).join('')}))});ok=!!j.ok}catch(e){}
+  helpBusy=false;if(HC!==c)return;c.log=c.log.filter(m=>!m.err);
+  if(ok){c.end=true;c.log.push(say?{r:'a',t:say}:{r:'a',k:'Razgovor je poslat našem timu. Odgovorićemo na vaš e-mail u roku od 24 sata.'})}
+  else c.log.push({r:'a',err:1,k:'Nije poslato. Pokušajte ponovo ili pišite na info@partspanorama.com.'});
+  helpSave();helpDraw()}
+function helpInit(){try{HC=JSON.parse(SS.get('zp_helpc')||'null')}catch(e){HC=null}
+  document.getElementById('chin').addEventListener('submit',e=>{e.preventDefault();const q=document.getElementById('chq'),t=q.value.trim();if(t.length<2||helpBusy)return;q.value='';helpAsk({text:t})});
+  document.getElementById('chteam').addEventListener('click',()=>{if(helpBusy||!HC||HC.end)return;const q=document.getElementById('chq'),t=q.value.trim();if(t){HC.log.push({r:'u',t});q.value=''}helpTeam('ask')});
+  document.getElementById('chnew').addEventListener('click',()=>{HC=null;helpBusy=false;helpSave();helpDraw();document.getElementById('chatt').focus()});
+  helpOn().then(on=>{if(!on){HC=null;return}document.getElementById('chai').hidden=false;document.querySelectorAll('[data-help]').forEach(e=>{e.hidden=false});helpDraw()})}
 async function chatSend(){const t=document.getElementById('chatt'),n=document.getElementById('chatn'),c=document.getElementById('chatc'),ph=document.getElementById('chatp2'),g=document.getElementById('chatg'),ok=document.getElementById('chatok'),btn=document.getElementById('chats');
   const say=(k,bad)=>{ok.hidden=false;ok.textContent=T(k);ok.classList.toggle('chaterr',!!bad)};
   const text=t.value.trim(),name=n.value.trim(),email=c.value.trim(),phone=ph.value.trim();
@@ -367,13 +415,9 @@ async function chatSend(){const t=document.getElementById('chatt'),n=document.ge
   if(phone&&!/^\+?[\d ()./-]{6,20}$/.test(phone)){say('Telefon nije ispravan. Možete ga i izostaviti.',1);ph.focus();return}
   if(text.length<3){say('Upišite poruku.',1);t.focus();return}
   if(!g.checked){say('Označite saglasnost da bismo vam mogli odgovoriti.',1);g.focus();return}
+  if(await helpOn()){ok.hidden=true;t.value='';HC={n:name,e:email,p:phone,log:[],st:null,pid:helpId(),end:false};helpAsk({text});return}
   btn.disabled=true;say('Šaljemo…');
-  const api=(window.CATALOG_API||'https://api.partspanorama.com').replace(/\/+$/,'');
-  const body=JSON.stringify({lang:L,text,name,email,phone,consent:true,log:[],page:location.href});
-  const go=async gt=>fetch(api+'/chat/send',{method:'POST',headers:{'Content-Type':'application/json',...(gt?{'X-Zp-Gate':gt}:{})},body});
-  try{await chatNet();let gt=window.ZNET&&ZNET.gate?await ZNET.gate():null;let r=await go(gt);
-    if(r.status===401&&window.ZNET&&ZNET.gate){gt=await ZNET.gate(gt||'');r=await go(gt)}
-    const j=await r.json().catch(()=>({}));
+  try{const {r,j}=await chatPost('/chat/send',{lang:L,text,name,email,phone,consent:true,log:[],page:location.href});
     if(j.ok){t.value='';say('Hvala! Poruka je poslata. Odgovorićemo u toku radnog dana.')}
     else if(r.status===429)say('Previše poruka za kratko vrijeme. Pokušajte ponovo za minut.',1);
     else say('Nije poslato. Pokušajte ponovo ili pišite na info@partspanorama.com.',1)}
@@ -382,7 +426,7 @@ async function chatSend(){const t=document.getElementById('chatt'),n=document.ge
 function chat(){if(document.getElementById('chatb'))return;document.body.insertAdjacentHTML('beforeend',CHAT);
   document.getElementById('chatb').addEventListener('click',()=>chatOpen(document.getElementById('chatp').hidden));
   document.getElementById('chatx').addEventListener('click',()=>{chatOpen(false);document.getElementById('chatb').focus()});
-  document.getElementById('chats').addEventListener('click',chatSend);
+  document.getElementById('chats').addEventListener('click',chatSend);helpInit();
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElementById('chatp').hidden)chatOpen(false)});
   document.addEventListener('click',e=>{const a=e.target.closest('[data-chat]');if(a){e.preventDefault();chatOpen(true)}});
   trChat()}
@@ -446,6 +490,7 @@ Object.assign(D,{
 'Dio (plaćamo dobavljaču)':['The part (we pay the supplier)','Деталь (платим поставщику)'],'Dostava do Crne Gore':['Shipping to Montenegro','Доставка до Черногории'],'PDV 21% i carina (Crna Gora)':['Montenegro VAT (21%) and import duty','НДС 21% и пошлина (Черногория)'],'Naša usluga':['Our fee','Наша услуга'],'Ukupno':['Total','Итого'],
 'Iz Srbije':['From Serbia','Из Сербии'],'Iz EU':['From the EU','Из ЕС'],'U Crnoj Gori':['In Montenegro','В Черногории'],'Kupi ↗':['Buy ↗','Купить ↗'],'Bez naše provizije':['We add nothing to the price','Без нашей наценки'],
 'Pomoć':['Help','Помощь'],'Pišite nam':['Contact us','Напишите нам'],'Ime *':['Name *','Имя *'],'E-mail *':['Email *','E-mail *'],'Telefon (nije obavezno)':['Phone (optional)','Телефон (необязательно)'],'Upišite ime.':['Please enter your name.','Укажите имя.'],'Upišite ispravan e-mail da bismo vam odgovorili.':['Please enter a valid email so we can reply.','Укажите правильный e-mail, чтобы мы могли ответить.'],'Telefon nije ispravan. Možete ga i izostaviti.':['The phone number looks wrong. You can also leave it out.','Телефон указан неверно. Можно его не указывать.'],'Privatnost':['Privacy','Конфиденциальность'],'Slažem se da se poruka i kontakt pošalju timu Parts Panorama radi odgovora.':['I agree to my message and contact details being sent to the Parts Panorama team so they can reply.','Я согласен(на) на передачу сообщения и контактов команде Parts Panorama для ответа.'],'Upišite poruku.':['Please type your message.','Напишите сообщение.'],'Označite saglasnost da bismo vam mogli odgovoriti.':['Please tick the consent box so we can reply.','Отметьте согласие, чтобы мы могли ответить.'],'Šaljemo…':['Sending…','Отправляем…'],'Hvala! Poruka je poslata. Odgovorićemo u toku radnog dana.':['Thank you! Your message has been sent. We’ll reply within one working day.','Спасибо! Сообщение отправлено. Ответим в течение рабочего дня.'],'Previše poruka za kratko vrijeme. Pokušajte ponovo za minut.':['Too many messages in a short time. Please try again in a minute.','Слишком много сообщений за короткое время. Попробуйте через минуту.'],'Nije poslato. Pokušajte ponovo ili pišite na info@partspanorama.com.':['Couldn’t send it. Please try again or email info@partspanorama.com.','Не отправлено. Попробуйте ещё раз или напишите на info@partspanorama.com.'],'Pomoć pri izboru dijela':['Help finding the right part','Помощь с выбором детали'],'Zatvori':['Close','Закрыть'],'Vaša poruka':['Your message','Ваше сообщение'],'Pošalji':['Send','Отправить'],'Poruka poslata (demo).':['Message sent (mockup).','Сообщение отправлено (макет).'],
+/* AI pomoćnik, 25.12 */'Ako tražite dio, prvo odgovara AI pomoćnik. Ime, e-mail i telefon mu ne šaljemo.':['If you’re looking for a part, our AI assistant replies first. We don’t pass it your name, email or phone.','Если вы ищете деталь, сначала отвечает ИИ-помощник. Имя, e-mail и телефон мы ему не передаём.'],'Odgovara AI pomoćnik i može da pogriješi.':['You’re talking to an AI assistant. It can make mistakes.','Отвечает ИИ-помощник, он может ошибаться.'],'Razgovor':['Conversation','Переписка'],'Vaš odgovor':['Your reply','Ваш ответ'],'Napišite našem timu':['Message our team','Написать команде'],'Novi razgovor':['New conversation','Новый разговор'],'Izbor dijela':['Finding a part','Подбор детали'],'Tražimo…':['Searching…','Ищем…'],'Razgovor je poslat našem timu. Odgovorićemo na vaš e-mail u roku od 24 sata.':['We’ve sent this conversation to our team and will reply to your email within 24 hours.','Переписка отправлена команде. Ответим на вашу почту в течение 24 часов.'],
 'Pišite nam ovdje, odgovaramo na crnogorskom, engleskom ili ruskom. Pomažemo da nađete broj dijela, ali za izbor odgovara kupac: ako dio ne odgovara, ne snosimo odgovornost.':['Message us here in English, Montenegrin or Russian. We’re happy to help you find the part number, but the final choice is yours: if the part doesn’t fit, we can’t be held responsible.','Напишите нам здесь: отвечаем на черногорском, английском или русском. Поможем найти номер детали, но выбор делает покупатель: если деталь не подойдёт, мы за это не отвечаем.']});
 /* ===== narudžba u modalu (maket) =====
    Model: mi smo agregator, prodavac je uvijek dobavljač. Kupac nam daje nalog da ga registrujemo kod prodavca

@@ -249,6 +249,22 @@ details.ret p{margin:8px 0 0;color:var(--ink)}details.ret .draft{font-size:12px;
 .chatp .chatok.chaterr{color:#c0392b}
 .chatp .chatc{border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:10px;font:inherit;font-size:15px}
 .chatg{display:block;font-size:13px;color:var(--mut);line-height:1.4}.chatg input{margin:0 6px 0 0;vertical-align:-2px;width:16px;height:16px}.chatg a{color:var(--acc)}
+/* AI pomoćnik u „Pomoć“ (25.12): dijalog umjesto forme */
+.chatp{max-height:calc(100dvh - 116px);overflow:auto}
+.chatp .chai{font-size:13px;line-height:1.4}.chatp .chai::before{content:"AI";display:inline-block;margin-right:6px;padding:1px 6px;border-radius:5px;background:var(--acc);color:#fff;font:700 11px/1.5 Inter,sans-serif}
+.chatp [hidden]{display:none}
+.chatp.chdlg{width:min(420px,calc(100vw - 40px));overflow:hidden;grid-template-rows:auto minmax(0,1fr)}
+.chatp.chdlg>:not(.chath):not(.chd){display:none}
+.chd{display:flex;flex-direction:column;gap:10px;min-height:0}
+.chlog{display:flex;flex-direction:column;gap:10px;overflow-y:auto;overscroll-behavior:contain;min-height:120px;max-height:56dvh;flex:1 1 auto}
+.chm{max-width:92%;padding:10px 12px;border-radius:12px;display:grid;gap:8px;overflow-wrap:anywhere;flex:none}
+.chm p{color:var(--ink);font-size:15px;line-height:1.45}
+.cha{background:var(--bg);align-self:flex-start;border-bottom-left-radius:4px}.chu{background:var(--acc);align-self:flex-end;border-bottom-right-radius:4px}.chu p{color:#fff}
+.chw{color:var(--mut);font-size:15px}
+.chm .chl{display:grid;place-items:center;text-align:center;padding:8px 14px;font-size:15px;text-decoration:none}
+.cho{display:grid;gap:6px}.cho .ghost{width:100%;text-align:left;font-size:14px;line-height:1.35;padding:9px 12px;min-height:44px;white-space:normal}
+.chin{display:flex;gap:8px}.chin .chatc{flex:1;min-width:0;font-size:16px}.chin .btn{width:auto;flex:none;padding:0 18px}
+.chbt{display:flex;gap:8px;flex-wrap:wrap}.chbt .ghost{flex:1 1 0;width:auto;padding:0 8px;font-size:14px;min-height:44px}
 .ofp .shop{text-align:center;padding:6px 12px}
 footer .wrap.legal{display:block;padding-top:14px;padding-bottom:14px}
 @media(max-width:600px){.sub form{flex-wrap:wrap}.sub input{flex:1 1 100%}.dhead .gal{aspect-ratio:16/7}.dhead .gal svg{width:90px;height:90px}}

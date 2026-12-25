@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
 <link rel="icon" href="favicon.ico?v=2d" sizes="48x48"><link rel="icon" href="favicon-32.png?v=2d" type="image/png" sizes="32x32"><link rel="icon" href="icon-192.png?v=2d" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=2d">
-<link rel="stylesheet" href="site.css?v=20261220c">
+<link rel="stylesheet" href="site.css?v=20261225a">
 <style>
 .vf{display:flex;gap:8px;max-width:640px;margin:0 0 8px}
 .vf input{flex:1;min-height:48px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);padding:0 14px;font-size:18px;letter-spacing:1px;text-transform:uppercase;font-family:ui-monospace,Consolas,monospace}
@@ -83,14 +83,14 @@
   <div id="car"></div>
   <div id="cat"></div>
 </div></main>
-<script src="catalog.js?v=20261220c"></script>
-<script src="carsvg.js?v=20261220c"></script>
-<script src="models/index.js?v=20261220c"></script>
-<script src="donors.js?v=20261220c"></script>
-<script src="catnames.js?v=20261220c"></script>
-<script src="sr.js?v=20261220c"></script>
-<script src="common.js?v=20261220c"></script>
-<script src="vinhelp.js?v=20261220c"></script>
+<script src="catalog.js?v=20261225a"></script>
+<script src="carsvg.js?v=20261225a"></script>
+<script src="models/index.js?v=20261225a"></script>
+<script src="donors.js?v=20261225a"></script>
+<script src="catnames.js?v=20261225a"></script>
+<script src="sr.js?v=20261225a"></script>
+<script src="common.js?v=20261225a"></script>
+<script src="vinhelp.js?v=20261225a"></script>
 <script>
 {
 const {$,esc,T}=Z;
@@ -173,7 +173,7 @@ const D2={
 'Kliknite broj dijela: vidite original i zamjenske djelove sa konačnim cijenama.':['Click a part number to see genuine and aftermarket parts, with the full price for each.','Нажмите номер детали: увидите оригинал и аналоги с итоговыми ценами.']};
 
 /* --- pravi katalog (Auto Parts Catalog preko našeg posrednika); bez CATALOG_API ostaje maket --- */
-const LV={car:null,cat:null};
+const LV={car:null,cat:null,kat:null};   /* kat: grupa iz linka (?kat=<id,id>, AI pomoćnik 25.12) — otvara se čim znamo auto */
 async function liveInit(){
   if(!window.ZC||!ZC.on())return false;
   $('#vnote').hidden=true;const L=$('#live');L.hidden=false;
@@ -225,7 +225,7 @@ async function liveInit(){
 async function liveCar(c){LV.car=c;LV.cat=null;$('#lv-art').innerHTML='';
   $('#lv-car').innerHTML=`<div class="box"><small class="meta">Vaše vozilo</small><br><b>${esc(c.label)}</b></div>`;
   $('#lv-cat').innerHTML='<p class="meta">Učitavamo grupe djelova…</p>';Z.tr($('#lv-car'));Z.tr($('#lv-cat'));
-  try{const t=await ZC.categories(c.vehicle);LV.tree=t;liveTree(t,null)}catch(e){if(e&&e.down){$('#lv-cat').innerHTML=ZNET.downHtml(()=>liveCar(c));Z.tr($('#lv-cat'))}else $('#lv-cat').innerHTML=`<p class="cerr">${esc(e.message)}</p>`}}
+  try{const t=await ZC.categories(c.vehicle);LV.tree=t;liveTree(t,null);if(LV.kat)liveKat(t)}catch(e){if(e&&e.down){$('#lv-cat').innerHTML=ZNET.downHtml(()=>liveCar(c));Z.tr($('#lv-cat'))}else $('#lv-cat').innerHTML=`<p class="cerr">${esc(e.message)}</p>`}}
 /* nazivi grupa iz kataloga su na engleskom: prevod po rječniku catnames.js (ME/RU/DE), EN ostaje kako je */
 const curL=()=>{const l=document.documentElement.lang||'';return l.startsWith('sr')?'me':l.slice(0,2)||'me'};
 /* nema u rječniku: probaj bez obzira na velika/mala slova, pa složeni naziv po dijelovima (X/Y); šta ostane — u window.CATN_MISS */
@@ -238,6 +238,8 @@ const cnS=en=>`<span class="cn" data-en="${esc(en)}">${esc(cn(en))}</span>`;
 const cnAll=()=>{document.querySelectorAll('.cn[data-en]').forEach(e=>{const t=cn(e.dataset.en);if(e.textContent!==t)e.textContent=t});
   document.querySelectorAll('.ctree').forEach(c=>[...c.children].sort((x,y)=>x.textContent.localeCompare(y.textContent,curL()==='me'?'sr-Latn':curL())).forEach(b=>c.append(b)))};
 new MutationObserver(cnAll).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+function liveKat(t){const ids=LV.kat;LV.kat=null;let hit=null;const walk=(ns,par)=>{for(const n of ns){if(n.kids&&n.kids.length)walk(n.kids,n);else if(ids.includes(n.id)&&(!hit||ids.indexOf(n.id)<ids.indexOf(hit.n.id)))hit={n,par}}};walk(t,null);
+  if(!hit)return;if(hit.par)liveTree(hit.par.kids,hit.par);const b=[...document.querySelectorAll('#lv-cat [data-k]')].find(x=>{const s=x.querySelector('.cn');return s&&s.dataset.en===hit.n.name});liveArts(hit.n,b)}
 function liveTree(nodes,parent){const leaf=n=>!n.kids||!n.kids.length;nodes=[...nodes].sort((x,y)=>cn(x.name).localeCompare(cn(y.name),curL()==='me'?'sr-Latn':curL()));
   $('#lv-cat').innerHTML=`<h2>${parent?cnS(parent.name):'Grupe djelova'}</h2>${parent?'<p><button class="ghost" type="button" id="lv-up">← Sve grupe</button></p>':''}<div class="ctree">${nodes.map((n,k)=>`<button type="button" data-k="${k}">${cnS(n.name)}${leaf(n)?'':'<span class="ar" aria-hidden="true">›</span>'}</button>`).join('')}</div>`;
   Z.tr($('#lv-cat'));const up=$('#lv-up');if(up)up.onclick=()=>liveTree(LV.tree,null);
@@ -301,6 +303,10 @@ Z.init(D2,render);
 liveInit().then(isLive=>{const q=new URLSearchParams(location.search).get('vin');
   const sp=new URLSearchParams(location.search);
   if(sp.get('type'))ZC.setType(sp.get('type'));
+  if(isLive&&/^\d+(,\d+)*$/.test(sp.get('kat')||''))LV.kat=sp.get('kat').split(',');
+  if(isLive&&!sp.get('vehicle')&&LV.kat&&sp.get('mf')){   /* auto poznat, motor nije: marka i model su popunjeni, kupac bira motor */
+    (async()=>{const mk=$('#lv-mk'),md=$('#lv-md');mk.value=sp.get('mf');if(mk.value!==sp.get('mf'))return;await mk.onchange();md.value=sp.get('fam')||'';if(!md.value)return;md.onchange();
+      const g=sp.get('model')&&$('#lv-gen').querySelector('.gen[data-model="'+CSS.escape(sp.get('model'))+'"]');if(g)g.click();$('#live').scrollIntoView({block:'start'})})();return}
   if(isLive&&sp.get('vehicle')){
     /* auto je već izabran (sa početne): VIN dio sklanjamo, a marka/model/motor ostaju popunjeni (Igor, 10.12) */
     for(const s of ['main h1','main .lead','#vf','#vhelp','#verr'])document.querySelectorAll(s).forEach(e=>{e.hidden=true;e.style.display='none'});
